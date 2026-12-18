@@ -1,0 +1,3 @@
+{"scenario":"10x1","address":"0xf7c0801871910e132f504ed8673253e9a3b71320","id":"0x848e60405c1ca23c6c08f46245f9c1f9a52c21e8f3f03a2e747a50af33fc0a23","n":10,"edges":10,"proofMs":99345,"totalMs":104139}
+{"scenario":"5x4","address":"0x4e80713f6d0d3e48ccb87d67624be7844e1aef0c","id":"0xe5b659980927e560649f81bb26d9c4b26c22fb9e4b8269df94f99e669763139c","n":5,"edges":20,"proofMs":3578,"totalMs":249414}
+{"scenario":"10x2","address":"0xf7c0801871910e132f504ed8673253e9a3b71320","id":"0x9b679f8dc73dac9bb02728e4ec51d7ab20529438ee22338d95399c07747ccfc9","n":10,"edges":20,"proofMs":70107,"totalMs":207817}

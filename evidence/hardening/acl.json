@@ -1,0 +1,13 @@
+{
+  "id": "0x01933abb4615575d3bf26a1d9abe4966cf41324096ab0f962d0706734385920d",
+  "address": "0x4e80713f6d0d3e48ccb87d67624be7844e1aef0c",
+  "edge": [
+    "0x2E04f9623CB46A5a85730649b23E4f1b86773b61",
+    "0x7F08fb8dcbb783AF4f98b844c2697E50aCeCf82A",
+    "0xc7293740cb1d1892f66c2d82b92df0c7080bca741eff00000000000000610500",
+    true
+  ],
+  "discharged": true,
+  "outsider": "0x991e858513Ba8A0861cb93ee0FC6C255107F65bc",
+  "denial": "User 0x991e858513Ba8A0861cb93ee0FC6C255107F65bc is not authorized to decrypt handle 0xc7293740cb1d1892f66c2d82b92df0c7080bca741eff00000000000000610500!"
+}

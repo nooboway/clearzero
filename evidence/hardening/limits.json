@@ -1,0 +1,27 @@
+{
+  "address": "0x7bDfa66E82659de3e47C6bc69E97B82f7142441E",
+  "results": [
+    {
+      "url": "https://data-seed-prebsc-1-s1.bnbchain.org:8545",
+      "block": "149246616",
+      "row": {
+        "getFHEVMExecutorAddress": "0x24f6bBCd97E2FE90E43cb9C32B89A9828d8Ece08",
+        "getMaxHCUPerTx": "20000000",
+        "getMaxHCUDepthPerTx": "5000000",
+        "getGlobalHCUCapPerBlock": "281474976710655",
+        "getVersion": "HCULimit v0.5.0"
+      }
+    },
+    {
+      "url": "https://bsc-testnet-rpc.publicnode.com",
+      "block": "149246623",
+      "row": {
+        "getFHEVMExecutorAddress": "0x24f6bBCd97E2FE90E43cb9C32B89A9828d8Ece08",
+        "getMaxHCUPerTx": "20000000",
+        "getMaxHCUDepthPerTx": "5000000",
+        "getGlobalHCUCapPerBlock": "281474976710655",
+        "getVersion": "HCULimit v0.5.0"
+      }
+    }
+  ]
+}

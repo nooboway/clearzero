@@ -18,22 +18,26 @@ startTimestamp is set in the future
 { tree: true, globalHCU: 1134256, maxHCUDepth: 486032, gas: '1099004' }
 startTimestamp is set in the future
 
-  ✔ compares encrypted reduction depth and permit validity (995ms)
+  ✔ compares encrypted reduction depth and permit validity (906ms)
 
-  ✔ vault, approvals, isolated rounds, signed recovery and discharge (2090ms)
+  ✔ vault, approvals, isolated rounds, signed recovery and discharge (2885ms)
 
-  ✔ 20-edge dense graph, uint32 upper bound, edge cap and cancellation (1501ms)
+  ✔ 20-edge dense graph, uint32 upper bound, edge cap and cancellation (1341ms)
 
   FHECounter
     ✔ has an uninitialized encrypted count after deployment
-    ✔ increments the counter by one (78ms)
-    ✔ decrements the counter back to zero (96ms)
+    ✔ increments the counter by one (80ms)
+    ✔ decrements the counter back to zero (101ms)
 
 
-  ✔ locks pending reserves, rejects foreign ACL, stale and forged proofs, permits valid third-party relay only once (1102ms)
+  ✔ locks pending reserves, rejects foreign ACL, stale and forged proofs, permits valid third-party relay only once (1706ms)
 
-  ✔ compares encrypted local positions with 12 seeded oracle graphs (7252ms)
+  ✔ documents repeated input as two separately approved edges before freeze (445ms)
+
+  ✔ candidate rejects duplicate handles and pair-scoped invoice commitments across rounds (400ms)
+
+  ✔ compares encrypted local positions with 12 seeded oracle graphs (7835ms)
 
 
-8 passing (8 nodejs)
+10 passing (10 nodejs)
 

@@ -1,3 +1,5 @@
+[Phase I hardening and current acceptance decision](HARDENING.md)
+
 # ClearZero | BSC testnet
 
 [Wallet demo](https://clearzero-bsc-4e80713f.vercel.app) · [Acceptance report](REPORT.md) · [Deployment](deployments/bsc-testnet.json) · [Evidence](evidence/manifest.json)
@@ -30,3 +32,4 @@ Use a working copy for refresh because it updates the saved evidence. The RPCs r
 - frontend contains the wallet console. scripts/build.mjs emits static files in public-demo.
 - evidence and deployments contain the recorded run. docs covers design, trust and limitations.
 - TEMPLATE.md, tasks and ignition retain upstream examples. Use the BSC scripts here for this deployment.
+

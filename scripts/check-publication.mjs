@@ -2,7 +2,7 @@ import {execFileSync} from 'node:child_process'
 const git=(...args)=>execFileSync('git',args,{encoding:'utf8',maxBuffer:20000000})
 const seen=new Set()
 const bad=[]
-for(const rev of [...git('rev-list','6243e61..HEAD').trim().split('\n'),'INDEX']){
+for(const rev of [...git('rev-list','HEAD').trim().split('\n'),'INDEX']){
  for(const line of git(...(rev==='INDEX'?['ls-files','-s']:['ls-tree','-r',rev])).trim().split('\n')){
  const [attr,name]=line.split('\t')
  const id=attr.split(' ')[rev==='INDEX'?1:2]
@@ -15,3 +15,4 @@ for(const rev of [...git('rev-list','6243e61..HEAD').trim().split('\n'),'INDEX']
 }
 console.log('Unique blobs checked',seen.size,'flags',bad)
 if(bad.length)process.exit(1)
+
