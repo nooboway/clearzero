@@ -1,0 +1,5 @@
+# Attribution
+
+The base is [Zama Hardhat template](https://github.com/zama-ai/fhevm-hardhat-template/tree/6243e615c4d7a82b1ef55c7b6d08bec065902778). Upstream copyright and license files remain intact. FHECounter is upstream. ClearZero, its fixtures, wallet console, reference model and execution tools are project additions. See package-lock.json for resolved versions, integrity and license metadata. The FHEVM SDK uses BSD-3-Clause-Clear. Check applicable commercial and patent licensing before any production reuse.
+
+Reference revisions checked on December 18, 2026 include [OpenZeppelin confidential contracts](https://github.com/OpenZeppelin/openzeppelin-confidential-contracts/tree/589877851b5b69685223eea0dc086b76e7bdec81), [Zama registry](https://github.com/zama-ai/protocol-registry/tree/9c4ec7b50d9d00d70de26dbd7c878e6fc46502e2) and [dapps](https://github.com/zama-ai/dapps/tree/1980034d500b12e0a03d172853c51401a4853701). The original zama-ai/fhevm Git URL returned repository unavailable. Code uses the locked published Solidity and SDK packages. The token interface calls the existing official deployment. No third-party financial engine was vendored.

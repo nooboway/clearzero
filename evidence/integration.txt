@@ -1,0 +1,23 @@
+
+> fhevm-hardhat-template@0.0.0 test
+> hardhat test --no-compile
+
+
+Running Solidity tests
+
+
+Running node:test tests
+
+
+  ✔ vault, approvals, isolated rounds, signed recovery and discharge (2089ms)
+
+  ✔ 20-edge dense graph, uint32 upper bound, edge cap and cancellation (2237ms)
+
+  FHECounter
+    ✔ has an uninitialized encrypted count after deployment
+    ✔ increments the counter by one (111ms)
+    ✔ decrements the counter back to zero (169ms)
+
+
+5 passing (5 nodejs)
+

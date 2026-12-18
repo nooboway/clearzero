@@ -1,0 +1,24 @@
+{
+  "isJobCompleted": true,
+  "verificationId": "b619afde-c93c-4563-bdb9-e4cdb403661a",
+  "jobStartTime": "2026-12-18T17:50:10Z",
+  "jobFinishTime": "2026-12-18T17:50:11Z",
+  "compilationTime": "815",
+  "externalVerifications": {
+    "etherscan": {
+      "verificationId": "mxgraeykymk8at5anhimri6t8g7igy5ebhwgwfsm95gbdehdw3",
+      "statusUrl": "https://api.etherscan.io/v2/api?chainid=97&module=contract&action=checkverifystatus&guid=mxgraeykymk8at5anhimri6t8g7igy5ebhwgwfsm95gbdehdw3",
+      "explorerUrl": "https://testnet.bscscan.com//address/0x9beE26bc653F512652e73aB15651A6D2A29B7206",
+      "contractApiUrl": "https://api.etherscan.io/v2/api?chainid=97&module=contract&action=getabi&address=0x9beE26bc653F512652e73aB15651A6D2A29B7206"
+    }
+  },
+  "contract": {
+    "match": "exact_match",
+    "creationMatch": "exact_match",
+    "runtimeMatch": "exact_match",
+    "chainId": "97",
+    "address": "0x9beE26bc653F512652e73aB15651A6D2A29B7206",
+    "verifiedAt": "2026-12-18T17:50:11Z",
+    "matchId": "62544766"
+  }
+}

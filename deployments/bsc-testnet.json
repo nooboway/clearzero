@@ -1,0 +1,42 @@
+{
+  "chainId": 97,
+  "network": "BSC Testnet",
+  "sourceCommit": "df6624be4fff55f2dfd209bd1a369201f0d39dd6",
+  "compiler": "0.8.27",
+  "evm": "cancun",
+  "profile": "default",
+  "optimizer": false,
+  "template": "6243e615c4d7a82b1ef55c7b6d08bec065902778",
+  "dependencies": {
+    "hardhat": "3.25.0",
+    "@fhevm/solidity": "0.14.9",
+    "@fhevm/sdk": "0.14.9",
+    "@fhevm/hardhat-plugin-v3": "0.14.1",
+    "viem": "2.55.19",
+    "esbuild": "0.28.2"
+  },
+  "assets": {
+    "wrapper": "0xbD875FBC6048461f703691793049Da082CeF9e78",
+    "underlying": "0xf468c93b4f9c5fc72698d0674b7c5c61ced124dc"
+  },
+  "contracts": {
+    "FHECounter": {
+      "address": "0x9bee26bc653f512652e73ab15651a6d2a29b7206",
+      "hash": "0x0e573b472ea5032fc1efd1516cdf0ec88ae1fe44b811b4c6d2e9e15963a37801",
+      "args": [],
+      "block": "149236020",
+      "gasUsed": "920739",
+      "verification": "https://repo.sourcify.dev/97/0x9bee26bc653f512652e73ab15651a6d2a29b7206"
+    },
+    "ClearZero": {
+      "address": "0x4e80713f6d0d3e48ccb87d67624be7844e1aef0c",
+      "hash": "0x6b62043ed8fc0ddeec9683a47763de87346673ec93a1ffe8b8a1d1a9e9e58bb6",
+      "args": [
+        "0xbD875FBC6048461f703691793049Da082CeF9e78"
+      ],
+      "block": "149237001",
+      "gasUsed": "3800872",
+      "verification": "https://repo.sourcify.dev/97/0x4e80713f6d0d3e48ccb87d67624be7844e1aef0c"
+    }
+  }
+}

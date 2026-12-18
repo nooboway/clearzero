@@ -1,0 +1,7 @@
+# Privacy model
+
+The debtor encrypts with the SDK for its own address and this contract. FHEVM verifies input proofs. The contract and the two counterparties can access the obligation. Each participant receives ACL access to its own totals, net amounts, reservations, movements and available balance. The token receives transient permission for transfer inputs. There is no auditor or backend-wide decryption role. The owner can request public disclosure of the round feasibility bit. Signature verification binds the proof to the current handle.
+
+Addresses, relationships, participation, timings, edge count, reserve activity, state transitions, proof results and gas usage are public. Repeated checks can reveal thresholds. Small groups or collusion allow inference. Wrapping, unwrapping and publicly disclosed test fixtures also reveal information. Handles and past permissions persist. All demo signers share one Windows account, so this demonstration cannot establish organizational isolation.
+
+BSC provides ordering and EVM execution. FHEVM host contracts maintain handles and ACLs. Coprocessors must evaluate operations correctly and remain available. Zama threshold key management must keep key shares secure and enforce decryption permissions. The SDK verifies encryption key material against the Sepolia KMS generation configuration while actual clearing runs on chain 97. RPC and relayer availability, wallet integrity and the trusted wrapper are dependencies. Read the [protocol overview](https://docs.zama.org/protocol/zama-protocol-litepaper).

@@ -1,0 +1,245 @@
+import {
+  createWalletClient,
+  createPublicClient,
+  http,
+  custom,
+  parseAbi,
+  parseUnits,
+  formatUnits,
+  isAddress,
+  zeroHash,
+} from 'viem';
+import { bscTestnet } from 'viem/chains';
+import { abi } from '../artifacts/contracts/ClearZero.sol/ClearZero.json';
+
+const $ = (s) => document.querySelector(s);
+import rounds from '../evidence/benchmarks.json';
+const names = ['Circular', 'Residual', 'Shortfall', 'Recovery', 'Five parties'];
+const rows = [
+  [100, 100, 100],
+  [100, 90, 80],
+  [100, 90, 80],
+  [100, 90, 80],
+  [100, 95, 90, 85, 80],
+];
+const notes = [
+  'All liabilities cancel. No liquidity changes hands.',
+  'A pays 20. B and C receive 10 each.',
+  'A reserved 12 of 20 required. All obligations remained open.',
+  'A reserved another 8 in the same round. The new proof released settlement.',
+  'A pays 20. Four recipients receive 5 each.',
+];
+function show(i) {
+  const r = rounds[i],
+    v = rows[i],
+    n = v.length,
+    gross = v.reduce((a, b) => a + b);
+  document.querySelectorAll('nav button').forEach((b, j) => b.classList.toggle('active', i === j));
+  $('#name').textContent = names[i];
+  $('#status').textContent = r.ok ? 'Settled' : 'Withheld';
+  $('#explain').textContent = notes[i];
+  $('#headline').textContent =
+    (r.ok ? gross + ' cleared' : '270 withheld') + ' · ' + (i && r.ok ? 20 : 0) + ' transferred';
+  $('#summary').textContent = r.ok
+    ? ((1 - (i ? 20 : 0) / gross) * 100).toFixed(1) + '% less payer liquidity vs. gross funding'
+    : '8 cUSDCMock funding gap';
+  $('tbody').innerHTML = v
+    .map((out, j) => {
+      const inc = v[(j + n - 1) % n];
+      return (
+        '<tr><td>Institution ' +
+        'ABCDE'[j] +
+        '</td><td>' +
+        inc +
+        '</td><td>' +
+        out +
+        '</td><td>' +
+        (inc > out ? '+' : '') +
+        (inc - out) +
+        '</td></tr>'
+      );
+    })
+    .join('');
+  const pts = v.map((_, j) => [
+    210 + 140 * Math.sin((j * 2 * Math.PI) / n),
+    155 - 112 * Math.cos((j * 2 * Math.PI) / n),
+  ]);
+  $('#graph').innerHTML =
+    '<svg viewBox="0 0 420 310" aria-label="Directed obligations"><defs><marker id="tip" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#bde594"/></marker></defs>' +
+    pts
+      .map(([x, y], j) => {
+        const [a, b] = pts[(j + 1) % n],
+          m = (a + x) / 2,
+          l = (y + b) / 2,
+          d = Math.hypot(a - x, b - y);
+        return `<path d="M${x} ${y} L${a - (30 * (a - x)) / d} ${b - (30 * (b - y)) / d}" stroke="#bde594" stroke-width="2" marker-end="url(#tip)"/><rect x="${m - 21}" y="${l - 14}" width="42" height="28" fill="#103e34"/><text x="${m}" y="${l + 6}" fill="white" text-anchor="middle">${v[j]}</text>`;
+      })
+      .join('') +
+    pts
+      .map(
+        ([x, y], j) =>
+          `<circle cx="${x}" cy="${y}" r="24" fill="#d7f4ad"/><text x="${x}" y="${y + 6}" text-anchor="middle" font-weight="650">${'ABCDE'[j]}</text>`,
+      )
+      .join('') +
+    '</svg>';
+  $('#proof').innerHTML =
+    '<a target="_blank" rel="noopener" href="https://testnet.bscscan.com/tx/' +
+    r.hash +
+    '">Block ' +
+    r.block +
+    ' · View receipt ↗</a>';
+  $('#metrics').textContent =
+    r.transactions + ' transactions · ' + r.gas.toLocaleString() + ' gas · ' + r.ms / 1000 + 's proof retrieval';
+}
+names.forEach((n, i) => {
+  let b = document.createElement('button');
+  b.textContent = '0' + (i + 1) + '  ' + n;
+  b.onclick = () => show(i);
+  $('nav').append(b);
+});
+show(1);
+const z = '0x4e80713f6d0d3e48ccb87d67624be7844e1aef0c',
+  t = '0xbD875FBC6048461f703691793049Da082CeF9e78';
+const c = createPublicClient({ chain: bscTestnet, transport: http('https://bsc-testnet-rpc.publicnode.com') });
+const message = (x) => ($('#out').textContent = x);
+let account, w, f;
+async function connect() {
+  if (!window.ethereum) throw Error('Open this demo in a browser with an EVM wallet.');
+  await ethereum.request({ method: 'wallet_switchEthereumChain', params: [{ chainId: '0x61' }] });
+  [account] = await ethereum.request({ method: 'eth_requestAccounts' });
+  w = createWalletClient({ account, chain: bscTestnet, transport: custom(ethereum) });
+  $('#connect').textContent = account.slice(0, 6) + '…' + account.slice(-4);
+}
+$('#connect').onclick = () => connect().catch((e) => message(e.message));
+window.ethereum?.on?.('accountsChanged', () => location.reload());
+async function sdk() {
+  if (f) return f;
+  const { createFhevmClient, initFhevmRuntime, setFhevmRuntimeConfig, chain, sepolia } = await import('./crypto.js');
+  setFhevmRuntimeConfig({ singleThread: true, locateFile: (file) => new URL('/' + file, location.origin) });
+  await initFhevmRuntime();
+  f = createFhevmClient({
+    chain,
+    publicClient: c,
+    options: {
+      keyVerification: {
+        chain: sepolia,
+        client: createPublicClient({ transport: http('https://ethereum-sepolia-rpc.publicnode.com') }),
+      },
+    },
+  });
+  return f;
+}
+const actions = {
+  balance: 'Sign a one-day permit to decrypt your available vault balance.',
+  operator: 'Authorize ClearZero to transfer cUSDCMock for one hour.',
+  deposit: 'Enter amount after authorizing the vault.',
+  withdraw: 'Enter an amount from your available balance.',
+  open: 'Round ID followed by 2–5 addresses including yours, separated by spaces.',
+  propose: 'Round ID and creditor address, then enter amount.',
+  inspect: 'Round ID and obligation index to decrypt before approving.',
+  approve: 'Round ID and obligation index. Verify the debt before signing.',
+  freeze: 'Round ID. Requires all approvals.',
+  aggregate: 'Round ID and number of edges to process.',
+  net: 'Round ID and participant address. Repeat for each participant.',
+  reserve: 'Round ID and amount to lock from your available funds.',
+  check: 'Round ID. Publishes the feasibility bit.',
+  finish: 'Round ID. Retrieve and verify a signed feasibility proof.',
+  reconcile: 'Round ID. Decrypt your incoming, outgoing, payable and receivable amounts.',
+  cancel: 'Round ID. Releases funds after the 24-hour deadline.',
+};
+for (const name of Object.keys(actions)) $('#action').add(new Option(name[0].toUpperCase() + name.slice(1), name));
+$('#action').onchange = () => {
+  const n = $('#action').value;
+  $('#help').textContent = actions[n] + ' Round IDs are 32-byte hex values.';
+  $('#extra').hidden = ['operator', 'balance', 'deposit', 'withdraw'].includes(n);
+  $('#amount').hidden = !['propose', 'reserve', 'withdraw', 'deposit'].includes(n);
+  message('');
+};
+$('#action').onchange();
+$('form').onsubmit = async (e) => {
+  e.preventDefault();
+  $('#submit').disabled = true;
+  try {
+    await connect();
+    if ((await w.getChainId()) !== 97) throw Error('Switch to BSC testnet');
+    const op = $('#action').value,
+      [id, ...rest] = $('#extra').value.trim().split(/[ ,]+/);
+    if (!$('#extra').hidden && !/^0x[0-9a-f]{64}$/i.test(id)) throw Error('Use a 32-byte hex round ID');
+    message('Waiting for network or wallet…');
+    const read = (functionName, args) => c.readContract({ address: z, abi, functionName, args });
+    let args = [id];
+    if (['balance', 'inspect', 'reconcile'].includes(op)) {
+      const handles =
+        op === 'balance'
+          ? [await read('free', [account])]
+          : op === 'inspect'
+            ? [(await read('obligations', [id, BigInt(rest[0])]))[2]]
+            : (await read('positions', [id, account])).slice(2, 6);
+      if (handles.includes(zeroHash)) return message('No initialized record for this wallet.');
+      const client = await sdk(),
+        transportKeyPair = await client.generateTransportKeyPair();
+      const signedPermit = await client.signLegacyDecryptionPermit({
+        contractAddresses: [z],
+        startTimestamp: Number((await c.getBlock()).timestamp) - 180,
+        durationSeconds: 86400,
+        signerAddress: account,
+        signer: { signTypedData: (data) => w.signTypedData({ ...data, account }) },
+        transportKeyPair,
+      });
+      const values = await client.decryptValues({
+        contractAddress: z,
+        encryptedValues: handles,
+        transportKeyPair,
+        signedPermit,
+      });
+      return message(values.map((v) => formatUnits(BigInt(v.value ?? v), 6)).join(' · ') + ' cUSDCMock');
+    }
+    if (!$('#amount').hidden) {
+      const raw = $('#amount').value;
+      if (!/^\d+(\.\d{1,6})?$/.test(raw)) throw Error('Enter a positive amount with up to six decimal places');
+      const value = parseUnits(raw, 6);
+      if (!value) throw Error('Amount cannot be zero');
+      const input = await (
+        await sdk()
+      ).encryptValue({
+        contractAddress: z,
+        userAddress: account,
+        value: { type: op === 'propose' ? 'euint32' : 'euint64', value },
+      });
+      args = [
+        ...(op === 'propose' ? [id, rest[0]] : op === 'reserve' ? [id] : []),
+        input.encryptedValue,
+        input.inputProof,
+      ];
+    }
+    if (op === 'open') args = [id, rest];
+    if (op === 'approve' || op === 'aggregate') args = [id, BigInt(rest[0])];
+    if (op === 'net') args = [id, rest[0]];
+    if (op === 'finish') {
+      const r = await read('rounds', [id]);
+      if (r[1] !== 3) throw Error('Round is not pending');
+      const { checkSignaturesArgs: p } = await (
+        await sdk()
+      ).decryptPublicValuesWithSignatures({ encryptedValues: [r[8]] });
+      args = [id, BigInt(p.abiEncodedCleartexts) === 1n, p.decryptionProof];
+    }
+    const call =
+      op === 'operator'
+        ? {
+            abi: parseAbi(['function setOperator(address,uint48)']),
+            address: t,
+            functionName: 'setOperator',
+            args: [z, Number((await c.getBlock()).timestamp) + 3600],
+          }
+        : { abi, address: z, functionName: op, args };
+    const { request } = await c.simulateContract({ ...call, account });
+    const hash = await w.writeContract(request);
+    message('Submitted ' + hash);
+    const receipt = await c.waitForTransactionReceipt({ hash });
+    message('Receipt ' + receipt.status + ' · ' + hash + ' · Decrypt your balance to confirm any movement.');
+  } catch (e) {
+    message((e.shortMessage || e.message).slice(0, 220));
+  } finally {
+    $('#submit').disabled = false;
+  }
+};

@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" /><title>
+    ClearZero · Clearing console
+  </title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f4f5ef;
+      color: #182e29;
+      font: 15px/1.5 system-ui;
+    }
+    header,
+    main {
+      max-width: 1160px;
+      margin: auto;
+      padding: 22px 4%;
+    }
+    header,
+    .bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    header strong {
+      font-size: 23px;
+      letter-spacing: -1px;
+    }
+    header strong:before {
+      content: '◒';
+      color: #197d5c;
+      margin-right: 9px;
+    }
+    h1 {
+      font-size: clamp(34px, 5vw, 52px);
+      letter-spacing: -0.05em;
+      margin: 0;
+    }
+    h2 {
+      letter-spacing: -0.03em;
+      margin: 0;
+    }
+    small,
+    label {
+      font: 12px/1.5 monospace;
+      letter-spacing: 0.04em;
+    }
+    button,
+    input,
+    select {
+      font: inherit;
+      border: 1px solid #c6cec5;
+      background: white;
+      padding: 11px 15px;
+      border-radius: 7px;
+      color: inherit;
+      max-width: 100%;
+    }
+    button {
+      cursor: pointer;
+      font-weight: 550;
+    }
+    button:hover,
+    button.active {
+      background: #d7f4ad;
+      color: #12392f;
+    }
+    button:disabled {
+      opacity: 0.6;
+    }
+    a {
+      color: #146349;
+    }
+    nav {
+      display: flex;
+      gap: 6px;
+      margin: 24px 0 12px;
+      flex-wrap: wrap;
+    }
+    article {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      background: white;
+      border: 1px solid #dde1d8;
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    section {
+      padding: 26px;
+      min-width: 0;
+    }
+    .dark,
+    #connect {
+      background: #103e34;
+      color: #f4faed;
+    }
+    .dark small {
+      color: #a7d6bd;
+    }
+    svg {
+      display: block;
+      width: 100%;
+      max-height: 310px;
+    }
+    td,
+    th {
+      text-align: right;
+      padding: 10px 3px;
+      border-bottom: 1px solid #e5eae1;
+    }
+    td:first-child,
+    th:first-child {
+      text-align: left;
+    }
+    table {
+      width: 100%;
+      font-variant-numeric: tabular-nums;
+      border-collapse: collapse;
+    }
+    #proof {
+      padding-top: 20px;
+    }
+    #out {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+    details {
+      border-top: 1px solid #c7cfc6;
+      margin-top: 26px;
+      padding: 16px 0;
+    }
+    summary {
+      cursor: pointer;
+      font-size: 19px;
+      font-weight: 650;
+    }
+    form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0;
+    }
+    #extra {
+      flex: 1;
+      min-width: 200px;
+    }
+    p {
+      margin: 9px 0;
+    }
+    #headline {
+      font-size: 29px;
+      font-weight: 600;
+      letter-spacing: -1px;
+    }
+    #status {
+      color: #297653;
+    }
+    footer {
+      color: #53655c;
+      font-size: 13px;
+      padding-bottom: 24px;
+    }
+    @media (max-width: 740px) {
+      article {
+        grid-template-columns: 1fr;
+      }
+      section {
+        padding: 18px;
+      }
+      nav button {
+        font-size: 13px;
+        padding: 8px;
+      }
+    }
+  </style>
+  <header>
+    <strong>ClearZero</strong><small>BNB SMART CHAIN · TESTNET 97</small><button id="connect">Connect wallet</button>
+  </header>
+  <main>
+    <small>SETTLEMENT RECORDS / 01–05</small>
+    <h1>Confidential clearing</h1>
+    <p>Explore five testnet outcomes. Amounts are published synthetic fixtures in cUSDCMock.</p>
+    <nav></nav>
+    <article>
+      <section class="dark">
+        <small>APPROVED OBLIGATIONS</small>
+        <div id="graph"></div>
+        <div id="headline"></div>
+        <div id="summary"></div>
+      </section>
+      <section>
+        <div class="bar">
+          <h2 id="name"></h2>
+          <b id="status"></b>
+        </div>
+        <p id="explain"></p>
+        <table>
+          <thead>
+            <tr>
+              <th>Party</th>
+              <th>In</th>
+              <th>Out</th>
+              <th>Net</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+        <div id="proof"></div>
+        <p id="metrics"></p>
+      </section>
+    </article>
+    <details open>
+      <summary>Participant workspace</summary>
+      <p>
+        Use a test wallet on chain 97. Values use six decimals. Each write requires a wallet signature and test gas.
+      </p>
+      <form>
+        <select id="action"></select
+        ><input id="extra" placeholder="Round ID or participant addresses" /><input
+          id="amount"
+          placeholder="Amount"
+          size="11"
+        /><button id="submit">Continue</button>
+      </form>
+      <small id="help"></small>
+      <div id="out" role="status"></div>
+    </details>
+    <footer>
+      These test contracts are unaudited. Addresses, relationships and feasibility are public. Only use test assets.
+      <a href="https://repo.sourcify.dev/97/0x4E80713f6D0D3E48CCb87D67624Be7844E1AEf0C">Verified source ↗</a>
+    </footer>
+  </main>
+  <script type="module" src="/app.js"></script>
+</html>

@@ -1,0 +1,11 @@
+✔ A-D (2.2914ms)
+✔ bounds and duplicates (0.5557ms)
+✔ 1000 seeded graphs (37.2384ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 231.2646

@@ -1,0 +1,14 @@
+{
+  "contractAddress": "0x9bee26bc653f512652e73ab15651a6d2a29b7206",
+  "userAddress": "0xF492901B114b035677E55D2C1142dEd6ce7D151b",
+  "hash": "0x0e573b472ea5032fc1efd1516cdf0ec88ae1fe44b811b4c6d2e9e15963a37801",
+  "increment": "0x9f1fb48dee61a37c7d698bb6a0ab9456afd301c0737f8c79da6d383f0af5b19b",
+  "authorized": 7,
+  "deployMs": 7779,
+  "encryptMs": 47003,
+  "executeMs": 5327,
+  "decryptMs": [
+    29624,
+    16399
+  ]
+}

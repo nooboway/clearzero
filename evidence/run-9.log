@@ -1,0 +1,18 @@
+
+> fhevm-hardhat-template@0.0.0 test
+> hardhat test --no-compile
+
+
+Running Solidity tests
+
+
+Running node:test tests
+
+  FHECounter
+    ✔ has an uninitialized encrypted count after deployment
+    ✔ increments the counter by one (658ms)
+    ✔ decrements the counter back to zero (100ms)
+
+
+3 passing (3 nodejs)
+

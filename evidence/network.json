@@ -1,0 +1,46 @@
+{
+  "addresses": [
+    "0x9Adac873Ae2f737AF011f0778305Cff0B220ac36",
+    "0x24f6bBCd97E2FE90E43cb9C32B89A9828d8Ece08",
+    "0xDd378841F0125656b97818d9d371e1027Df4c424",
+    "0x1F7CAD0c05fDED5F988683AdfDB4F242b310cdcB",
+    "0xC320dd3d4e15D8E4c20dff42fE09Aa936A88b3ED",
+    "0x84c5B9669b1BA109D31096c64AFEF1473Ac4Db43",
+    "0xbD875FBC6048461f703691793049Da082CeF9e78",
+    "0xf468c93b4f9c5fc72698d0674b7c5c61ced124dc"
+  ],
+  "rows": [
+    {
+      "url": "https://data-seed-prebsc-1-s1.bnbchain.org:8545",
+      "id": 97,
+      "block": "149235919",
+      "gasPrice": "100000000",
+      "code": [
+        "0x864cc9ad53b338b82da1f7cab85ab0b3d5c8861acb422b6fec63cf36234f36a6",
+        "0x864cc9ad53b338b82da1f7cab85ab0b3d5c8861acb422b6fec63cf36234f36a6",
+        "0x864cc9ad53b338b82da1f7cab85ab0b3d5c8861acb422b6fec63cf36234f36a6",
+        "0x864cc9ad53b338b82da1f7cab85ab0b3d5c8861acb422b6fec63cf36234f36a6",
+        "0x864cc9ad53b338b82da1f7cab85ab0b3d5c8861acb422b6fec63cf36234f36a6",
+        "0xeaf4f83594315ed385f73c8af34a4946c9afc5eca1c74cac16ad29c6b64a2b48",
+        "0x4dd1ec8423d73471628d29a7581964d9133e1b2ba7922f242d2a7466fc61af83",
+        "0x30c5c5fee30da7c6725cffb2af65daaa880f21c0cb60d62ad7d8e34ad714ae45"
+      ]
+    },
+    {
+      "url": "https://bsc-testnet-rpc.publicnode.com",
+      "id": 97,
+      "block": "149235914",
+      "gasPrice": "100000000",
+      "code": [
+        "0x864cc9ad53b338b82da1f7cab85ab0b3d5c8861acb422b6fec63cf36234f36a6",
+        "0x864cc9ad53b338b82da1f7cab85ab0b3d5c8861acb422b6fec63cf36234f36a6",
+        "0x864cc9ad53b338b82da1f7cab85ab0b3d5c8861acb422b6fec63cf36234f36a6",
+        "0x864cc9ad53b338b82da1f7cab85ab0b3d5c8861acb422b6fec63cf36234f36a6",
+        "0x864cc9ad53b338b82da1f7cab85ab0b3d5c8861acb422b6fec63cf36234f36a6",
+        "0xeaf4f83594315ed385f73c8af34a4946c9afc5eca1c74cac16ad29c6b64a2b48",
+        "0x4dd1ec8423d73471628d29a7581964d9133e1b2ba7922f242d2a7466fc61af83",
+        "0x30c5c5fee30da7c6725cffb2af65daaa880f21c0cb60d62ad7d8e34ad714ae45"
+      ]
+    }
+  ]
+}
