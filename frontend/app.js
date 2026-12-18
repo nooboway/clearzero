@@ -115,7 +115,7 @@ window.ethereum?.on?.('accountsChanged', () => location.reload());
 async function sdk() {
   if (f) return f;
   const { createFhevmClient, initFhevmRuntime, setFhevmRuntimeConfig, chain, sepolia } = await import('./crypto.js');
-  setFhevmRuntimeConfig({ singleThread: true, locateFile: (file) => new URL('/' + file, location.origin) });
+  setFhevmRuntimeConfig({ singleThread: true });
   await initFhevmRuntime();
   f = createFhevmClient({
     chain,
@@ -243,3 +243,10 @@ $('form').onsubmit = async (e) => {
     $('#submit').disabled = false;
   }
 };
+$('#prepare').onclick=async()=>{
+ $('#prepare').disabled=true
+ $('#trace').textContent='Preparing local test wallets…'
+ try{await (await import('./trial.js')).prepare({sdk,c,z,t,abi})}
+ catch(e){$('#trace').textContent=(e.shortMessage||e.message).slice(0,250);$('#prepare').disabled=false}
+}
+

@@ -230,6 +230,11 @@
       <small id="help"></small>
       <div id="out" role="status"></div>
     </details>
+    <details id="trial"><summary>Run a live shortfall test</summary>
+    <p>Generate two disposable wallets in this tab. Never send real assets. Closing or refreshing destroys the keys and access to test funds. Only use test gas on chain 97.</p>
+    <p>The wallets sign a fixed sequence for a 20 cUSDCMock obligation. First mint and reserve 12, verify withholding, then mint another 8 and settle the same round. Authorized results and public receipts appear below.</p>
+    <button id="prepare">Prepare test wallets</button> <button id="run" disabled>Sign and run test</button>
+    <pre id="trace" style="white-space:pre-wrap;overflow-wrap:anywhere" aria-live="polite"></pre></details>
     <footer>
       These test contracts are unaudited. Addresses, relationships and feasibility are public. Only use test assets.
       <a href="https://repo.sourcify.dev/97/0x4E80713f6D0D3E48CCb87D67624Be7844E1AEf0C">Verified source ↗</a>
@@ -237,3 +242,4 @@
   </main>
   <script type="module" src="/app.js"></script>
 </html>
+

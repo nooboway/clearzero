@@ -1,0 +1,152 @@
+[
+  {
+    "check": "incorrect-equality",
+    "impact": "Medium",
+    "confidence": "High",
+    "description": "ClearZero.discharged(bytes32,uint256) (contracts/ClearZero.sol#154-156) uses a dangerous strict equality:\n\t- rounds[id].stage == Stage.Settled && obligations[id][i].approved (contracts/ClearZero.sol#155)\n"
+  },
+  {
+    "check": "reentrancy-no-eth",
+    "impact": "Medium",
+    "confidence": "Medium",
+    "description": "Reentrancy in ClearZero.net(bytes32,address) (contracts/ClearZero.sol#103-113):\n\tExternal calls:\n\t- p.incoming = FHE.asEuint64(0) (contracts/ClearZero.sol#107)\n\t- p.outgoing = FHE.asEuint64(0) (contracts/ClearZero.sol#108)\n\tState variables written after the call(s):\n\t- p.outgoing = FHE.asEuint64(0) (contracts/ClearZero.sol#108)\n\tClearZero.positions (contracts/ClearZero.sol#39) can be used in cross function reentrancies:\n\t- ClearZero.aggregate(bytes32,uint256) (contracts/ClearZero.sol#93-102)\n\t- ClearZero.check(bytes32) (contracts/ClearZero.sol#121-130)\n\t- ClearZero.net(bytes32,address) (contracts/ClearZero.sol#103-113)\n\t- ClearZero.open(bytes32,address[]) (contracts/ClearZero.sol#64-74)\n\t- ClearZero.positions (contracts/ClearZero.sol#39)\n\t- ClearZero.propose(bytes32,address,externalEuint32,bytes) (contracts/ClearZero.sol#75-82)\n\t- ClearZero.release(bytes32,bool) (contracts/ClearZero.sol#144-153)\n\t- ClearZero.reserve(bytes32,externalEuint64,bytes) (contracts/ClearZero.sol#114-120)\n"
+  },
+  {
+    "check": "reentrancy-no-eth",
+    "impact": "Medium",
+    "confidence": "Medium",
+    "description": "Reentrancy in ClearZero.finish(bytes32,bool,bytes) (contracts/ClearZero.sol#131-138):\n\tExternal calls:\n\t- FHE.checkSignatures(handles,abi.encode(ok),proof) (contracts/ClearZero.sol#135)\n\tState variables written after the call(s):\n\t- stage(id,Stage.Short) (contracts/ClearZero.sol#136)\n\t\t- rounds[id].stage = s (contracts/ClearZero.sol#62)\n\tClearZero.rounds (contracts/ClearZero.sol#37) can be used in cross function reentrancies:\n\t- ClearZero.aggregate(bytes32,uint256) (contracts/ClearZero.sol#93-102)\n\t- ClearZero.approve(bytes32,uint256) (contracts/ClearZero.sol#83-87)\n\t- ClearZero.cancel(bytes32) (contracts/ClearZero.sol#139-143)\n\t- ClearZero.check(bytes32) (contracts/ClearZero.sol#121-130)\n\t- ClearZero.discharged(bytes32,uint256) (contracts/ClearZero.sol#154-156)\n\t- ClearZero.finish(bytes32,bool,bytes) (contracts/ClearZero.sol#131-138)\n\t- ClearZero.freeze(bytes32) (contracts/ClearZero.sol#88-92)\n\t- ClearZero.net(bytes32,address) (contracts/ClearZero.sol#103-113)\n\t- ClearZero.open(bytes32,address[]) (contracts/ClearZero.sol#64-74)\n\t- ClearZero.propose(bytes32,address,externalEuint32,bytes) (contracts/ClearZero.sol#75-82)\n\t- ClearZero.reserve(bytes32,externalEuint64,bytes) (contracts/ClearZero.sol#114-120)\n\t- ClearZero.rounds (contracts/ClearZero.sol#37)\n\t- ClearZero.stage(bytes32,ClearZero.Stage) (contracts/ClearZero.sol#61-63)\n"
+  },
+  {
+    "check": "reentrancy-no-eth",
+    "impact": "Medium",
+    "confidence": "Medium",
+    "description": "Reentrancy in ClearZero.aggregate(bytes32,uint256) (contracts/ClearZero.sol#93-102):\n\tExternal calls:\n\t- d.outgoing = FHE.allowThis(FHE.add(d.outgoing,e.amount)) (contracts/ClearZero.sol#99)\n\t- c.incoming = FHE.allowThis(FHE.add(c.incoming,e.amount)) (contracts/ClearZero.sol#100)\n\tState variables written after the call(s):\n\t- d.outgoing = FHE.allowThis(FHE.add(d.outgoing,e.amount)) (contracts/ClearZero.sol#99)\n\tClearZero.positions (contracts/ClearZero.sol#39) can be used in cross function reentrancies:\n\t- ClearZero.aggregate(bytes32,uint256) (contracts/ClearZero.sol#93-102)\n\t- ClearZero.check(bytes32) (contracts/ClearZero.sol#121-130)\n\t- ClearZero.net(bytes32,address) (contracts/ClearZero.sol#103-113)\n\t- ClearZero.open(bytes32,address[]) (contracts/ClearZero.sol#64-74)\n\t- ClearZero.positions (contracts/ClearZero.sol#39)\n\t- ClearZero.propose(bytes32,address,externalEuint32,bytes) (contracts/ClearZero.sol#75-82)\n\t- ClearZero.release(bytes32,bool) (contracts/ClearZero.sol#144-153)\n\t- ClearZero.reserve(bytes32,externalEuint64,bytes) (contracts/ClearZero.sol#114-120)\n\t- c.incoming = FHE.allowThis(FHE.add(c.incoming,e.amount)) (contracts/ClearZero.sol#100)\n\tClearZero.positions (contracts/ClearZero.sol#39) can be used in cross function reentrancies:\n\t- ClearZero.aggregate(bytes32,uint256) (contracts/ClearZero.sol#93-102)\n\t- ClearZero.check(bytes32) (contracts/ClearZero.sol#121-130)\n\t- ClearZero.net(bytes32,address) (contracts/ClearZero.sol#103-113)\n\t- ClearZero.open(bytes32,address[]) (contracts/ClearZero.sol#64-74)\n\t- ClearZero.positions (contracts/ClearZero.sol#39)\n\t- ClearZero.propose(bytes32,address,externalEuint32,bytes) (contracts/ClearZero.sol#75-82)\n\t- ClearZero.release(bytes32,bool) (contracts/ClearZero.sol#144-153)\n\t- ClearZero.reserve(bytes32,externalEuint64,bytes) (contracts/ClearZero.sol#114-120)\n"
+  },
+  {
+    "check": "reentrancy-no-eth",
+    "impact": "Medium",
+    "confidence": "Medium",
+    "description": "Reentrancy in ClearZero.check(bytes32) (contracts/ClearZero.sol#121-130):\n\tExternal calls:\n\t- ok = FHE.asEbool(true) (contracts/ClearZero.sol#124)\n\t- ok = FHE.and(ok,FHE.ge(p.held,p.pay)) (contracts/ClearZero.sol#127)\n\t- r.feasible = FHE.allowThis(ok) (contracts/ClearZero.sol#129)\n\tState variables written after the call(s):\n\t- r.feasible = FHE.allowThis(ok) (contracts/ClearZero.sol#129)\n\tClearZero.rounds (contracts/ClearZero.sol#37) can be used in cross function reentrancies:\n\t- ClearZero.aggregate(bytes32,uint256) (contracts/ClearZero.sol#93-102)\n\t- ClearZero.approve(bytes32,uint256) (contracts/ClearZero.sol#83-87)\n\t- ClearZero.cancel(bytes32) (contracts/ClearZero.sol#139-143)\n\t- ClearZero.check(bytes32) (contracts/ClearZero.sol#121-130)\n\t- ClearZero.discharged(bytes32,uint256) (contracts/ClearZero.sol#154-156)\n\t- ClearZero.finish(bytes32,bool,bytes) (contracts/ClearZero.sol#131-138)\n\t- ClearZero.freeze(bytes32) (contracts/ClearZero.sol#88-92)\n\t- ClearZero.net(bytes32,address) (contracts/ClearZero.sol#103-113)\n\t- ClearZero.open(bytes32,address[]) (contracts/ClearZero.sol#64-74)\n\t- ClearZero.propose(bytes32,address,externalEuint32,bytes) (contracts/ClearZero.sol#75-82)\n\t- ClearZero.reserve(bytes32,externalEuint64,bytes) (contracts/ClearZero.sol#114-120)\n\t- ClearZero.rounds (contracts/ClearZero.sol#37)\n\t- ClearZero.stage(bytes32,ClearZero.Stage) (contracts/ClearZero.sol#61-63)\n"
+  },
+  {
+    "check": "reentrancy-no-eth",
+    "impact": "Medium",
+    "confidence": "Medium",
+    "description": "Reentrancy in ClearZero.check(bytes32) (contracts/ClearZero.sol#121-130):\n\tExternal calls:\n\t- ok = FHE.asEbool(true) (contracts/ClearZero.sol#124)\n\t- ok = FHE.and(ok,FHE.ge(p.held,p.pay)) (contracts/ClearZero.sol#127)\n\t- r.feasible = FHE.allowThis(ok) (contracts/ClearZero.sol#129)\n\t- FHE.makePubliclyDecryptable(ok) (contracts/ClearZero.sol#129)\n\tState variables written after the call(s):\n\t- stage(id,Stage.Pending) (contracts/ClearZero.sol#129)\n\t\t- rounds[id].stage = s (contracts/ClearZero.sol#62)\n\tClearZero.rounds (contracts/ClearZero.sol#37) can be used in cross function reentrancies:\n\t- ClearZero.aggregate(bytes32,uint256) (contracts/ClearZero.sol#93-102)\n\t- ClearZero.approve(bytes32,uint256) (contracts/ClearZero.sol#83-87)\n\t- ClearZero.cancel(bytes32) (contracts/ClearZero.sol#139-143)\n\t- ClearZero.check(bytes32) (contracts/ClearZero.sol#121-130)\n\t- ClearZero.discharged(bytes32,uint256) (contracts/ClearZero.sol#154-156)\n\t- ClearZero.finish(bytes32,bool,bytes) (contracts/ClearZero.sol#131-138)\n\t- ClearZero.freeze(bytes32) (contracts/ClearZero.sol#88-92)\n\t- ClearZero.net(bytes32,address) (contracts/ClearZero.sol#103-113)\n\t- ClearZero.open(bytes32,address[]) (contracts/ClearZero.sol#64-74)\n\t- ClearZero.propose(bytes32,address,externalEuint32,bytes) (contracts/ClearZero.sol#75-82)\n\t- ClearZero.reserve(bytes32,externalEuint64,bytes) (contracts/ClearZero.sol#114-120)\n\t- ClearZero.rounds (contracts/ClearZero.sol#37)\n\t- ClearZero.stage(bytes32,ClearZero.Stage) (contracts/ClearZero.sol#61-63)\n"
+  },
+  {
+    "check": "unused-return",
+    "impact": "Medium",
+    "confidence": "Medium",
+    "description": "ClearZero.withdraw(externalEuint64,bytes) (contracts/ClearZero.sol#53-60) ignores return value by FHE.allowTransient(allowed,address(asset)) (contracts/ClearZero.sol#56)\n"
+  },
+  {
+    "check": "unused-return",
+    "impact": "Medium",
+    "confidence": "Medium",
+    "description": "ClearZero.check(bytes32) (contracts/ClearZero.sol#121-130) ignores return value by FHE.makePubliclyDecryptable(ok) (contracts/ClearZero.sol#129)\n"
+  },
+  {
+    "check": "unused-return",
+    "impact": "Medium",
+    "confidence": "Medium",
+    "description": "ClearZero.deposit(externalEuint64,bytes) (contracts/ClearZero.sol#46-52) ignores return value by FHE.allowTransient(x,address(asset)) (contracts/ClearZero.sol#48)\n"
+  },
+  {
+    "check": "unused-return",
+    "impact": "Medium",
+    "confidence": "Medium",
+    "description": "ClearZero.propose(bytes32,address,externalEuint32,bytes) (contracts/ClearZero.sol#75-82) ignores return value by FHE.allow(x,to) (contracts/ClearZero.sol#80)\n"
+  },
+  {
+    "check": "unused-return",
+    "impact": "Medium",
+    "confidence": "Medium",
+    "description": "ClearZero.save(euint64,address) (contracts/ClearZero.sol#43-45) ignores return value by FHE.allowThis(x) (contracts/ClearZero.sol#44)\n"
+  },
+  {
+    "check": "unused-return",
+    "impact": "Medium",
+    "confidence": "Medium",
+    "description": "ClearZero.save(euint64,address) (contracts/ClearZero.sol#43-45) ignores return value by FHE.allow(x,who) (contracts/ClearZero.sol#44)\n"
+  },
+  {
+    "check": "reentrancy-events",
+    "impact": "Low",
+    "confidence": "Medium",
+    "description": "Reentrancy in ClearZero.check(bytes32) (contracts/ClearZero.sol#121-130):\n\tExternal calls:\n\t- ok = FHE.asEbool(true) (contracts/ClearZero.sol#124)\n\t- ok = FHE.and(ok,FHE.ge(p.held,p.pay)) (contracts/ClearZero.sol#127)\n\t- r.feasible = FHE.allowThis(ok) (contracts/ClearZero.sol#129)\n\t- FHE.makePubliclyDecryptable(ok) (contracts/ClearZero.sol#129)\n\tEvent emitted after the call(s):\n\t- Status(id,s,rounds[id].version) (contracts/ClearZero.sol#62)\n\t\t- stage(id,Stage.Pending) (contracts/ClearZero.sol#129)\n"
+  },
+  {
+    "check": "reentrancy-events",
+    "impact": "Low",
+    "confidence": "Medium",
+    "description": "Reentrancy in ClearZero.finish(bytes32,bool,bytes) (contracts/ClearZero.sol#131-138):\n\tExternal calls:\n\t- FHE.checkSignatures(handles,abi.encode(ok),proof) (contracts/ClearZero.sol#135)\n\tEvent emitted after the call(s):\n\t- Status(id,s,rounds[id].version) (contracts/ClearZero.sol#62)\n\t\t- stage(id,Stage.Short) (contracts/ClearZero.sol#136)\n"
+  },
+  {
+    "check": "timestamp",
+    "impact": "Low",
+    "confidence": "Medium",
+    "description": "ClearZero.approve(bytes32,uint256) (contracts/ClearZero.sol#83-87) uses timestamp for comparisons\n\tDangerous comparisons:\n\t- require(bool)(r.stage == Stage.Open && e.creditor == msg.sender && ! e.approved) (contracts/ClearZero.sol#85)\n"
+  },
+  {
+    "check": "timestamp",
+    "impact": "Low",
+    "confidence": "Medium",
+    "description": "ClearZero.open(bytes32,address[]) (contracts/ClearZero.sol#64-74) uses timestamp for comparisons\n\tDangerous comparisons:\n\t- require(bool)(r.stage == Stage.None && list.length >= 2 && list.length <= 5) (contracts/ClearZero.sol#66)\n"
+  },
+  {
+    "check": "timestamp",
+    "impact": "Low",
+    "confidence": "Medium",
+    "description": "ClearZero.finish(bytes32,bool,bytes) (contracts/ClearZero.sol#131-138) uses timestamp for comparisons\n\tDangerous comparisons:\n\t- require(bool)(r.stage == Stage.Pending && block.timestamp < r.deadline) (contracts/ClearZero.sol#133)\n"
+  },
+  {
+    "check": "timestamp",
+    "impact": "Low",
+    "confidence": "Medium",
+    "description": "ClearZero.cancel(bytes32) (contracts/ClearZero.sol#139-143) uses timestamp for comparisons\n\tDangerous comparisons:\n\t- require(bool)(r.stage >= Stage.Open && r.stage <= Stage.Short && block.timestamp >= r.deadline) (contracts/ClearZero.sol#141)\n"
+  },
+  {
+    "check": "timestamp",
+    "impact": "Low",
+    "confidence": "Medium",
+    "description": "ClearZero.check(bytes32) (contracts/ClearZero.sol#121-130) uses timestamp for comparisons\n\tDangerous comparisons:\n\t- require(bool)(msg.sender == r.owner && (r.stage == Stage.Frozen || r.stage == Stage.Short) && r.netted == list.length && block.timestamp < r.deadline) (contracts/ClearZero.sol#123)\n"
+  },
+  {
+    "check": "timestamp",
+    "impact": "Low",
+    "confidence": "Medium",
+    "description": "ClearZero.aggregate(bytes32,uint256) (contracts/ClearZero.sol#93-102) uses timestamp for comparisons\n\tDangerous comparisons:\n\t- require(bool)(r.stage == Stage.Frozen && count > 0 && r.processed + count <= r.edges) (contracts/ClearZero.sol#95)\n"
+  },
+  {
+    "check": "timestamp",
+    "impact": "Low",
+    "confidence": "Medium",
+    "description": "ClearZero.freeze(bytes32) (contracts/ClearZero.sol#88-92) uses timestamp for comparisons\n\tDangerous comparisons:\n\t- require(bool)(r.owner == msg.sender && r.stage == Stage.Open && r.edges > 0 && r.edges == r.approved) (contracts/ClearZero.sol#90)\n"
+  },
+  {
+    "check": "timestamp",
+    "impact": "Low",
+    "confidence": "Medium",
+    "description": "ClearZero.net(bytes32,address) (contracts/ClearZero.sol#103-113) uses timestamp for comparisons\n\tDangerous comparisons:\n\t- require(bool)(r.stage == Stage.Frozen && r.processed == r.edges && p.member && ! p.ready) (contracts/ClearZero.sol#105)\n"
+  },
+  {
+    "check": "timestamp",
+    "impact": "Low",
+    "confidence": "Medium",
+    "description": "ClearZero.propose(bytes32,address,externalEuint32,bytes) (contracts/ClearZero.sol#75-82) uses timestamp for comparisons\n\tDangerous comparisons:\n\t- require(bool)(r.stage == Stage.Open && r.edges < 20 && msg.sender != to) (contracts/ClearZero.sol#77)\n"
+  },
+  {
+    "check": "timestamp",
+    "impact": "Low",
+    "confidence": "Medium",
+    "description": "ClearZero.discharged(bytes32,uint256) (contracts/ClearZero.sol#154-156) uses timestamp for comparisons\n\tDangerous comparisons:\n\t- rounds[id].stage == Stage.Settled && obligations[id][i].approved (contracts/ClearZero.sol#155)\n"
+  },
+  {
+    "check": "timestamp",
+    "impact": "Low",
+    "confidence": "Medium",
+    "description": "ClearZero.reserve(bytes32,externalEuint64,bytes) (contracts/ClearZero.sol#114-120) uses timestamp for comparisons\n\tDangerous comparisons:\n\t- require(bool)((r.stage == Stage.Frozen || r.stage == Stage.Short) && p.ready && block.timestamp < r.deadline) (contracts/ClearZero.sol#116)\n"
+  }
+]
