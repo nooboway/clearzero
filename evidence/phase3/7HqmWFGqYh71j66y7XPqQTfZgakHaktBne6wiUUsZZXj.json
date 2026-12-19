@@ -1,0 +1,23 @@
+{
+  "id": "0x4323ecc48225789a2fe9d1ef4d918f8df282743a66545d38f877e36d390c6a74",
+  "body": {
+    "dry": false,
+    "swapType": "EXACT_OUTPUT",
+    "slippageTolerance": 100,
+    "originAsset": "nep141:base-0x38d81431b9f76d9699af7517040d5221d9dea252.tp-omft.testnet",
+    "destinationAsset": "nep141:bsc-0x38d81431b9f76d9699af7517040d5221d9dea252.tp-omft.testnet",
+    "amount": "1000000",
+    "refundTo": "0xF492901B114b035677E55D2C1142dEd6ce7D151b",
+    "recipient": "0xF492901B114b035677E55D2C1142dEd6ce7D151b",
+    "depositType": "ORIGIN_CHAIN",
+    "refundType": "ORIGIN_CHAIN",
+    "recipientType": "DESTINATION_CHAIN",
+    "deadline": "2026-12-19T04:38:32.848Z",
+    "confidentiality": "basic"
+  },
+  "commitment": "14c2c8061a65093bba743d5934381499626f9975042b2e34d6a911ba7eb36c21",
+  "outlayerTxHash": "7HqmWFGqYh71j66y7XPqQTfZgakHaktBne6wiUUsZZXj",
+  "enclaveProject": "tidepool-sandbox.testnet/tidepool-confidential",
+  "enclaveWasmSha256": "e0270ced366d7f54d9e9f81cab7394e376b274edfbd686f44eef1df5ec460bed",
+  "amountIn": "1012633"
+}

@@ -10,3 +10,10 @@
 {"label":"reserve","hash":"0x452d3acedebfef9dd8db60bf523dcecc88c229e35323cd37a6f4515d4c457433"}
 {"label":"check","hash":"0xa7742b44cd99389c1ddb1fb2f118a37f5c750bdc5482dcdd813faee4884f22e8"}
 {"label":"finish","hash":"0x308bece05d5e1c0f43bb55877375aaf3799c713dcdad17f64d9834c9f2ab3f96"}
+{"label":"approve","hash":"0xf12c47b026425bf34b45de0a0b92998f38c17e96fff538bd90bf41f8bddf738c"}
+{"label":"wrap","hash":"0x0e0de438232fe8cfaa8cbf8cab6df4a427e77c36462037c867627b0cbc84aef3"}
+{"label":"setOperator","hash":"0xfbe7da79a78ec139e5414634e38ef351cbe468f19f757f2639b8189a5be9f5a5"}
+{"label":"deposit","hash":"0x4e59acbbc33d31a761ef576adc97b96239bf52b537fc7a62d3737f37e395927d"}
+{"label":"reserve","hash":"0xe3bd836a8ccc87ee8edcbd9de3dc9cbbd0be78b84f0c24586d77e0b946b83fa2"}
+{"label":"check","hash":"0x06220e03cf42713d3c459e7b032f8806ee99022d00216aff5f25ea62d6ee3f00"}
+{"label":"finish","hash":"0x3a34a2fa0995a851d94af2cc28395ba3f65cb2a997661d054655a5d130f19e0c"}

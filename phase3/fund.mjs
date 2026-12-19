@@ -63,8 +63,9 @@ if(mode==='fund'){
  const {request,result}=await src.simulateContract({account:w.account,address:token,abi:erc20Abi,functionName:'transfer',args:[q.depositAddress,value]})
  assert(result)
  fs.writeFileSync(dir+'source.lock',id,{flag:'wx'})
+ const blockBefore=String(await c.getBlockNumber())
  const hash=await signer.writeContract(request)
- fs.writeFileSync(dir+'source.json',JSON.stringify({id,hash,value:String(value),blockBefore:String(await c.getBlockNumber())}),{flag:'wx'})
+ fs.writeFileSync(dir+'source.json',JSON.stringify({id,hash,value:String(value),blockBefore}),{flag:'wx'})
 }
 if(['fund','status'].includes(mode)){
  const {quote:q,confidential}=load(file),s=load(dir+'source.json')
@@ -76,17 +77,26 @@ if(['fund','status'].includes(mode)){
  }
  transfer(receipt,a,q.depositAddress,s.value)
  if(mode==='fund')await api('deposit/submit',{txHash:s.hash,depositAddress:q.depositAddress})
- const r=await api('status?'+new URLSearchParams({depositAddress:q.depositAddress,viewKey:confidential.viewKey}))
+ const status=()=>api('status?'+new URLSearchParams({depositAddress:q.depositAddress,viewKey:confidential.viewKey}))
+ let r=await status()
+ for(let i=0;i<30 && !['SUCCESS','REFUNDED','FAILED'].includes(r.status);i++){console.log(r.status);await new Promise(resolve=>setTimeout(resolve,8000));r=await status()}
  console.log(r.status)
  assert.equal(r.status,'SUCCESS')
  const d=r.swapDetails
  assert(d.originChainTxHashes.some(x=>x.hash===s.hash))
- const hash=d.destinationChainTxHashes[0].hash
+ const destinationHashes=d.destinationChainTxHashes.map(x=>x.hash)
+ const candidates=destinationHashes.filter(h=>/^0x[0-9a-f]{64}$/i.test(h))
+ const receipts=await Promise.all(candidates.map(hash=>c.getTransactionReceipt({hash}).catch(e=>{if(e.name==='TransactionReceiptNotFoundError')return null;throw e})))
+ const matches=receipts.filter(r=>r&&parseEventLogs({abi:erc20Abi,eventName:'Transfer',logs:r.logs}).some(l=>l.address.toLowerCase()===token.toLowerCase()&&l.args.to===a&&l.args.value===1000000n))
+ assert.equal(matches.length,1)
+ const hash=matches[0].transactionHash
  const dest=await c.waitForTransactionReceipt({hash,confirmations:5})
  assert.equal(dest.status,'success')
  assert(dest.blockNumber>BigInt(s.blockBefore))
  transfer(dest,null,a,1000000n)
  assert.equal(await balance(c),1000000n)
- fs.writeFileSync(dir+'delivery.json',JSON.stringify({id,hash,block:String(dest.blockNumber),source:s.hash,token,recipient:a,value:'1000000'}),{flag:'wx'})
+ fs.writeFileSync(dir+'delivery.json',JSON.stringify({id,hash,destinationHashes,status:r.status,block:String(dest.blockNumber),source:s.hash,token,recipient:a,value:'1000000'}),{flag:'wx'})
 }
+
+
 
