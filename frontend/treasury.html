@@ -20,9 +20,9 @@ output{display:block;padding:15px;background:#dcf3dc;border-radius:10px;overflow
 <section><h2>02 · Find spendable notes</h2><p>Start before your earliest deposit. The default covers the ClearZero test deposit. Screening approval is required to spend.</p>
 <label>First block<input id="shield-block" type="number" value="12368767"></label><button data-shield="sync">Sync notes</button></section>
 <section><h2>03 · Move test ETH</h2>
-<p>Deposits and withdrawals reveal addresses and values. Private transfers require a registered recipient. The relayer and screening provider can observe metadata.</p>
-<div class="row"><label>Test ETH<input id="shield-value" value="0.001" inputmode="decimal"></label><label>Transfer or withdrawal recipient<input id="shield-to" placeholder="0x…"></label></div>
-<div class="row"><button data-shield="deposit">Deposit</button><button data-shield="transfer">Private transfer</button><button data-shield="withdraw">Withdraw</button></div></section>
+<p>Deposits and withdrawals reveal addresses and values. Withdrawals always return to the connected wallet. Private transfers require a registered recipient. The relayer and screening provider can observe metadata.</p>
+<div class="row"><label>Test ETH<input id="shield-value" value="0.001" inputmode="decimal"></label><label>Private transfer recipient only<input id="shield-to" placeholder="0x…"></label></div>
+<div class="row"><button data-shield="deposit">Deposit</button><button data-shield="transfer">Private transfer</button><button data-shield="withdraw">Withdraw to my wallet</button></div></section>
 <output id="shield-result" aria-live="polite">Loading SDK…</output>
 <p><a href="https://sepolia.etherscan.io/tx/0xbf2d42e3f4f3ca8269f45b593dcf3dda60f35e1d31c0daf6ee780eda9fda62d3">Inspect ClearZero deposit ↗</a></p>
 </main><script type="module" src="/shield.js"></script></body></html>

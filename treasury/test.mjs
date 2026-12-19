@@ -16,6 +16,17 @@ const receipts=[]
 for(const hash of [...load('registration'),deposit.hash,load('recipient-gas').hash,...['transfer','withdraw'].filter(name=>fs.existsSync(dir+name+'.json')).map(name=>load(name).hash),...(fs.existsSync(dir+'recipient-registration.json')?load('recipient-registration'):[])]){
  const receipt=await client.getTransactionReceipt({hash})
  assert.equal(receipt.status,'success')
+ if(['transfer','withdraw'].some(name=>fs.existsSync(dir+name+'.json')&&load(name).hash===hash)){
+  assert.equal(receipt.to.toLowerCase(),deployment.poolAddress.toLowerCase())
+  assert(receipt.logs.some(l=>l.address.toLowerCase()===deployment.poolAddress.toLowerCase()))
+  if(fs.existsSync(dir+'withdraw.json')&&load('withdraw').hash===hash){
+   const address=receipt.from
+   const balances=await Promise.all([receipt.blockNumber-1n,receipt.blockNumber].map(blockNumber=>client.getBalance({address,blockNumber})))
+   const gas=receipt.gasUsed*receipt.effectiveGasPrice,received=balances[1]-balances[0]+gas
+   assert.equal(received,200000000000000n)
+   fs.writeFileSync(dir+'withdraw-reconciliation.json',JSON.stringify({address,before:String(balances[0]),after:String(balances[1]),gasWei:String(gas),grossWei:String(received),netWei:String(received-gas)},null,2))
+  }
+ }
  if(hash===deposit.hash){
  const tx=await client.getTransaction({hash})
  assert.equal(tx.to.toLowerCase(),deployment.entrypointAddress.toLowerCase())
@@ -27,4 +38,3 @@ for(const hash of [...load('registration'),deposit.hash,load('recipient-gas').ha
 }
 fs.writeFileSync(dir+'receipts.json',JSON.stringify(receipts,null,2))
 console.log('Verified',receipts.length,'receipts and deposit calldata')
-

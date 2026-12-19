@@ -25,7 +25,7 @@ const operator=privateKeyToAccount(process.env.CLEARZERO_TEST_SIGNER)
 assert.equal(operator.address,JSON.parse(fs.readFileSync('evidence/counter.json')).userAddress)
 const recipient=privateKeyToAccount(process.env.CZ_B)
 assert.equal(recipient.address,JSON.parse(fs.readFileSync('evidence/phase3/short.json')).to)
-const account=['recipient','withdraw','syncRecipient'].includes(mode)?recipient:operator,ownerAddress=account.address
+const account=['recipient','withdraw','syncRecipient','auditRecipient'].includes(mode)?recipient:operator,ownerAddress=account.address
 if(mode==='recipient'&&await client.getBalance({address:ownerAddress})===0n){
  const hash=await createWalletClient({...cfg,account:operator}).sendTransaction({to:ownerAddress,value:500000000000000n})
  save('recipient-gas',{hash})
@@ -57,7 +57,7 @@ if(mode==='deposit'){
  save('deposit',{hash:receipt.txHash,wei:String(value),tokenId})
 }
 
-if(['sync','syncRecipient','transfer','withdraw'].includes(mode)){
+if(['sync','syncRecipient','transfer','withdraw','auditSender','auditRecipient'].includes(mode)){
  const {hash,tokenId}=JSON.parse(fs.readFileSync(dir+'deposit.json'))
  const r=await client.getTransactionReceipt({hash})
  assert.equal(r.status,'success')
@@ -67,6 +67,13 @@ if(['sync','syncRecipient','transfer','withdraw'].includes(mode)){
  const notes=(await session.exportAccount()).notes
  console.log('statuses',notes.map(n=>n.status))
 
+ if(['auditSender','auditRecipient'].includes(mode)){
+  assert(fs.existsSync(dir+'withdraw.json'))
+  const balance=notes.filter(n=>n.status==='ACTIVE'&&n.tokenId.toLowerCase()===tokenId).reduce((sum,n)=>sum+BigInt(n.value),0n)
+  assert.equal(balance,mode==='auditSender'?500000000000000n:300000000000000n)
+  save(mode,{block:await client.getBlockNumber(),activeWei:balance,source:'Authorized SDK note discovery, linked test wallets only'})
+  process.exit(0)
+ }
  save(account===recipient?'recipient-discovery':'discovery',{fromBlock,block:await client.getBlockNumber(),statuses:notes.map(n=>n.status)})
  if(['transfer','withdraw'].includes(mode)){
   assert(registered)
@@ -78,19 +85,17 @@ if(['sync','syncRecipient','transfer','withdraw'].includes(mode)){
   const args={tokenId,inputCommitments:[active[0].commitment],amount:toHex(mode==='transfer'?500000000000000n:200000000000000n)}
   if(mode==='transfer'){
    const p=await session.prepareTransfer({...args,recipientDiscoveryData:{evmAddress:recipient.address}})
-   assert(p.relayOptions.length)
-   const result=await session.relayTransfer(p.relayOptions[0])
+   const result=await session.executeTransfer(p.executeOptions)
    save('transfer',{hash:result.txReceipt.txHash})
   }else{
-   const p=await session.prepareWithdraw({...args,recipientAddress:operator.address})
-   assert(p.relayerOptions.length)
-   const before=await client.getBalance({address:operator.address})
-   const result=await session.relayWithdraw(p.relayerOptions[0])
-   save('withdraw',{hash:result.txHash,before})
+   const result=await session.withdraw({...args,processorAddress:ownerAddress,recipientAddress:ownerAddress})
+   save('withdraw',{hash:result.txHash,ownerAddress})
    const receipt=await client.waitForTransactionReceipt({hash:result.txHash,confirmations:2})
-   const after=await client.getBalance({address:operator.address,blockNumber:receipt.blockNumber})
-   save('withdraw',{hash:result.txHash,before,after,received:after-before})
-   assert.equal(after-before,BigInt(args.amount))
+   assert.equal(receipt.status,"success")
+   const [before,after]=await Promise.all([receipt.blockNumber-1n,receipt.blockNumber].map(blockNumber=>client.getBalance({address:ownerAddress,blockNumber})))
+   const gas=receipt.gasUsed*receipt.effectiveGasPrice
+   save('withdraw',{hash:result.txHash,ownerAddress,before,after,gas,received:after-before+gas})
+   assert.equal(after-before+gas,BigInt(args.amount))
   }
  }
 }
@@ -105,4 +110,3 @@ function archiveClient(){
   return target[key]
  }})
 }
-

@@ -46,17 +46,16 @@ async function run(op:string){
  const notes=(await session.exportAccount()).notes
  const active=notes.filter(n=>n.status==='ACTIVE'&&n.tokenId.toLowerCase()===tokenId)
  if(op==='sync')return output(active.length+' active ETH notes · '+notes.filter(n=>n.status==='PENDING').length+' pending')
- const recipient=el('shield-to').value.trim()
+ const recipient=op==='withdraw'?address:el('shield-to').value.trim()
  if(!isAddress(recipient)||!active.length)throw Error('An active ETH note and a recipient are required.')
  const args={tokenId,amount:toHex(amount),inputCommitments:[active[0].commitment]}
- if(!confirm(op+' '+formatEther(amount)+' Sepolia test ETH to '+recipient+' using the first active note? Relay fees apply.'))return output('Cancelled')
+ if(!confirm(op+' '+formatEther(amount)+' Sepolia test ETH to '+recipient+' using the first active note? Your wallet pays gas and its address is public.'))return output('Cancelled')
  if(op==='transfer'){
  const p=await session.prepareTransfer({...args,recipientDiscoveryData:{evmAddress:recipient}})
- return output((await session.relayTransfer(p.relayOptions[0])).txReceipt.txHash)
+ return output((await session.executeTransfer(p.executeOptions)).txReceipt.txHash)
  }
  if(op==='withdraw'){
- const p=await session.prepareWithdraw({...args,recipientAddress:recipient})
- return output((await session.relayWithdraw(p.relayerOptions[0])).txHash)
+ return output((await session.withdraw({...args,processorAddress:address,recipientAddress:recipient})).txHash)
  }
 }
 const buttons=document.querySelectorAll<HTMLButtonElement>('[data-shield]')
@@ -77,4 +76,3 @@ function archiveClient(){
   return target[key]
  }})
 }
-
