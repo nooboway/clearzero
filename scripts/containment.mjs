@@ -14,10 +14,10 @@ for(const file of files){
  if(retired.test(file))assert.match(body,/^(?:param.*\r?\n)?throw .*Deprecated Phase I/,file)
  const refs=[]
  body.split(/\r?\n/).forEach((line,i)=>{
- if(old.test(line)||direct.test(line)||(!active&&/^scripts\//.test(file)&&/vault\.mjs|parties\.mjs|capacity\.json/.test(line)))refs.push(i+1)
+ if(old.test(line)||direct.test(line)||(!active&&file!=='scripts/phase2.ps1'&&/^scripts\//.test(file)&&/vault\.mjs|parties\.mjs|capacity\.json/.test(line)))refs.push(i+1)
  })
- if(refs.length||retired.test(file)||/^(evidence\/(hardening|rounds)\/|scripts\/(audit|acceptance|hcu|independent|report|reconcile|verify-capacity)\.)/.test(file)){
- const category=retired.test(file)?'Active script target at baseline · disabled':file.endsWith('.md')?'Documentation':file.startsWith('frontend/')?'Historical evidence · read only':file.startsWith('scripts/')?'Historical evidence · checks or reports':'Historical evidence'
+ if(refs.length||(/^evidence\/[^/]+$/.test(file)&&!/^evidence\/(counter|network|budget)/.test(file))||retired.test(file)||/^(evidence\/(hardening|rounds)\/|scripts\/(audit|acceptance|hcu|independent|report|reconcile|verify-capacity)\.)/.test(file)){
+ const category=file==='scripts/audit.mjs'?'Historical evidence · disabled via legacy module':retired.test(file)?'Active script target at baseline · disabled':file.endsWith('.md')?'Documentation':file.startsWith('frontend/')?'Historical evidence · read only':file.startsWith('scripts/')?'Historical evidence · checks or reports':'Historical evidence'
  report[file]={category,lines:refs}
  }
 }

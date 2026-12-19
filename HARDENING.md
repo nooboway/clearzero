@@ -1,3 +1,5 @@
+> Historical Phase I record. ClearZero and CapacityTrial are deprecated and unsafe for new use. The ten-member runs belong to CapacityTrial only. GuardedClearing supports at most five. See [current gate](REMEDIATION-STATUS.md).
+
 # Phase I hardening and acceptance
 
 **Conditional acceptance for synthetic testnet demonstrations only.** Baseline 2ad00f9f36f3c6257b1fa5ddd9a1ef827d4f77f5 remains unchanged locally. The public phase-one-baseline snapshot omits inherited CI workflows. No sponsor integrations were added.

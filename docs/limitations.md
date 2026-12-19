@@ -1,3 +1,5 @@
+> Historical Phase I record. ClearZero and CapacityTrial are deprecated and unsafe for new use. The ten-member runs belong to CapacityTrial only. GuardedClearing supports at most five. See [current gate](../REMEDIATION-STATUS.md).
+
 # Limitations and performance
 
 - Testnet only. No audit, production controls, onboarding, identity checks, legal finality or independent bank operators. The owner may delay progress. An unapproved edge can stall freeze. Expiry permits cancellation.

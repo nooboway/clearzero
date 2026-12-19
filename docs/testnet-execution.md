@@ -1,3 +1,5 @@
+> Historical Phase I record. ClearZero and CapacityTrial are deprecated and unsafe for new use. The ten-member runs belong to CapacityTrial only. GuardedClearing supports at most five. See [current gate](../REMEDIATION-STATUS.md).
+
 # Testnet execution
 
 The recorded network is chain 97. The BNB seed RPC and PublicNode agreed on all receipts, including the original funding receipt at block 149235363. See evidence/network.json for the precise endpoints and code hashes. The first five addresses are proxy hosts. Code equality alone does not identify implementations.

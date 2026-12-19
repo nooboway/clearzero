@@ -1,0 +1,40 @@
+2026-12-19T21:19:46.652Z https://clearzero.test
+loaded / 226
+loaded /app.js 236
+loaded /chunk-OM6642DS.js 327
+loaded /chunk-RFR6PB2U.js 329
+loaded /chunk-476ZUILE.js 330
+loaded /chunk-CYLST46G.js 330
+loaded /chunk-E3HA5K63.js 331
+loaded /chunk-RM77TWTZ.js 332
+request bsc-testnet-rpc.publicnode.com 381
+loaded /trial-JDVFAH32.js 539
+request bsc-testnet-rpc.publicnode.com 544
+loaded bsc-testnet-rpc.publicnode.com 1342
+request bsc-testnet-rpc.publicnode.com 1343
+request bsc-testnet-rpc.publicnode.com 1344
+request bsc-testnet-rpc.publicnode.com 1345
+loaded bsc-testnet-rpc.publicnode.com 1419
+loaded bsc-testnet-rpc.publicnode.com 1799
+loaded bsc-testnet-rpc.publicnode.com 1807
+loaded bsc-testnet-rpc.publicnode.com 1813
+loaded /crypto-WMTUWYZS.js 1825
+loaded /kms_lib-GVAQKDIK.js 1842
+loaded /kms_lib_bg.wasm.base64-3BNVSB7Q.js 1863
+loaded /tfhe-BXNBTVSJ.js 1880
+loaded /tfhe_bg.wasm.base64-7LPN346F.js 1928
+request bsc-testnet-rpc.publicnode.com 1994
+loaded bsc-testnet-rpc.publicnode.com 2274
+request bsc-testnet-rpc.publicnode.com 2276
+loaded bsc-testnet-rpc.publicnode.com 2836
+request bsc-testnet-rpc.publicnode.com 2837
+loaded bsc-testnet-rpc.publicnode.com 3100
+request bsc-testnet-rpc.publicnode.com 3103
+loaded bsc-testnet-rpc.publicnode.com 3441
+request relayer.testnet.zama.org 3443
+loaded relayer.testnet.zama.org 7024
+request zama-mpc-testnet-public-efd88e2b.s3.eu-west-1.amazonaws.com 7025
+request zama-mpc-testnet-public-efd88e2b.s3.eu-west-1.amazonaws.com 7026
+loaded zama-mpc-testnet-public-efd88e2b.s3.eu-west-1.amazonaws.com 8649
+Pending hosts at timeout [ 'zama-mpc-testnet-public-efd88e2b.s3.eu-west-1.amazonaws.com' ]
+page.waitForFunction: Timeout 600000ms exceeded.

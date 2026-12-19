@@ -1,0 +1,125 @@
+
+> fhevm-hardhat-template@0.0.0 compile
+> hardhat build
+
+
+Compiled 6 Solidity files with solc 0.8.27 (evm target: cancun)
+
+> fhevm-hardhat-template@0.0.0 test
+> hardhat test
+
+No contracts to compile
+
+Running Solidity tests
+
+
+Running node:test tests
+
+
+  ✔ INDEP-01: three-party unequal cycle settles once, conserves funds, and isolates decryption ACLs (2320ms)
+
+  ✔ INDEP-02: three-party shortfall holds reservation, recovers after top-up, and pending round cancels after deadline (1586ms)
+
+  ✔ INDEP-03: Phase I ClearZero accepts the same encrypted input across two independently settled rounds; GuardedClearing rejects it permanently (1033ms)
+
+  ✔ INDEP-04: GuardedClearing allows the same invoice commitment only within the documented debtor-creditor pair scope (550ms)
+
+{
+  tree: false,
+  globalHCU: 1134256,
+  maxHCUDepth: 1134032,
+  gas: '1110847'
+}
+startTimestamp is set in the future
+{ tree: true, globalHCU: 1134256, maxHCUDepth: 486032, gas: '1099004' }
+startTimestamp is set in the future
+  ✔ compares encrypted reduction depth and permit validity (514ms)
+
+  ✔ vault, approvals, isolated rounds, signed recovery and discharge (2129ms)
+
+  ✔ 20-edge dense graph, uint32 upper bound, edge cap and cancellation (1861ms)
+
+  FHECounter
+    ✔ has an uninitialized encrypted count after deployment
+    ✔ increments the counter by one (101ms)
+    ✔ decrements the counter back to zero (147ms)
+
+
+  ✔ locks pending reserves, rejects foreign ACL, stale and forged proofs, permits valid third-party relay only once (1492ms)
+
+  ✔ documents repeated input as two separately approved edges before freeze (373ms)
+
+  ✔ candidate rejects duplicate handles and pair-scoped invoice commitments across rounds (429ms)
+
+  ✔ Phase II counts equal invoices with independent IDs and proofs exactly once (416ms)
+
+  ✔ compares encrypted local positions with 12 seeded oracle graphs (9119ms)
+
+  ✔ INDEP-05: GuardedClearing accepts and settles a zero-valued encrypted edge (contradicted the historical reference oracle) (340ms)
+
+
+16 passing (16 nodejs)
+
+> fhevm-hardhat-template@0.0.0 test:reference
+> node --test reference/*.test.mjs reference/historical/*.test.mjs
+
+✔ wallet already (2.5793ms)
+✔ wallet known (0.3938ms)
+✔ wallet unknown (2.0879ms)
+✔ wallet wrong (1.2994ms)
+✔ wallet rejected (0.8882ms)
+✔ only the designated guarded pair per mode (0.5289ms)
+✔ review binds creditor, invoice and displays authorized value (0.8427ms)
+✔ exclusive progression deadline and inclusive release (0.6441ms)
+✔ guarded edge, membership, conservation and reservation bounds (8.0933ms)
+✔ independent 2000-graph oracle stress: conservation, bounds and failure rollback (100.584ms)
+✔ HISTORICAL DEFECT: zero-value obligation is rejected by oracle while contract documentation permits it (1.5521ms)
+✔ independent 2000-graph oracle stress: conservation, bounds and failure rollback (131.7613ms)
+✔ A-D (5.3422ms)
+✔ bounds and duplicates (1.053ms)
+✔ 1000 seeded graphs (75.7118ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 371.8415
+
+> fhevm-hardhat-template@0.0.0 build:ts
+> tsc --project tsconfig.json --noEmit
+
+> fhevm-hardhat-template@0.0.0 build
+> node scripts/build.mjs
+
+60 reference files. No active legacy browser or script targets permitted.
+
+> fhevm-hardhat-template@0.0.0 test:browser
+> node scripts/accept-browser.mjs
+
+2026-12-19T20:56:34.272Z https://clearzero.test bc65a887304c235aae44bf8814bda15f002f064b
+PASS 1440 /funding.html 418 692 /funding.html /funding.js
+Sepolia ETH enabled · minimum 1 wei · screening fee 0 bps
+PASS 1440 /treasury.html 391 2388 /treasury.html /shield.js
+Block 149452607 · ctUSDC · Settled · 1/1 approvals · version 2 · deadline Sun, 20 Dec 2026 04:04:24 GMT
+PASS 1440 /?asset=tidepool 637 2583 / /app.js /chunk-OM6642DS.js /chunk-476ZUILE.js /chunk-RFR6PB2U.js /chunk-CYLST46G.js /chunk-E3HA5K63.js /chunk-RM77TWTZ.js
+Block 149452606 · cUSDCMock · Settled · 1/1 approvals · version 2 · deadline Sat, 19 Dec 2026 21:37:28 GMT
+PASS 1440 / 593 3493 / /app.js /chunk-OM6642DS.js /chunk-476ZUILE.js /chunk-CYLST46G.js /chunk-RM77TWTZ.js /chunk-RFR6PB2U.js /chunk-E3HA5K63.js
+PASS 390 /funding.html 270 407 /funding.html /funding.js
+Sepolia ETH enabled · minimum 1 wei · screening fee 0 bps
+PASS 390 /treasury.html 197 3029 /treasury.html /shield.js
+Block 149452618 · cUSDCMock · Settled · 1/1 approvals · version 2 · deadline Sat, 19 Dec 2026 21:37:28 GMT
+PASS 390 / 328 4427 / /app.js /chunk-OM6642DS.js /chunk-CYLST46G.js /chunk-476ZUILE.js /chunk-RFR6PB2U.js /chunk-E3HA5K63.js /chunk-RM77TWTZ.js
+Block 149452618 · ctUSDC · Settled · 1/1 approvals · version 2 · deadline Sun, 20 Dec 2026 04:04:24 GMT
+PASS 390 /?asset=tidepool 371 4535 / /app.js /chunk-OM6642DS.js /chunk-476ZUILE.js /chunk-CYLST46G.js /chunk-RFR6PB2U.js /chunk-E3HA5K63.js /chunk-RM77TWTZ.js
+
+> fhevm-hardhat-template@0.0.0 test:treasury
+> node treasury/test.mjs && node treasury/test56.mjs
+
+SDK ETH true 0x0000000000000000000000000000000000000000000000000000000000000001 0x0000000000000000000000000000000000000000000000000000000000000000
+Verified 8 receipts and deposit calldata
+Minimum 0.02 BNB · 0 bps screening fee · root published · five verifier contracts match. Individual notes still require screening.
+Withdrawal alone (0.005 BNB) · 2.253511 USDC / With remaining gas reserve · 3.037484 USDC and 0.015 BNB still shielded / Full exit · 9.752665 USDC. These are alternative outcomes.
+read Sepolia ETH enabled · minimum 1 wei · screening fee 0 bps
+connect Register before depositing.

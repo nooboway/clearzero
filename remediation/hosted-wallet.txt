@@ -1,0 +1,22 @@
+2026-12-19T21:04:36.892Z https://clearzero-bsc-4e80713f.vercel.app
+loaded /treasury.html 5510
+loaded /shield.js 6105
+loaded /proof-RQTYSSZR.js 254659
+Sepolia sign-in true Register before depositing.
+connection error eth-sepolia.api.onfinality.io
+connection error eth-sepolia.api.onfinality.io
+loaded / 259504
+loaded /app.js 262272
+loaded /chunk-CYLST46G.js 265972
+loaded /chunk-RFR6PB2U.js 266184
+loaded /chunk-OM6642DS.js 269466
+loaded /chunk-E3HA5K63.js 272298
+loaded /chunk-476ZUILE.js 280685
+loaded /chunk-RM77TWTZ.js 280689
+loaded /trial-JDVFAH32.js 282345
+loaded /crypto-WMTUWYZS.js 288401
+loaded /kms_lib-GVAQKDIK.js 305246
+loaded /tfhe-BXNBTVSJ.js 308535
+loaded /kms_lib_bg.wasm.base64-3BNVSB7Q.js 351049
+loaded /tfhe_bg.wasm.base64-7LPN346F.js 521458
+page.waitForFunction: Timeout 600000ms exceeded.

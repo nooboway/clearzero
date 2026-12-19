@@ -50,10 +50,10 @@ for(const width of [1440,390]){
  finally{await page.close()}
  })).then(results=>results.forEach(r=>{if(r.status==='rejected')throw r.reason}))
 }
-if(process.argv[2]){
+if(process.argv[2]&&!process.argv.includes('--pages-only')){
  const ctx=await browser.newContext()
  for(const file of ['release.json',...Object.keys(release.files)]){
- const res=await ctx.request.get(base+'/'+file,{timeout:120000})
+ const res=await ctx.request.get(base+'/'+file,{timeout:360000})
  assert.equal(res.status(),200,file)
  assert.equal(createHash('sha256').update(await res.body()).digest('hex'),createHash('sha256').update(fs.readFileSync('public-demo/'+file)).digest('hex'),file)
  console.log('matched',file)

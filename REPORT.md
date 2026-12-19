@@ -1,3 +1,5 @@
+> Historical Phase I record. ClearZero and CapacityTrial are deprecated and unsafe for new use. The ten-member runs belong to CapacityTrial only. GuardedClearing supports at most five. See [current gate](REMEDIATION-STATUS.md).
+
 # ClearZero Phase I acceptance report
 
 **PARTIAL overall · December 18, 2026 · BSC testnet 97**
@@ -49,4 +51,3 @@ The 68 scenario transactions plus eight deployment, custody and gas distribution
 | Hackathon video and social submission | NOT IMPLEMENTED | Outside this implementation run |
 
 Seven Hardhat tests and three reference tests passed. TypeScript checking passed. See [testnet replay](docs/testnet-execution.md), [limitations](docs/limitations.md), evidence/extended.txt and evidence/reference.txt. The protocol is unaudited. Independent viewers can verify signed feasibility and settlement state. Private amounts in this report are disclosed synthetic observations.
-

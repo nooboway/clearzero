@@ -1,0 +1,12 @@
+npm error code ERESOLVE
+npm error ERESOLVE could not resolve
+npm error
+npm error While resolving: @openzeppelin/confidential-contracts@0.5.3
+npm error Found: @fhevm/solidity@0.14.9
+npm error node_modules/@fhevm/solidity
+npm error   @fhevm/solidity@"0.14.9" from the root project
+npm error
+npm error Could not resolve dependency:
+npm error peer @fhevm/solidity@"0.11.1" from @openzeppelin/confidential-contracts@0.5.3
+npm error node_modules/@openzeppelin/confidential-contracts
+npm error   @openzeppelin/confidential-contracts@"0.5.3" from the root project

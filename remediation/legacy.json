@@ -1,0 +1,896 @@
+{
+  "HARDENING.md": {
+    "category": "Documentation",
+    "lines": [
+      1,
+      3,
+      23
+    ]
+  },
+  "PHASE-II.md": {
+    "category": "Documentation",
+    "lines": [
+      7
+    ]
+  },
+  "README.md": {
+    "category": "Documentation",
+    "lines": [
+      28,
+      34
+    ]
+  },
+  "REMEDIATION-STATUS.md": {
+    "category": "Documentation",
+    "lines": [
+      11,
+      28
+    ]
+  },
+  "REPORT.md": {
+    "category": "Documentation",
+    "lines": [
+      1,
+      3,
+      16
+    ]
+  },
+  "contracts/CapacityTrial.sol": {
+    "category": "Historical evidence",
+    "lines": [
+      11
+    ]
+  },
+  "contracts/ClearZero.sol": {
+    "category": "Historical evidence",
+    "lines": [
+      11
+    ]
+  },
+  "deployments/bsc-testnet.json": {
+    "category": "Historical evidence",
+    "lines": [
+      31,
+      32,
+      39
+    ]
+  },
+  "docs/limitations.md": {
+    "category": "Documentation",
+    "lines": [
+      1
+    ]
+  },
+  "docs/security-review.md": {
+    "category": "Documentation",
+    "lines": [
+      1,
+      3
+    ]
+  },
+  "docs/testnet-execution.md": {
+    "category": "Documentation",
+    "lines": [
+      1
+    ]
+  },
+  "evidence/0x0e573b472ea5032fc1efd1516cdf0ec88ae1fe44b811b4c6d2e9e15963a37801.json": {
+    "category": "Historical evidence",
+    "lines": []
+  },
+  "evidence/0x34a1d356788e6518d7c1e778107255f0e86f309001aa8bc28aaa0f5cb33057bf.json": {
+    "category": "Historical evidence",
+    "lines": []
+  },
+  "evidence/0x5e6fa35e794e6deaef4a291e18f2565cf184c3585a5b0c842c563569f1b6566f.json": {
+    "category": "Historical evidence",
+    "lines": []
+  },
+  "evidence/0x6b62043ed8fc0ddeec9683a47763de87346673ec93a1ffe8b8a1d1a9e9e58bb6.json": {
+    "category": "Historical evidence",
+    "lines": [
+      15,
+      42
+    ]
+  },
+  "evidence/0x9f1fb48dee61a37c7d698bb6a0ab9456afd301c0737f8c79da6d383f0af5b19b.json": {
+    "category": "Historical evidence",
+    "lines": []
+  },
+  "evidence/0xa72af20f5dab35310684380251705499d4e7e85390b4bbd76162e938f4f32717.json": {
+    "category": "Historical evidence",
+    "lines": []
+  },
+  "evidence/0xb5b8601c395ea0a0f51175179475985bf264a42720833bda8c8a4f7dad26d768.json": {
+    "category": "Historical evidence",
+    "lines": [
+      19,
+      55
+    ]
+  },
+  "evidence/0xc1d15ccd02ab2fc557af61bccd84f9204ad05c676f8bc7657c6ca992ea8bc7a1.json": {
+    "category": "Historical evidence",
+    "lines": []
+  },
+  "evidence/benchmarks.json": {
+    "category": "Historical evidence",
+    "lines": []
+  },
+  "evidence/custody.json": {
+    "category": "Historical evidence",
+    "lines": []
+  },
+  "evidence/events.ndjson": {
+    "category": "Historical evidence",
+    "lines": []
+  },
+  "evidence/extended.txt": {
+    "category": "Historical evidence",
+    "lines": []
+  },
+  "evidence/full.txt": {
+    "category": "Historical evidence",
+    "lines": []
+  },
+  "evidence/hardening/acceptance.txt": {
+    "category": "Historical evidence",
+    "lines": []
+  },
+  "evidence/hardening/acl.json": {
+    "category": "Historical evidence",
+    "lines": [
+      3
+    ]
+  },
+  "evidence/hardening/broadcast.ndjson": {
+    "category": "Historical evidence",
+    "lines": []
+  },
+  "evidence/hardening/browser.ndjson": {
+    "category": "Historical evidence",
+    "lines": []
+  },
+  "evidence/hardening/capacity-source.json": {
+    "category": "Historical evidence",
+    "lines": [
+      1
+    ]
+  },
+  "evidence/hardening/capacity.json": {
+    "category": "Historical evidence",
+    "lines": [
+      2
+    ]
+  },
+  "evidence/hardening/capacity.ndjson": {
+    "category": "Historical evidence",
+    "lines": []
+  },
+  "evidence/hardening/checked.json": {
+    "category": "Historical evidence",
+    "lines": [
+      9,
+      29,
+      43,
+      57,
+      71,
+      85,
+      99,
+      113,
+      127,
+      141,
+      155,
+      201,
+      217,
+      297,
+      319,
+      335,
+      351,
+      367,
+      383,
+      399,
+      421,
+      437,
+      453,
+      469,
+      485,
+      501,
+      523,
+      545,
+      567,
+      583,
+      599,
+      615,
+      631,
+      647,
+      663,
+      679,
+      701,
+      717,
+      733,
+      749,
+      765,
+      787,
+      809,
+      831,
+      847,
+      863,
+      879,
+      895,
+      911,
+      933,
+      949,
+      965,
+      981,
+      997,
+      1013,
+      1029,
+      1051,
+      1067,
+      1089,
+      1111,
+      1133,
+      1155,
+      1171,
+      1187,
+      1203,
+      1219,
+      1235,
+      1251,
+      1267,
+      1283,
+      1299,
+      1315,
+      1337,
+      1353,
+      1369,
+      1385,
+      1401,
+      1417,
+      1433,
+      1449,
+      1487,
+      1765,
+      1797,
+      1813,
+      1829,
+      1845,
+      1861,
+      1877,
+      1893,
+      1909,
+      1925,
+      1947,
+      1963,
+      1979,
+      1995,
+      2011,
+      2027,
+      2043,
+      2059,
+      2075,
+      2091,
+      2107,
+      2123,
+      2139,
+      2225,
+      2241,
+      2263,
+      2279,
+      2295,
+      2311,
+      2333,
+      2349,
+      2365,
+      2387,
+      2419,
+      2473,
+      2559,
+      2575,
+      2591,
+      2613,
+      2635,
+      2651,
+      2667,
+      2683,
+      2699,
+      2715,
+      2737,
+      2823,
+      2839,
+      2855,
+      2877,
+      2899,
+      2921,
+      2937,
+      2953,
+      2969,
+      2985,
+      3001,
+      3017,
+      3033,
+      3049,
+      3065,
+      3081,
+      3097,
+      3113,
+      3129,
+      3145,
+      3161,
+      3177,
+      3193,
+      3209,
+      3225,
+      3241,
+      3257,
+      3273,
+      3289,
+      3305,
+      3321,
+      3337,
+      3353,
+      3369,
+      3385,
+      3401,
+      3417,
+      3433,
+      3449,
+      3465,
+      3481,
+      3497,
+      3513,
+      3529,
+      3545,
+      3561,
+      3583,
+      3599,
+      3615,
+      3631,
+      3647,
+      3663,
+      3679,
+      3701,
+      3723,
+      3745,
+      3761,
+      3777,
+      3793,
+      3809,
+      3825,
+      3841,
+      3857,
+      3873,
+      3889,
+      3905,
+      3921,
+      3937,
+      3953,
+      3969,
+      3985,
+      4001,
+      4017,
+      4033,
+      4049,
+      4065,
+      4081,
+      4097,
+      4113,
+      4129,
+      4145,
+      4161,
+      4177,
+      4193,
+      4209,
+      4225,
+      4241,
+      4257,
+      4273,
+      4289,
+      4305,
+      4321,
+      4337,
+      4353,
+      4369,
+      4385,
+      4407,
+      4423,
+      4439,
+      4455,
+      4471,
+      4487,
+      4503,
+      4519,
+      4535,
+      4551,
+      4567,
+      4583,
+      4605
+    ]
+  },
+  "evidence/hardening/completed.ndjson": {
+    "category": "Historical evidence",
+    "lines": [
+      1,
+      2,
+      3
+    ]
+  },
+  "evidence/hardening/funding.ndjson": {
+    "category": "Historical evidence",
+    "lines": []
+  },
+  "evidence/hardening/ledger.json": {
+    "category": "Historical evidence",
+    "lines": []
+  },
+  "evidence/hardening/limits.json": {
+    "category": "Historical evidence",
+    "lines": []
+  },
+  "evidence/hardening/mint.json": {
+    "category": "Historical evidence",
+    "lines": []
+  },
+  "evidence/hardening/reference.txt": {
+    "category": "Historical evidence",
+    "lines": []
+  },
+  "evidence/hardening/slither.json": {
+    "category": "Historical evidence",
+    "lines": [
+      6,
+      12,
+      18,
+      24,
+      30,
+      36,
+      42,
+      48,
+      54,
+      60,
+      66,
+      72,
+      78,
+      84,
+      90,
+      96,
+      102,
+      108,
+      114,
+      120,
+      126,
+      132,
+      138,
+      144,
+      150
+    ]
+  },
+  "evidence/hardening/test.txt": {
+    "category": "Historical evidence",
+    "lines": []
+  },
+  "evidence/hcu.json": {
+    "category": "Historical evidence",
+    "lines": []
+  },
+  "evidence/integration.txt": {
+    "category": "Historical evidence",
+    "lines": []
+  },
+  "evidence/manifest.json": {
+    "category": "Historical evidence",
+    "lines": [
+      34
+    ]
+  },
+  "evidence/receipts.json": {
+    "category": "Historical evidence",
+    "lines": [
+      33,
+      45,
+      106,
+      125,
+      138,
+      151,
+      164,
+      177,
+      190,
+      203,
+      222,
+      235,
+      248,
+      261,
+      274,
+      293,
+      312,
+      331,
+      344,
+      357,
+      370,
+      383,
+      396,
+      409,
+      428,
+      441,
+      454,
+      467,
+      480,
+      493,
+      512,
+      531,
+      550,
+      563,
+      576,
+      589,
+      602,
+      615,
+      628,
+      647,
+      660,
+      673,
+      686,
+      699,
+      712,
+      731,
+      750,
+      763,
+      782,
+      801,
+      820,
+      833,
+      846,
+      859,
+      872,
+      885,
+      898,
+      911,
+      924,
+      937,
+      950,
+      969,
+      982,
+      995,
+      1008,
+      1021,
+      1034,
+      1047,
+      1060,
+      1079
+    ]
+  },
+  "evidence/reconcile-0.json": {
+    "category": "Historical evidence",
+    "lines": []
+  },
+  "evidence/reconcile-1.json": {
+    "category": "Historical evidence",
+    "lines": []
+  },
+  "evidence/reconcile-2.json": {
+    "category": "Historical evidence",
+    "lines": []
+  },
+  "evidence/reconcile-3.json": {
+    "category": "Historical evidence",
+    "lines": []
+  },
+  "evidence/reconcile-4.json": {
+    "category": "Historical evidence",
+    "lines": []
+  },
+  "evidence/reference.txt": {
+    "category": "Historical evidence",
+    "lines": []
+  },
+  "evidence/round-01-circular.json": {
+    "category": "Historical evidence",
+    "lines": []
+  },
+  "evidence/round-02-residual.json": {
+    "category": "Historical evidence",
+    "lines": []
+  },
+  "evidence/round-03-insufficient-funding.json": {
+    "category": "Historical evidence",
+    "lines": []
+  },
+  "evidence/round-04-funding-recovery.json": {
+    "category": "Historical evidence",
+    "lines": []
+  },
+  "evidence/round-05-multi-participant.json": {
+    "category": "Historical evidence",
+    "lines": []
+  },
+  "evidence/run-1.log": {
+    "category": "Historical evidence",
+    "lines": []
+  },
+  "evidence/run-10.log": {
+    "category": "Historical evidence",
+    "lines": []
+  },
+  "evidence/run-2.log": {
+    "category": "Historical evidence",
+    "lines": []
+  },
+  "evidence/run-3.log": {
+    "category": "Historical evidence",
+    "lines": []
+  },
+  "evidence/run-4.log": {
+    "category": "Historical evidence",
+    "lines": []
+  },
+  "evidence/run-5.log": {
+    "category": "Historical evidence",
+    "lines": []
+  },
+  "evidence/run-6.log": {
+    "category": "Historical evidence",
+    "lines": []
+  },
+  "evidence/run-7.log": {
+    "category": "Historical evidence",
+    "lines": []
+  },
+  "evidence/run-8.log": {
+    "category": "Historical evidence",
+    "lines": []
+  },
+  "evidence/run-9.log": {
+    "category": "Historical evidence",
+    "lines": []
+  },
+  "evidence/source-final.json": {
+    "category": "Historical evidence",
+    "lines": []
+  },
+  "evidence/source.json": {
+    "category": "Historical evidence",
+    "lines": []
+  },
+  "evidence/states.json": {
+    "category": "Historical evidence",
+    "lines": []
+  },
+  "evidence/vault-source.json": {
+    "category": "Historical evidence",
+    "lines": [
+      1
+    ]
+  },
+  "evidence/vault.json": {
+    "category": "Historical evidence",
+    "lines": [
+      1
+    ]
+  },
+  "frontend/app.js": {
+    "category": "Historical evidence · read only",
+    "lines": [
+      18
+    ]
+  },
+  "frontend/index.html": {
+    "category": "Historical evidence · read only",
+    "lines": [
+      222,
+      225
+    ]
+  },
+  "reference/browser.test.mjs": {
+    "category": "Historical evidence",
+    "lines": [
+      25
+    ]
+  },
+  "remediation/CAPACITY.md": {
+    "category": "Documentation",
+    "lines": [
+      3
+    ]
+  },
+  "remediation/regression.txt": {
+    "category": "Historical evidence",
+    "lines": [
+      23
+    ]
+  },
+  "scripts/acceptance.mjs": {
+    "category": "Historical evidence · checks or reports",
+    "lines": [
+      17
+    ]
+  },
+  "scripts/acl-check.mjs": {
+    "category": "Historical evidence · checks or reports",
+    "lines": [
+      7,
+      8
+    ]
+  },
+  "scripts/audit.mjs": {
+    "category": "Historical evidence · disabled via legacy module",
+    "lines": [
+      1,
+      2
+    ]
+  },
+  "scripts/build.mjs": {
+    "category": "Historical evidence · checks or reports",
+    "lines": [
+      7,
+      38
+    ]
+  },
+  "scripts/capacity.mjs": {
+    "category": "Active script target at baseline · disabled",
+    "lines": [
+      1,
+      2,
+      16,
+      27
+    ]
+  },
+  "scripts/capacity.ps1": {
+    "category": "Active script target at baseline · disabled",
+    "lines": [
+      1
+    ]
+  },
+  "scripts/check-release.mjs": {
+    "category": "Historical evidence · checks or reports",
+    "lines": [
+      6
+    ]
+  },
+  "scripts/containment.mjs": {
+    "category": "Historical evidence · checks or reports",
+    "lines": [
+      5,
+      6,
+      13,
+      14,
+      24
+    ]
+  },
+  "scripts/custody.mjs": {
+    "category": "Active script target at baseline · disabled",
+    "lines": [
+      1,
+      2
+    ]
+  },
+  "scripts/custody.ps1": {
+    "category": "Active script target at baseline · disabled",
+    "lines": [
+      1
+    ]
+  },
+  "scripts/hcu.mjs": {
+    "category": "Historical evidence · checks or reports",
+    "lines": []
+  },
+  "scripts/independent.mjs": {
+    "category": "Historical evidence · checks or reports",
+    "lines": [
+      9,
+      10
+    ]
+  },
+  "scripts/inputs.mjs": {
+    "category": "Active script target at baseline · disabled",
+    "lines": [
+      1,
+      2,
+      3
+    ]
+  },
+  "scripts/participants.ps1": {
+    "category": "Active script target at baseline · disabled",
+    "lines": [
+      2
+    ]
+  },
+  "scripts/parties.mjs": {
+    "category": "Active script target at baseline · disabled",
+    "lines": [
+      1,
+      5
+    ]
+  },
+  "scripts/prepare-density.mjs": {
+    "category": "Active script target at baseline · disabled",
+    "lines": [
+      1,
+      4
+    ]
+  },
+  "scripts/reconcile.mjs": {
+    "category": "Historical evidence · checks or reports",
+    "lines": [
+      10,
+      53
+    ]
+  },
+  "scripts/report.mjs": {
+    "category": "Historical evidence · checks or reports",
+    "lines": [
+      5,
+      8,
+      15,
+      31
+    ]
+  },
+  "scripts/rounds.mjs": {
+    "category": "Active script target at baseline · disabled",
+    "lines": [
+      1,
+      2,
+      3
+    ]
+  },
+  "scripts/vault.mjs": {
+    "category": "Active script target at baseline · disabled",
+    "lines": [
+      1,
+      15,
+      35,
+      39,
+      43
+    ]
+  },
+  "scripts/vault.ps1": {
+    "category": "Active script target at baseline · disabled",
+    "lines": [
+      1,
+      8
+    ]
+  },
+  "scripts/verify-capacity.mjs": {
+    "category": "Historical evidence · checks or reports",
+    "lines": [
+      2,
+      8,
+      15,
+      26
+    ]
+  },
+  "scripts/verify.mjs": {
+    "category": "Historical evidence · checks or reports",
+    "lines": [
+      2,
+      8,
+      15
+    ]
+  },
+  "test/Assessment.ts": {
+    "category": "Historical evidence",
+    "lines": [
+      180,
+      185,
+      187
+    ]
+  },
+  "test/ClearZero.ts": {
+    "category": "Historical evidence",
+    "lines": [
+      8,
+      73
+    ]
+  },
+  "test/Hardening.ts": {
+    "category": "Historical evidence",
+    "lines": [
+      9,
+      86
+    ]
+  },
+  "test/Oracle.ts": {
+    "category": "Historical evidence",
+    "lines": [
+      9
+    ]
+  }
+}
