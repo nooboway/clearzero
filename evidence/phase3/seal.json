@@ -1,0 +1,27 @@
+{
+  "origin": {
+    "assetId": "nep141:bsc-0x38d81431b9f76d9699af7517040d5221d9dea252.tp-omft.testnet",
+    "decimals": 6,
+    "blockchain": "bsc",
+    "symbol": "USDC",
+    "price": 1.00073,
+    "priceUpdatedAt": "2026-12-18T21:37:38.656Z",
+    "contractAddress": "0x38d81431B9f76d9699AF7517040D5221D9dEA252",
+    "coingeckoId": "usd-coin"
+  },
+  "destination": {
+    "assetId": "nep141:base-0x38d81431b9f76d9699af7517040d5221d9dea252.tp-omft.testnet",
+    "decimals": 6,
+    "blockchain": "base",
+    "symbol": "USDC",
+    "price": 1.00073,
+    "priceUpdatedAt": "2026-12-18T21:37:38.656Z",
+    "contractAddress": "0x38d81431B9f76d9699AF7517040D5221D9dEA252",
+    "coingeckoId": "usd-coin"
+  },
+  "commitment": "5c9fff6b7a2724f02119c6e7be657e2b9d699032fbbf6809704ee58ea08f00e1",
+  "outlayerTxHash": "FkZZvX1iJEVuNQS923gJvxxXqXmjNon7R3CKWVJwBtTj",
+  "enclaveProject": "tidepool-sandbox.testnet/tidepool-confidential",
+  "enclaveWasmSha256": "e0270ced366d7f54d9e9f81cab7394e376b274edfbd686f44eef1df5ec460bed",
+  "deadline": "2026-12-18T22:09:57.097Z"
+}

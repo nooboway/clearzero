@@ -1,0 +1,20 @@
+{
+  "address": "0xf6de803c23e7ffc563dca42bf389cf573a6758cd",
+  "hash": "0x00f83b7a4df0522b925f2324350a2a79d824f608f23287629747890a3b2192ee",
+  "block": "149265751",
+  "chainId": 97,
+  "contract": "GuardedClearing",
+  "sourceSha256": "7502d6ec0daa6f7d09846604c22e1f6ea442be8c9073e5130219c8ae61e2e44f",
+  "token": "0xbD875FBC6048461f703691793049Da082CeF9e78",
+  "verification": {
+    "match": "exact_match",
+    "creationMatch": "exact_match",
+    "runtimeMatch": "exact_match",
+    "chainId": "97",
+    "address": "0xf6DE803c23E7fFc563dcA42Bf389CF573a6758CD",
+    "verifiedAt": "2026-12-18T21:31:02Z",
+    "matchId": "62578007"
+  },
+  "browser": "0x8e61a20ada492f27588f5446d4040ceab6fb5fd460324ac67904b9b5c9862843",
+  "baseline": "2ad00f9"
+}

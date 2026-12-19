@@ -1,0 +1,43 @@
+
+> fhevm-hardhat-template@0.0.0 test
+> hardhat test --no-compile
+
+
+Running Solidity tests
+
+
+Running node:test tests
+
+{
+  tree: false,
+  globalHCU: 1134256,
+  maxHCUDepth: 1134032,
+  gas: '1110847'
+}
+startTimestamp is set in the future
+{ tree: true, globalHCU: 1134256, maxHCUDepth: 486032, gas: '1099004' }
+startTimestamp is set in the future
+
+  ✔ compares encrypted reduction depth and permit validity (690ms)
+
+  ✔ vault, approvals, isolated rounds, signed recovery and discharge (1749ms)
+
+  ✔ 20-edge dense graph, uint32 upper bound, edge cap and cancellation (1195ms)
+
+  FHECounter
+    ✔ has an uninitialized encrypted count after deployment
+    ✔ increments the counter by one
+    ✔ decrements the counter back to zero (96ms)
+
+
+  ✔ locks pending reserves, rejects foreign ACL, stale and forged proofs, permits valid third-party relay only once (1351ms)
+
+  ✔ documents repeated input as two separately approved edges before freeze (346ms)
+
+  ✔ candidate rejects duplicate handles and pair-scoped invoice commitments across rounds (474ms)
+
+  ✔ compares encrypted local positions with 12 seeded oracle graphs (10723ms)
+
+
+10 passing (10 nodejs)
+

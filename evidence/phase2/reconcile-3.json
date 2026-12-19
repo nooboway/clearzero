@@ -1,0 +1,27 @@
+{
+  "0x4a18c043a5ddc7d5bdf66619dd2ffa05f674279a3aff00000000000000610500": {
+    "actual": "5000000",
+    "expected": "5000000",
+    "batchMs": 5031
+  },
+  "0xe4428927844e43e00b4d4e79e479988e148038d0eeff00000000000000610500": {
+    "actual": "90000000",
+    "expected": "90000000",
+    "batchMs": 5031
+  },
+  "0x95485711e84e2223ffdd1431d81f3730f05a70b8b7ff00000000000000610500": {
+    "actual": "85000000",
+    "expected": "85000000",
+    "batchMs": 5031
+  },
+  "0x9c1f8c80ee12998b9a23af1ca0ed0dcffaa5ef4f17ff00000000000000610500": {
+    "actual": "0",
+    "expected": "0",
+    "batchMs": 5031
+  },
+  "0xd9a1c9df0a155c15560ded4ae8fee2a7eefc108c8fff00000000000000610500": {
+    "actual": "5000000",
+    "expected": "5000000",
+    "batchMs": 5031
+  }
+}

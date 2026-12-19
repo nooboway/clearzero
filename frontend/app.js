@@ -10,7 +10,7 @@ import {
   zeroHash,
 } from 'viem';
 import { bscTestnet } from 'viem/chains';
-import { abi } from '../artifacts/contracts/ClearZero.sol/ClearZero.json';
+import { abi } from '../artifacts/contracts/GuardedClearing.sol/GuardedClearing.json';
 
 const $ = (s) => document.querySelector(s);
 import rounds from '../evidence/benchmarks.json';
@@ -98,7 +98,7 @@ names.forEach((n, i) => {
   $('nav').append(b);
 });
 show(1);
-const z = '0x4e80713f6d0d3e48ccb87d67624be7844e1aef0c',
+const z = '0xf6DE803c23E7fFc563dcA42Bf389CF573a6758CD',
   t = '0xbD875FBC6048461f703691793049Da082CeF9e78';
 const c = createPublicClient({ chain: bscTestnet, transport: http('https://bsc-testnet-rpc.publicnode.com') });
 const message = (x) => ($('#out').textContent = x);
@@ -135,9 +135,9 @@ const actions = {
   deposit: 'Enter amount after authorizing the vault.',
   withdraw: 'Enter an amount from your available balance.',
   open: 'Round ID followed by 2–5 addresses including yours, separated by spaces.',
-  propose: 'Round ID and creditor address, then enter amount.',
+  propose: 'Round ID, creditor address and agreed 0x-prefixed 32-byte invoice commitment, then enter amount.',
   inspect: 'Round ID and obligation index to decrypt before approving.',
-  approve: 'Round ID and obligation index. Verify the debt before signing.',
+  approve: 'Round ID, obligation index and agreed invoice commitment. Inspect the amount first.',
   freeze: 'Round ID. Requires all approvals.',
   aggregate: 'Round ID and number of edges to process.',
   net: 'Round ID and participant address. Repeat for each participant.',
@@ -145,6 +145,7 @@ const actions = {
   check: 'Round ID. Publishes the feasibility bit.',
   finish: 'Round ID. Retrieve and verify a signed feasibility proof.',
   reconcile: 'Round ID. Decrypt your incoming, outgoing, payable and receivable amounts.',
+  routes: 'Round ID. Check NEAR confidential test routes without sending wallet or invoice data.',
   cancel: 'Round ID. Releases funds after the 24-hour deadline.',
 };
 for (const name of Object.keys(actions)) $('#action').add(new Option(name[0].toUpperCase() + name.slice(1), name));
@@ -167,6 +168,20 @@ $('form').onsubmit = async (e) => {
     if (!$('#extra').hidden && !/^0x[0-9a-f]{64}$/i.test(id)) throw Error('Use a 32-byte hex round ID');
     message('Waiting for network or wallet…');
     const read = (functionName, args) => c.readContract({ address: z, abi, functionName, args });
+    if (op === 'routes') {
+      const [round,position]=await Promise.all([read('rounds',[id]),read('positions',[id,account])]);
+      if (!position[0] || round[1] !== 4) throw Error('Select a short round you participate in.');
+      const get=async path=>{
+        const response=await fetch('https://www.usetidepool.tech/v0/'+path,{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(12000)});
+        if(!response.ok) throw Error('Tidepool discovery unavailable');
+        return response.json();
+      };
+      const [tee,tokens]=await Promise.all([get('confidential'),get('tokens')]);
+      if(!tee.enabled || tee.outlayerContract!=='outlayer.testnet' || !tee.modes.includes('basic')) throw Error('Confidential test service unavailable');
+      const bsc=tokens.filter(t=>t.blockchain==='bsc' && t.decimals===6);
+      const compatible=bsc.some(t=>t.contractAddress?.toLowerCase()==='0xf468c93b4f9c5fc72698d0674b7c5c61ced124dc');
+      return message(compatible?'Asset listed. Funding disabled pending verified delivery support.':'Tidepool · '+bsc.length+' six-decimal BSC assets. No matching USDCMock. Use the existing test wrapper, deposit, reserve and run Check again.');
+    }
     let args = [id];
     if (['balance', 'inspect', 'reconcile'].includes(op)) {
       const handles =
@@ -192,7 +207,7 @@ $('form').onsubmit = async (e) => {
         transportKeyPair,
         signedPermit,
       });
-      return message(values.map((v) => formatUnits(BigInt(v.value ?? v), 6)).join(' · ') + ' cUSDCMock');
+      return message((op === 'inspect' ? 'Invoice ' + await read('invoiceCommitment',[id,BigInt(rest[0])]) + ' · ' : '') + values.map((v) => formatUnits(BigInt(v.value ?? v), 6)).join(' · ') + ' cUSDCMock');
     }
     if (!$('#amount').hidden) {
       const raw = $('#amount').value;
@@ -207,12 +222,13 @@ $('form').onsubmit = async (e) => {
         value: { type: op === 'propose' ? 'euint32' : 'euint64', value },
       });
       args = [
-        ...(op === 'propose' ? [id, rest[0]] : op === 'reserve' ? [id] : []),
+        ...(op === 'propose' ? [id, rest[0], rest[1]] : op === 'reserve' ? [id] : []),
         input.encryptedValue,
         input.inputProof,
       ];
     }
     if (op === 'open') args = [id, rest];
+    if (op === 'approve' && (await read('invoiceCommitment',[id,BigInt(rest[0])])) !== rest[1]?.toLowerCase()) throw Error('Invoice commitment mismatch');
     if (op === 'approve' || op === 'aggregate') args = [id, BigInt(rest[0])];
     if (op === 'net') args = [id, rest[0]];
     if (op === 'finish') {
@@ -249,4 +265,5 @@ $('#prepare').onclick=async()=>{
  try{await (await import('./trial.js')).prepare({sdk,c,z,t,abi})}
  catch(e){$('#trace').textContent=(e.shortMessage||e.message).slice(0,250);$('#prepare').disabled=false}
 }
+
 

@@ -1,0 +1,112 @@
+{
+  "0x93101b3b18fc2defe75740199b5c459b497c8ba290ff00000000000000610500": {
+    "actual": "90000000",
+    "expected": "90000000",
+    "batchMs": 16214
+  },
+  "0xb458b6380a8275a2d71b6fcf51110cb2a540f75a7cff00000000000000610500": {
+    "actual": "100000000",
+    "expected": "100000000",
+    "batchMs": 16214
+  },
+  "0x91add3be89517a29fda9912bbb8e3248dd14a52773ff00000000000000610500": {
+    "actual": "100000000",
+    "expected": "100000000",
+    "batchMs": 16214
+  },
+  "0x4e2efce319da65ae9e27989f3aa9cb897f5a2a4bdfff00000000000000610500": {
+    "actual": "0",
+    "expected": "0",
+    "batchMs": 16214
+  },
+  "0xaf3705f63084c334e8d41d743a753863f8ffe01da1ff00000000000000610500": {
+    "actual": "0",
+    "expected": "0",
+    "batchMs": 16214
+  },
+  "0x1c93ed5b962a3ef38b10d21091da7338e6b781eb60ff00000000000000610500": {
+    "actual": "70000000",
+    "expected": "70000000",
+    "batchMs": 16214
+  },
+  "0x3e33d7037ee90b77fcbc3a93808bff996c972bb254ff00000000000000610500": {
+    "actual": "80000000",
+    "expected": "80000000",
+    "batchMs": 16214
+  },
+  "0xd4af12b0fe3a3e99bad9d3c73ab6154a10ccb4d3dfff00000000000000610500": {
+    "actual": "100000000",
+    "expected": "100000000",
+    "batchMs": 16214
+  },
+  "0x4abe2ff1cc2946039a2c23b41b5402e8962787c991ff00000000000000610500": {
+    "actual": "20000000",
+    "expected": "20000000",
+    "batchMs": 6314
+  },
+  "0xdf3c5d7fa6b9968c3d4a06cbfb6de3a685c8b72322ff00000000000000610500": {
+    "actual": "0",
+    "expected": "0",
+    "batchMs": 6314
+  },
+  "0x359b6b9da29a6db07feae8fcd1076b32a77f4b4c00ff00000000000000610500": {
+    "actual": "58000000",
+    "expected": "58000000",
+    "batchMs": 6314
+  },
+  "0x63b98f58bedfed1b93c2ab9a05428e5f0c6f646c9cff00000000000000610500": {
+    "actual": "80000000",
+    "expected": "80000000",
+    "batchMs": 6314
+  },
+  "0x970147a18eace94dc01a5bf4aeced9132b3c2586e7ff00000000000000610500": {
+    "actual": "100000000",
+    "expected": "100000000",
+    "batchMs": 6314
+  },
+  "0xc2b7b2c239f48862637131666aeb93bae72ea4631dff00000000000000610500": {
+    "actual": "20000000",
+    "expected": "20000000",
+    "batchMs": 6314
+  },
+  "0x7fa6968237e879f1c4ce1085a1e6bd44fbcfdb7854ff00000000000000610500": {
+    "actual": "0",
+    "expected": "0",
+    "batchMs": 6314
+  },
+  "0x2a961e08979fab7264d9245a8ec7f43052f75ad1e9ff00000000000000610500": {
+    "actual": "12000000",
+    "expected": "12000000",
+    "batchMs": 6314
+  },
+  "0x6b98d45fb48d500e3adeafe6db5231ad1887659d8dff00000000000000610500": {
+    "actual": "50000000",
+    "expected": "50000000",
+    "batchMs": 5131
+  },
+  "0x1455390d57e803c84f6e91310e872485676dc5f95aff00000000000000610500": {
+    "actual": "30000000",
+    "expected": "30000000",
+    "batchMs": 5131
+  },
+  "0x83fe48f22f931b32a3526d91fb928c033f31526908ff00000000000000610500": {
+    "actual": "80000000",
+    "expected": "80000000",
+    "batchMs": 5131
+  },
+  "0x1621edd52ad32e10ff871f563f9834dc14415af47cff00000000000000610500": {
+    "actual": "100000000",
+    "expected": "100000000",
+    "batchMs": 5131
+  },
+  "0x0109e9d03e0aaff202796232b7d11947cba53556a2ff00000000000000610500": {
+    "actual": "20000000",
+    "expected": "20000000",
+    "batchMs": 5131
+  },
+  "0xb0bc3b311bc7242ddb6a0cc0e6bbd565b348c9db5bff00000000000000610500": {
+    "actual": "0",
+    "expected": "0",
+    "batchMs": 5131
+  }
+}

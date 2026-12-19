@@ -1,4 +1,6 @@
-[Phase I hardening and current acceptance decision](HARDENING.md)
+[Phase II acceptance and Phase III testnet evidence](PHASE-II.md)
+
+[Historical Phase I acceptance decision](HARDENING.md)
 
 # ClearZero | BSC testnet
 
@@ -32,4 +34,5 @@ Use a working copy for refresh because it updates the saved evidence. The RPCs r
 - frontend contains the wallet console. scripts/build.mjs emits static files in public-demo.
 - evidence and deployments contain the recorded run. docs covers design, trust and limitations.
 - TEMPLATE.md, tasks and ignition retain upstream examples. Use the BSC scripts here for this deployment.
+
 

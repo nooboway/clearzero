@@ -8,7 +8,7 @@ interface IGuardedAsset {
     function confidentialTransfer(address,euint64) external returns(euint64);
 }
 
-// Local replay mitigation candidate. No testnet deployment.
+// Phase II invoice-bound clearing.
 contract GuardedClearing is ZamaMultiChainConfig {
     IGuardedAsset public immutable asset;
     mapping(address=>euint64) public free;
@@ -64,7 +64,7 @@ contract GuardedClearing is ZamaMultiChainConfig {
     }
     function open(bytes32 id,address[] calldata list) external {
         Round storage r=rounds[id];
-        require(r.stage==Stage.None && list.length>=2 && list.length<=5);
+        require(id!=bytes32(0) && r.stage==Stage.None && list.length>=2 && list.length<=5);
         for(uint i;i<list.length;i++){
             address a=list[i]; require(a!=address(0)&&!positions[id][a].member);
             positions[id][a].member=true;
@@ -172,5 +172,6 @@ contract GuardedClearing is ZamaMultiChainConfig {
         return rounds[id].stage==Stage.Settled && obligations[id][i].approved;
     }
 }
+
 
 

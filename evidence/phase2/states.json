@@ -1,0 +1,172 @@
+{
+  "round-01-circular.json": [
+    {
+      "r": [
+        "0xF492901B114b035677E55D2C1142dEd6ce7D151b",
+        5,
+        "1797716298",
+        3,
+        3,
+        3,
+        3,
+        0,
+        "0xb858624ff378fdfff3926e2edf2e2704c0f8ba64cbff00000000000000610000"
+      ],
+      "unavailable": "missing trie node"
+    },
+    {
+      "r": [
+        "0xF492901B114b035677E55D2C1142dEd6ce7D151b",
+        5,
+        "1797716298",
+        3,
+        3,
+        3,
+        3,
+        0,
+        "0xb858624ff378fdfff3926e2edf2e2704c0f8ba64cbff00000000000000610000"
+      ],
+      "unavailable": "pruned history unavailable: requested 149266916, earliest available 149305689"
+    }
+  ],
+  "round-02-residual.json": [
+    {
+      "r": [
+        "0xF492901B114b035677E55D2C1142dEd6ce7D151b",
+        5,
+        "1797716384",
+        3,
+        3,
+        3,
+        3,
+        1,
+        "0xffc89fc7e8fc3ad9133b5fa6b18ec9560efd351ed2ff00000000000000610000"
+      ],
+      "unavailable": "missing trie node"
+    },
+    {
+      "r": [
+        "0xF492901B114b035677E55D2C1142dEd6ce7D151b",
+        5,
+        "1797716384",
+        3,
+        3,
+        3,
+        3,
+        1,
+        "0xffc89fc7e8fc3ad9133b5fa6b18ec9560efd351ed2ff00000000000000610000"
+      ],
+      "unavailable": "pruned history unavailable: requested 149267030, earliest available 149305705"
+    }
+  ],
+  "round-03-insufficient-funding.json": [
+    {
+      "r": [
+        "0xF492901B114b035677E55D2C1142dEd6ce7D151b",
+        5,
+        "1797716434",
+        3,
+        3,
+        3,
+        3,
+        2,
+        "0xaf86c1f10a3b498c021ab53fcdbd4cee47ccc87c9cff00000000000000610000"
+      ],
+      "unavailable": "missing trie node"
+    },
+    {
+      "r": [
+        "0xF492901B114b035677E55D2C1142dEd6ce7D151b",
+        5,
+        "1797716434",
+        3,
+        3,
+        3,
+        3,
+        2,
+        "0xaf86c1f10a3b498c021ab53fcdbd4cee47ccc87c9cff00000000000000610000"
+      ],
+      "unavailable": "pruned history unavailable: requested 149267145, earliest available 149305705"
+    }
+  ],
+  "round-04-funding-recovery.json": [
+    {
+      "r": [
+        "0xF492901B114b035677E55D2C1142dEd6ce7D151b",
+        5,
+        "1797716434",
+        3,
+        3,
+        3,
+        3,
+        2,
+        "0xaf86c1f10a3b498c021ab53fcdbd4cee47ccc87c9cff00000000000000610000"
+      ],
+      "unavailable": "missing trie node"
+    },
+    {
+      "r": [
+        "0xF492901B114b035677E55D2C1142dEd6ce7D151b",
+        5,
+        "1797716434",
+        3,
+        3,
+        3,
+        3,
+        2,
+        "0xaf86c1f10a3b498c021ab53fcdbd4cee47ccc87c9cff00000000000000610000"
+      ],
+      "unavailable": "pruned history unavailable: requested 149267202, earliest available 149305705"
+    }
+  ],
+  "round-05-multi-participant.json": [
+    {
+      "r": [
+        "0xF492901B114b035677E55D2C1142dEd6ce7D151b",
+        5,
+        "1797738330",
+        5,
+        5,
+        5,
+        5,
+        1,
+        "0x835ca160d5a1b6d99e60a6caa4ecc2155436cbe267ff00000000000000610000"
+      ],
+      "historical": [
+        "0xF492901B114b035677E55D2C1142dEd6ce7D151b",
+        5,
+        "1797738330",
+        5,
+        5,
+        5,
+        5,
+        1,
+        "0x835ca160d5a1b6d99e60a6caa4ecc2155436cbe267ff00000000000000610000"
+      ]
+    },
+    {
+      "r": [
+        "0xF492901B114b035677E55D2C1142dEd6ce7D151b",
+        5,
+        "1797738330",
+        5,
+        5,
+        5,
+        5,
+        1,
+        "0x835ca160d5a1b6d99e60a6caa4ecc2155436cbe267ff00000000000000610000"
+      ],
+      "historical": [
+        "0xF492901B114b035677E55D2C1142dEd6ce7D151b",
+        5,
+        "1797738330",
+        5,
+        5,
+        5,
+        5,
+        1,
+        "0x835ca160d5a1b6d99e60a6caa4ecc2155436cbe267ff00000000000000610000"
+      ]
+    }
+  ]
+}

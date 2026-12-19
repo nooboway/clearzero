@@ -1,0 +1,27 @@
+# ClearZero acceptance update
+
+## Phase II on BSC testnet
+
+[Production](https://clearzero-bsc-4e80713f.vercel.app) · [Deployment](deployments/phase2.json) · [Sourcify](https://repo.sourcify.dev/97/0xf6DE803c23E7fFc563dcA42Bf389CF573a6758CD) · [Evidence](evidence/phase2)
+
+GuardedClearing has exact creation and runtime matches. Phase I at 2ad00f9 and its [findings](HARDENING.md) remain historical. The original dashboard scenarios still show Phase I. The workspace and live test use Phase II. Independent security assessment remains pending.
+
+Use a stable, high-entropy 32-byte invoice commitment agreed by both parties. Never put sensitive references in calldata. A sender cannot repeat an encrypted handle. A debtor and creditor cannot reuse a commitment across active or settled rounds. Cancellation permits resubmission with fresh encryption. The zero round ID is reserved. The contract cannot identify the same business invoice deliberately given a fresh ID and ciphertext. Counterparties should compare both identity and decrypted value before approval. Two distinct commitments with independent proofs for 12 each produced 24 payable locally.
+
+Run npm ci, npm run compile, npm test and node scripts/build.mjs. See extended.txt for 11 passing tests including the historical duplicate reproduction and corrected regressions. The separate reference.txt records three passes including 1,000 seeded graphs. Historical tests exercise the original contract. The corrected contract also ran on chain.
+
+The scripted sequence settled the circular and residual networks, held discharge at shortfall, recovered in the same round and settled five parties. Each stage has a round file. The scripted shortfall uses a partial reservation. The deployed browser supplied the genuine balance shortage. Disposable browser signers created an encrypted debt of 20, inspected and approved it, funded only 12, obtained false and confirmed no discharge. After another 8 the same round returned true and discharged. Signed participant decryptions showed free balances 0 and 20. These are observations from test signers. Public receipts independently show the stage transitions. Run node scripts/phase2/browser.mjs to check selected transactions. No injected-wallet extension test is claimed.
+
+The broadcast journal includes the stalled zero-price deposit replaced at nonce 132. Count the replacement only. Of 72 scripted receipts, 71 matched two providers and one was available from the BNB Chain endpoint alone. Run node scripts/phase2/independent.mjs to check cached receipts and current state. The refresh argument requests new receipts. Historical availability varies by RPC. The recovery snapshot was restored after interruption before the five-party run. The audit script compares authorized decryptions to expected balances and positions. Test identities and proof caches are excluded. Never run the signer scripts against mainnet.
+
+## Phase III scope
+
+The [official Swap SDK](https://docs.near-intents.org/integration/distribution-channels/1click-api/sdk.md) and [Intents SDK](https://docs.near-intents.org/integration/devkit/intents-sdk.md) serve different integration levels. [Confidential swaps](https://docs.near-intents.org/integration/distribution-channels/1click-api/quickstart/confidential-swaps.md) can use private-shard settlement while external transfers remain public. The production catalogue returned BSC USDC at 0x8ac76a51cc950d9822d68b83fe1ad97b32cd580d with 18 decimals. No production trades were authorized.
+
+The participant Routes action checks membership and Short status, then reads [Tidepool](https://www.usetidepool.tech/openapi.json) enclave metadata and tokens without sharing round details. Its BSC test USDC is 0x38d81431B9f76d9699AF7517040D5221D9dEA252. The ClearZero wrapper takes 0xf468c93b4f9c5fc72698d0674b7c5c61ced124dc. Equal decimals do not imply redeemability. No conversion or bridge credit is assumed. Execution stays disabled pending compatible test assets and delivery verification. Native test funding, reserve and fresh feasibility remain available.
+
+The separate BSC testnet to Base Sepolia 1 test USDC quote used direct HTTP for Tidepool-specific confidential metadata. Run node scripts/verify-seal.mjs to verify [the NEAR testnet transaction](https://testnet.nearblocks.io/txns/FkZZvX1iJEVuNQS923gJvxxXqXmjNon7R3CKWVJwBtTj) against evidence/phase3/seal.json. The successful OutLayer request_execution result contains the recorded commitment. This checks execution and commitment, without independently attesting the enclave or proving delivery. For a new quote run node scripts/tidepool.mjs YOUR_TEST_EVM_ADDRESS and node scripts/verify-seal.mjs .local/seal.json. Keep the raw response private. The faucet API and docs widget rejected claims. No swap deposit, payout or cross-chain clearing occurred.
+
+[HackQuest](https://www.hackquest.io/hackathons/BNB-Privacy-Hackathon) names NEAR Confidential Intents. Tidepool recognition remains unconfirmed. [VeilAgent](https://github.com/newgodev/veilagent) and [ShadeVault](https://github.com/webinstudio-plugins/shadevault-intents-bnb) informed the distinction between TEE demonstrations and private-shard execution. Neither establishes sponsor acceptance.
+
+All five authorized test participants reconciled. The respective counts of matching handles were 22, 20, 20, 5 and 5. Final free balances of 30, 25, 25, 5 and 5 sum to the initial 90.

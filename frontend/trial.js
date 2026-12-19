@@ -76,7 +76,7 @@ export async function prepare({sdk,c,z,t,abi}){
  })
  fund(12,0)
  write(a,z,'open',[id,[a.address,b.address]])
- write(a,z,'propose',()=>[id,b.address,...enc(2)])
+ write(a,z,'propose',()=>[id,b.address,keccak256(toHex(id+'-invoice-1')),...enc(2)])
  check('B verified obligation',b,[20],async()=>[(await read('obligations',[id,0n]))[2]])
  write(b,z,'approve',[id,0n])
  write(a,z,'freeze',[id])

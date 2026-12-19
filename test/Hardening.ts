@@ -119,3 +119,22 @@ it('candidate rejects duplicate handles and pair-scoped invoice commitments acro
  await z.write.propose([other,b,invoice,retry.externalEuint32,retry.inputProof])
  assert.equal(await z.read.invoiceCommitment([other,0n]),invoice)
 })
+it('Phase II counts equal invoices with independent IDs and proofs exactly once',async()=>{
+ const {fhevm,viem}=await network.create()
+ const [a,b]=(await viem.getWalletClients()).map(w=>w.account.address)
+ const t=await viem.deployContract('FixtureToken')
+ const z=await viem.deployContract('GuardedClearing',[t.address])
+ const id=toHex(77,{size:32})
+ await z.write.open([id,[a,b]])
+ for(let i=0;i<2;i++){
+ const e=await fhevm.helpers.encryptUint32({value:12,contractAddress:z.address,userAddress:a})
+ await z.write.propose([id,b,toHex(i+1,{size:32}),e.externalEuint32,e.inputProof]) }
+ await z.write.approve([id,0n],{account:b})
+ await assert.rejects(z.write.freeze([id]))
+ await z.write.approve([id,1n],{account:b})
+ await z.write.freeze([id])
+ await z.write.aggregate([id,2n])
+ await z.write.net([id,a])
+ const pay=(await z.read.positions([id,a]))[4]
+ assert.equal(await fhevm.helpers.decryptUint64({euint64:pay,contractAddress:z.address,userAddress:a}),24n)
+})
