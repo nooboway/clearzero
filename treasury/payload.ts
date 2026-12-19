@@ -35,7 +35,7 @@ export type SecretDerivationTypedData = {
  * flow. Lives here (not in the SDK) per the "no key derivation in SDK"
  * contract.
  */
-export function buildSecretDerivationPayload(signerAddress: Address): SecretDerivationTypedData {
+export function buildSecretDerivationPayload(signerAddress: Address) {
     const addressHash = keccak256(toBytes(signerAddress));
     const salt = keccak256(toHex(APP_IDENTIFIER));
 
@@ -63,6 +63,5 @@ export function buildSecretDerivationPayload(signerAddress: Address): SecretDeri
                 { name: "addressHash", type: "bytes32" },
             ],
         },
-    };
+    } as const satisfies SecretDerivationTypedData;
 }
-

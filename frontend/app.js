@@ -1,3 +1,5 @@
+import {requireGuarded,onboard,deadlineGate,reviewInvoice} from './guard.mjs'
+import official from '../deployments/phase2.json'
 import {
   createWalletClient,
   createPublicClient,
@@ -105,21 +107,30 @@ const tide=new URLSearchParams(location.search).get('asset')==='tidepool';
 if(tide){
  $('#trial').hidden=true;
  $('#workspace').textContent='Phase III · Tidepool ctUSDC';
- $('#extra').value=short.id;
+
 }
 const z = tide?tideVault.address:'0xf6DE803c23E7fFc563dcA42Bf389CF573a6758CD',
   t = tide?tideWrapper.address:'0xbD875FBC6048461f703691793049Da082CeF9e78';
+
+const mode=tide?'tidepool':'official'
+const unit=tide?'ctUSDC':'cUSDCMock'
+requireGuarded(mode,z,t)
+$('#selected').textContent=tide?'Experimental · Tidepool ctUSDC (unsupported wrapper dependency pairing)':'Phase II · official cUSDCMock'
+$('#addresses').textContent='Vault '+z+' · Settlement asset '+t
+$('#source').href='https://repo.sourcify.dev/97/'+z
+$('#roundId').value=tide?short.id:official.browser
 const c = createPublicClient({ chain: bscTestnet, transport: http('https://bsc-testnet-rpc.publicnode.com') });
 const message = (x) => ($('#out').textContent = x);
 let account, w, f;
 async function connect() {
   if (!window.ethereum) throw Error('Open this demo in a browser with an EVM wallet.');
-  await ethereum.request({ method: 'wallet_switchEthereumChain', params: [{ chainId: '0x61' }] });
+  await onboard(window.ethereum);
   [account] = await ethereum.request({ method: 'eth_requestAccounts' });
   w = createWalletClient({ account, chain: bscTestnet, transport: custom(ethereum) });
   $('#connect').textContent = account.slice(0, 6) + '…' + account.slice(-4);
 }
-$('#connect').onclick = () => connect().catch((e) => message(e.message));
+$('#connect').onclick = () => connect().catch((e) => message(e.code===4001?'Request rejected. Reconnect when ready.':e.message));
+window.ethereum?.on?.('chainChanged',()=>{account=w=undefined;$('#connect').textContent='Connect wallet';message('Network changed. Reconnect before signing.')});
 window.ethereum?.on?.('accountsChanged', () => location.reload());
 async function sdk() {
   if (f) return f;
@@ -158,21 +169,30 @@ const actions = {
   check: 'Round ID. Publishes the feasibility bit.',
   finish: 'Round ID. Retrieve and verify a signed feasibility proof.',
   reconcile: 'Round ID. Decrypt your incoming, outgoing, payable and receivable amounts.',
-  routes: 'Round ID. Check NEAR confidential test routes without sending wallet or invoice data.',
+  routes: 'Read-only Tidepool catalog for a short round. No transfer or confidential NEAR order.',
   cancel: 'Round ID. Releases funds after the 24-hour deadline.',
 };
-for (const name of Object.keys(actions)) $('#action').add(new Option(name==='allowWrap'?'Approve test USDC':name[0].toUpperCase() + name.slice(1), name));
+
+const roles={Owner:['open','freeze','check'],Participant:['balance','allowWrap','wrap','operator','deposit','withdraw','propose','inspect','approve','reserve','reconcile'],Relay:['aggregate','net','finish','cancel'],Preview:['routes']}
+for(const [role,ops] of Object.entries(roles)){
+ const group=document.createElement('optgroup');group.label=role
+ for(const name of ops.filter(n=>n in actions))group.append(new Option(({allowWrap:'Approve test USDC',operator:'Authorize vault',routes:'Check catalog only',approve:'Review and approve'})[name]||name,name))
+ $('#action').append(group)
+}
+$('#action').value='balance'
 $('#action').onchange = () => {
   const n = $('#action').value;
   $('#help').textContent = actions[n] + (['operator','balance','deposit','withdraw','wrap','allowWrap'].includes(n)?'':' Round IDs are 32-byte hex values.');
   $('#extra').hidden = ['operator', 'balance', 'deposit', 'withdraw','wrap','allowWrap'].includes(n);
   $('#amount').hidden = !['propose', 'reserve', 'withdraw', 'deposit','wrap','allowWrap'].includes(n);
+  $('#extra').value=$('#extra').hidden?'':$('#roundId').value+' ';
   message('');
 };
 $('#action').onchange();
 $('form').onsubmit = async (e) => {
   e.preventDefault();
-  $('#submit').disabled = true;
+  const controls=[...document.querySelectorAll('form input,form select,#roundId,#submit,#connect')]
+  controls.forEach(el=>el.disabled=true)
   try {
     await connect();
     if ((await w.getChainId()) !== 97) throw Error('Switch to BSC testnet');
@@ -181,7 +201,13 @@ $('form').onsubmit = async (e) => {
     if (!$('#extra').hidden && !/^0x[0-9a-f]{64}$/i.test(id)) throw Error('Use a 32-byte hex round ID');
     message('Waiting for network or wallet…');
     const read = (functionName, args) => c.readContract({ address: z, abi, functionName, args });
-    if (op === 'routes') {
+
+    requireGuarded(mode,z,await read('asset',[]))
+    if(!$('#extra').hidden){
+      if(id.toLowerCase()!==$('#roundId').value.trim().toLowerCase())throw Error('Round mismatch. Select the same ID above and in the action.')
+      if(op!=='open')deadlineGate(op,await read('rounds',[id]),(await c.getBlock()).timestamp)
+    }
+    if(op==='routes') {
       const [round,position]=await Promise.all([read('rounds',[id]),read('positions',[id,account])]);
       if (!position[0] || round[1] !== 4) throw Error('Select a short round you participate in.');
       const get=async path=>{
@@ -193,15 +219,17 @@ $('form').onsubmit = async (e) => {
       if(!tee.enabled || tee.outlayerContract!=='outlayer.testnet' || !tee.modes.includes('basic')) throw Error('Confidential test service unavailable');
       const bsc=tokens.filter(t=>t.blockchain==='bsc' && t.decimals===6);
       const compatible=bsc.some(t=>t.contractAddress?.toLowerCase()===(tide?short.token.toLowerCase():'0xf468c93b4f9c5fc72698d0674b7c5c61ced124dc'));
-      return message(compatible?'Asset listed. Authorized test operator must verify source and destination receipts before deposit.':'Tidepool · '+bsc.length+' six-decimal BSC assets. No matching USDCMock. Use the existing test wrapper, deposit, reserve and run Check again.');
+      return message(compatible?'Asset listed in Tidepool sandbox. Discovery only. No payment initiated.':'No matching route for '+unit+'. No payment initiated.');
     }
     let args = [id];
-    if (['balance', 'inspect', 'reconcile'].includes(op)) {
+    if (['balance', 'inspect', 'approve', 'reconcile'].includes(op)) {
+
+      const edge=['inspect','approve'].includes(op)?await read('obligations',[id,BigInt(rest[0])]):null
       const handles =
         op === 'balance'
           ? [await read('free', [account])]
-          : op === 'inspect'
-            ? [(await read('obligations', [id, BigInt(rest[0])]))[2]]
+          : edge
+            ? [edge[2]]
             : (await read('positions', [id, account])).slice(2, 6);
       if (handles.includes(zeroHash)) return message('No initialized record for this wallet.');
       const client = await sdk(),
@@ -220,13 +248,20 @@ $('form').onsubmit = async (e) => {
         transportKeyPair,
         signedPermit,
       });
-      return message((op === 'inspect' ? 'Invoice ' + await read('invoiceCommitment',[id,BigInt(rest[0])]) + ' · ' : '') + values.map((v) => formatUnits(BigInt(v.value ?? v), 6)).join(' · ') + (tide?' ctUSDC':' cUSDCMock'));
+
+      const amount=values.map(v=>formatUnits(BigInt(v.value??v),6)).join(' · ')
+      if(!edge)return message(amount+' '+unit)
+      const invoice=await read('invoiceCommitment',[id,BigInt(rest[0])])
+      if(op==='inspect')return message('Debtor '+edge[0]+' → creditor '+edge[1]+'\nInvoice '+invoice+'\n'+amount+' '+unit)
+      const review=reviewInvoice(edge,invoice,rest[1],account,amount,unit)
+      if(!confirm('Approve obligation '+rest[0]+' in '+id+'?\n'+review+'\nCancel rejects locally without signing.'))return message('Rejected locally. No transaction sent.')
+
     }
     if (!$('#amount').hidden) {
       const raw = $('#amount').value;
       if (!/^\d+(\.\d{1,6})?$/.test(raw)) throw Error('Enter a positive amount with up to six decimal places');
       const value = parseUnits(raw, 6);
-      if (!value) throw Error('Amount cannot be zero');
+      if (!value && op!=='propose') throw Error('Amount cannot be zero');
       if(tide && ['allowWrap','wrap'].includes(op)){
         const underlying='0x38d81431B9f76d9699AF7517040D5221D9dEA252'
         const wrapperAbi=parseAbi(['function underlying() view returns (address)','function wrap(address,uint256)'])
@@ -235,11 +270,13 @@ $('form').onsubmit = async (e) => {
         if(await c.readContract({address:t,abi:wrapperAbi,functionName:'underlying'})!==underlying || value>await balance(account))throw Error('Check Tidepool asset and available balance.')
         const call=op==='wrap'?{address:t,abi:wrapperAbi,functionName:'wrap',args:[account,value]}:{address:underlying,abi:tokenAbi,functionName:'approve',args:[t,value]}
         const {request}=await c.simulateContract({...call,account})
+        if(await w.getChainId()!==97)throw Error('Reconnect on BSC testnet.')
         const hash=await w.writeContract(request)
         message('Submitted '+hash)
         const r=await c.waitForTransactionReceipt({hash})
         return message('Receipt '+r.status+' · '+hash+' · Public test USDC remaining '+formatUnits(await balance(account),6))
       }
+      if(op==='propose'&&(!isAddress(rest[0])||!/^0x[0-9a-f]{64}$/i.test(rest[1])||value>0xffffffffn))throw Error('Check creditor, salted commitment and uint32 amount.')
       const input = await (
         await sdk()
       ).encryptValue({
@@ -275,14 +312,17 @@ $('form').onsubmit = async (e) => {
           }
         : { abi, address: z, functionName: op, args };
     const { request } = await c.simulateContract({ ...call, account });
+    if(!$('#extra').hidden&&op!=='open')deadlineGate(op,await read('rounds',[id]),(await c.getBlock()).timestamp)
+    if(await w.getChainId()!==97)throw Error('Reconnect on BSC testnet.')
     const hash = await w.writeContract(request);
     message('Submitted ' + hash);
     const receipt = await c.waitForTransactionReceipt({ hash });
+    if(!$('#extra').hidden)await refreshFunding()
     message('Receipt ' + receipt.status + ' · ' + hash + ' · Decrypt your balance to confirm any movement.');
   } catch (e) {
-    message((e.shortMessage || e.message).slice(0, 220));
+    message(e.code===4001?'Wallet request declined. Reconnect when ready.':(e.shortMessage || e.message).slice(0, 180)+' Check chain 97 RPC and wallet, then retry.');
   } finally {
-    $('#submit').disabled = false;
+    controls.forEach(el=>el.disabled=false)
   }
 };
 $('#prepare').onclick=async()=>{
@@ -294,13 +334,24 @@ $('#prepare').onclick=async()=>{
 
 
 
+
+let sequence=0
 async function refreshFunding(){
- const status=$('#fundingStatus');
+ const status=$('#fundingStatus'),id=$('#roundId').value.trim(),seq=++sequence
+ status.textContent='Querying BSC testnet…'
  try{
- const round=await c.readContract({address:tideVault.address,abi,functionName:'rounds',args:[short.id]});
- const stage=['Missing','Open','Frozen','Checking','Underfunded','Settled','Cancelled'][round[1]];
- status.textContent=stage+' · version '+round[7]+' · deadline '+new Date(Number(round[2])*1000).toUTCString();
- }catch{status.textContent='Live round status unavailable.'}
+ if(!/^0x[a-fA-F0-9]{64}$/.test(id))throw Error('Enter a 32-byte round ID.')
+ const block=await c.getBlock()
+ const read=(functionName,args)=>c.readContract({address:z,abi,functionName,args,blockNumber:block.number})
+ const [network,asset,r]=await Promise.all([c.getChainId(),read('asset',[]),read('rounds',[id])])
+ if(network!==97)throw Error('RPC network mismatch')
+ requireGuarded(mode,z,asset)
+ if(seq!==sequence)return
+ const stage=['Missing','Open','Frozen','Checking','Underfunded','Settled','Cancelled'][r[1]]
+ const expired=block.timestamp>=r[2]&&r[1]>0&&r[1]<5
+ status.textContent='Block '+block.number+' · '+unit+' · '+stage+(r[1]?' · '+r[4]+'/'+r[3]+' approvals · version '+r[7]+' · deadline '+new Date(Number(r[2])*1000).toUTCString():'')+(expired?' · Expired. Cancel to release reservations.':'')
+ }catch{if(seq===sequence)status.textContent='Cannot verify round. Check the ID and chain 97 RPC, then retry.'}
 }
-$('#refreshFunding').onclick=refreshFunding;
-refreshFunding();
+$('#roundId').oninput=()=>{sequence++;$('#fundingStatus').textContent='Selection changed. Read this round.';$('#action').onchange()}
+$('#refreshFunding').onclick=refreshFunding
+refreshFunding()

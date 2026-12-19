@@ -1,3 +1,4 @@
+throw 'Deprecated Phase I operation. Use GuardedClearing.'
 $ErrorActionPreference='Stop'
 Set-Location $PSScriptRoot/..
 Add-Type -AssemblyName System.Security
@@ -7,5 +8,3 @@ try {
   node scripts/vault.mjs operator
   if ($LASTEXITCODE) {throw 'Counter probe failed'}
 } finally {Remove-Item Env:CLEARZERO_TEST_SIGNER -ErrorAction SilentlyContinue}
-
-

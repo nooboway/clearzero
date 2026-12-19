@@ -1,7 +1,10 @@
+import {requireGuarded} from './guard.mjs'
 import {generatePrivateKey,privateKeyToAccount} from 'viem/accounts'
 import {createWalletClient,http,parseAbi,formatEther,keccak256,toHex,zeroHash} from 'viem'
 import {bscTestnet} from 'viem/chains'
 export async function prepare({sdk,c,z,t,abi}){
+ requireGuarded('official',z,t)
+ requireGuarded('official',z,await c.readContract({address:z,abi,functionName:'asset'}))
  const button=document.querySelector('#run'),box=document.querySelector('#trace')
  const log=(...args)=>{box.textContent+=new Date().toISOString().slice(11,19)+' '+args.join(' ')+'\n'}
  const requireOk=(ok,why)=>{if(!ok)throw Error(why)}
@@ -111,6 +114,3 @@ export async function prepare({sdk,c,z,t,abi}){
  }
  await init()
 }
-
-
-

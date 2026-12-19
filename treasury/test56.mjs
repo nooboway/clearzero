@@ -1,4 +1,4 @@
-import {chromium} from '../.local/browser4/node_modules/playwright-core/index.mjs'
+import {chromium} from 'playwright-core'
 import assert from 'node:assert/strict'
 const browser=await chromium.launch({channel:'chrome',headless:true})
 try{

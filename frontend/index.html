@@ -177,15 +177,52 @@
         padding: 8px;
       }
     }
-  </style>
+  [hidden]{display:none!important} input,select,button,form>*{max-width:100%;min-width:0} #live,details,footer,#out{overflow-wrap:anywhere} #out{white-space:pre-line} #live{background:white;padding:20px;border-radius:16px} @media(max-width:640px){main,header{padding:14px}h1{font-size:34px}form{display:flex;flex-wrap:wrap} form>*{width:100%}} </style>
   <header>
     <strong>ClearZero</strong><a href="/treasury.html">Shielded Treasury ↗</a><small>BNB SMART CHAIN · TESTNET 97</small><button id="connect">Connect wallet</button>
   </header>
   <main>
-    <small>SETTLEMENT RECORDS / 01–05</small>
     <h1>Confidential clearing</h1>
+<p><a href="?asset=official">Official cUSDCMock</a> · <a href="?asset=tidepool">Experimental Tidepool ctUSDC</a> · <a href="/funding.html">Read-only mainnet preview</a></p><section id="live"><small>LIVE · GUARDED CLEARING · CHAIN 97</small><h2 id="selected">Loading deployment…</h2><p id="addresses"></p><label>Selected round <input id="roundId" size="68" spellcheck="false"></label> <button id="refreshFunding">Read round</button><p id="fundingStatus" role="status">Waiting for RPC…</p><p>2–5 members · 20 obligations maximum. Counterparties and feasibility are public. Use only test assets.</p></section>
+    <details open>
+      <summary id="workspace">Phase II · official cUSDCMock</summary>
+      <p>
+        Choose an action by role. Use a test wallet on chain 97. Values use six decimals. Compare the creditor, amount and salted invoice commitment with your private records. Never enter invoice text. Each write requires a wallet signature and test gas.
+      </p>
+      <form>
+        <select id="action" aria-label="Wallet operation"></select
+        ><input id="extra" aria-label="Action parameters" placeholder="Action parameters" /><input
+          id="amount" aria-label="Amount"
+          placeholder="Amount"
+          size="11"
+        /><button id="submit">Continue</button>
+      </form>
+      <small id="help"></small>
+      <div id="out" role="status"></div>
+    </details>
+    <details id="trial"><summary>Run a live shortfall test</summary>
+    <p>Generate two disposable wallets in this tab. Never send real assets. Closing or refreshing destroys the keys and access to test funds. Only use test gas on chain 97.</p>
+    <p>The wallets sign a fixed sequence for a 20 cUSDCMock obligation. First mint and reserve 12, verify withholding, then mint another 8 and settle the same round. Authorized results and public receipts appear below.</p>
+    <button id="prepare">Prepare test wallets</button> <button id="run" disabled>Sign and run test</button>
+    <pre id="trace" style="white-space:pre-wrap;overflow-wrap:anywhere" aria-live="polite"></pre></details>
+        <details>
+      <summary>Historical Phase III · Base Sepolia → BSC testnet</summary>
+
+      <p>Base Sepolia sent 1.012633 Tidepool test USDC. BSC testnet received 1 USDC for the original invoice. The external transfers are public.</p>
+      <p><a href="https://sepolia.basescan.org/tx/0x4b81c3d85d9aa8088e131818ce486088dcc26a8092b347e132f18a9828b55bc2">Gas bridge</a> · <a href="https://testnet.nearblocks.io/txns/3GTZdZr8GyquA3GesJ88jnHEhdT3V1JQRjtbzcVgy43x">OutLayer quote</a> · <a href="https://sepolia.basescan.org/tx/0x12e51c3c8a6565352d7c5c3be99885077b3c13063d53fd8679612a2b874a8e27">Source</a> · <a href="https://testnet.bscscan.com/tx/0xd12e78011c64c3ebf6f37eb5d8f1631762618c0c6dea14fec093d5a3fcc02ec2">Delivery</a> · <a href="https://testnet.bscscan.com/tx/0x0e0de438232fe8cfaa8cbf8cab6df4a427e77c36462037c867627b0cbc84aef3">Wrap</a> · <a href="https://testnet.bscscan.com/tx/0x4e59acbbc33d31a761ef576adc97b96239bf52b537fc7a62d3737f37e395927d">Deposit</a> · <a href="https://testnet.bscscan.com/tx/0x3a34a2fa0995a851d94af2cc28395ba3f65cb2a997661d054655a5d130f19e0c">Settlement</a></p>
+
+      <p><a href="?asset=tidepool">Tidepool workspace</a> · <a href="?asset=official">Official cUSDCMock workspace</a> · <a href="https://github.com/nooboway/clearzero/tree/main/evidence/phase3">Evidence</a></p>
+      <p><a href="https://repo.sourcify.dev/97/0x1f636cbc430f5aae9f223fdc57575494d628da5e">Wrapper source</a> · <a href="https://repo.sourcify.dev/97/0x291a1dcb5f9cf3fd9748504d92e863c76ca12abd">Vault source</a></p>
+    </details>
+    <details>
+      <summary>Historical Phase IV-B · BSC testnet redemption and browser funding</summary>
+      <p>The settlement recipient redeemed 1 Tidepool test USDC. A separate browser wallet wrapped and deposited 0.1 of that USDC. No Privacy Pools funding route is available for this vault.</p>
+      <p><a href="https://testnet.bscscan.com/tx/0xbf710d2e307367228294066d93d55175ccb64d1cd400d01bcd9a1948032949e8">Redemption</a> · <a href="https://testnet.bscscan.com/tx/0xb33514d8fe727ad6133c0faf636b9407261f4afa1b05a5c3e51da4f35c6c7d37">Browser deposit</a> · <a href="https://github.com/nooboway/clearzero/blob/main/PHASE-IV-B.md">Report and limits</a></p>
+    </details>
+<details id="archive"><summary>Historical Phase I · deprecated, read only</summary>    <small>SETTLEMENT RECORDS / 01–05</small>
+
     <p>Explore five testnet outcomes. Amounts are published synthetic fixtures in cUSDCMock.</p>
-    <p>Phase I · historical scenarios</p><nav></nav>
+    <p>Deprecated Phase I · synthetic examples with historical receipts only</p><nav></nav>
     <article>
       <section class="dark">
         <small>APPROVED OBLIGATIONS</small>
@@ -213,45 +250,9 @@
         <div id="proof"></div>
         <p id="metrics"></p>
       </section>
-    </article>
-    <details open>
-      <summary>Phase III · Base Sepolia → BSC testnet</summary>
-      <p id="fundingStatus" role="status">Reading the Tidepool round…</p>
-      <p>Base Sepolia sent 1.012633 Tidepool test USDC. BSC testnet received 1 USDC for the original invoice. The external transfers are public.</p>
-      <p><a href="https://sepolia.basescan.org/tx/0x4b81c3d85d9aa8088e131818ce486088dcc26a8092b347e132f18a9828b55bc2">Gas bridge</a> · <a href="https://testnet.nearblocks.io/txns/3GTZdZr8GyquA3GesJ88jnHEhdT3V1JQRjtbzcVgy43x">OutLayer quote</a> · <a href="https://sepolia.basescan.org/tx/0x12e51c3c8a6565352d7c5c3be99885077b3c13063d53fd8679612a2b874a8e27">Source</a> · <a href="https://testnet.bscscan.com/tx/0xd12e78011c64c3ebf6f37eb5d8f1631762618c0c6dea14fec093d5a3fcc02ec2">Delivery</a> · <a href="https://testnet.bscscan.com/tx/0x0e0de438232fe8cfaa8cbf8cab6df4a427e77c36462037c867627b0cbc84aef3">Wrap</a> · <a href="https://testnet.bscscan.com/tx/0x4e59acbbc33d31a761ef576adc97b96239bf52b537fc7a62d3737f37e395927d">Deposit</a> · <a href="https://testnet.bscscan.com/tx/0x3a34a2fa0995a851d94af2cc28395ba3f65cb2a997661d054655a5d130f19e0c">Settlement</a></p>
-      <button id="refreshFunding">Refresh status</button>
-      <p><a href="?asset=tidepool">Tidepool workspace</a> · <a href="?asset=official">Official cUSDCMock workspace</a> · <a href="https://github.com/nooboway/clearzero/tree/main/evidence/phase3">Evidence</a></p>
-      <p><a href="https://repo.sourcify.dev/97/0x1f636cbc430f5aae9f223fdc57575494d628da5e">Wrapper source</a> · <a href="https://repo.sourcify.dev/97/0x291a1dcb5f9cf3fd9748504d92e863c76ca12abd">Vault source</a></p>
-    </details>
-    <details open>
-      <summary id="workspace">Phase II · official cUSDCMock</summary>
-      <p>
-        Use a test wallet on chain 97. Values use six decimals. Each write requires a wallet signature and test gas.
-      </p>
-      <form>
-        <select id="action"></select
-        ><input id="extra" placeholder="Round ID or participant addresses" /><input
-          id="amount"
-          placeholder="Amount"
-          size="11"
-        /><button id="submit">Continue</button>
-      </form>
-      <small id="help"></small>
-      <div id="out" role="status"></div>
-    </details>
-    <details open>
-      <summary>Phase IV-B · BSC testnet redemption and browser funding</summary>
-      <p>The settlement recipient redeemed 1 Tidepool test USDC. A separate browser wallet wrapped and deposited 0.1 of that USDC. No Privacy Pools funding route is available for this vault.</p>
-      <p><a href="https://testnet.bscscan.com/tx/0xbf710d2e307367228294066d93d55175ccb64d1cd400d01bcd9a1948032949e8">Redemption</a> · <a href="https://testnet.bscscan.com/tx/0xb33514d8fe727ad6133c0faf636b9407261f4afa1b05a5c3e51da4f35c6c7d37">Browser deposit</a> · <a href="https://github.com/nooboway/clearzero/blob/main/PHASE-IV-B.md">Report and limits</a></p>
-    </details>
-    <details id="trial"><summary>Run a live shortfall test</summary>
-    <p>Generate two disposable wallets in this tab. Never send real assets. Closing or refreshing destroys the keys and access to test funds. Only use test gas on chain 97.</p>
-    <p>The wallets sign a fixed sequence for a 20 cUSDCMock obligation. First mint and reserve 12, verify withholding, then mint another 8 and settle the same round. Authorized results and public receipts appear below.</p>
-    <button id="prepare">Prepare test wallets</button> <button id="run" disabled>Sign and run test</button>
-    <pre id="trace" style="white-space:pre-wrap;overflow-wrap:anywhere" aria-live="polite"></pre></details>
-    <footer>
+    </article></details><footer>
       These test contracts are unaudited. Addresses, relationships and feasibility are public. Only use test assets.
-      <a href="https://repo.sourcify.dev/97/0xf6DE803c23E7fFc563dcA42Bf389CF573a6758CD">Verified source ↗</a>
+      <a href="https://repo.sourcify.dev/97/0xf6DE803c23E7fFc563dcA42Bf389CF573a6758CD" id="source">Verified source ↗</a>
     </footer>
   </main>
   <script type="module" src="/app.js"></script>

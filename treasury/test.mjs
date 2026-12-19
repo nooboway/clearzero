@@ -11,6 +11,7 @@ assert.equal(DEPLOYMENTS[97],undefined)
 const entry=new EvmEntrypointChainAdapter({contractAddress:deployment.entrypointAddress,rpcInteractor:new ViemRPCInteractor({publicClient:client})})
 assert.equal((await entry.getPoolVaultAddressRaw()).toLowerCase(),deployment.poolAddress.toLowerCase())
 const asset=await entry.getAssetConfigRaw(deposit.tokenId)
+console.log("SDK ETH",asset.enabled,String(asset.minAmount),String(asset.vettingFeeBPS))
 assert(asset.enabled&&BigInt(asset.minAmount)<=BigInt(deposit.wei))
 const receipts=[]
 for(const hash of [...load('registration'),deposit.hash,load('recipient-gas').hash,...['transfer','withdraw'].filter(name=>fs.existsSync(dir+name+'.json')).map(name=>load(name).hash),...(fs.existsSync(dir+'recipient-registration.json')?load('recipient-registration'):[])]){
@@ -24,7 +25,7 @@ for(const hash of [...load('registration'),deposit.hash,load('recipient-gas').ha
    const balances=await Promise.all([receipt.blockNumber-1n,receipt.blockNumber].map(blockNumber=>client.getBalance({address,blockNumber})))
    const gas=receipt.gasUsed*receipt.effectiveGasPrice,received=balances[1]-balances[0]+gas
    assert.equal(received,200000000000000n)
-   fs.writeFileSync(dir+'withdraw-reconciliation.json',JSON.stringify({address,before:String(balances[0]),after:String(balances[1]),gasWei:String(gas),grossWei:String(received),netWei:String(received-gas)},null,2))
+   if(process.argv.includes('--record'))fs.writeFileSync(dir+'withdraw-reconciliation.json',JSON.stringify({address,before:String(balances[0]),after:String(balances[1]),gasWei:String(gas),grossWei:String(received),netWei:String(received-gas)},null,2))
   }
  }
  if(hash===deposit.hash){
@@ -36,5 +37,5 @@ for(const hash of [...load('registration'),deposit.hash,load('recipient-gas').ha
  }
  receipts.push({hash,block:String(receipt.blockNumber),to:receipt.to,status:receipt.status,gasUsed:String(receipt.gasUsed)})
 }
-fs.writeFileSync(dir+'receipts.json',JSON.stringify(receipts,null,2))
+if(process.argv.includes('--record'))fs.writeFileSync(dir+'receipts.json',JSON.stringify(receipts,null,2))
 console.log('Verified',receipts.length,'receipts and deposit calldata')

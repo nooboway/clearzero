@@ -1,3 +1,4 @@
+throw Error('Deprecated Phase I operation. Use GuardedClearing.')
 import {c,w,t,z,abi} from './vault.mjs'
 import {createWalletClient,http,keccak256,toHex} from 'viem'
 import {bscTestnet} from 'viem/chains'

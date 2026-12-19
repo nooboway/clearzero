@@ -1,3 +1,4 @@
+throw 'Deprecated Phase I operation. Use GuardedClearing.'
 param([ValidateSet('inputs','rounds','audit')][string]$Mode='inputs')
 $ErrorActionPreference='Stop'
 Set-Location $PSScriptRoot/..
@@ -19,4 +20,3 @@ try {
 } finally {
  foreach($name in 'CLEARZERO_TEST_SIGNER','CZ_B','CZ_C','CZ_D','CZ_E','CZ_F','CZ_G','CZ_H','CZ_I','CZ_J'){[Environment]::SetEnvironmentVariable($name,$null,'Process')}
 }
-

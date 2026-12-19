@@ -1,3 +1,4 @@
+import {requireGuarded} from '../../frontend/guard.mjs'
 import { createPublicClient, createWalletClient, http, parseAbi } from 'viem';
 import { bscTestnet } from 'viem/chains';
 import { privateKeyToAccount } from 'viem/accounts';
@@ -31,18 +32,9 @@ export async function send(address, abi, functionName, args, signer = w) {
   const { request } = await c.simulateContract({ account: signer.account, address, abi, functionName, args });
   return wait(functionName, await signer.writeContract({...request,gasPrice:100000000n}));
 }
-if (!fs.existsSync('evidence/phase2/vault.json')) {
-  assert.ok(process.argv.includes('operator'), 'Run vault.ps1 first');
-  const r = await wait('deploy', await w.deployContract({ abi, bytecode, args: [t] }));
-  fs.writeFileSync(
-    'evidence/phase2/vault.json',
-    JSON.stringify({ address: r.contractAddress, hash: r.transactionHash, block: String(r.blockNumber) }),
-  );
-}
 export const z = JSON.parse(fs.readFileSync('evidence/phase2/vault.json')).address;
+requireGuarded('official',z,await c.readContract({address:z,abi,functionName:'asset'}))
 export const read = (functionName, args) => c.readContract({ address: z, abi, functionName, args });
 export const tx = (name, args, signer) => send(z, abi, name, args, signer);
 if (process.argv.includes('operator'))
   await send(t, token, 'setOperator', [z, Number((await c.getBlock()).timestamp) + 86400]);
-
-

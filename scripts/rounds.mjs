@@ -1,3 +1,4 @@
+throw Error('Deprecated Phase I operation. Use GuardedClearing.')
 import { wallets, addresses, amounts } from './parties.mjs';
 import { a, z, w, c, wait, tx, read } from './vault.mjs';
 import { f } from './sdk.mjs';

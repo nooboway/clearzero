@@ -1,3 +1,4 @@
+import {requireGuarded} from '../frontend/guard.mjs'
 import {load,c,w,wallet,a,token,wrapper,vault,read,wait} from './chain.mjs'
 import {erc20Abi,keccak256,toHex} from 'viem'
 import {f,decrypt} from '../scripts/sdk.mjs'
@@ -5,6 +6,7 @@ import fs from 'node:fs'
 import assert from 'node:assert/strict'
 const b=wallet(process.env.CZ_B),to=b.account.address
 const dir='evidence/phase3/',z=load(dir+'vault.json').address,t=load(dir+'wrapper.json').address
+requireGuarded('tidepool',z,t)
 const id=keccak256(toHex(z+'-funding-1')),amount=1000000
 const get=(fn,args=[id])=>read(z,vault.abi,fn,args)
 async function send(fn,args,signer=w,address=z,abi=vault.abi){

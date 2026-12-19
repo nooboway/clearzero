@@ -1,3 +1,4 @@
+throw Error('Deprecated Phase I operation. Use GuardedClearing.')
 import { createWalletClient, http } from 'viem';
 import { bscTestnet } from 'viem/chains';
 import { privateKeyToAccount } from 'viem/accounts';

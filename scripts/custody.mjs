@@ -1,3 +1,4 @@
+throw Error('Deprecated Phase I operation. Use GuardedClearing.')
 import { c, account, a, z, t, tx, read, token } from './vault.mjs';
 import { f, decrypt } from './sdk.mjs';
 import fs from 'node:fs';

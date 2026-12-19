@@ -1,4 +1,5 @@
 param([ValidateSet('inputs','rounds','audit')][string]$Mode='inputs')
+throw 'Deprecated Phase I launcher. Use the guarded Phase II workflow.'
 $ErrorActionPreference='Stop'
 Set-Location $PSScriptRoot/..
 Add-Type -AssemblyName System.Security

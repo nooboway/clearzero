@@ -1,9 +1,11 @@
+import {requireGuarded} from '../frontend/guard.mjs'
 import {load,c,w,wallet,token,wrapper,vault,read} from './chain.mjs'
 import {erc20Abi,parseEventLogs} from 'viem'
 import {f,decrypt} from '../scripts/sdk.mjs'
 import fs from 'node:fs'
 import assert from 'node:assert/strict'
 const b=wallet(process.env.CZ_B),u=b.account.address,d=load('deployments/phase3.json'),z=d.vault.address,t=d.wrapper.address
+requireGuarded('tidepool',z,t)
 const dir='evidence/phase4b/',amount=1000000
 assert.equal(await read(t,wrapper.abi,'underlying'),token)
 assert.equal((await read(z,vault.abi,'asset')).toLowerCase(),t)

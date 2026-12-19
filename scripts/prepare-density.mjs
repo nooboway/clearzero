@@ -1,3 +1,4 @@
+throw Error('Deprecated Phase I operation. Use GuardedClearing.')
 import fs from 'node:fs'
 import {f} from './sdk.mjs'
 const {address,all}=JSON.parse(fs.readFileSync('evidence/hardening/capacity.json'))

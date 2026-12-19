@@ -1,4 +1,4 @@
-import {chromium} from '../.local/browser4/node_modules/playwright-core/index.mjs'
+import {chromium} from 'playwright-core'
 import {build} from 'esbuild'
 import fs from 'node:fs'
 const ctx=await chromium.launchPersistentContext('.local/browser4/profile',{channel:'chrome',headless:true,args:['--disable-http2']})
@@ -12,7 +12,7 @@ const pins=JSON.parse(fs.readFileSync('treasury/v9-candidates.json'))
 for(const [name,entry] of Object.entries(pins)){
  for(const [kind,file] of Object.entries({wasm:name+'_js/'+name+'.wasm',verificationKey:'groth16_vkey.json',provingKey:'groth16_pkey.zkey'})){
   const path='.local/v9/'+name+'/'+file
-  await page.route('https://gateway.pinata.cloud/ipfs/'+entry[kind],r=>r.fulfill({path,headers:{'Access-Control-Allow-Origin':'https://clearzero.test'}}))
+  if(fs.existsSync(path))await page.route('https://gateway.pinata.cloud/ipfs/'+entry[kind],r=>r.fulfill({path,headers:{'Access-Control-Allow-Origin':'https://clearzero.test'}}))
  }
 }
 const js=await build({entryPoints:['treasury/test-wallet.ts'],bundle:true,write:false,platform:'browser'})
@@ -46,6 +46,7 @@ for(const op of process.argv.slice(2)){
  await page.waitForFunction(()=>!document.querySelector('[data-shield]').disabled,null,{timeout:600000})
  const status=await page.innerText('#shield-result')
  console.log(op,status.slice(0,140))
- if(/stop|fail|error|invalid/i.test(status))break
+ if(op==='connect'&&!/Register before|Registered/.test(status))throw Error('Wallet session failed')
+ if(/stop|fail|error|invalid|interrupted/i.test(status))throw Error('Operation failed')
 }
 }}finally{await ctx.close()}

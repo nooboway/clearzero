@@ -1,3 +1,4 @@
+import {requireGuarded} from '../frontend/guard.mjs'
 import {createPublicClient,createWalletClient,http,erc20Abi,keccak256,parseEventLogs,isAddress} from 'viem'
 import {baseSepolia} from 'viem/chains'
 import {load,c,a,w,token,read,vault} from './chain.mjs'
@@ -5,7 +6,7 @@ import fs from 'node:fs'
 import assert from 'node:assert/strict'
 const dir='evidence/phase3/', file='.local/route.json'
 const {id,z,deadline}=load(dir+'short.json')
-assert.equal(z,load(dir+'vault.json').address)
+requireGuarded('tidepool',z,await read(z,vault.abi,'asset'))
 const cfg={chain:baseSepolia,transport:http('https://sepolia.base.org')}
 const src=createPublicClient(cfg)
 assert.equal(await src.getChainId(),84532)
@@ -97,6 +98,3 @@ if(['fund','status'].includes(mode)){
  assert.equal(await balance(c),1000000n)
  fs.writeFileSync(dir+'delivery.json',JSON.stringify({id,hash,destinationHashes,status:r.status,block:String(dest.blockNumber),source:s.hash,token,recipient:a,value:'1000000'}),{flag:'wx'})
 }
-
-
-
