@@ -5,11 +5,30 @@
 | Component | Independently checkable | Open acceptance requirement |
 | --- | --- | --- |
 | Zama, chain 97 | [Clearing and test USDC delivery](PHASE-III.md), [browser funding and redemption](PHASE-IV-B.md) | Independent assessment remains separate. |
-| NEAR Confidential Intents | Official [token discovery and four exact-output attempts](evidence/sponsor/quotes.json). Base ETH and USDC, basic and advanced, dry only. | HTTP 401 for every request. No priced confidential quote, private-shard swap or verified payout. Earlier community Tidepool execution is separate. |
+| NEAR Confidential Intents | [32 authenticated dry results](evidence/sponsor-auth/quotes.json) across four origins and two confidentiality modes. | No binding quote, private-shard swap or verified payout. Earlier community Tidepool execution is separate. |
 | Privacy Pools v2 | [Browser-signed Sepolia operations](evidence/phase4b) and [chain 56 live reads](evidence/sponsor/chain56.json). [Five upstream verifier builds](evidence/sponsor/build.json) matched live runtime excluding Solidity metadata. | No mainnet deposit, transfer or withdrawal. Sepolia alone does not establish BNB eligibility. |
 | Combined workflow | Browser links a dry request, chain and verifier checks, and a direct native payout receipt check. | No asset continuity from NEAR to the mainnet pool has been demonstrated. No connection to chain 97 liquidity. No sponsor acceptance claimed. |
 
-## Funding decision — blocked before approval
+## Authenticated update · 19 December 2026, 19:41–19:42 UTC
+
+[1Click](https://docs.near-intents.org/api-reference/oneclick/request-a-swap-quote) returned HTTP 201 for each of 32 requests. All were dry with basic or advanced confidentiality and 100 bps slippage tolerance. The provider checked echoed terms and returned amounts. The historical 401 is resolved. No order, deposit address, signature or mainnet transfer was created in this update. **Never send funds to request placeholders, token contracts or pool contracts.** A live address requires an approved new order with real refund and payout addresses.
+
+Basic-mode snapshot in source units, excluding source gas. Reverse columns are alternatives.
+
+| Origin | Input for 0.022 BNB | Return on 0.005 BNB | Partial plus reserve | Full plus reserve |
+| --- | ---: | ---: | ---: | ---: |
+| SOL on Solana | 0.168567153 | 0.037521637 | 0.050622967 | 0.162764580 |
+| ETH on Base | 0.006519409748119061 | 0.001457896108830815 | 0.001963782153152248 | 0.006300418335615403 |
+| USDC on Base | 10.084003 | 2.253511 | 3.037484 | 9.748576 |
+| USDC on Solana | 10.086570 | 2.245931 | 3.029905 | 9.745912 |
+
+Base USDC had the lowest quoted USD input. Its minimum was 9.983162 USDC and buffered input 10.084003. The difference is not a fee. Budget the buffered input and gas. Forward withdrawal fee of 0.000022076517215610 BNB and reverse withdrawal fee of 0.0024 USDC were included in outputs. A refund fee applies only on refund. No additional platform rate is added to returned amounts. Estimated full round-trip difference is 0.335427 USDC before source gas, possible refunds and execution changes. The full reverse quote showed minimum output 9.651090 USDC. All amounts need refreshing before authorization.
+
+Base estimates at the observation were 0.000000126673119773 ETH for native ETH and 0.000000451079287317 ETH for USDC, including size-based L1 fee estimates. Solana base fee assumption is 0.000005 SOL per signature before priority or token-account creation. On chain 56, 5,176,363 proxy gas units at 0.05 gwei imply 0.00025881815 BNB. Partial recovery leaves 0.015 BNB shielded and models 0.00673908185 BNB swapped after two more 21,000-gas transfers. Full recovery swaps 0.02161680255 BNB after two further withdrawals estimated at 1,222,793 gas units each. Real withdrawals depend on screening and gas simulation. None has been executed.
+
+Use node treasury/routes.mjs with a locally configured partner key to refresh the authenticated snapshot, then node treasury/chain56.mjs --refresh-auth and node treasury/check-routes.mjs. Use a fresh checkout. The browser shows saved data without credentials. Node treasury/test56.mjs checks both modes and all origins after building. The prior budget and API errors below are retained only for history.
+
+## Historical unauthenticated preflight at a2fe821
 
 Do not fund the example addresses or send tokens. All quote fields use a placeholder for dry validation. A new unfunded session account signed only an empty intent during diagnosis. That login succeeded, but a user access token did not authorize quotes. It is distinct from [partner authentication](https://docs.near-intents.org/integration/distribution-channels/1click-api/authentication). No partner credential was available. The official [confidential swap flow](https://docs.near-intents.org/integration/distribution-channels/1click-api/quickstart/confidential-swaps) keeps the origin deposit and destination payout public. There was no fallback to a public swap.
 

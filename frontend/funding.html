@@ -5,12 +5,12 @@
 </style></head><body><main>
 <header><a href="/treasury.html">← Test treasury</a><small>MAINNET · READ ONLY</small></header>
 <h1>Fund a BNB treasury</h1>
-<p>Compare a Base origin with a native BNB payout through NEAR Confidential Intents. Public deposits and payouts remain visible.</p>
+<p>Compare Base and Solana origins with a native BNB payout through NEAR Confidential Intents. Public deposits and payouts remain visible.</p>
 <div class="notice">Preview only. No wallet connection or transfers. A dry quote cannot receive funds. BSC testnet clearing stays separate.</div>
-<section><h2>01 · Request an exact output</h2>
-<div class="row"><label>Base <select id="asset"><option>ETH</option><option>USDC</option></select></label><label>Privacy <select id="mode"><option>basic</option><option>advanced</option></select></label><strong>0.022 BNB</strong><button id="quote">Get dry quote</button></div>
+<section><h2>01 · Compare authenticated dry quotes</h2>
+<div class="row"><label>Origin <select id="asset"><option value="BaseUSDC">Base USDC</option><option value="ETH">Base ETH</option><option value="SOL">Solana SOL</option><option value="SolUSDC">Solana USDC</option></select></label><label>Privacy <select id="mode"><option>basic</option><option>advanced</option></select></label><strong>0.022 BNB</strong><button id="quote">Show recovery</button></div>
 <output id="estimate"></output><output id="status" aria-live="polite"></output>
-<p>FDUSD is enabled by the pool. The recorded 1Click catalog did not list it on BNB Chain. Separate native gas would still be needed.</p></section>
+<p>Historical estimates only. Refresh through the local 1Click provider before approval. FDUSD is enabled by the pool. The recorded 1Click catalog did not list it on BNB Chain. Separate native gas would still be needed.</p></section>
 <section><h2>02 · Check the official pool</h2><p>Reserve 0.002 BNB for gas and the second wallet. Plan to deposit 0.02 BNB, transfer 0.01 privately and withdraw 0.005 to the second signer after screening.</p>
 <button id="pool">Read chain 56</button><output id="state" aria-live="polite"></output></section>
 <section><h2>03 · Verify delivery before deposit</h2>

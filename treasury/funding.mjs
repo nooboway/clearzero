@@ -1,16 +1,18 @@
-import {dry,eth,usdc,target} from './near.mjs'
-import budget from '../evidence/sponsor/budget.json'
-import snapshot from '../evidence/sponsor/chain56.json'
+import {target} from './near.mjs'
+import budget from '../evidence/sponsor-auth/quotes.json'
+import snapshot from '../evidence/sponsor-auth/chain56.json'
 import {createPublicClient,http,parseAbi,formatUnits,isAddress,keccak256,encodeAbiParameters} from 'viem'
 import {bsc} from 'viem/chains'
 const $=id=>document.getElementById(id)
 const c=createPublicClient({chain:bsc,transport:http(snapshot.config.rpcUrl,{batch:true})})
 const d=snapshot.config.deployment
-const id=()=>$('asset').value==='ETH'?eth:usdc
+const route=stage=>budget.results.find(x=>x.name===$('asset').value&&x.request.confidentiality===$('mode').value&&x.stage===stage)
 function render(){
- const a=budget.routes.find(x=>x.id===id())
- $('estimate').textContent='Spot reference only · '+a.spotEquivalent.toFixed(7)+' '+$('asset').value+' plus about '+formatUnits(BigInt(a.sourceGasWei),18)+' ETH source gas. Swap cost unknown. '+budget.catalogDate
- $('status').textContent='Recorded confidential requests required authentication. Use the local provider with a partner credential. Never paste a token here.'
+ const {quote,date}=route('fund')
+ const {symbol,blockchain}=budget.assets[$('asset').value]
+ const gas=blockchain==='sol'?'0.000005 SOL per signature plus possible priority and account costs':formatUnits(BigInt(budget.baseFees[symbol==='ETH'?0:1].wei),18)+' ETH'
+ $('estimate').textContent=quote.amountInFormatted+' '+symbol+' including input buffer · estimated source gas '+gas+' · '+date
+ $('status').textContent='Quote only. No payment address was created.'
 }
 render()
 $('asset').onchange=$('mode').onchange=render
@@ -23,10 +25,8 @@ function action(button,out,fn){
  }
 }
 action('quote','status',async()=>{
- const origin=id(),mode=$('mode').value
- const r=await dry(origin,mode)
- if(origin!==id()||mode!==$('mode').value)return 'Selection changed. Refresh the quote.'
- return r.quote?'Dry input including buffer · '+formatUnits(BigInt(r.quote.amountIn),origin===eth?18:6)+' '+$('asset').value+' · '+r.date:'1Click HTTP '+r.status+' · '+r.error
+ const show=stage=>route(stage).quote.amountOutFormatted+' '+budget.assets[$('asset').value].symbol
+ return 'Withdrawal alone (0.005 BNB) · '+show('withdrawal')+' / With remaining gas reserve · '+show('partial')+' and 0.015 BNB still shielded / Full exit · '+show('full')+'. These are alternative outcomes.'
 })
 const abi=parseAbi(['function assets(address) view returns(bool,uint256,uint256,uint256)','function paused() view returns(bool)','function latestASPRoot() view returns(uint256)','function depositVerifier() view returns(address)','function ragequitVerifier() view returns(address)','function verifiers(bytes32) view returns(address,bytes4)'])
 const read=(address,functionName,args=[])=>c.readContract({address,abi,functionName,args})

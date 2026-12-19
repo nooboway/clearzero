@@ -23,7 +23,7 @@ for(const [symbol,address] of Object.entries({BNB:'0xeeeeeeeeeeeeeeeeeeeeeeeeeee
 }
 const config={chainId:56,aspUrl:'https://api-v2.0xbow.io',rpcUrl:'https://bsc-rpc.publicnode.com',deployment:{entrypointAddress,poolAddress,keystoreAddress,aspRegistryAddress,relaySwapsAddress:'0xd0395c08dd8ea7671a7a65bdca8e473e8e8260a8'}}
 const info={config,block:await c.getBlockNumber(),gasPrice:await c.getGasPrice(),baseGasPrice:await origin.getGasPrice(),paused,assets,root:await read('latestASPRoot',[],aspRegistryAddress),cid:await read('latestIPFSCID',[],aspRegistryAddress),verifiers:{}}
-const save=()=>fs.writeFileSync('evidence/sponsor/chain56.json',JSON.stringify(info,(_,v)=>typeof v==='bigint'?String(v):v,2))
+const save=()=>fs.writeFileSync(process.argv.includes('--refresh-auth')?'evidence/sponsor-auth/chain56.json':'evidence/sponsor/chain56.json',JSON.stringify(info,(_,v)=>typeof v==='bigint'?String(v):v,2))
 save()
 const list={deposit,ragequit}
 for(const m of [1,2,3]){
