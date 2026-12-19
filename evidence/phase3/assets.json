@@ -1,0 +1,43 @@
+[
+  {
+    "id": 97,
+    "asset": {
+      "assetId": "nep141:bsc-0x38d81431b9f76d9699af7517040d5221d9dea252.tp-omft.testnet",
+      "decimals": 6,
+      "blockchain": "bsc",
+      "symbol": "USDC",
+      "price": 1.0007,
+      "priceUpdatedAt": "2026-12-19T04:05:56.754Z",
+      "contractAddress": "0x38d81431B9f76d9699AF7517040D5221D9dEA252",
+      "coingeckoId": "usd-coin"
+    },
+    "codeHash": "0xd2722868c4732ee49432038c5633af8c51c7aaa76ea89db64b95e79a3ff7f9bc",
+    "user": "0xF492901B114b035677E55D2C1142dEd6ce7D151b",
+    "block": "149318365",
+    "name": "Tidepool Testnet USDC (no value)",
+    "balance": "0",
+    "native": "78118832000000000",
+    "zeroCalls": true,
+    "zeroWrapCall": true
+  },
+  {
+    "id": 84532,
+    "asset": {
+      "assetId": "nep141:base-0x38d81431b9f76d9699af7517040d5221d9dea252.tp-omft.testnet",
+      "decimals": 6,
+      "blockchain": "base",
+      "symbol": "USDC",
+      "price": 1.0007,
+      "priceUpdatedAt": "2026-12-19T04:05:56.754Z",
+      "contractAddress": "0x38d81431B9f76d9699AF7517040D5221D9dEA252",
+      "coingeckoId": "usd-coin"
+    },
+    "codeHash": "0xd2722868c4732ee49432038c5633af8c51c7aaa76ea89db64b95e79a3ff7f9bc",
+    "user": "0xF492901B114b035677E55D2C1142dEd6ce7D151b",
+    "block": "73656487",
+    "name": "Tidepool Testnet USDC (no value)",
+    "balance": "0",
+    "native": "0",
+    "zeroCalls": true
+  }
+]

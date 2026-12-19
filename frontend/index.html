@@ -215,7 +215,15 @@
       </section>
     </article>
     <details open>
-      <summary>Phase II participant workspace</summary>
+      <summary>Phase III · Base Sepolia → BSC testnet</summary>
+      <p id="fundingStatus" role="status">Reading the Tidepool round…</p>
+      <p>1 test USDC invoice · Tidepool community sandbox. A sealed quote alone supplies no funds. External transfers are public.</p>
+      <button id="refreshFunding">Refresh status</button>
+      <p><a href="?asset=tidepool">Tidepool workspace</a> · <a href="?asset=official">Official cUSDCMock workspace</a> · <a href="https://github.com/nooboway/clearzero/tree/main/evidence/phase3">Evidence</a></p>
+      <p><a href="https://repo.sourcify.dev/97/0x1f636cbc430f5aae9f223fdc57575494d628da5e">Wrapper source</a> · <a href="https://repo.sourcify.dev/97/0x291a1dcb5f9cf3fd9748504d92e863c76ca12abd">Vault source</a></p>
+    </details>
+    <details open>
+      <summary id="workspace">Phase II · official cUSDCMock</summary>
       <p>
         Use a test wallet on chain 97. Values use six decimals. Each write requires a wallet signature and test gas.
       </p>
@@ -235,12 +243,13 @@
     <p>The wallets sign a fixed sequence for a 20 cUSDCMock obligation. First mint and reserve 12, verify withholding, then mint another 8 and settle the same round. Authorized results and public receipts appear below.</p>
     <button id="prepare">Prepare test wallets</button> <button id="run" disabled>Sign and run test</button>
     <pre id="trace" style="white-space:pre-wrap;overflow-wrap:anywhere" aria-live="polite"></pre></details>
-    <details><summary>Phase III · NEAR testnet</summary><p>Use Routes in the workspace after a funding shortfall. Tidepool supports confidential quote sealing. Its BSC tokens cannot fund this vault. <a href="https://testnet.nearblocks.io/txns/FkZZvX1iJEVuNQS923gJvxxXqXmjNon7R3CKWVJwBtTj">View independent quote execution ↗</a></p></details><footer>
+    <footer>
       These test contracts are unaudited. Addresses, relationships and feasibility are public. Only use test assets.
       <a href="https://repo.sourcify.dev/97/0xf6DE803c23E7fFc563dcA42Bf389CF573a6758CD">Verified source ↗</a>
     </footer>
   </main>
   <script type="module" src="/app.js"></script>
 </html>
+
 
 

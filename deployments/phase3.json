@@ -1,0 +1,24 @@
+{
+  "baseline": "edd8c11",
+  "chain": 97,
+  "underlying": "0x38d81431B9f76d9699AF7517040D5221D9dEA252",
+  "wrapper": {
+    "address": "0x1f636cbc430f5aae9f223fdc57575494d628da5e",
+    "hash": "0x20cee456ff9c7c51fb0cce57ed2b19a496fdbedd47f025b9ae68ab4bf7c32cde",
+    "block": "149318062",
+    "chain": 97,
+    "args": []
+  },
+  "vault": {
+    "address": "0x291a1dcb5f9cf3fd9748504d92e863c76ca12abd",
+    "hash": "0x72cad98aae1fdae9d12cc2b0b7d08551504169547a96184b50ba397431023d92",
+    "block": "149318077",
+    "chain": 97,
+    "args": [
+      "0x1f636cbc430f5aae9f223fdc57575494d628da5e"
+    ]
+  },
+  "wrapperMatch": "exact_match",
+  "vaultMatch": "exact_match",
+  "round": "0x4323ecc48225789a2fe9d1ef4d918f8df282743a66545d38f877e36d390c6a74"
+}

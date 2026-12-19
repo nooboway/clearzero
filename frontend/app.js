@@ -98,8 +98,17 @@ names.forEach((n, i) => {
   $('nav').append(b);
 });
 show(1);
-const z = '0xf6DE803c23E7fFc563dcA42Bf389CF573a6758CD',
-  t = '0xbD875FBC6048461f703691793049Da082CeF9e78';
+import tideVault from '../evidence/phase3/vault.json';
+import tideWrapper from '../evidence/phase3/wrapper.json';
+import short from '../evidence/phase3/short.json';
+const tide=new URLSearchParams(location.search).get('asset')==='tidepool';
+if(tide){
+ $('#trial').hidden=true;
+ $('#workspace').textContent='Phase III · Tidepool ctUSDC';
+ $('#extra').value=short.id;
+}
+const z = tide?tideVault.address:'0xf6DE803c23E7fFc563dcA42Bf389CF573a6758CD',
+  t = tide?tideWrapper.address:'0xbD875FBC6048461f703691793049Da082CeF9e78';
 const c = createPublicClient({ chain: bscTestnet, transport: http('https://bsc-testnet-rpc.publicnode.com') });
 const message = (x) => ($('#out').textContent = x);
 let account, w, f;
@@ -131,7 +140,7 @@ async function sdk() {
 }
 const actions = {
   balance: 'Sign a one-day permit to decrypt your available vault balance.',
-  operator: 'Authorize ClearZero to transfer cUSDCMock for one hour.',
+  operator: 'Authorize this vault for one hour.',
   deposit: 'Enter amount after authorizing the vault.',
   withdraw: 'Enter an amount from your available balance.',
   open: 'Round ID followed by 2–5 addresses including yours, separated by spaces.',
@@ -179,8 +188,8 @@ $('form').onsubmit = async (e) => {
       const [tee,tokens]=await Promise.all([get('confidential'),get('tokens')]);
       if(!tee.enabled || tee.outlayerContract!=='outlayer.testnet' || !tee.modes.includes('basic')) throw Error('Confidential test service unavailable');
       const bsc=tokens.filter(t=>t.blockchain==='bsc' && t.decimals===6);
-      const compatible=bsc.some(t=>t.contractAddress?.toLowerCase()==='0xf468c93b4f9c5fc72698d0674b7c5c61ced124dc');
-      return message(compatible?'Asset listed. Funding disabled pending verified delivery support.':'Tidepool · '+bsc.length+' six-decimal BSC assets. No matching USDCMock. Use the existing test wrapper, deposit, reserve and run Check again.');
+      const compatible=bsc.some(t=>t.contractAddress?.toLowerCase()===(tide?short.token.toLowerCase():'0xf468c93b4f9c5fc72698d0674b7c5c61ced124dc'));
+      return message(compatible?'Asset listed. Authorized test operator must verify source and destination receipts before deposit.':'Tidepool · '+bsc.length+' six-decimal BSC assets. No matching USDCMock. Use the existing test wrapper, deposit, reserve and run Check again.');
     }
     let args = [id];
     if (['balance', 'inspect', 'reconcile'].includes(op)) {
@@ -207,7 +216,7 @@ $('form').onsubmit = async (e) => {
         transportKeyPair,
         signedPermit,
       });
-      return message((op === 'inspect' ? 'Invoice ' + await read('invoiceCommitment',[id,BigInt(rest[0])]) + ' · ' : '') + values.map((v) => formatUnits(BigInt(v.value ?? v), 6)).join(' · ') + ' cUSDCMock');
+      return message((op === 'inspect' ? 'Invoice ' + await read('invoiceCommitment',[id,BigInt(rest[0])]) + ' · ' : '') + values.map((v) => formatUnits(BigInt(v.value ?? v), 6)).join(' · ') + (tide?' ctUSDC':' cUSDCMock'));
     }
     if (!$('#amount').hidden) {
       const raw = $('#amount').value;
@@ -267,3 +276,14 @@ $('#prepare').onclick=async()=>{
 }
 
 
+
+async function refreshFunding(){
+ const status=$('#fundingStatus');
+ try{
+ const round=await c.readContract({address:tideVault.address,abi,functionName:'rounds',args:[short.id]});
+ const stage=['Missing','Open','Frozen','Checking','Underfunded','Settled','Cancelled'][round[1]];
+ status.textContent=stage+' · version '+round[7]+' · deadline '+new Date(Number(round[2])*1000).toUTCString();
+ }catch{status.textContent='Live round status unavailable.'}
+}
+$('#refreshFunding').onclick=refreshFunding;
+refreshFunding();
