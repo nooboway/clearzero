@@ -1,3 +1,5 @@
+[Sponsor matrix and mainnet funding preflight](SPONSORS.md)
+
 [Phase IV-B · Browser execution, BSC redemption and network limits](PHASE-IV-B.md)
 
 [Phase IV · Shielded Treasury](PHASE-IV.md)

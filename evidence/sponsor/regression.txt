@@ -1,0 +1,12 @@
+  ✔ compares encrypted reduction depth and permit validity (583ms)
+  ✔ vault, approvals, isolated rounds, signed recovery and discharge (1671ms)
+  ✔ 20-edge dense graph, uint32 upper bound, edge cap and cancellation (1242ms)
+    ✔ has an uninitialized encrypted count after deployment
+    ✔ increments the counter by one
+    ✔ decrements the counter back to zero (91ms)
+  ✔ locks pending reserves, rejects foreign ACL, stale and forged proofs, permits valid third-party relay only once (1008ms)
+  ✔ documents repeated input as two separately approved edges before freeze (262ms)
+  ✔ candidate rejects duplicate handles and pair-scoped invoice commitments across rounds (309ms)
+  ✔ Phase II counts equal invoices with independent IDs and proofs exactly once (314ms)
+  ✔ compares encrypted local positions with 12 seeded oracle graphs (6327ms)
+11 passing (11 nodejs)

@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ClearZero · BNB treasury preview</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6ef;color:#17352b;font:16px/1.55 system-ui}main{max-width:900px;padding:24px;margin:auto}header,.row{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}a{color:#135945}small{font-weight:650;letter-spacing:.07em}h1{font-size:clamp(36px,6vw,60px);line-height:1.1;letter-spacing:-.055em;margin:36px 0 12px}h2{font-size:20px;margin:0 0 12px}section{background:white;border:1px solid #d3dccf;padding:24px;border-radius:16px;margin:16px 0}select,button,input{font:inherit;border:1px solid #bacbbb;border-radius:8px;padding:10px;max-width:100%}button{background:#15523e;color:white;cursor:pointer}button:disabled{opacity:.6}output{display:block;margin-top:14px;overflow-wrap:anywhere}strong{font-size:24px}p{max-width:72ch}.notice{background:#fff0cb;padding:14px;border-radius:10px}input{width:100%;margin:6px 0 12px}
+</style></head><body><main>
+<header><a href="/treasury.html">← Test treasury</a><small>MAINNET · READ ONLY</small></header>
+<h1>Fund a BNB treasury</h1>
+<p>Compare a Base origin with a native BNB payout through NEAR Confidential Intents. Public deposits and payouts remain visible.</p>
+<div class="notice">Preview only. No wallet connection or transfers. A dry quote cannot receive funds. BSC testnet clearing stays separate.</div>
+<section><h2>01 · Request an exact output</h2>
+<div class="row"><label>Base <select id="asset"><option>ETH</option><option>USDC</option></select></label><label>Privacy <select id="mode"><option>basic</option><option>advanced</option></select></label><strong>0.022 BNB</strong><button id="quote">Get dry quote</button></div>
+<output id="estimate"></output><output id="status" aria-live="polite"></output>
+<p>FDUSD is enabled by the pool. The recorded 1Click catalog did not list it on BNB Chain. Separate native gas would still be needed.</p></section>
+<section><h2>02 · Check the official pool</h2><p>Reserve 0.002 BNB for gas and the second wallet. Plan to deposit 0.02 BNB, transfer 0.01 privately and withdraw 0.005 to the second signer after screening.</p>
+<button id="pool">Read chain 56</button><output id="state" aria-live="polite"></output></section>
+<section><h2>03 · Verify delivery before deposit</h2>
+<p>After approval and execution, compare the provider payout hash against a public native BNB transfer. This check alone cannot prove a private-shard swap.</p>
+<label>Receiving address<input id="address" placeholder="0x…" autocomplete="off"></label>
+<label>Direct payout transaction<input id="hash" placeholder="0x…" autocomplete="off"></label>
+<button id="verify">Check receipt and balance</button><output id="delivery" aria-live="polite"></output>
+<p>Execution locked. A firm quote, authorized spend, confirmed delivery, registered keys and a current screening root are required.</p></section>
+<a href="https://github.com/nooboway/clearzero/blob/main/SPONSORS.md">Evidence and acceptance matrix ↗</a>
+</main><script type="module" src="/funding.js"></script></body></html>

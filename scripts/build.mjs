@@ -53,3 +53,5 @@ await build({
   define: { 'process.env.NODE_ENV': '"production"' },
 });
 if(fs.existsSync('treasury/node_modules/@0xbow/privacy-pools-v2-sdk')){await import('../treasury/browser-build.mjs');fs.copyFileSync('frontend/treasury.html','public-demo/treasury.html')}else throw Error('Install treasury dependencies with npm ci --prefix treasury')
+await build({entryPoints:['treasury/funding.mjs'],bundle:true,platform:'browser',format:'esm',outfile:'public-demo/funding.js',minify:true})
+fs.copyFileSync('frontend/funding.html','public-demo/funding.html')

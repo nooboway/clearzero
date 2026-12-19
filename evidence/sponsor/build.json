@@ -1,0 +1,56 @@
+{
+  "revision": "61fac03acd1fc306164ddc234f7fac4147d04493",
+  "compiler": "0.8.32+commit.ebbd65e5.Emscripten.clang",
+  "circuits": {
+    "deposit": {
+      "address": "0x60969D067270ea8538aE83344d941a57e30E11C9",
+      "matches": true,
+      "hashes": {
+        "deposit_js/deposit.wasm": "833e7b3c44a900a95496009a36284e11f57ba0385fab6b63f92075750817550a",
+        "groth16_vkey.json": "923f71ca381d6f8ee07c18807f738c4b2617494388efc4b1f914c3253f01da86",
+        "groth16_pkey.zkey": "e6fb5283c7b7511b0422a773d9f054925969e47e8ddf55a6b38b590c951a73a4",
+        "groth16_verifier.sol": "72c2f3459849828af64553da247d538a600476ebd17bfba4ed6ea4f73bafbac0"
+      }
+    },
+    "ragequit": {
+      "address": "0x7c6c7734F1469A5274b8AE4460168e11270559d0",
+      "matches": true,
+      "hashes": {
+        "ragequit_js/ragequit.wasm": "95108046f922d9cb08a1d4e42c88708af03233551a5e13a7118d7a6eff5d31c4",
+        "groth16_vkey.json": "ea987f112952f0eda4acd5cfe76ea6a3e8114467b1159207b1aedd8b1c631913",
+        "groth16_pkey.zkey": "044abe871b1b79fecb6b4ca6128d08a142d7ce8665f439032953bae92f6ab076",
+        "groth16_verifier.sol": "438eafd50e0c6786cbc2f17aeb52c0ebf24a2ad29a91ea4ef3b4c5e3129a278e"
+      }
+    },
+    "transact_1x1": {
+      "address": "0xA2c80617578D02b0865eF3B9246cE9Fe7c51d23a",
+      "matches": true,
+      "hashes": {
+        "transact_1x1_js/transact_1x1.wasm": "bd13ab4130320f095cdee83b42e27877fc6c17f18be3fbdfc55436d33689d262",
+        "groth16_vkey.json": "6541ab63bd3859452637989aabfc62949b94952bcdc9dd70ef1d38a4e838c155",
+        "groth16_pkey.zkey": "e92ad88f417c034f073580658839b64fdd1ad3c89a86a9faa926728f80351121",
+        "groth16_verifier.sol": "24d3a58235c992c37b6d3cc913e5108e70d9ebf723624397547b55cab37b2dfe"
+      }
+    },
+    "transact_1x2": {
+      "address": "0x2b77560931C0E502e07a1Ed6deEa6595C49b78d4",
+      "matches": true,
+      "hashes": {
+        "transact_1x2_js/transact_1x2.wasm": "71ffcdc53e5808c89ebf735ef45d0ffabfce9e6f640d565adc4f02e36ad1a72e",
+        "groth16_vkey.json": "9d272d508ac04695a99cd89fa93e5fcc979fb8ad9a8db919ea28afd3de7e277e",
+        "groth16_pkey.zkey": "996b738388d50b8e85fa1c84b0733ac70ad3c2f320e226037d91ad8c8bf1335f",
+        "groth16_verifier.sol": "cb583501be3c8ce8debb31a2e5db9aeb60ab8f6806f02e7b7ca950e70f49e268"
+      }
+    },
+    "transact_1x3": {
+      "address": "0x14C1D6213a3EEa5898802Bb0427951e83Ca91BF9",
+      "matches": true,
+      "hashes": {
+        "transact_1x3_js/transact_1x3.wasm": "730ae4756ba37489137ac82e117e1169f6cc8137a17f4733c779dddc69de1158",
+        "groth16_vkey.json": "f755f07f5e281e04bb16214b7ad0a8ddb8cf4fb0bf18093ad97962bdab38614e",
+        "groth16_pkey.zkey": "6e6e697f672a35770d2d9f49588bc841b943ff7c10a6afed07b6627d5f62fd3f",
+        "groth16_verifier.sol": "ae34df06351877bfa4815f37b0ee3707a424c6490fe4a6bc0b55c34ffc9fc12f"
+      }
+    }
+  }
+}

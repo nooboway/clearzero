@@ -1,0 +1,266 @@
+{
+  "catalogDate": "Sat, 19 Dec 2026 15:10:58 GMT",
+  "selected": [
+    {
+      "assetId": "nep245:v2_1.omni.hot.tg:56_11111111111111111111",
+      "decimals": 18,
+      "blockchain": "bsc",
+      "symbol": "BNB(DEPRECATED)",
+      "price": 456.95,
+      "priceUpdatedAt": "2026-12-19T15:10:05.907Z",
+      "coingeckoId": "binancecoin"
+    },
+    {
+      "assetId": "nep141:bnb.omdep.near",
+      "decimals": 18,
+      "blockchain": "bsc",
+      "symbol": "BNB",
+      "price": 456.95,
+      "priceUpdatedAt": "2026-12-19T15:10:05.907Z",
+      "coingeckoId": "binancecoin"
+    },
+    {
+      "assetId": "nep245:v2_1.omni.hot.tg:56_12zbnsg6xndDVj25QyL82YMPudb",
+      "decimals": 18,
+      "blockchain": "bsc",
+      "symbol": "ASTER(DEPRECATED)",
+      "price": 0.409951,
+      "priceUpdatedAt": "2026-12-19T15:10:05.907Z",
+      "contractAddress": "0x000ae314e2a2172a039b26378814c252734f556a",
+      "coingeckoId": "aster-2"
+    },
+    {
+      "assetId": "nep141:bnb-0x000ae314e2a2172a039b26378814c252734f556a.omdep.near",
+      "decimals": 18,
+      "blockchain": "bsc",
+      "symbol": "ASTER",
+      "price": 0.409951,
+      "priceUpdatedAt": "2026-12-19T15:10:05.907Z",
+      "contractAddress": "0x000ae314e2a2172a039b26378814c252734f556a",
+      "coingeckoId": "aster-2"
+    },
+    {
+      "assetId": "nep141:base.omft.near",
+      "decimals": 18,
+      "blockchain": "base",
+      "symbol": "ETH",
+      "price": 1562.5,
+      "priceUpdatedAt": "2026-12-19T15:10:05.907Z",
+      "coingeckoId": "ethereum"
+    },
+    {
+      "assetId": "nep141:base-0x833589fcd6edb6e08f4c7c32d4f71b54bda02913.omft.near",
+      "decimals": 6,
+      "blockchain": "base",
+      "symbol": "USDC",
+      "price": 0.99972,
+      "priceUpdatedAt": "2026-12-19T15:10:05.907Z",
+      "contractAddress": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "coingeckoId": "usd-coin"
+    },
+    {
+      "assetId": "nep245:v2_1.omni.hot.tg:56_2w93GqMcEmQFDru84j3HZZWt557r",
+      "decimals": 18,
+      "blockchain": "bsc",
+      "symbol": "USDC(DEPRECATED)",
+      "price": 0.99972,
+      "priceUpdatedAt": "2026-12-19T15:10:05.907Z",
+      "contractAddress": "0x8ac76a51cc950d9822d68b83fe1ad97b32cd580d",
+      "coingeckoId": "usd-coin"
+    },
+    {
+      "assetId": "nep141:bnb-0x8ac76a51cc950d9822d68b83fe1ad97b32cd580d.omdep.near",
+      "decimals": 18,
+      "blockchain": "bsc",
+      "symbol": "USDC",
+      "price": 0.99972,
+      "priceUpdatedAt": "2026-12-19T15:10:05.907Z",
+      "contractAddress": "0x8ac76a51cc950d9822d68b83fe1ad97b32cd580d",
+      "coingeckoId": "usd-coin"
+    },
+    {
+      "assetId": "nep245:v2_1.omni.hot.tg:56_2CMMyVTGZkeyNZTSvS5sarzfir6g",
+      "decimals": 18,
+      "blockchain": "bsc",
+      "symbol": "USDT(DEPRECATED)",
+      "price": 0.999463,
+      "priceUpdatedAt": "2026-12-19T15:10:05.907Z",
+      "contractAddress": "0x55d398326f99059ff775485246999027b3197955",
+      "coingeckoId": "tether"
+    },
+    {
+      "assetId": "nep141:bnb-0x55d398326f99059ff775485246999027b3197955.omdep.near",
+      "decimals": 18,
+      "blockchain": "bsc",
+      "symbol": "USDT",
+      "price": 0.999463,
+      "priceUpdatedAt": "2026-12-19T15:10:05.907Z",
+      "contractAddress": "0x55d398326f99059ff775485246999027b3197955",
+      "coingeckoId": "tether"
+    },
+    {
+      "assetId": "nep245:v2_1.omni.hot.tg:56_28V9BijGeZDBFEEtkAcnJo4tPRH4",
+      "decimals": 18,
+      "blockchain": "bsc",
+      "symbol": "SWEAT(DEPRECATED)",
+      "price": 0.00005162,
+      "priceUpdatedAt": "2026-12-19T15:10:05.907Z",
+      "contractAddress": "0x510ad22d8c956dcc20f68932861f54a591001283",
+      "coingeckoId": "sweatcoin"
+    },
+    {
+      "assetId": "nep141:bnb-0x510ad22d8c956dcc20f68932861f54a591001283.omdep.near",
+      "decimals": 18,
+      "blockchain": "bsc",
+      "symbol": "SWEAT",
+      "price": 0.00005162,
+      "priceUpdatedAt": "2026-12-19T15:10:05.907Z",
+      "contractAddress": "0x510ad22d8c956dcc20f68932861f54a591001283",
+      "coingeckoId": "sweatcoin"
+    },
+    {
+      "assetId": "nep245:v2_1.omni.hot.tg:56_24S22V8GMmQN8t6PbCdRb3mBewAd",
+      "decimals": 18,
+      "blockchain": "bsc",
+      "symbol": "RHEA(DEPRECATED)",
+      "price": 0.02402559,
+      "priceUpdatedAt": "2026-12-19T15:10:05.907Z",
+      "contractAddress": "0x4c067de26475e1cefee8b8d1f6e2266b33a2372e",
+      "coingeckoId": "rhea-2"
+    },
+    {
+      "assetId": "nep141:bnb-0x4c067de26475e1cefee8b8d1f6e2266b33a2372e.omdep.near",
+      "decimals": 18,
+      "blockchain": "bsc",
+      "symbol": "RHEA",
+      "price": 0.02402559,
+      "priceUpdatedAt": "2026-12-19T15:10:05.907Z",
+      "contractAddress": "0x4c067de26475e1cefee8b8d1f6e2266b33a2372e",
+      "coingeckoId": "rhea-2"
+    },
+    {
+      "assetId": "nep245:v2_1.omni.hot.tg:56_SZzgw3HSudhZcTwPWUTi2RJB19t",
+      "decimals": 18,
+      "blockchain": "bsc",
+      "symbol": "NEAR(DEPRECATED)",
+      "price": 2.38,
+      "priceUpdatedAt": "2026-12-19T15:10:05.907Z",
+      "contractAddress": "0x1fa4a73a3f0133f0025378af00236f3abdee5d63",
+      "coingeckoId": "near"
+    },
+    {
+      "assetId": "nep141:bnb-0x1fa4a73a3f0133f0025378af00236f3abdee5d63.omdep.near",
+      "decimals": 18,
+      "blockchain": "bsc",
+      "symbol": "NEAR",
+      "price": 2.38,
+      "priceUpdatedAt": "2026-12-19T15:10:05.907Z",
+      "contractAddress": "0x1fa4a73a3f0133f0025378af00236f3abdee5d63",
+      "coingeckoId": "near"
+    },
+    {
+      "assetId": "1cs_v1:bsc:bep20:0x5382555840ef9f54ef6d3ee5da60f12bcabf4b87",
+      "decimals": 18,
+      "blockchain": "bsc",
+      "symbol": "nrUsdt",
+      "price": 0.999463,
+      "priceUpdatedAt": "2026-12-19T15:10:05.907Z",
+      "contractAddress": "0x5382555840ef9f54ef6d3ee5da60f12bcabf4b87",
+      "coingeckoId": "tether"
+    },
+    {
+      "assetId": "1cs_v1:bsc:bep20:0x1a6659d434482a2b1694098c6757a62a8619cf12",
+      "decimals": 18,
+      "blockchain": "bsc",
+      "symbol": "AURORA",
+      "price": 0.02795136,
+      "priceUpdatedAt": "2026-12-19T15:10:05.907Z",
+      "contractAddress": "0x1a6659d434482a2b1694098c6757a62a8619cf12",
+      "coingeckoId": "aurora-near"
+    }
+  ],
+  "fdusd": [],
+  "authenticated": false,
+  "quotes": [
+    {
+      "request": {
+        "dry": true,
+        "refundTo": "0x1111111111111111111111111111111111111111",
+        "recipient": "0x1111111111111111111111111111111111111111",
+        "swapType": "EXACT_OUTPUT",
+        "originAsset": "nep141:base.omft.near",
+        "depositType": "ORIGIN_CHAIN",
+        "destinationAsset": "nep141:bnb.omdep.near",
+        "amount": "22000000000000000",
+        "recipientType": "DESTINATION_CHAIN",
+        "refundType": "ORIGIN_CHAIN",
+        "confidentiality": "basic",
+        "slippageTolerance": 100,
+        "deadline": "2026-12-19T15:42:55.953Z"
+      },
+      "status": 401,
+      "date": "Sat, 19 Dec 2026 15:10:59 GMT",
+      "error": "User authentication is required for confidential intent quotes"
+    },
+    {
+      "request": {
+        "dry": true,
+        "refundTo": "0x1111111111111111111111111111111111111111",
+        "recipient": "0x1111111111111111111111111111111111111111",
+        "swapType": "EXACT_OUTPUT",
+        "originAsset": "nep141:base-0x833589fcd6edb6e08f4c7c32d4f71b54bda02913.omft.near",
+        "depositType": "ORIGIN_CHAIN",
+        "destinationAsset": "nep141:bnb.omdep.near",
+        "amount": "22000000000000000",
+        "recipientType": "DESTINATION_CHAIN",
+        "refundType": "ORIGIN_CHAIN",
+        "confidentiality": "basic",
+        "slippageTolerance": 100,
+        "deadline": "2026-12-19T15:42:56.216Z"
+      },
+      "status": 401,
+      "date": "Sat, 19 Dec 2026 15:11:00 GMT",
+      "error": "User authentication is required for confidential intent quotes"
+    },
+    {
+      "request": {
+        "dry": true,
+        "refundTo": "0x1111111111111111111111111111111111111111",
+        "recipient": "0x1111111111111111111111111111111111111111",
+        "swapType": "EXACT_OUTPUT",
+        "originAsset": "nep141:base.omft.near",
+        "depositType": "ORIGIN_CHAIN",
+        "destinationAsset": "nep141:bnb.omdep.near",
+        "amount": "22000000000000000",
+        "recipientType": "DESTINATION_CHAIN",
+        "refundType": "ORIGIN_CHAIN",
+        "confidentiality": "advanced",
+        "slippageTolerance": 100,
+        "deadline": "2026-12-19T15:42:56.966Z"
+      },
+      "status": 401,
+      "date": "Sat, 19 Dec 2026 15:11:00 GMT",
+      "error": "User authentication is required for confidential intent quotes"
+    },
+    {
+      "request": {
+        "dry": true,
+        "refundTo": "0x1111111111111111111111111111111111111111",
+        "recipient": "0x1111111111111111111111111111111111111111",
+        "swapType": "EXACT_OUTPUT",
+        "originAsset": "nep141:base-0x833589fcd6edb6e08f4c7c32d4f71b54bda02913.omft.near",
+        "depositType": "ORIGIN_CHAIN",
+        "destinationAsset": "nep141:bnb.omdep.near",
+        "amount": "22000000000000000",
+        "recipientType": "DESTINATION_CHAIN",
+        "refundType": "ORIGIN_CHAIN",
+        "confidentiality": "advanced",
+        "slippageTolerance": 100,
+        "deadline": "2026-12-19T15:42:57.210Z"
+      },
+      "status": 401,
+      "date": "Sat, 19 Dec 2026 15:11:01 GMT",
+      "error": "User authentication is required for confidential intent quotes"
+    }
+  ]
+}

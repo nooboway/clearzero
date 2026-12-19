@@ -1,0 +1,68 @@
+{
+  "config": {
+    "chainId": 56,
+    "aspUrl": "https://api-v2.0xbow.io",
+    "rpcUrl": "https://bsc-rpc.publicnode.com",
+    "deployment": {
+      "entrypointAddress": "0xca1e072236D231130059eeA6Bfceb7F4e9a1F0C3",
+      "poolAddress": "0x0Eb42804BF897662aF851370eaeAdcDBEC1b97ed",
+      "keystoreAddress": "0x6E463391c79b7e1A88eF26E0B023f9A6C9938a71",
+      "aspRegistryAddress": "0x259C0BEa1d783c202509BD3b2688d23b8AEf58B0",
+      "relaySwapsAddress": "0xd0395c08dd8ea7671a7a65bdca8e473e8e8260a8"
+    }
+  },
+  "block": "140278814",
+  "gasPrice": "50000000",
+  "baseGasPrice": "6002244",
+  "paused": false,
+  "assets": {
+    "BNB": {
+      "address": "0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "enabled": true,
+      "minimum": "20000000000000000",
+      "feeBps": "0",
+      "decimals": 18
+    },
+    "FDUSD": {
+      "address": "0xc5f0f7b66764f6ec8c8dff7ba683102295e16409",
+      "enabled": true,
+      "minimum": "10000000000000000000",
+      "feeBps": "0",
+      "decimals": 18
+    }
+  },
+  "root": "865523443227107372643247327055195130958630967591346693261219087446863421228",
+  "cid": "0x6261666b7265696836376861636b6170677a333372786634787a6e366c637971773769366b7533777a7a68767878696573633768727a33676f6734",
+  "verifiers": {
+    "deposit": {
+      "address": "0x60969D067270ea8538aE83344d941a57e30E11C9",
+      "runtime": "0x4553d31b9e821dd56a5f09a658d79197d88965822e20ec22cb7f29df62af382f",
+      "digest": "923f71ca381d6f8ee07c18807f738c4b2617494388efc4b1f914c3253f01da86",
+      "sdkKeyMatches": true
+    },
+    "ragequit": {
+      "address": "0x7c6c7734F1469A5274b8AE4460168e11270559d0",
+      "runtime": "0x62104936399e7ede06eeb56294c555105eb4e8c81ef60f94570005821052d89b",
+      "digest": "ea987f112952f0eda4acd5cfe76ea6a3e8114467b1159207b1aedd8b1c631913",
+      "sdkKeyMatches": true
+    },
+    "transact_1x1": {
+      "address": "0xA2c80617578D02b0865eF3B9246cE9Fe7c51d23a",
+      "runtime": "0x2440fb60a451ef891e6ef079441ad855c61b2888a12d77e448315fe747147c49",
+      "digest": "6541ab63bd3859452637989aabfc62949b94952bcdc9dd70ef1d38a4e838c155",
+      "sdkKeyMatches": true
+    },
+    "transact_1x2": {
+      "address": "0x2b77560931C0E502e07a1Ed6deEa6595C49b78d4",
+      "runtime": "0x741b9c7a78c9bf3c8bdebc777db85677f7aece4b9d2e50926f4b5d6c64d095b7",
+      "digest": "9d272d508ac04695a99cd89fa93e5fcc979fb8ad9a8db919ea28afd3de7e277e",
+      "sdkKeyMatches": true
+    },
+    "transact_1x3": {
+      "address": "0x14C1D6213a3EEa5898802Bb0427951e83Ca91BF9",
+      "runtime": "0xa7e40ff0895facc3bdaa504ce38fd122ca6920735a34970ff16831225f369f1d",
+      "digest": "f755f07f5e281e04bb16214b7ad0a8ddb8cf4fb0bf18093ad97962bdab38614e",
+      "sdkKeyMatches": true
+    }
+  }
+}

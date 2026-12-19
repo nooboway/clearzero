@@ -1,0 +1,62 @@
+{
+  "chainId": 56,
+  "aspUrl": "https://api-v2.0xbow.io",
+  "rpcUrl": "https://bsc-rpc.publicnode.com",
+  "deployment": {
+    "entrypointAddress": "0xca1e072236D231130059eeA6Bfceb7F4e9a1F0C3",
+    "poolAddress": "0x0Eb42804BF897662aF851370eaeAdcDBEC1b97ed",
+    "keystoreAddress": "0x6E463391c79b7e1A88eF26E0B023f9A6C9938a71",
+    "aspRegistryAddress": "0x259C0BEa1d783c202509BD3b2688d23b8AEf58B0",
+    "relaySwapsAddress": "0xd0395c08dd8ea7671a7a65bdca8e473e8e8260a8"
+  },
+  "deploymentBlock": "0x71debe0",
+  "circuitManifest": {
+    "deposit": {
+      "wasm": "QmbFwUiZywpkCd9AYr3xiVJN2K99ma7raz5FvAS8A8j8DD",
+      "wasmSha256": "0x833e7b3c44a900a95496009a36284e11f57ba0385fab6b63f92075750817550a",
+      "provingKey": "QmRmMxXerqWixoVcsGzW8ighGLWv65ZMHVeuwYFURaHT78",
+      "provingKeySha256": "0xe6fb5283c7b7511b0422a773d9f054925969e47e8ddf55a6b38b590c951a73a4",
+      "verificationKey": "QmexBLo5WKqq7KZAkGKHwjpFANYU74GBniPcjtShuc2nAp",
+      "verificationKeySha256": "0x923f71ca381d6f8ee07c18807f738c4b2617494388efc4b1f914c3253f01da86"
+    },
+    "transact_1x1": {
+      "wasm": "QmYLFBpsJzeKXDfxcKdwz4rrhZTDoWiYyHNkDyreFrFrau",
+      "wasmSha256": "0xbd13ab4130320f095cdee83b42e27877fc6c17f18be3fbdfc55436d33689d262",
+      "provingKey": "QmVhz51m6PnfCAo4mi9ufbh9Vp9hx8UZhjbQ8eDrxVg5m4",
+      "provingKeySha256": "0xe92ad88f417c034f073580658839b64fdd1ad3c89a86a9faa926728f80351121",
+      "verificationKey": "QmR8E16n7fcfuGoi7JKdiX1kg2GB65Dy4fgwkybqFJJ7QV",
+      "verificationKeySha256": "0x6541ab63bd3859452637989aabfc62949b94952bcdc9dd70ef1d38a4e838c155"
+    },
+    "transact_1x2": {
+      "wasm": "QmYmzdZR25VGfXnfsKY3tjm4ymjbCt67pgnhdqDBDwvxPR",
+      "wasmSha256": "0x71ffcdc53e5808c89ebf735ef45d0ffabfce9e6f640d565adc4f02e36ad1a72e",
+      "provingKey": "QmTQbU7YjFsTm1CjJdWDnYWAbJM7iTAoXf8t1Fc7nMxfyz",
+      "provingKeySha256": "0x996b738388d50b8e85fa1c84b0733ac70ad3c2f320e226037d91ad8c8bf1335f",
+      "verificationKey": "QmTKP8kLbyM1go6AWZpsdJRpVry9mKKYcqG4c7XMG6DvzV",
+      "verificationKeySha256": "0x9d272d508ac04695a99cd89fa93e5fcc979fb8ad9a8db919ea28afd3de7e277e"
+    },
+    "transact_1x3": {
+      "wasm": "QmWQb92RQwmycPnfF1zGREU5Ss6N1wEx1e3nm47vioNcqB",
+      "wasmSha256": "0x730ae4756ba37489137ac82e117e1169f6cc8137a17f4733c779dddc69de1158",
+      "provingKey": "QmW2YpyqeKXbkqCVyS8f3wAeshnqKxq1XxPJHdrksCGAdL",
+      "provingKeySha256": "0x6e6e697f672a35770d2d9f49588bc841b943ff7c10a6afed07b6627d5f62fd3f",
+      "verificationKey": "QmVeuBvkJiF2AwRGhLyrpCKpSjWvfDzkyxei6cLwCUneC1",
+      "verificationKeySha256": "0xf755f07f5e281e04bb16214b7ad0a8ddb8cf4fb0bf18093ad97962bdab38614e"
+    },
+    "ragequit": {
+      "wasm": "QmfJSLSutPLJgRbtmothHAn3jFpKmXUwFnAdjecCEmJFQz",
+      "wasmSha256": "0x95108046f922d9cb08a1d4e42c88708af03233551a5e13a7118d7a6eff5d31c4",
+      "provingKey": "QmS2Xus45NU3opv29DphTkNzEavqQpVjtTNJxcXXm41zyW",
+      "provingKeySha256": "0x044abe871b1b79fecb6b4ca6128d08a142d7ce8665f439032953bae92f6ab076",
+      "verificationKey": "QmYVyUcHm4YDKNPF8Lxa3JXvaFup9ktqdLRPvCqUmtEmaP",
+      "verificationKeySha256": "0xea987f112952f0eda4acd5cfe76ea6a3e8114467b1159207b1aedd8b1c631913"
+    }
+  },
+  "circuitGatewayUrls": [
+    "https://gateway.pinata.cloud/ipfs"
+  ],
+  "httpClientConfig": {
+    "timeout": 300000,
+    "retryAttempts": 1
+  }
+}

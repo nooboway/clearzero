@@ -1,0 +1,31 @@
+{
+  "quoteAvailable": false,
+  "catalogDate": "Sat, 19 Dec 2026 15:10:58 GMT",
+  "targetWei": "22000000000000000",
+  "referenceUSD": 10.0529,
+  "gasUnits": "5176363",
+  "destinationGasWei": "258818150000000",
+  "remainingReserveWei": "1741181850000000",
+  "baseBlock": "72513797",
+  "gasPrice": "6000000",
+  "routes": [
+    {
+      "id": "nep141:base.omft.near",
+      "units": "21000",
+      "size": "140",
+      "l1Bound": "1926649404",
+      "sourceGasWei": "127926649404",
+      "spotEquivalent": 0.006433856,
+      "spotPlusSourceGasUSD": 10.053099885389694
+    },
+    {
+      "id": "nep141:base-0x833589fcd6edb6e08f4c7c32d4f71b54bda02913.omft.near",
+      "units": "75000",
+      "size": "220",
+      "l1Bound": "2828249375",
+      "sourceGasWei": "452828249375",
+      "spotEquivalent": 10.055715600368101,
+      "spotPlusSourceGasUSD": 10.053607544139648
+    }
+  ]
+}
