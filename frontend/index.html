@@ -239,6 +239,11 @@
       <small id="help"></small>
       <div id="out" role="status"></div>
     </details>
+    <details open>
+      <summary>Phase IV-B · BSC testnet redemption and browser funding</summary>
+      <p>The settlement recipient redeemed 1 Tidepool test USDC. A separate browser wallet wrapped and deposited 0.1 of that USDC. No Privacy Pools funding route is available for this vault.</p>
+      <p><a href="https://testnet.bscscan.com/tx/0xbf710d2e307367228294066d93d55175ccb64d1cd400d01bcd9a1948032949e8">Redemption</a> · <a href="https://testnet.bscscan.com/tx/0xb33514d8fe727ad6133c0faf636b9407261f4afa1b05a5c3e51da4f35c6c7d37">Browser deposit</a> · <a href="https://github.com/nooboway/clearzero/blob/main/PHASE-IV-B.md">Report and limits</a></p>
+    </details>
     <details id="trial"><summary>Run a live shortfall test</summary>
     <p>Generate two disposable wallets in this tab. Never send real assets. Closing or refreshing destroys the keys and access to test funds. Only use test gas on chain 97.</p>
     <p>The wallets sign a fixed sequence for a 20 cUSDCMock obligation. First mint and reserve 12, verify withholding, then mint another 8 and settle the same round. Authorized results and public receipts appear below.</p>
@@ -251,9 +256,3 @@
   </main>
   <script type="module" src="/app.js"></script>
 </html>
-
-
-
-
-
-

@@ -1,0 +1,18 @@
+[
+  {
+    "op": "allowWrap",
+    "hash": "0x00b9d2ad0353bdeb4cd74fb2eeb32482382e24475b690aa23a33be1c35e4111f"
+  },
+  {
+    "op": "wrap",
+    "hash": "0xcd273d5956bfb7756637273ac23d2b5fe53881df999f4717a6887f49b8c0fbe0"
+  },
+  {
+    "op": "operator",
+    "hash": "0xde07918a421a700809b143abde71d98656c9b1d5de70c0dea99060ae760ebf76"
+  },
+  {
+    "op": "deposit",
+    "hash": "0xb33514d8fe727ad6133c0faf636b9407261f4afa1b05a5c3e51da4f35c6c7d37"
+  }
+]

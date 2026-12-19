@@ -29,7 +29,7 @@ async function run(op:string){
  const payload=buildSecretDerivationPayload(address)
  const signature=await walletClient.signTypedData(payload)
  const keys=new CryptoService().deriveKeysFromSignature({signature,signerAddress:address,addressHash:payload.message.addressHash,revocableKeyIndex:'0x0'})
- session=await PoolSessionBuilder.fromConfig({chainId:11155111,rpcUrl,ownerAddress:address,protocolKeys:{...keys,revocableKeyIndex:'0x0'},aspUrl,relayers:[relayerInfoFromDetails({url,name:'0xbow'},info)],walletInteractor:{type:'viem',walletClient},circuitGatewayUrls:['https://gateway.pinata.cloud/ipfs'],circuitManifest:manifest,deploymentBlock:toHex(10932483)}).withRpcInteractor(new ViemRPCInteractor({publicClient:archiveClient(),chunkSize:2000000n,minFromBlock:10932483n})).create()
+ session=await PoolSessionBuilder.fromConfig({chainId:11155111,rpcUrl,httpClientConfig:{timeout:300000,retryAttempts:1},ownerAddress:address,protocolKeys:{...keys,revocableKeyIndex:'0x0'},aspUrl,relayers:[relayerInfoFromDetails({url,name:'0xbow'},info)],walletInteractor:{type:'viem',walletClient},circuitGatewayUrls:['https://gateway.pinata.cloud/ipfs'],circuitManifest:JSON.parse(JSON.stringify(manifest,(k,v)=>k.endsWith("Sha256")?"0x"+v:v)),deploymentBlock:toHex(10932483)}).withRpcInteractor(new ViemRPCInteractor({publicClient:archiveClient(),chunkSize:2000000n,minFromBlock:10932483n})).create()
  ownerAddress=address
  return output(await session.isKeystoreRegistered()?'Registered · ready to sync':'Register before depositing.')
  }
@@ -45,7 +45,7 @@ async function run(op:string){
  await session.discoverNotes({fromBlock:toHex(BigInt(el('shield-block').value))})
  const notes=(await session.exportAccount()).notes
  const active=notes.filter(n=>n.status==='ACTIVE'&&n.tokenId.toLowerCase()===tokenId)
- if(op==='sync')return output(active.length+' active ETH notes · '+notes.filter(n=>n.status==='PENDING').length+' pending')
+ if(op==='sync')return output(active.length+' active ETH notes · '+formatEther(active.reduce((sum,n)=>sum+BigInt(n.value),0n))+' ETH · '+notes.filter(n=>n.status==='PENDING').length+' pending')
  const recipient=op==='withdraw'?address:el('shield-to').value.trim()
  if(!isAddress(recipient)||!active.length)throw Error('An active ETH note and a recipient are required.')
  const args={tokenId,amount:toHex(amount),inputCommitments:[active[0].commitment]}

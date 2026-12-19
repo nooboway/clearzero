@@ -1,0 +1,48 @@
+{
+  "97": {
+    "blockNumber": "149404382",
+    "balances": [
+      {
+        "address": "0xf492901b114b035677e55d2c1142ded6ce7d151b",
+        "gasWei": "2100000000000",
+        "nativeWei": "77419106600000000"
+      },
+      {
+        "address": "0x1cC6B6De88cf1cBDD83B65a44783A8B7b14C9412",
+        "gasWei": "178116500000000",
+        "nativeWei": "44691900000000"
+      },
+      {
+        "address": "0xD6aA8236a374Cea69C089a7fC6F019DEa5Ec6063",
+        "gasWei": "121133300000000",
+        "nativeWei": "278866700000000"
+      }
+    ],
+    "usdcBaseUnits": {
+      "operator": "0",
+      "recipient": "900000",
+      "browser": "0",
+      "wrapper": "100000"
+    }
+  },
+  "11155111": {
+    "blockNumber": "12370129",
+    "balances": [
+      {
+        "address": "0xf492901b114b035677e55d2c1142ded6ce7d151b",
+        "gasWei": "3887400",
+        "nativeWei": "165699999862705173"
+      },
+      {
+        "address": "0x1cC6B6De88cf1cBDD83B65a44783A8B7b14C9412",
+        "gasWei": "0",
+        "nativeWei": "699999955903182"
+      },
+      {
+        "address": "0xD6aA8236a374Cea69C089a7fC6F019DEa5Ec6063",
+        "gasWei": "90867835",
+        "nativeWei": "219999909132165"
+      }
+    ]
+  }
+}

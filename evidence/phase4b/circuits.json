@@ -1,0 +1,61 @@
+{
+  "sdk": "1.1.0",
+  "sha256": {
+    "deposit": {
+      "wasm": {
+        "v9": "833e7b3c44a900a95496009a36284e11f57ba0385fab6b63f92075750817550a",
+        "defaultSDK": "833e7b3c44a900a95496009a36284e11f57ba0385fab6b63f92075750817550a"
+      },
+      "provingKey": {
+        "v9": "0e64b6d15ea540b3ab04d5596ab45d1ed6df0872e0261a850039372104837b30",
+        "defaultSDK": "e6fb5283c7b7511b0422a773d9f054925969e47e8ddf55a6b38b590c951a73a4"
+      },
+      "verificationKey": {
+        "v9": "cc0c1647983f2ca75b192e5c671b9b2932fd690709922bf32443a4053cd0912a",
+        "defaultSDK": "923f71ca381d6f8ee07c18807f738c4b2617494388efc4b1f914c3253f01da86"
+      }
+    },
+    "transact_1x1": {
+      "wasm": {
+        "v9": "bd13ab4130320f095cdee83b42e27877fc6c17f18be3fbdfc55436d33689d262",
+        "defaultSDK": "bd13ab4130320f095cdee83b42e27877fc6c17f18be3fbdfc55436d33689d262"
+      },
+      "provingKey": {
+        "v9": "ba00dc63d1ef0b09a49dbf9348430362ef18dca5309ad5b6f06a896349c4c80a",
+        "defaultSDK": "e92ad88f417c034f073580658839b64fdd1ad3c89a86a9faa926728f80351121"
+      },
+      "verificationKey": {
+        "v9": "e429d3e895de5cc9d2839a3fd8303fadd30be3759bac06ce7fb063ceda198308",
+        "defaultSDK": "6541ab63bd3859452637989aabfc62949b94952bcdc9dd70ef1d38a4e838c155"
+      }
+    },
+    "transact_1x2": {
+      "wasm": {
+        "v9": "71ffcdc53e5808c89ebf735ef45d0ffabfce9e6f640d565adc4f02e36ad1a72e",
+        "defaultSDK": "71ffcdc53e5808c89ebf735ef45d0ffabfce9e6f640d565adc4f02e36ad1a72e"
+      },
+      "provingKey": {
+        "v9": "f107598438dee56e053d76724500a58f91457fec14df0f4ee057042a1025bf07",
+        "defaultSDK": "996b738388d50b8e85fa1c84b0733ac70ad3c2f320e226037d91ad8c8bf1335f"
+      },
+      "verificationKey": {
+        "v9": "3bb6f18aa4fec0961151fdc21a74ad9ca7326356cd4a4151b3e808dc12e30ad4",
+        "defaultSDK": "9d272d508ac04695a99cd89fa93e5fcc979fb8ad9a8db919ea28afd3de7e277e"
+      }
+    },
+    "transact_1x3": {
+      "wasm": {
+        "v9": "730ae4756ba37489137ac82e117e1169f6cc8137a17f4733c779dddc69de1158",
+        "defaultSDK": "730ae4756ba37489137ac82e117e1169f6cc8137a17f4733c779dddc69de1158"
+      },
+      "provingKey": {
+        "v9": "55341d648bbf61e896f9a5b80bfd3c873a271eb515b77575a78a079c5b772e35",
+        "defaultSDK": "6e6e697f672a35770d2d9f49588bc841b943ff7c10a6afed07b6627d5f62fd3f"
+      },
+      "verificationKey": {
+        "v9": "08f505c4899958c9f0a4b7b131d20223f5e4da0cac0fdb0da22b51e84d1515c9",
+        "defaultSDK": "f755f07f5e281e04bb16214b7ad0a8ddb8cf4fb0bf18093ad97962bdab38614e"
+      }
+    }
+  }
+}

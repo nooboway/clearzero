@@ -139,6 +139,10 @@ async function sdk() {
   return f;
 }
 const actions = {
+  ...(tide ? {
+    allowWrap: 'Approve the exact test USDC amount for the Tidepool wrapper. This is public.',
+    wrap: 'Wrap approved Tidepool test USDC into ctUSDC. Then authorize the vault and deposit.'
+  } : {}),
   balance: 'Sign a one-day permit to decrypt your available vault balance.',
   operator: 'Authorize this vault for one hour.',
   deposit: 'Enter amount after authorizing the vault.',
@@ -157,12 +161,12 @@ const actions = {
   routes: 'Round ID. Check NEAR confidential test routes without sending wallet or invoice data.',
   cancel: 'Round ID. Releases funds after the 24-hour deadline.',
 };
-for (const name of Object.keys(actions)) $('#action').add(new Option(name[0].toUpperCase() + name.slice(1), name));
+for (const name of Object.keys(actions)) $('#action').add(new Option(name==='allowWrap'?'Approve test USDC':name[0].toUpperCase() + name.slice(1), name));
 $('#action').onchange = () => {
   const n = $('#action').value;
-  $('#help').textContent = actions[n] + ' Round IDs are 32-byte hex values.';
-  $('#extra').hidden = ['operator', 'balance', 'deposit', 'withdraw'].includes(n);
-  $('#amount').hidden = !['propose', 'reserve', 'withdraw', 'deposit'].includes(n);
+  $('#help').textContent = actions[n] + (['operator','balance','deposit','withdraw','wrap','allowWrap'].includes(n)?'':' Round IDs are 32-byte hex values.');
+  $('#extra').hidden = ['operator', 'balance', 'deposit', 'withdraw','wrap','allowWrap'].includes(n);
+  $('#amount').hidden = !['propose', 'reserve', 'withdraw', 'deposit','wrap','allowWrap'].includes(n);
   message('');
 };
 $('#action').onchange();
@@ -223,6 +227,19 @@ $('form').onsubmit = async (e) => {
       if (!/^\d+(\.\d{1,6})?$/.test(raw)) throw Error('Enter a positive amount with up to six decimal places');
       const value = parseUnits(raw, 6);
       if (!value) throw Error('Amount cannot be zero');
+      if(tide && ['allowWrap','wrap'].includes(op)){
+        const underlying='0x38d81431B9f76d9699AF7517040D5221D9dEA252'
+        const wrapperAbi=parseAbi(['function underlying() view returns (address)','function wrap(address,uint256)'])
+        const tokenAbi=parseAbi(['function approve(address,uint256) returns (bool)','function balanceOf(address) view returns (uint256)'])
+        const balance=(who)=>c.readContract({address:underlying,abi:tokenAbi,functionName:'balanceOf',args:[who]})
+        if(await c.readContract({address:t,abi:wrapperAbi,functionName:'underlying'})!==underlying || value>await balance(account))throw Error('Check Tidepool asset and available balance.')
+        const call=op==='wrap'?{address:t,abi:wrapperAbi,functionName:'wrap',args:[account,value]}:{address:underlying,abi:tokenAbi,functionName:'approve',args:[t,value]}
+        const {request}=await c.simulateContract({...call,account})
+        const hash=await w.writeContract(request)
+        message('Submitted '+hash)
+        const r=await c.waitForTransactionReceipt({hash})
+        return message('Receipt '+r.status+' · '+hash+' · Public test USDC remaining '+formatUnits(await balance(account),6))
+      }
       const input = await (
         await sdk()
       ).encryptValue({

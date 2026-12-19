@@ -1,0 +1,11 @@
+Automated Chrome, Sepolia 11155111
+Browser SDK output after withdrawal
+browser 0xD6aA8236a374Cea69C089a7fC6F019DEa5Ec6063
+sync 1 active ETH notes · 0.00004 ETH · 0 pending
+Automated Chrome, BSC testnet 97
+browser 0xD6aA8236a374Cea69C089a7fC6F019DEa5Ec6063
+signed 0x00b9d2ad0353bdeb4cd74fb2eeb32482382e24475b690aa23a33be1c35e4111f
+signed 0xcd273d5956bfb7756637273ac23d2b5fe53881df999f4717a6887f49b8c0fbe0
+signed 0xde07918a421a700809b143abde71d98656c9b1d5de70c0dea99060ae760ebf76
+signed 0xb33514d8fe727ad6133c0faf636b9407261f4afa1b05a5c3e51da4f35c6c7d37
+balance 0.1 ctUSDC
