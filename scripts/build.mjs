@@ -52,3 +52,4 @@ await build({
   minify: true,
   define: { 'process.env.NODE_ENV': '"production"' },
 });
+if(fs.existsSync('treasury/node_modules/@0xbow/privacy-pools-v2-sdk')){await import('../treasury/browser-build.mjs');fs.copyFileSync('frontend/treasury.html','public-demo/treasury.html')}else throw Error('Install treasury dependencies with npm ci --prefix treasury')

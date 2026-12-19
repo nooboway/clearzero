@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ClearZero · Shielded Treasury</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5ef;color:#182e29;font:16px/1.55 system-ui}
+main{width:min(850px,92%);margin:36px auto}header,.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+a{color:#076457}small{letter-spacing:.1em;font-weight:700}h1{font-size:clamp(34px,6vw,58px);letter-spacing:-.055em;margin:30px 0 0}
+section{background:white;border:1px solid #ccd6cc;border-radius:16px;padding:22px;margin:16px 0}
+h2{font-size:19px;margin:0 0 10px}button,input{padding:12px;border:1px solid #b8c8bf;border-radius:9px;font:inherit}
+button{background:#184f43;color:white;cursor:pointer}button:disabled{opacity:.55}
+label{display:grid;flex:1;gap:6px;min-width:180px;margin-bottom:14px}input{min-width:0;width:100%}
+output{display:block;padding:15px;background:#dcf3dc;border-radius:10px;overflow-wrap:anywhere;position:sticky;bottom:10px}
+</style></head><body><main>
+<header><a href="/">← ClearZero clearing</a><small>ETHEREUM SEPOLIA · 11155111</small></header>
+<h1>Shielded Treasury</h1>
+<p>Privacy Pools v2 · Sepolia test ETH only. This pool cannot fund the BSC testnet vault directly.</p>
+<section><h2>01 · Treasury session</h2>
+<p>Use a dedicated test wallet with unrotated keys. The session signature derives private keys locally. Never share it. Registration requires two public transactions.</p>
+<div class="row"><button data-shield="read">Check live pool</button><button data-shield="connect">Sign in with wallet</button><button data-shield="register">Register keys</button></div></section>
+<section><h2>02 · Find spendable notes</h2><p>Start before your earliest deposit. The default covers the ClearZero test deposit. Screening approval is required to spend.</p>
+<label>First block<input id="shield-block" type="number" value="12368767"></label><button data-shield="sync">Sync notes</button></section>
+<section><h2>03 · Move test ETH</h2>
+<p>Deposits and withdrawals reveal addresses and values. Private transfers require a registered recipient. The relayer and screening provider can observe metadata.</p>
+<div class="row"><label>Test ETH<input id="shield-value" value="0.001" inputmode="decimal"></label><label>Transfer or withdrawal recipient<input id="shield-to" placeholder="0x…"></label></div>
+<div class="row"><button data-shield="deposit">Deposit</button><button data-shield="transfer">Private transfer</button><button data-shield="withdraw">Withdraw</button></div></section>
+<output id="shield-result" aria-live="polite">Loading SDK…</output>
+<p><a href="https://sepolia.etherscan.io/tx/0xbf2d42e3f4f3ca8269f45b593dcf3dda60f35e1d31c0daf6ee780eda9fda62d3">Inspect ClearZero deposit ↗</a></p>
+</main><script type="module" src="/shield.js"></script></body></html>

@@ -1,0 +1,58 @@
+{
+  "deployment": {
+    "poolAddress": "0x09b94d3127019298757A6ceeB7911922085f7C01",
+    "entrypointAddress": "0xEB3e3961008952348445513e418ad6F43C23ca9a",
+    "keystoreAddress": "0x6d264aCb9C3A7A3105c29470AfE2F5F1EC203C73",
+    "aspRegistryAddress": "0x35D29EFDCf067599ab4A53cf40229477f0b1cA9c",
+    "relaySwapsAddress": "0x0000000000000000000000000000000000000000"
+  },
+  "assets": [
+    {
+      "address": "0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE",
+      "ticker": "ETH",
+      "fixedFeeAmount": "21000",
+      "feeBPS": "10",
+      "config": {
+        "enabled": true,
+        "vettingFeeBPS": "0x0000000000000000000000000000000000000000000000000000000000000000",
+        "minAmount": "0x0000000000000000000000000000000000000000000000000000000000000001",
+        "maxRelayFee": "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+      }
+    },
+    {
+      "address": "0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238",
+      "ticker": "USDC",
+      "fixedFeeAmount": "21000",
+      "config": {
+        "enabled": true,
+        "vettingFeeBPS": "0x0000000000000000000000000000000000000000000000000000000000000064",
+        "minAmount": "0x0000000000000000000000000000000000000000000000000000000000000001",
+        "maxRelayFee": "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+      }
+    },
+    {
+      "address": "0xaA8E23Fb1079EA71e0a56F48a2aA51851D8433D0",
+      "ticker": "USDT",
+      "fixedFeeAmount": "21000",
+      "config": {
+        "enabled": true,
+        "vettingFeeBPS": "0x0000000000000000000000000000000000000000000000000000000000000000",
+        "minAmount": "0x0000000000000000000000000000000000000000000000000000000000000001",
+        "maxRelayFee": "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+      }
+    }
+  ],
+  "relay": "0x7430cc030d7eb8C83E76cD983996982C8C054204",
+  "chains": [
+    "11155111",
+    "11155111",
+    "102",
+    "1",
+    "4114",
+    "10",
+    "56",
+    "8453",
+    "202"
+  ],
+  "block": "12368747"
+}

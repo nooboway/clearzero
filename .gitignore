@@ -32,3 +32,4 @@ public-demo/
 .vercel/
 !evidence/run-*.log
 evidence/phase3/source.lock
+treasury/*.generated.mjs

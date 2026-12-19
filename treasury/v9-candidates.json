@@ -1,0 +1,34 @@
+{
+  "deposit": {
+    "wasm": "QmbFwUiZywpkCd9AYr3xiVJN2K99ma7raz5FvAS8A8j8DD",
+    "wasmSha256": "833e7b3c44a900a95496009a36284e11f57ba0385fab6b63f92075750817550a",
+    "provingKey": "QmapgvDJc2ZSA3FLi9YwA7vd7QNThD2LKa17Zyn4pnDQ6S",
+    "provingKeySha256": "0e64b6d15ea540b3ab04d5596ab45d1ed6df0872e0261a850039372104837b30",
+    "verificationKey": "QmPiRu7icgKrxer7DRHwiWHwpyT2UxCfm475FSA5z8APuM",
+    "verificationKeySha256": "cc0c1647983f2ca75b192e5c671b9b2932fd690709922bf32443a4053cd0912a"
+  },
+  "transact_1x1": {
+    "wasm": "QmYLFBpsJzeKXDfxcKdwz4rrhZTDoWiYyHNkDyreFrFrau",
+    "wasmSha256": "bd13ab4130320f095cdee83b42e27877fc6c17f18be3fbdfc55436d33689d262",
+    "provingKey": "QmTwJqccgYF7bVvVDVHFGnB96tXQLyhRLohaFm3drKs1hr",
+    "provingKeySha256": "ba00dc63d1ef0b09a49dbf9348430362ef18dca5309ad5b6f06a896349c4c80a",
+    "verificationKey": "QmfN4QBhkz5NAoo9yd4L8gKjNkap2R4LSKE6yVNS26m4Rh",
+    "verificationKeySha256": "e429d3e895de5cc9d2839a3fd8303fadd30be3759bac06ce7fb063ceda198308"
+  },
+  "transact_1x2": {
+    "wasm": "QmYmzdZR25VGfXnfsKY3tjm4ymjbCt67pgnhdqDBDwvxPR",
+    "wasmSha256": "71ffcdc53e5808c89ebf735ef45d0ffabfce9e6f640d565adc4f02e36ad1a72e",
+    "provingKey": "QmUrciJbUu12kwTPxJEwPHmBT9pgeLkxeG1y4agCuMpFFu",
+    "provingKeySha256": "f107598438dee56e053d76724500a58f91457fec14df0f4ee057042a1025bf07",
+    "verificationKey": "QmRyrzFTq7gGcTcBtAnvA6WLBpX1Csi6SZSSJDgDQLjXFi",
+    "verificationKeySha256": "3bb6f18aa4fec0961151fdc21a74ad9ca7326356cd4a4151b3e808dc12e30ad4"
+  },
+  "transact_1x3": {
+    "wasm": "QmWQb92RQwmycPnfF1zGREU5Ss6N1wEx1e3nm47vioNcqB",
+    "wasmSha256": "730ae4756ba37489137ac82e117e1169f6cc8137a17f4733c779dddc69de1158",
+    "provingKey": "QmZbWNwb34sv8a3cZ6fjCNHqbCoDoHgPRep7En11ocbqqF",
+    "provingKeySha256": "55341d648bbf61e896f9a5b80bfd3c873a271eb515b77575a78a079c5b772e35",
+    "verificationKey": "QmRzofJFYKQWLrRzRwi3gfygVDSFqS5QrW8Vnurtm75MAq",
+    "verificationKeySha256": "08f505c4899958c9f0a4b7b131d20223f5e4da0cac0fdb0da22b51e84d1515c9"
+  }
+}
