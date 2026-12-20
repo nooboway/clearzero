@@ -6,9 +6,16 @@ import {bscTestnet} from 'viem/chains'
 import {generatePrivateKey,privateKeyToAccount} from 'viem/accounts'
 const dir='.local/fhe8/',out='evidence/fhe-delivery/'
 const json=p=>JSON.parse(fs.readFileSync(p))
+if(!fs.existsSync(dir+'candidate.json'))await import('./fhe-retrieve.mjs')
 const m=json(dir+'candidate.json')
+if(!process.argv.includes('--record')){
+ const published=json(out+'manifest.json')
+ for(const key of ['publicKey','crs'])for(const property of ['url','id','sha256','byteLength'])assert.equal(published[key][property],m[key][property])
+}
 const evidence={at:new Date().toISOString(),sdk:json('node_modules/@fhevm/sdk/package.json').version,integrity:json('package-lock.json').packages['node_modules/@fhevm/sdk'].integrity}
 assert.equal(evidence.sdk,m.sdkVersion)
+assert.equal(evidence.sdk,'0.14.9')
+assert.equal(evidence.integrity,json('node_modules/.package-lock.json').packages['node_modules/@fhevm/sdk'].integrity)
 function data(key){
  const bytes=new Uint8Array(fs.readFileSync(dir+key))
  assert.equal(bytes.length,m[key].byteLength)
@@ -53,7 +60,10 @@ assert(result.inputProof.length>2)
 Object.assign(evidence,{beforeFirstRelayerRequestMs:request-start,relayerAndValidationMs:Date.now()-request,handles:result.encryptedValues.length,proofBytes:(result.inputProof.length-2)/2})
 console.log(evidence)
 if(process.argv.includes('--record')){
- fs.writeFileSync(out+'manifest.json',JSON.stringify(m,null,2))
+ const {parseManifest}=await import('../frontend/parameters.mjs')
+ parseManifest(m)
+ fs.writeFileSync(dir+'manifest.json',JSON.stringify(m,null,2))
+ fs.renameSync(dir+'manifest.json',out+'manifest.json')
  fs.writeFileSync(out+'node.json',JSON.stringify(evidence,null,2))
 }
 clearTimeout(watchdog)

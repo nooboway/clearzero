@@ -2,11 +2,11 @@ import fs from 'node:fs'
 import {build} from 'esbuild'
 import {chromium} from 'playwright-core'
 import {execFileSync} from 'node:child_process'
-import {createPublicClient,http,keccak256,toHex,decodeFunctionData} from 'viem'
+import {createPublicClient,http,keccak256,toHex} from 'viem'
 import {bscTestnet} from 'viem/chains'
 import assert from 'node:assert/strict'
 import {guarded} from '../frontend/guard.mjs'
-const base='https://clearzero-fhe-preview-10b9e1b.vercel.app'
+const base=process.argv.includes('--production')?'https://clearzero-bsc-4e80713f.vercel.app':'https://clearzero-fhe-preview-10b9e1b.vercel.app'
 const z=guarded.official.vault,dir='evidence/fhe-delivery/'
 const abi=JSON.parse(fs.readFileSync('artifacts/contracts/GuardedClearing.sol/GuardedClearing.json')).abi
 const c=createPublicClient({chain:bscTestnet,transport:http('https://bsc-testnet-rpc.publicnode.com',{timeout:15000})})

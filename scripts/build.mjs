@@ -35,6 +35,10 @@ import {execFileSync} from 'node:child_process'
 const files={}
 for(const path of Object.keys(app.metafile.outputs))generated.add(path.split("/").pop())
 for(const name of generated){
+ if(/\.(html|json)$/.test(name)){
+  const text=fs.readFileSync(dir+name,'utf8').replaceAll('\r\n','\n')
+  fs.writeFileSync(dir+name,text)
+ }
  const buffer=fs.readFileSync(dir+name)
  if(name==='shield.js'&&buffer.length>50000)throw Error('Treasury bootstrap budget exceeded')
  if(!name.endsWith('.wasm')&&/0x4e80713f6d0d3e48ccb87d67624be7844e1aef0c|0xf7c0801871910e132f504ed8673253e9a3b71320|eyJ[\w-]{12,}\.[\w-]{12,}\.[\w-]{12,}|BEGIN (?:RSA )?PRIVATE KEY/i.test(buffer.toString()))throw Error('Review artifact '+name)

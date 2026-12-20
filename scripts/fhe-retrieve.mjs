@@ -4,7 +4,7 @@ import {createHash} from 'node:crypto'
 import {createPublicClient,http,toHex} from 'viem'
 import {bscTestnet,sepolia} from '@fhevm/sdk/chains'
 fs.mkdirSync('.local/fhe8',{recursive:true})
-const dir='.local/fhe8/', out='evidence/fhe-delivery/'
+const dir='.local/fhe8/'
 const relayerUrl=bscTestnet.fhevm.relayerUrl, start=Date.now()
 const m={schemaVersion:1,sdkVersion:'0.14.9',hostChainId:bscTestnet.id,verificationChainId:sepolia.id,relayerUrl,kms:sepolia.fhevm.contracts.kmsGeneration.address}
 const c=createPublicClient({transport:http('https://bsc-testnet-rpc.publicnode.com',{timeout:12000,retryCount:1})})
@@ -13,9 +13,9 @@ async function balances(){
  const blockNumber=await c.getBlockNumber()
  const addresses=JSON.parse(fs.readFileSync('evidence/budget.json')).addresses
  const wei=await Promise.all(addresses.map(async address=>String(await c.getBalance({address,blockNumber}))))
- fs.writeFileSync(out+'balances.json',JSON.stringify({block:String(blockNumber),addresses,wei},null,2))
+ fs.writeFileSync(dir+'balances.json',JSON.stringify({block:String(blockNumber),addresses,wei},null,2))
 }
-const b=balances().catch(e=>console.error(e.name))
+const b=process.argv.includes('--balances')?balances():Promise.resolve()
 const r=await fetch(relayerUrl+'/v2/keyurl',{signal:AbortSignal.timeout(20000)})
 assert(r.ok)
 const {response:x}=await r.json()
