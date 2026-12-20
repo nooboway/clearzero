@@ -1,0 +1,4 @@
+unavailable 36 fixture ranges reassembled and hashed. No live network or SDK verification in this test
+truncated 36 fixture ranges reassembled and hashed. No live network or SDK verification in this test
+missing 36 fixture ranges reassembled and hashed. No live network or SDK verification in this test
+Synthetic ID change separates cache entries

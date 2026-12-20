@@ -1,0 +1,47 @@
+{
+  "name": "rc2-default-embedded1",
+  "origin": "https://clearzero-rc2-0ebe026.vercel.app/",
+  "app": "f8d6eb4c457985bc82d71ff661790198758acafc",
+  "os": [
+    "Windows_NT",
+    "10.0.26300",
+    "x64"
+  ],
+  "cpu": "Intel(R) Core(TM) i5-10310U CPU @ 1.70GHz",
+  "cores": 8,
+  "available": 5611544576,
+  "sdk": "0.14.9",
+  "revision": "964acfeab2769fd05d3110124ac16cfc1d5578d8",
+  "start": "2026-12-20T16:56:49.471Z",
+  "profile": "empty",
+  "transport": "default",
+  "network": "unshaped shared workstation",
+  "net": [
+    {
+      "resource": "clearzero-rc2-0ebe026.vercel.app/",
+      "method": "GET",
+      "start": 179259.21967,
+      "failed": "net::ERR_NETWORK_CHANGED",
+      "elapsed": 5162,
+      "bodyMs": null,
+      "bytes": 184129,
+      "Mbps": 0.28536071290197595
+    }
+  ],
+  "chrome": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+  "ok": false,
+  "error": "page.goto: net::ERR_NETWORK_CHANGED at [url]",
+  "after": {
+    "ScriptDuration": 0,
+    "TaskDuration": 0.011234,
+    "JSHeapUsedSize": 616720
+  },
+  "browser": {
+    "wasm": [],
+    "hash": [],
+    "long": [],
+    "events": [],
+    "paint": []
+  },
+  "end": "2026-12-20T16:56:55.270Z"
+}

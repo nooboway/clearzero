@@ -1,0 +1,163 @@
+{
+  "name": "rc2-h1-embedded2",
+  "origin": "https://clearzero-rc2-0ebe026.vercel.app/",
+  "app": "f8d6eb4c457985bc82d71ff661790198758acafc",
+  "os": [
+    "Windows_NT",
+    "10.0.26300",
+    "x64"
+  ],
+  "cpu": "Intel(R) Core(TM) i5-10310U CPU @ 1.70GHz",
+  "cores": 8,
+  "available": 6554476544,
+  "sdk": "0.14.9",
+  "revision": "964acfeab2769fd05d3110124ac16cfc1d5578d8",
+  "start": "2026-12-20T17:08:23.936Z",
+  "profile": "empty",
+  "transport": "http1-control",
+  "network": "unshaped shared workstation",
+  "net": [
+    {
+      "resource": "clearzero-rc2-0ebe026.vercel.app/",
+      "method": "GET",
+      "start": 179953.826301,
+      "status": 200,
+      "protocol": "http/1.1",
+      "disk": false,
+      "worker": false,
+      "head": 179955.857736,
+      "ttfb": 2025.782,
+      "connect": 1494.4789999999998,
+      "elapsed": 51356,
+      "bodyMs": 49325,
+      "bytes": 5951,
+      "Mbps": 0.0009270192382584314
+    },
+    {
+      "resource": "clearzero-rc2-0ebe026.vercel.app/app.js",
+      "method": "GET",
+      "start": 180005.189608,
+      "status": 200,
+      "protocol": "http/1.1",
+      "disk": false,
+      "worker": false,
+      "head": 180008.117766,
+      "ttfb": 258.848,
+      "connect": null,
+      "elapsed": 2917,
+      "bodyMs": -11,
+      "bytes": 15114,
+      "Mbps": 0.041450805622214607
+    },
+    {
+      "resource": "clearzero-rc2-0ebe026.vercel.app/chunk-OM6642DS.js",
+      "method": "GET",
+      "start": 180008.12,
+      "status": 200,
+      "protocol": "http/1.1",
+      "disk": false,
+      "worker": false,
+      "head": 180008.721876,
+      "ttfb": 594.666,
+      "connect": null,
+      "elapsed": 598,
+      "bodyMs": -4,
+      "bytes": 1840,
+      "Mbps": 0.024615384615384615
+    },
+    {
+      "resource": "clearzero-rc2-0ebe026.vercel.app/chunk-RM77TWTZ.js",
+      "method": "GET",
+      "start": 180008.120525
+    },
+    {
+      "resource": "clearzero-rc2-0ebe026.vercel.app/chunk-CYLST46G.js",
+      "method": "GET",
+      "start": 180008.121338,
+      "status": 200,
+      "protocol": "http/1.1",
+      "disk": false,
+      "worker": false,
+      "head": 180015.850171,
+      "ttfb": 764.678,
+      "connect": 518.7289999999999,
+      "elapsed": 7725,
+      "bodyMs": -4,
+      "bytes": 16638,
+      "Mbps": 0.017230291262135922
+    },
+    {
+      "resource": "clearzero-rc2-0ebe026.vercel.app/chunk-E3HA5K63.js",
+      "method": "GET",
+      "start": 180008.121849,
+      "status": 200,
+      "protocol": "http/1.1",
+      "disk": false,
+      "worker": false,
+      "head": 180010.960332,
+      "ttfb": 779.419,
+      "connect": 526.232,
+      "elapsed": 2833,
+      "bodyMs": -6,
+      "bytes": 36530,
+      "Mbps": 0.10315566537239676
+    },
+    {
+      "resource": "clearzero-rc2-0ebe026.vercel.app/chunk-RFR6PB2U.js",
+      "method": "GET",
+      "start": 180008.122241,
+      "status": 200,
+      "protocol": "http/1.1",
+      "disk": false,
+      "worker": false,
+      "head": 180009.219681,
+      "ttfb": 837.577,
+      "connect": null,
+      "elapsed": 1095,
+      "bodyMs": -3,
+      "bytes": 1881,
+      "Mbps": 0.013742465753424658
+    },
+    {
+      "resource": "clearzero-rc2-0ebe026.vercel.app/chunk-476ZUILE.js",
+      "method": "GET",
+      "start": 180008.122633,
+      "status": 200,
+      "protocol": "http/1.1",
+      "disk": false,
+      "worker": false,
+      "head": 180009.542571,
+      "ttfb": 1400.345,
+      "connect": 793.148,
+      "elapsed": 1416,
+      "bodyMs": -4,
+      "bytes": 920,
+      "Mbps": 0.00519774011299435
+    }
+  ],
+  "chrome": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+  "ok": false,
+  "error": "page.goto: Timeout 65000ms exceeded.",
+  "after": {
+    "ScriptDuration": 0.000505,
+    "TaskDuration": 0.257254,
+    "JSHeapUsedSize": 1326200
+  },
+  "browser": {
+    "wasm": [],
+    "hash": [],
+    "long": [],
+    "events": [],
+    "paint": [
+      [
+        "first-paint",
+        8040
+      ],
+      [
+        "first-contentful-paint",
+        8040
+      ]
+    ]
+  },
+  "end": "2026-12-20T17:09:29.760Z"
+}

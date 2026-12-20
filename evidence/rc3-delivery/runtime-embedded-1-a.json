@@ -1,0 +1,255 @@
+{
+  "name": "runtime-embedded-1-a",
+  "origin": "http://127.0.0.1:19763/lab",
+  "app": "local RC2 diagnostic",
+  "os": [
+    "Windows_NT",
+    "10.0.26300",
+    "x64"
+  ],
+  "cpu": "Intel(R) Core(TM) i5-10310U CPU @ 1.70GHz",
+  "cores": 8,
+  "available": 6218854400,
+  "sdk": "0.14.9",
+  "revision": "964acfeab2769fd05d3110124ac16cfc1d5578d8",
+  "start": "2026-12-20T17:09:33.294Z",
+  "profile": "empty",
+  "transport": "default",
+  "network": "unshaped shared workstation",
+  "net": [
+    {
+      "resource": "127.0.0.1:19763/lab",
+      "method": "GET",
+      "start": 180023.395158,
+      "status": 200,
+      "protocol": "http/1.1",
+      "disk": false,
+      "worker": false,
+      "head": 180023.424501,
+      "ttfb": 10.073,
+      "connect": null,
+      "elapsed": 21,
+      "bodyMs": -8,
+      "bytes": 238,
+      "Mbps": 0.09066666666666667
+    },
+    {
+      "resource": "127.0.0.1:19763/favicon.ico",
+      "method": "GET",
+      "start": 180023.456898,
+      "status": 404,
+      "protocol": "http/1.1",
+      "disk": false,
+      "worker": false,
+      "head": 180023.460334,
+      "ttfb": 0.979,
+      "connect": null,
+      "elapsed": 3,
+      "bodyMs": -1,
+      "bytes": 143,
+      "Mbps": 0.38133333333333336
+    },
+    {
+      "resource": "127.0.0.1:19763/rc3-minimal.js",
+      "method": "GET",
+      "start": 180023.476125,
+      "status": 200,
+      "protocol": "http/1.1",
+      "disk": false,
+      "worker": false,
+      "head": 180023.524666,
+      "ttfb": 1.122,
+      "connect": null,
+      "elapsed": 15,
+      "bodyMs": -33,
+      "bytes": 410967,
+      "Mbps": 219.1824
+    },
+    {
+      "resource": "127.0.0.1:19763/chunk-CYLST46G.js",
+      "method": "GET",
+      "start": 180023.525665,
+      "status": 200,
+      "protocol": "http/1.1",
+      "disk": false,
+      "worker": false,
+      "head": 180023.540389,
+      "ttfb": 7.496,
+      "connect": null,
+      "elapsed": 9,
+      "bodyMs": -5,
+      "bytes": 38229,
+      "Mbps": 33.98133333333333
+    },
+    {
+      "resource": "127.0.0.1:19763/chunk-PIJV4QLR.js",
+      "method": "GET",
+      "start": 180023.525903,
+      "status": 200,
+      "protocol": "http/1.1",
+      "disk": false,
+      "worker": false,
+      "head": 180023.568246,
+      "ttfb": 8.788,
+      "connect": 7.27,
+      "elapsed": 34,
+      "bodyMs": -8,
+      "bytes": 126019,
+      "Mbps": 29.651529411764706
+    },
+    {
+      "resource": "127.0.0.1:19763/chunk-RFR6PB2U.js",
+      "method": "GET",
+      "start": 180023.526084,
+      "status": 200,
+      "protocol": "http/1.1",
+      "disk": false,
+      "worker": false,
+      "head": 180023.540046,
+      "ttfb": 8.7,
+      "connect": 6.257000000000001,
+      "elapsed": 12,
+      "bodyMs": -2,
+      "bytes": 3020,
+      "Mbps": 2.013333333333333
+    },
+    {
+      "resource": "127.0.0.1:19763/chunk-476ZUILE.js",
+      "method": "GET",
+      "start": 180023.526327,
+      "status": 200,
+      "protocol": "http/1.1",
+      "disk": false,
+      "worker": false,
+      "head": 180023.539601,
+      "ttfb": 6.206,
+      "connect": 2.699,
+      "elapsed": 12,
+      "bodyMs": -1,
+      "bytes": 572,
+      "Mbps": 0.38133333333333336
+    },
+    {
+      "resource": "127.0.0.1:19763/kms_lib-GVAQKDIK.js",
+      "method": "GET",
+      "start": 180023.612917,
+      "status": 200,
+      "protocol": "http/1.1",
+      "disk": false,
+      "worker": false,
+      "head": 180023.621525,
+      "ttfb": 1.095,
+      "connect": null,
+      "elapsed": 6,
+      "bodyMs": -3,
+      "bytes": 29552,
+      "Mbps": 39.40266666666667
+    },
+    {
+      "resource": "127.0.0.1:19763/kms_lib_bg.wasm.base64-3BNVSB7Q.js",
+      "method": "GET",
+      "start": 180023.622681,
+      "status": 200,
+      "protocol": "http/1.1",
+      "disk": false,
+      "worker": false,
+      "head": 180023.644839,
+      "ttfb": 2.025,
+      "connect": null,
+      "elapsed": 18,
+      "bodyMs": -4,
+      "bytes": 310506,
+      "Mbps": 138.00266666666667
+    },
+    {
+      "resource": "127.0.0.1:19763/tfhe-BXNBTVSJ.js",
+      "method": "GET",
+      "start": 180023.628232,
+      "status": 200,
+      "protocol": "http/1.1",
+      "disk": false,
+      "worker": false,
+      "head": 180023.667973,
+      "ttfb": 4.069,
+      "connect": null,
+      "elapsed": 9,
+      "bodyMs": -31,
+      "bytes": 433157,
+      "Mbps": 385.0284444444444
+    },
+    {
+      "resource": "127.0.0.1:19763/tfhe_bg.wasm.base64-7LPN346F.js",
+      "method": "GET",
+      "start": 180023.683468,
+      "status": 200,
+      "protocol": "http/1.1",
+      "disk": false,
+      "worker": false,
+      "head": 180023.718097,
+      "ttfb": 1.448,
+      "connect": null,
+      "elapsed": 10,
+      "bodyMs": -25,
+      "bytes": 1742235,
+      "Mbps": 1393.788
+    }
+  ],
+  "chrome": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+  "domMs": 100,
+  "before": {
+    "ScriptDuration": 0,
+    "TaskDuration": 0.017876,
+    "JSHeapUsedSize": 1173420
+  },
+  "config": {
+    "external": false,
+    "strategy": "runtime",
+    "workers": 1,
+    "fault": false,
+    "rpc": "https://ethereum-sepolia-rpc.publicnode.com",
+    "proof": false
+  },
+  "ready": 384,
+  "ok": true,
+  "after": {
+    "ScriptDuration": 0.035744,
+    "TaskDuration": 0.194944,
+    "JSHeapUsedSize": 6069584
+  },
+  "browser": {
+    "wasm": [
+      [
+        "compileStreaming",
+        271.90000000596046,
+        12.599999994039536
+      ],
+      [
+        "instantiate",
+        285.09999999403954,
+        2.300000011920929
+      ],
+      [
+        "compileStreaming",
+        412.19999998807907,
+        42.5
+      ],
+      [
+        "instantiate",
+        455.40000000596046,
+        1.399999976158142
+      ]
+    ],
+    "hash": [],
+    "long": [],
+    "events": [
+      [
+        "runtime",
+        249.10000002384186
+      ]
+    ],
+    "importMs": 126,
+    "pair": "runtime",
+    "paint": []
+  },
+  "end": "2026-12-20T17:09:34.745Z"
+}

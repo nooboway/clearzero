@@ -1,0 +1,161 @@
+{
+  "name": "static-local-default",
+  "origin": "http://127.0.0.1:19764/release.json",
+  "app": "local RC2 diagnostic",
+  "os": [
+    "Windows_NT",
+    "10.0.26300",
+    "x64"
+  ],
+  "cpu": "Intel(R) Core(TM) i5-10310U CPU @ 1.70GHz",
+  "cores": 8,
+  "available": 6445039616,
+  "sdk": "0.14.9",
+  "revision": "964acfeab2769fd05d3110124ac16cfc1d5578d8",
+  "start": "2026-12-20T17:29:51.072Z",
+  "profile": "empty",
+  "transport": "default",
+  "network": "unshaped shared workstation",
+  "net": [
+    {
+      "resource": "127.0.0.1:19764/release.json",
+      "method": "GET",
+      "start": 181240.848018,
+      "status": 200,
+      "protocol": "http/1.1",
+      "disk": false,
+      "worker": false,
+      "head": 181240.858829,
+      "ttfb": 6.821,
+      "connect": null,
+      "elapsed": 9,
+      "bodyMs": -2,
+      "bytes": 10955,
+      "Mbps": 9.737777777777778
+    },
+    {
+      "resource": "127.0.0.1:19764/favicon.ico",
+      "method": "GET",
+      "start": 181240.896692,
+      "status": 404,
+      "protocol": "http/1.1",
+      "disk": false,
+      "worker": false,
+      "head": 181240.900894,
+      "ttfb": 1.746,
+      "connect": null,
+      "elapsed": 3,
+      "bodyMs": -1,
+      "bytes": 143,
+      "Mbps": 0.38133333333333336
+    },
+    {
+      "resource": "127.0.0.1:19764/crypto-WMTUWYZS.js",
+      "method": "GET",
+      "start": 181240.915796,
+      "status": 200,
+      "protocol": "http/1.1",
+      "disk": false,
+      "worker": false,
+      "head": 181240.919959,
+      "ttfb": 1.84,
+      "connect": null,
+      "elapsed": 3,
+      "bodyMs": -1,
+      "bytes": 248469,
+      "Mbps": 662.584
+    },
+    {
+      "resource": "127.0.0.1:19764/tfhe_bg.wasm.base64-7LPN346F.js",
+      "method": "GET",
+      "start": 181240.926519,
+      "status": 200,
+      "protocol": "http/1.1",
+      "disk": false,
+      "worker": false,
+      "head": 181240.937555,
+      "ttfb": 2.539,
+      "connect": null,
+      "elapsed": 9,
+      "bodyMs": -2,
+      "bytes": 1742181,
+      "Mbps": 1548.6053333333334
+    },
+    {
+      "resource": "127.0.0.1:19764/tfhe_bg.v1.6.2.wasm",
+      "method": "GET",
+      "start": 181240.956552,
+      "status": 200,
+      "protocol": "http/1.1",
+      "disk": false,
+      "worker": false,
+      "head": 181240.969873,
+      "ttfb": 5.049,
+      "connect": null,
+      "elapsed": 25,
+      "bodyMs": 12,
+      "bytes": 5131690,
+      "Mbps": 1642.1408000000001
+    }
+  ],
+  "chrome": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+  "domMs": 59,
+  "before": {
+    "ScriptDuration": 0,
+    "TaskDuration": 0.034899,
+    "JSHeapUsedSize": 1174960
+  },
+  "results": [
+    {
+      "file": "crypto-WMTUWYZS.js",
+      "size": 248311,
+      "elapsed": 7.300000011920929,
+      "sha256": "ca553e5804f5872ceaabd1792970440cce9ab60a9710898f38af81ffd8e9dc88"
+    },
+    {
+      "file": "tfhe_bg.wasm.base64-7LPN346F.js",
+      "size": 1742022,
+      "elapsed": 19.599999994039536,
+      "sha256": "31cbcfc6ccc12f174432945f75de2444d4df7c29738d3a0650812ea8390e981f"
+    },
+    {
+      "file": "tfhe_bg.v1.6.2.wasm",
+      "size": 5131530,
+      "elapsed": 47.19999998807907,
+      "sha256": "ecd1841ad42226629c1a665ba784e073f2e780137f7986b00088c9227acb9760"
+    }
+  ],
+  "ok": true,
+  "after": {
+    "ScriptDuration": 0,
+    "TaskDuration": 0.108373,
+    "JSHeapUsedSize": 1677404
+  },
+  "browser": {
+    "wasm": [],
+    "hash": [
+      [
+        "digest",
+        75.7999999821186,
+        1.2000000178813934,
+        248311
+      ],
+      [
+        "digest",
+        99.09999999403954,
+        5,
+        1742022
+      ],
+      [
+        "digest",
+        156.7999999821186,
+        17.700000017881393,
+        5131530
+      ]
+    ],
+    "long": [],
+    "events": [],
+    "paint": []
+  },
+  "end": "2026-12-20T17:29:51.904Z"
+}

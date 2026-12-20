@@ -1,0 +1,151 @@
+{
+  "name": "static-rc2-h1",
+  "origin": "https://clearzero-rc2-0ebe026.vercel.app/release.json",
+  "app": "f8d6eb4c457985bc82d71ff661790198758acafc",
+  "os": [
+    "Windows_NT",
+    "10.0.26300",
+    "x64"
+  ],
+  "cpu": "Intel(R) Core(TM) i5-10310U CPU @ 1.70GHz",
+  "cores": 8,
+  "available": 6449557504,
+  "sdk": "0.14.9",
+  "revision": "964acfeab2769fd05d3110124ac16cfc1d5578d8",
+  "start": "2026-12-20T17:34:50.491Z",
+  "profile": "empty",
+  "transport": "http1-control",
+  "network": "unshaped shared workstation",
+  "net": [
+    {
+      "resource": "clearzero-rc2-0ebe026.vercel.app/release.json",
+      "method": "GET",
+      "start": 181540.199327,
+      "status": 200,
+      "protocol": "http/1.1",
+      "disk": false,
+      "worker": false,
+      "head": 181542.473576,
+      "ttfb": 2269.039,
+      "connect": 1453.976,
+      "elapsed": 2520,
+      "bodyMs": 246,
+      "bytes": 2909,
+      "Mbps": 0.009234920634920636
+    },
+    {
+      "resource": "clearzero-rc2-0ebe026.vercel.app/favicon.ico",
+      "method": "GET",
+      "start": 181542.761782,
+      "status": 404,
+      "protocol": "http/1.1",
+      "disk": false,
+      "worker": false,
+      "head": 181543.020069,
+      "ttfb": 254.145,
+      "connect": null,
+      "elapsed": 257,
+      "bodyMs": -1,
+      "bytes": 423,
+      "Mbps": 0.013167315175097276
+    },
+    {
+      "resource": "clearzero-rc2-0ebe026.vercel.app/crypto-WMTUWYZS.js",
+      "method": "GET",
+      "start": 181542.774406,
+      "status": 200,
+      "protocol": "http/1.1",
+      "disk": false,
+      "worker": false,
+      "head": 181543.394216,
+      "ttfb": 616.501,
+      "connect": null,
+      "elapsed": 2465,
+      "bodyMs": 1845,
+      "bytes": 60390,
+      "Mbps": 0.1959918864097363
+    },
+    {
+      "resource": "clearzero-rc2-0ebe026.vercel.app/tfhe_bg.wasm.base64-7LPN346F.js",
+      "method": "GET",
+      "start": 181545.253214,
+      "status": 200,
+      "protocol": "http/1.1",
+      "disk": false,
+      "worker": false,
+      "head": 181545.518591,
+      "ttfb": 261.864,
+      "connect": null,
+      "failed": "net::ERR_ABORTED"
+    },
+    {
+      "resource": "clearzero-rc2-0ebe026.vercel.app/tfhe_bg.v1.6.2.wasm",
+      "method": "GET",
+      "start": 181605.262664,
+      "status": 200,
+      "protocol": "http/1.1",
+      "disk": false,
+      "worker": false,
+      "head": 181605.541315,
+      "ttfb": 274.761,
+      "connect": null,
+      "failed": "net::ERR_ABORTED"
+    }
+  ],
+  "chrome": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+  "domMs": 2532,
+  "before": {
+    "ScriptDuration": 0,
+    "TaskDuration": 0.059713,
+    "JSHeapUsedSize": 1175012
+  },
+  "results": [
+    {
+      "file": "crypto-WMTUWYZS.js",
+      "size": 248311,
+      "elapsed": 2470.7999999821186,
+      "sha256": "ca553e5804f5872ceaabd1792970440cce9ab60a9710898f38af81ffd8e9dc88"
+    },
+    {
+      "file": "tfhe_bg.wasm.base64-7LPN346F.js",
+      "error": "TimeoutError",
+      "elapsed": 60003.19999998808
+    },
+    {
+      "file": "tfhe_bg.v1.6.2.wasm",
+      "error": "TimeoutError",
+      "elapsed": 60008.60000002384
+    }
+  ],
+  "ok": false,
+  "error": "incomplete static trial",
+  "after": {
+    "ScriptDuration": 0.004057,
+    "TaskDuration": 0.186329,
+    "JSHeapUsedSize": 1103408
+  },
+  "browser": {
+    "wasm": [],
+    "hash": [
+      [
+        "digest",
+        5046.700000017881,
+        3.699999988079071,
+        248311
+      ]
+    ],
+    "long": [],
+    "events": [],
+    "paint": [
+      [
+        "first-paint",
+        2596
+      ],
+      [
+        "first-contentful-paint",
+        2596
+      ]
+    ]
+  },
+  "end": "2026-12-20T17:36:56.131Z"
+}
