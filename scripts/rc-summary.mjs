@@ -1,7 +1,7 @@
 import fs from 'node:fs'
 const root='evidence/engineering-optimization/rc2/'
 const rows=[]
-for(const file of fs.readdirSync(root).filter(f=>/^(baseline|normal(?:retry)?|limited).*-(cold|warm[2-5]?)\.json$/.test(f)).sort()){
+for(const file of fs.readdirSync(root).filter(f=>/^(control|baseline|normal(?:retry)?|limited).*-(cold|warm[2-5]?)\.json$/.test(f)).sort()){
  const m=JSON.parse(fs.readFileSync(root+file)),n=m.net
  const group=re=>n.filter(x=>re.test(x.path))
  const sum=a=>a.reduce((s,r)=>s+(r.bytes??0),0)
@@ -20,4 +20,5 @@ for(const pass of ['cold','warm']){
  const a=rows.filter(r=>r.file.startsWith('normal')&&r.file.includes('-'+pass))
  summary[pass]={attempts:a.length,ready:stats(a.filter(r=>r.source===(pass==='cold'?'official':'cache')).map(r=>r.ready)),proof:stats(a.map(r=>r.proof))}
 }
+summary.transportControlWarm=stats(rows.filter(x=>x.file.startsWith('control-')&&x.source==='cache'&&x.s3===0).map(x=>x.ready))
 console.log(JSON.stringify({unit:'ms except bytes and counts',summary,rows},null,2))

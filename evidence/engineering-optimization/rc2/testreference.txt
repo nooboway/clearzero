@@ -1,0 +1,34 @@
+
+> fhevm-hardhat-template@0.0.0 test:reference
+> node --test reference/*.test.mjs reference/historical/*.test.mjs
+
+✔ wallet already (1.9559ms)
+✔ wallet known (0.2923ms)
+✔ wallet unknown (1.5022ms)
+✔ wallet wrong (0.9101ms)
+✔ wallet rejected (0.8679ms)
+✔ only the designated guarded pair per mode (0.5791ms)
+✔ review binds creditor, invoice and displays authorized value (0.7979ms)
+✔ exclusive progression deadline and inclusive release (1.9293ms)
+✔ release manifest rejects wrong networks, origins, schema, key IDs, digests and capacity (5.1602ms)
+✔ truncation and same-size bit errors are rejected (14.3414ms)
+✔ reuses a complete pair offline and replaces corrupted data from real-format ranges (65.6187ms)
+✔ interrupted download never commits partial bytes (1.8362ms)
+✔ rotated KMS failure blocks use even with matching local checksum (6.7122ms)
+✔ runtime deduplicates concurrent calls and retries failures with a bound (14.2812ms)
+✔ same-tab retry resumes only matching ranges and clears them on a bad digest (9.3531ms)
+✔ guarded edge, membership, conservation and reservation bounds (4.3548ms)
+✔ independent 2000-graph oracle stress: conservation, bounds and failure rollback (89.9277ms)
+✔ HISTORICAL DEFECT: zero-value obligation is rejected by oracle while contract documentation permits it (1.7304ms)
+✔ independent 2000-graph oracle stress: conservation, bounds and failure rollback (101.8397ms)
+✔ A-D (3.3128ms)
+✔ bounds and duplicates (0.7685ms)
+✔ 1000 seeded graphs (76.8879ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 323.3136

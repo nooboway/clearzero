@@ -1,0 +1,2 @@
+added 252 packages, and audited 253 packages in 49s
+13 high severity vulnerabilities

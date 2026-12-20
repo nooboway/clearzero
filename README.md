@@ -1,8 +1,14 @@
 # ClearZero | BSC testnet
 
-## Verified browser delivery
+## Optimization branch · preview only
 
-[Current FHE acceptance decision](FHE-REMEDIATION-STATUS.md) · [Signed three-party settlement](FHE-BROWSER-ACCEPTANCE.md) · [Public receipts](evidence/fhe-delivery/receipts.json) · [Measured performance](FHE-PERFORMANCE.md)
+[RC2 application](https://clearzero-rc2-0ebe026.vercel.app) · [Decision](ENGINEERING-SPRINT-STATUS.md) · [New signed round](RELEASE-CANDIDATE-ACCEPTANCE.md) · [31 receipts](evidence/engineering-optimization/rc2/receipts.json)
+
+The preview opens the previously verified historical example. The new three-party round is separate. Use its ID from the acceptance report to inspect it. Only BSC testnet cUSDCMock is supported for this demonstration. The guarded limit is 2–5 participants and 20 obligations. No production financial readiness, professional audit or three-sponsor settlement is claimed. Browser delivery remains network-sensitive.
+
+## Frozen production baseline · verified browser delivery
+
+[Baseline FHE acceptance decision](FHE-REMEDIATION-STATUS.md) · [Signed three-party settlement](FHE-BROWSER-ACCEPTANCE.md) · [Public receipts](evidence/fhe-delivery/receipts.json) · [Measured performance](FHE-PERFORMANCE.md)
 
 On the [live application](https://clearzero-bsc-4e80713f.vercel.app), choose official cUSDCMock and use **Prepare encryption**. The first load can take over a minute. A verified pair is reused after refresh when browser storage is available. To inspect the latest receipt, paste the following round ID in **Selected round** and choose **Read round**.
 

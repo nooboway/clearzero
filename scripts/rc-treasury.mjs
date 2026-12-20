@@ -4,10 +4,11 @@ import {buildSecretDerivationPayload} from '../treasury/payload.ts'
 import fs from 'node:fs'
 import assert from 'node:assert/strict'
 const dir='evidence/engineering-optimization/rc2/',base='https://clearzero-rc2-0ebe026.vercel.app'
-const browser=await chromium.launch({channel:'chrome'})
+const browser=await chromium.launch({args:process.argv.includes('--http1')?['--disable-http2']:[],channel:'chrome'})
 const t=Date.now(),times=[]
 const mark=(phase)=>{times.push([Date.now()-t,phase]);console.log(times.at(-1))}
 try{
+ if(process.argv.includes('--http1'))mark('HTTP/1.1 transport control')
  const page=await browser.newPage()
  if(process.argv.includes('--local-sdk')){
  mark('Local SDK transfer control, real RPC and circuit gateway')

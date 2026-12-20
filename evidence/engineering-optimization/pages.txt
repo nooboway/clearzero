@@ -1,0 +1,17 @@
+2026-12-20T13:21:59.801Z https://clearzero-rc-0ebe026.vercel.app fd628a0ebe79a336747d43a7dab91dc3d0bea14c
+Block 149583830 · cUSDCMock · Settled · 3/3 approvals · version 2 · deadline Mon, 21 Dec 2026 07:02:19 GMT
+PASS 1440 / 22785 25424 / /app.js /chunk-OM6642DS.js /chunk-RM77TWTZ.js /chunk-E3HA5K63.js /chunk-RFR6PB2U.js /chunk-CYLST46G.js /chunk-476ZUILE.js
+FAIL 1440 /?asset=tidepool page.goto: Timeout 30000ms exceeded.
+Call log:
+  - navigating to "https://clearzero-rc-0ebe026.vercel.app/?asset=tidepool", waiting until "domcontentloaded" [] Waiting for RPC…
+FAIL 1440 /funding.html page.goto: Timeout 30000ms exceeded.
+Call log:
+  - navigating to "https://clearzero-rc-0ebe026.vercel.app/funding.html", waiting until "domcontentloaded" []
+FAIL 1440 /treasury.html page.waitForFunction: Timeout 30000ms exceeded. [ '/ net::ERR_ABORTED' ] Pool unavailable. Check the Sepolia RPC connection and retry Check live pool.
+PASS 390 /funding.html 5900 6005 /funding.html /funding.js
+Sepolia ETH enabled · minimum 1 wei · screening fee 0 bps
+PASS 390 /treasury.html 5606 9052 /treasury.html /shield.js
+Block 149583909 · cUSDCMock · Settled · 3/3 approvals · version 2 · deadline Mon, 21 Dec 2026 07:02:19 GMT
+PASS 390 / 23993 27464 / /app.js /chunk-CYLST46G.js /chunk-E3HA5K63.js /chunk-OM6642DS.js /chunk-476ZUILE.js /chunk-RFR6PB2U.js /chunk-RM77TWTZ.js
+Block 149583916 · ctUSDC · Settled · 1/1 approvals · version 2 · deadline Sun, 20 Dec 2026 04:04:24 GMT
+PASS 390 /?asset=tidepool 27174 30591 / /app.js /chunk-OM6642DS.js /chunk-CYLST46G.js /chunk-RM77TWTZ.js /chunk-RFR6PB2U.js /chunk-476ZUILE.js /chunk-E3HA5K63.js

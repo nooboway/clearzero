@@ -1,0 +1,264 @@
+{
+  "base": "https://clearzero-rc2-0ebe026.vercel.app",
+  "i": 1,
+  "pass": "warm",
+  "net": [
+    {
+      "path": "clearzero-rc2-0ebe026.vercel.app/",
+      "at": 8,
+      "encoding": "br",
+      "status": 200,
+      "ms": 2501,
+      "bytes": 198
+    },
+    {
+      "path": "clearzero-rc2-0ebe026.vercel.app/app.js",
+      "at": 2509,
+      "status": 304,
+      "ms": 435,
+      "bytes": 105
+    },
+    {
+      "path": "clearzero-rc2-0ebe026.vercel.app/chunk-OM6642DS.js",
+      "at": 2954,
+      "encoding": "br",
+      "status": 200,
+      "ms": 0,
+      "bytes": 0
+    },
+    {
+      "path": "clearzero-rc2-0ebe026.vercel.app/chunk-RM77TWTZ.js",
+      "at": 2954,
+      "encoding": "br",
+      "status": 200,
+      "ms": 0,
+      "bytes": 0
+    },
+    {
+      "path": "clearzero-rc2-0ebe026.vercel.app/chunk-CYLST46G.js",
+      "at": 2954,
+      "encoding": "br",
+      "status": 200,
+      "ms": 1,
+      "bytes": 0
+    },
+    {
+      "path": "clearzero-rc2-0ebe026.vercel.app/chunk-E3HA5K63.js",
+      "at": 2955,
+      "encoding": "br",
+      "status": 200,
+      "ms": 0,
+      "bytes": 0
+    },
+    {
+      "path": "clearzero-rc2-0ebe026.vercel.app/chunk-RFR6PB2U.js",
+      "at": 2955,
+      "encoding": "br",
+      "status": 200,
+      "ms": 0,
+      "bytes": 0
+    },
+    {
+      "path": "clearzero-rc2-0ebe026.vercel.app/chunk-476ZUILE.js",
+      "at": 2956,
+      "status": 200,
+      "ms": 0,
+      "bytes": 0
+    },
+    {
+      "path": "bsc-testnet-rpc.publicnode.com/",
+      "at": 2971,
+      "encoding": "br",
+      "status": 200,
+      "ms": 1439,
+      "bytes": 1209
+    },
+    {
+      "path": "clearzero-rc2-0ebe026.vercel.app/fhe-manifest.json",
+      "at": 3055,
+      "encoding": "br",
+      "status": 200,
+      "ms": 515,
+      "bytes": 733
+    },
+    {
+      "path": "clearzero-rc2-0ebe026.vercel.app/kms_lib_bg.wasm.base64-3BNVSB7Q.js",
+      "at": 3055
+    },
+    {
+      "path": "clearzero-rc2-0ebe026.vercel.app/tfhe_bg.wasm.base64-7LPN346F.js",
+      "at": 3055
+    },
+    {
+      "path": "clearzero-rc2-0ebe026.vercel.app/crypto-WMTUWYZS.js",
+      "at": 3055,
+      "encoding": "br",
+      "status": 200,
+      "ms": 29571,
+      "bytes": 60051
+    },
+    {
+      "path": "zama-mpc-testnet-public-efd88e2b.s3.eu-west-1.amazonaws.com/PUB-p1/PublicKey/0400000000000000000000000000000000000000000000000000000000000003",
+      "range": "bytes=0-33017",
+      "at": 3583,
+      "status": 206,
+      "ms": 5,
+      "bytes": 0
+    },
+    {
+      "path": "zama-mpc-testnet-public-efd88e2b.s3.eu-west-1.amazonaws.com/PUB-p1/CRS/0500000000000000000000000000000000000000000000000000000000000004",
+      "range": "bytes=0-131071",
+      "at": 3583,
+      "status": 206,
+      "ms": 36957,
+      "bytes": 131845
+    },
+    {
+      "path": "zama-mpc-testnet-public-efd88e2b.s3.eu-west-1.amazonaws.com/PUB-p1/CRS/0500000000000000000000000000000000000000000000000000000000000004",
+      "range": "bytes=131072-262143",
+      "at": 3583,
+      "status": 206
+    },
+    {
+      "path": "zama-mpc-testnet-public-efd88e2b.s3.eu-west-1.amazonaws.com/PUB-p1/CRS/0500000000000000000000000000000000000000000000000000000000000004",
+      "range": "bytes=262144-393215",
+      "at": 3583,
+      "status": 206
+    },
+    {
+      "path": "zama-mpc-testnet-public-efd88e2b.s3.eu-west-1.amazonaws.com/PUB-p1/CRS/0500000000000000000000000000000000000000000000000000000000000004",
+      "range": "bytes=393216-524287",
+      "at": 3583,
+      "status": 206,
+      "ms": 47295,
+      "bytes": 131850
+    },
+    {
+      "path": "zama-mpc-testnet-public-efd88e2b.s3.eu-west-1.amazonaws.com/PUB-p1/CRS/0500000000000000000000000000000000000000000000000000000000000004",
+      "range": "bytes=524288-655359",
+      "at": 3583,
+      "status": 206,
+      "ms": 33371,
+      "bytes": 131850
+    },
+    {
+      "path": "zama-mpc-testnet-public-efd88e2b.s3.eu-west-1.amazonaws.com/PUB-p1/CRS/0500000000000000000000000000000000000000000000000000000000000004",
+      "range": "bytes=655360-786431",
+      "at": 3583
+    },
+    {
+      "path": "zama-mpc-testnet-public-efd88e2b.s3.eu-west-1.amazonaws.com/PUB-p1/CRS/0500000000000000000000000000000000000000000000000000000000000004",
+      "range": "bytes=786432-917503",
+      "at": 3583,
+      "status": 206,
+      "ms": 36370,
+      "bytes": 131850
+    },
+    {
+      "path": "zama-mpc-testnet-public-efd88e2b.s3.eu-west-1.amazonaws.com/PUB-p1/CRS/0500000000000000000000000000000000000000000000000000000000000004",
+      "range": "bytes=917504-1048575",
+      "at": 3583,
+      "status": 206,
+      "ms": 49552,
+      "bytes": 131851
+    },
+    {
+      "path": "bsc-testnet-rpc.publicnode.com/",
+      "at": 4410,
+      "status": 200,
+      "ms": 260,
+      "bytes": 311
+    },
+    {
+      "path": "bsc-testnet-rpc.publicnode.com/",
+      "at": 4410,
+      "encoding": "br",
+      "status": 200,
+      "ms": 261,
+      "bytes": 365
+    },
+    {
+      "path": "bsc-testnet-rpc.publicnode.com/",
+      "at": 4410,
+      "encoding": "br",
+      "status": 200,
+      "ms": 664,
+      "bytes": 419
+    },
+    {
+      "path": "zama-mpc-testnet-public-efd88e2b.s3.eu-west-1.amazonaws.com/PUB-p1/CRS/0500000000000000000000000000000000000000000000000000000000000004",
+      "range": "bytes=655360-786431",
+      "at": 30030
+    },
+    {
+      "path": "clearzero-rc2-0ebe026.vercel.app/kms_lib-GVAQKDIK.js",
+      "at": 32635
+    },
+    {
+      "path": "clearzero-rc2-0ebe026.vercel.app/tfhe-BXNBTVSJ.js",
+      "at": 32645
+    },
+    {
+      "path": "zama-mpc-testnet-public-efd88e2b.s3.eu-west-1.amazonaws.com/PUB-p1/CRS/0500000000000000000000000000000000000000000000000000000000000004",
+      "range": "bytes=1048576-1179647",
+      "at": 36956,
+      "status": 206,
+      "ms": 39396,
+      "bytes": 131852
+    },
+    {
+      "path": "zama-mpc-testnet-public-efd88e2b.s3.eu-west-1.amazonaws.com/PUB-p1/CRS/0500000000000000000000000000000000000000000000000000000000000004",
+      "range": "bytes=1179648-1310719",
+      "at": 39953,
+      "status": 206
+    },
+    {
+      "path": "zama-mpc-testnet-public-efd88e2b.s3.eu-west-1.amazonaws.com/PUB-p1/CRS/0500000000000000000000000000000000000000000000000000000000000004",
+      "range": "bytes=1310720-1441791",
+      "at": 40541,
+      "status": 206
+    },
+    {
+      "path": "zama-mpc-testnet-public-efd88e2b.s3.eu-west-1.amazonaws.com/PUB-p1/CRS/0500000000000000000000000000000000000000000000000000000000000004",
+      "range": "bytes=1441792-1572863",
+      "at": 50879,
+      "status": 206
+    },
+    {
+      "path": "zama-mpc-testnet-public-efd88e2b.s3.eu-west-1.amazonaws.com/PUB-p1/CRS/0500000000000000000000000000000000000000000000000000000000000004",
+      "range": "bytes=1572864-1703935",
+      "at": 53137
+    },
+    {
+      "path": "zama-mpc-testnet-public-efd88e2b.s3.eu-west-1.amazonaws.com/PUB-p1/CRS/0500000000000000000000000000000000000000000000000000000000000004",
+      "range": "bytes=131072-262143",
+      "at": 53592
+    },
+    {
+      "path": "zama-mpc-testnet-public-efd88e2b.s3.eu-west-1.amazonaws.com/PUB-p1/CRS/0500000000000000000000000000000000000000000000000000000000000004",
+      "range": "bytes=262144-393215",
+      "at": 53593
+    },
+    {
+      "path": "zama-mpc-testnet-public-efd88e2b.s3.eu-west-1.amazonaws.com/PUB-p1/CRS/0500000000000000000000000000000000000000000000000000000000000004",
+      "range": "bytes=1703936-1835007",
+      "at": 76352
+    }
+  ],
+  "dom": 2967,
+  "click": 3022,
+  "ready": 77013,
+  "engine": null,
+  "error": "Zama public storage unavailable. Check your connection and retry. · Check connectivity. Retry here to resume public downloads. Rel",
+  "wasm": [],
+  "paint": [
+    [
+      "first-paint",
+      2528
+    ],
+    [
+      "first-contentful-paint",
+      2528
+    ]
+  ]
+}

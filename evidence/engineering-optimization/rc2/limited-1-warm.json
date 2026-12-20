@@ -1,0 +1,15 @@
+{
+  "base": "https://clearzero-rc2-0ebe026.vercel.app",
+  "i": 1,
+  "pass": "warm",
+  "net": [
+    {
+      "path": "clearzero-rc2-0ebe026.vercel.app/",
+      "at": 8
+    }
+  ],
+  "http1": false,
+  "error": "page.goto: Timeout 140000ms exceeded.\nCall log:\n\u001b[2m  - navigating to \"https://clearzero-rc2-0ebe026.vercel.app/\", waiting until \"",
+  "wasm": [],
+  "paint": []
+}

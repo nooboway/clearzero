@@ -1,0 +1,22 @@
+{
+  "base": "https://clearzero-rc-0ebe026.vercel.app",
+  "i": 1,
+  "pass": "warm",
+  "net": [
+    {
+      "path": "clearzero-rc-0ebe026.vercel.app/",
+      "at": 8
+    },
+    {
+      "path": "clearzero-rc-0ebe026.vercel.app/kms_lib-GVAQKDIK.js",
+      "at": 20907
+    },
+    {
+      "path": "clearzero-rc-0ebe026.vercel.app/tfhe-BXNBTVSJ.js",
+      "at": 20918
+    }
+  ],
+  "error": "page.goto: Timeout 80000ms exceeded.\nCall log:\n\u001b[2m  - navigating to \"https://clearzero-rc-0ebe026.vercel.app/\", waiting until \"do",
+  "wasm": [],
+  "paint": []
+}

@@ -1,0 +1,2 @@
+1440 Block 149589313 · cUSDCMock · Settled · 3/3 approvals · version 2 · deadline Mon, 21 Dec 2026 07:02:19 GMT
+390 Block 149589493 · cUSDCMock · Settled · 3/3 approvals · version 2 · deadline Mon, 21 Dec 2026 07:02:19 GMT

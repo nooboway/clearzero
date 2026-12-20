@@ -1,0 +1,22 @@
+2026-12-20T14:05:04.119Z https://clearzero-rc2-0ebe026.vercel.app f8d6eb4c457985bc82d71ff661790198758acafc
+Sepolia ETH enabled · minimum 1 wei · screening fee 0 bps
+PASS 1440 /treasury.html 12873 17288 /treasury.html /shield.js
+FAIL 1440 / page.goto: Timeout 30000ms exceeded.
+Call log:
+  - navigating to "https://clearzero-rc2-0ebe026.vercel.app/", waiting until "domcontentloaded"
+ [] Waiting for RPC…
+FAIL 1440 /?asset=tidepool page.goto: Timeout 30000ms exceeded.
+Call log:
+  - navigating to "https://clearzero-rc2-0ebe026.vercel.app/?asset=tidepool", waiting until "domcontentloaded [] Querying BSC testnet…
+FAIL 1440 /funding.html page.goto: Timeout 30000ms exceeded.
+Call log:
+  - navigating to "https://clearzero-rc2-0ebe026.vercel.app/funding.html", waiting until "domcontentloaded" []
+Sepolia ETH enabled · minimum 1 wei · screening fee 0 bps
+PASS 390 /treasury.html 8532 13290 /treasury.html /shield.js
+PASS 390 /funding.html 18760 18833 /funding.html /funding.js
+Block 149589632 · ctUSDC · Settled · 1/1 approvals · version 2 · deadline Sun, 20 Dec 2026 04:04:24 GMT
+PASS 390 /?asset=tidepool 25677 28268 / /app.js /chunk-RM77TWTZ.js /chunk-476ZUILE.js /chunk-RFR6PB2U.js /chunk-E3HA5K63.js /chunk-CYLST46G.js /chunk-OM6642DS.js
+FAIL 390 / page.goto: Timeout 30000ms exceeded.
+Call log:
+  - navigating to "https://clearzero-rc2-0ebe026.vercel.app/", waiting until "domcontentloaded"
+ []

@@ -16,7 +16,7 @@ const log=data=>{
  fs.appendFileSync(dir+'round.ndjson',JSON.stringify(row)+'\n')
  console.log(JSON.stringify(row))
 }
-const browser=await chromium.launch({channel:'chrome',headless:true})
+const browser=await chromium.launch({args:process.argv.includes('--http1')?['--disable-http2']:[],channel:'chrome',headless:true})
 try{
  const host=await browser.newPage()
  await host.route('https://wallet.test/',r=>r.fulfill({contentType:'text/html',body:'<!doctype html><title>Ephemeral BSC test signers</title>'}))
@@ -62,7 +62,7 @@ try{
  await page.click('#prime')
  await page.waitForFunction(()=>!document.querySelector('#prime').disabled&&document.querySelector('#prime').textContent.includes('Refresh'),null,{timeout:500000})
  const stats=await page.locator('#parameters').evaluate(el=>JSON.parse(el.dataset.metrics||'null'))
- log({id,parties,base,warm,navigationAndConnectMs:start-t,prepareMs:Date.now()-start,stats,ranges,status:await page.innerText('#parameters')})
+ log({id,parties,base,http1:process.argv.includes('--http1'),warm,navigationAndConnectMs:start-t,prepareMs:Date.now()-start,stats,ranges,status:await page.innerText('#parameters')})
  if(!stats && !warm && attempt<3){
  await page.waitForTimeout(10000)
  continue

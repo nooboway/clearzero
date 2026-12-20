@@ -1,0 +1,260 @@
+{
+  "unit": "ms except bytes and counts",
+  "summary": {
+    "cold": {
+      "attempts": 4,
+      "ready": null,
+      "proof": null
+    },
+    "warm": {
+      "attempts": 3,
+      "ready": null,
+      "proof": null
+    }
+  },
+  "rows": [
+    {
+      "file": "baseline-1-cold.json",
+      "dom": 21103,
+      "fcp": 1676,
+      "success": false,
+      "ready": null,
+      "jsBytes": 235723,
+      "wasmBytes": 0,
+      "wasmSpan": null,
+      "wasmCalls": [],
+      "manifest": 3460,
+      "s3": 23,
+      "ranges": 23,
+      "key": 6356,
+      "crs": null,
+      "rpc": [],
+      "kms": null,
+      "relayer": null,
+      "error": "Zama public storage unavailable. Check your connection and retry. · Check Zama and Sepolia access, then retry."
+    },
+    {
+      "file": "baseline-1-warm.json",
+      "fcp": 42312,
+      "success": false,
+      "ready": null,
+      "jsBytes": 0,
+      "wasmBytes": 0,
+      "wasmSpan": null,
+      "wasmCalls": [],
+      "manifest": null,
+      "s3": 0,
+      "ranges": 0,
+      "key": null,
+      "crs": null,
+      "rpc": [],
+      "kms": null,
+      "relayer": null,
+      "error": "page.goto: Timeout 80000ms exceeded.\nCall log:\n\u001b[2m  - navigating to \"https://clearzero-bsc-4e80713f.vercel.app/\", waiting until \""
+    },
+    {
+      "file": "limited-1-cold.json",
+      "dom": 25372,
+      "fcp": 2136,
+      "success": false,
+      "ready": null,
+      "jsBytes": 130261,
+      "wasmBytes": 0,
+      "wasmSpan": null,
+      "wasmCalls": [],
+      "manifest": 2541,
+      "s3": 12,
+      "ranges": 12,
+      "key": 7801,
+      "crs": null,
+      "rpc": [],
+      "kms": null,
+      "relayer": null,
+      "error": "SDK import timed out. Retry or refresh. · Check Zama and Sepolia access, then retry."
+    },
+    {
+      "file": "normal-1-cold.json",
+      "dom": 64496,
+      "fcp": 26532,
+      "success": false,
+      "ready": null,
+      "jsBytes": 235855,
+      "wasmBytes": 233249,
+      "wasmSpan": null,
+      "wasmCalls": [
+        [
+          "compileStreaming",
+          212450,
+          6.199999988079071
+        ],
+        [
+          "instantiate",
+          212456.5,
+          0.7999999821186066
+        ]
+      ],
+      "manifest": 762,
+      "s3": 27,
+      "ranges": 27,
+      "key": 12202,
+      "crs": null,
+      "rpc": [],
+      "kms": null,
+      "relayer": null,
+      "error": "signal timed out · Check Zama and Sepolia access, then retry."
+    },
+    {
+      "file": "normal-1-warm.json",
+      "dom": 58818,
+      "fcp": 43944,
+      "success": false,
+      "ready": null,
+      "jsBytes": 105,
+      "wasmBytes": 0,
+      "wasmSpan": null,
+      "wasmCalls": [
+        [
+          "compileStreaming",
+          59016.19999998808,
+          11
+        ],
+        [
+          "instantiate",
+          59027.30000001192,
+          0.19999998807907104
+        ]
+      ],
+      "manifest": 255,
+      "s3": 15,
+      "ranges": 15,
+      "key": 2,
+      "crs": null,
+      "rpc": [],
+      "kms": null,
+      "relayer": null,
+      "error": "Zama public storage unavailable. Check your connection and retry. · Check Zama and Sepolia access, then retry."
+    },
+    {
+      "file": "normal-2-cold.json",
+      "dom": 7482,
+      "fcp": 1932,
+      "success": false,
+      "ready": null,
+      "jsBytes": 130237,
+      "wasmBytes": 0,
+      "wasmSpan": null,
+      "wasmCalls": [],
+      "manifest": null,
+      "s3": 0,
+      "ranges": 0,
+      "key": null,
+      "crs": null,
+      "rpc": [],
+      "kms": null,
+      "relayer": null,
+      "error": "signal timed out · Check Zama and Sepolia access, then retry."
+    },
+    {
+      "file": "normal-2-warm.json",
+      "dom": 54940,
+      "fcp": 53068,
+      "success": false,
+      "ready": null,
+      "jsBytes": 162,
+      "wasmBytes": 0,
+      "wasmSpan": null,
+      "wasmCalls": [],
+      "manifest": 265,
+      "s3": 16,
+      "ranges": 16,
+      "key": null,
+      "crs": null,
+      "rpc": [],
+      "kms": null,
+      "relayer": null,
+      "error": "SDK import timed out. Retry or refresh. · Check Zama and Sepolia access, then retry."
+    },
+    {
+      "file": "normal-3-cold.json",
+      "dom": 67819,
+      "fcp": 1940,
+      "success": false,
+      "ready": null,
+      "jsBytes": 235821,
+      "wasmBytes": 233243,
+      "wasmSpan": null,
+      "wasmCalls": [
+        [
+          "compileStreaming",
+          154930.30000001192,
+          8.199999988079071
+        ],
+        [
+          "instantiate",
+          154938.90000000596,
+          1.0999999940395355
+        ]
+      ],
+      "manifest": 1112,
+      "s3": 16,
+      "ranges": 16,
+      "key": 4080,
+      "crs": null,
+      "rpc": [],
+      "kms": null,
+      "relayer": null,
+      "error": "Zama public storage unavailable. Check your connection and retry. · Check Zama and Sepolia access, then retry."
+    },
+    {
+      "file": "normal-3-warm.json",
+      "dom": 64530,
+      "fcp": 43312,
+      "success": false,
+      "ready": null,
+      "jsBytes": 104,
+      "wasmBytes": 0,
+      "wasmSpan": null,
+      "wasmCalls": [
+        [
+          "compileStreaming",
+          64657.40000000596,
+          16.200000017881393
+        ],
+        [
+          "instantiate",
+          64673.60000002384,
+          0.29999998211860657
+        ]
+      ],
+      "manifest": 1225,
+      "s3": 21,
+      "ranges": 21,
+      "key": 6,
+      "crs": null,
+      "rpc": [],
+      "kms": null,
+      "relayer": null,
+      "error": "Failed to fetch dynamically imported module: https://clearzero-rc-0ebe026.vercel.app/tfhe_bg.wasm.base64-7LPN346F.js · Check Zama "
+    },
+    {
+      "file": "normal-4-cold.json",
+      "dom": 15822,
+      "fcp": 1536,
+      "success": false,
+      "ready": null,
+      "jsBytes": 190223,
+      "wasmBytes": 0,
+      "wasmSpan": null,
+      "wasmCalls": [],
+      "manifest": 965,
+      "s3": 24,
+      "ranges": 24,
+      "key": null,
+      "crs": null,
+      "rpc": [],
+      "kms": null,
+      "relayer": null,
+      "error": "Zama public storage unavailable. Check your connection and retry. · Check Zama and Sepolia access, then retry."
+    }
+  ]
+}

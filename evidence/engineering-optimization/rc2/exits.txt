@@ -1,0 +1,6 @@
+compile 0
+test 0
+test:reference 0
+build:ts 0
+test:browser 1
+test:treasury 0

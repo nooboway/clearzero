@@ -1,0 +1,666 @@
+{
+  "unit": "ms except bytes and counts",
+  "summary": {
+    "cold": {
+      "attempts": 5,
+      "ready": null,
+      "proof": null
+    },
+    "warm": {
+      "attempts": 5,
+      "ready": null,
+      "proof": null
+    },
+    "transportControlWarm": {
+      "n": 5,
+      "min": 4499,
+      "median": 7359,
+      "max": 17748
+    }
+  },
+  "rows": [
+    {
+      "file": "control-1-cold.json",
+      "dom": 17842,
+      "fcp": 3544,
+      "success": true,
+      "ready": 333299,
+      "source": "official",
+      "saved": true,
+      "importMs": 1946,
+      "initMs": 179153,
+      "parametersMs": 114446,
+      "verificationStartMs": 114453,
+      "verifiedMs": 121276,
+      "jsBytes": 244818,
+      "wasmBytes": 1539703,
+      "wasmSpan": 181009,
+      "wasmCalls": [
+        [
+          "compileStreaming",
+          42875.80000001192,
+          7
+        ],
+        [
+          "instantiate",
+          42883.09999999404,
+          0.4000000059604645
+        ],
+        [
+          "compileStreaming",
+          199006,
+          26.69999998807907
+        ],
+        [
+          "instantiate",
+          199033.30000001192,
+          3.199999988079071
+        ]
+      ],
+      "manifest": 214589,
+      "s3": 68,
+      "ranges": 68,
+      "key": 7252,
+      "crs": null,
+      "rpc": [
+        923,
+        383,
+        1103,
+        238,
+        240,
+        257,
+        1220
+      ],
+      "kms": 6823,
+      "preRequest": 10666,
+      "relayer": 7092,
+      "proof": 20437
+    },
+    {
+      "file": "control-1-warm.json",
+      "dom": 2637,
+      "fcp": 1124,
+      "success": true,
+      "ready": 4499,
+      "source": "cache",
+      "saved": true,
+      "importMs": 24,
+      "initMs": 130,
+      "parametersMs": 869,
+      "verificationStartMs": 872,
+      "verifiedMs": 4461,
+      "jsBytes": 249,
+      "wasmBytes": 0,
+      "wasmSpan": 0,
+      "wasmCalls": [
+        [
+          "compileStreaming",
+          2753.800000011921,
+          42.29999998211861
+        ],
+        [
+          "instantiate",
+          2796.4000000059605,
+          0.5999999940395355
+        ],
+        [
+          "compileStreaming",
+          2825.5999999940395,
+          37
+        ],
+        [
+          "instantiate",
+          2862.7000000178814,
+          0.699999988079071
+        ]
+      ],
+      "manifest": 824,
+      "s3": 0,
+      "ranges": 0,
+      "key": null,
+      "crs": null,
+      "rpc": [
+        243,
+        239,
+        245,
+        527,
+        272,
+        564
+      ],
+      "kms": 3589,
+      "preRequest": 9671,
+      "relayer": 5423,
+      "proof": 20453
+    },
+    {
+      "file": "control-1-warm2.json",
+      "dom": 1139,
+      "fcp": 836,
+      "success": true,
+      "ready": 7359,
+      "source": "cache",
+      "saved": true,
+      "importMs": 23,
+      "initMs": 108,
+      "parametersMs": 550,
+      "verificationStartMs": 553,
+      "verifiedMs": 7325,
+      "jsBytes": 249,
+      "wasmBytes": 0,
+      "wasmSpan": 0,
+      "wasmCalls": [
+        [
+          "compileStreaming",
+          1261.7999999821186,
+          4.600000023841858
+        ],
+        [
+          "instantiate",
+          1266.4000000059605,
+          0.19999998807907104
+        ],
+        [
+          "compileStreaming",
+          1323.2999999821186,
+          29.100000023841858
+        ],
+        [
+          "instantiate",
+          1352.5999999940395,
+          3.0999999940395355
+        ]
+      ],
+      "manifest": 500,
+      "s3": 0,
+      "ranges": 0,
+      "key": null,
+      "crs": null,
+      "rpc": [
+        248,
+        251,
+        537,
+        530,
+        536,
+        1623
+      ],
+      "kms": 6772,
+      "relayer": null
+    },
+    {
+      "file": "control-1-warm3.json",
+      "dom": 1608,
+      "fcp": 308,
+      "success": true,
+      "ready": 17748,
+      "source": "cache",
+      "saved": true,
+      "importMs": 23,
+      "initMs": 106,
+      "parametersMs": 2351,
+      "verificationStartMs": 2354,
+      "verifiedMs": 17710,
+      "jsBytes": 249,
+      "wasmBytes": 0,
+      "wasmSpan": 0,
+      "wasmCalls": [
+        [
+          "compileStreaming",
+          1731.699999988079,
+          4
+        ],
+        [
+          "instantiate",
+          1735.7999999821186,
+          0.20000001788139343
+        ],
+        [
+          "compileStreaming",
+          1793.3999999761581,
+          28.100000023841858
+        ],
+        [
+          "instantiate",
+          1821.5999999940395,
+          1.5
+        ]
+      ],
+      "manifest": 2320,
+      "s3": 0,
+      "ranges": 0,
+      "key": null,
+      "crs": null,
+      "rpc": [
+        4358,
+        4513,
+        256,
+        240,
+        529,
+        586
+      ],
+      "kms": 15356,
+      "relayer": null
+    },
+    {
+      "file": "control-1-warm4.json",
+      "dom": 3328,
+      "fcp": 3044,
+      "success": true,
+      "ready": 7474,
+      "source": "cache",
+      "saved": true,
+      "importMs": 22,
+      "initMs": 104,
+      "parametersMs": 1280,
+      "verificationStartMs": 1283,
+      "verifiedMs": 7441,
+      "jsBytes": 249,
+      "wasmBytes": 0,
+      "wasmSpan": 0,
+      "wasmCalls": [
+        [
+          "compileStreaming",
+          3452.4000000059605,
+          4.300000011920929
+        ],
+        [
+          "instantiate",
+          3456.800000011921,
+          0.29999998211860657
+        ],
+        [
+          "compileStreaming",
+          3507,
+          32
+        ],
+        [
+          "instantiate",
+          3539.0999999940395,
+          1.100000023841858
+        ]
+      ],
+      "manifest": 1235,
+      "s3": 0,
+      "ranges": 0,
+      "key": null,
+      "crs": null,
+      "rpc": [
+        2025,
+        255,
+        236,
+        262,
+        242,
+        1089
+      ],
+      "kms": 6158,
+      "relayer": null
+    },
+    {
+      "file": "control-1-warm5.json",
+      "dom": 550,
+      "fcp": 312,
+      "success": true,
+      "ready": 6680,
+      "source": "cache",
+      "saved": true,
+      "importMs": 23,
+      "initMs": 123,
+      "parametersMs": 1572,
+      "verificationStartMs": 1575,
+      "verifiedMs": 6647,
+      "jsBytes": 249,
+      "wasmBytes": 0,
+      "wasmSpan": 0,
+      "wasmCalls": [
+        [
+          "compileStreaming",
+          671.6999999880791,
+          6.800000011920929
+        ],
+        [
+          "instantiate",
+          678.5,
+          0.699999988079071
+        ],
+        [
+          "compileStreaming",
+          740,
+          38.19999998807907
+        ],
+        [
+          "instantiate",
+          778.2999999821186,
+          1.5
+        ]
+      ],
+      "manifest": 1526,
+      "s3": 0,
+      "ranges": 0,
+      "key": null,
+      "crs": null,
+      "rpc": [
+        246,
+        1015,
+        249,
+        258,
+        244,
+        571
+      ],
+      "kms": 5072,
+      "relayer": null
+    },
+    {
+      "file": "limited-1-cold.json",
+      "dom": 11573,
+      "fcp": 1524,
+      "success": false,
+      "ready": null,
+      "jsBytes": 130509,
+      "wasmBytes": 0,
+      "wasmSpan": null,
+      "wasmCalls": [],
+      "manifest": 3829,
+      "s3": 21,
+      "ranges": 21,
+      "key": 13691,
+      "crs": null,
+      "rpc": [],
+      "kms": null,
+      "relayer": null,
+      "error": "Zama public storage unavailable. Check your connection and retry. · Check connectivity. Retry here to resume public downloads. Rel"
+    },
+    {
+      "file": "limited-1-warm.json",
+      "success": false,
+      "ready": null,
+      "jsBytes": 0,
+      "wasmBytes": 0,
+      "wasmSpan": null,
+      "wasmCalls": [],
+      "manifest": null,
+      "s3": 0,
+      "ranges": 0,
+      "key": null,
+      "crs": null,
+      "rpc": [],
+      "kms": null,
+      "relayer": null,
+      "error": "page.goto: Timeout 140000ms exceeded.\nCall log:\n\u001b[2m  - navigating to \"https://clearzero-rc2-0ebe026.vercel.app/\", waiting until \""
+    },
+    {
+      "file": "normal-1-cold.json",
+      "dom": 47437,
+      "fcp": 8588,
+      "success": false,
+      "ready": null,
+      "jsBytes": 130533,
+      "wasmBytes": 0,
+      "wasmSpan": null,
+      "wasmCalls": [],
+      "manifest": 24841,
+      "s3": 17,
+      "ranges": 17,
+      "key": 7322,
+      "crs": null,
+      "rpc": [],
+      "kms": null,
+      "relayer": null,
+      "error": "Failed to fetch dynamically imported module: https://clearzero-rc2-0ebe026.vercel.app/crypto-WMTUWYZS.js · Check connectivity. Ret"
+    },
+    {
+      "file": "normal-1-warm.json",
+      "dom": 2967,
+      "fcp": 2528,
+      "success": false,
+      "ready": null,
+      "jsBytes": 60156,
+      "wasmBytes": 0,
+      "wasmSpan": null,
+      "wasmCalls": [],
+      "manifest": 515,
+      "s3": 18,
+      "ranges": 18,
+      "key": 5,
+      "crs": null,
+      "rpc": [],
+      "kms": null,
+      "relayer": null,
+      "error": "Zama public storage unavailable. Check your connection and retry. · Check connectivity. Retry here to resume public downloads. Rel"
+    },
+    {
+      "file": "normal-2-cold.json",
+      "dom": 35964,
+      "fcp": 8716,
+      "success": false,
+      "ready": null,
+      "jsBytes": 197070,
+      "wasmBytes": 233260,
+      "wasmSpan": null,
+      "wasmCalls": [
+        [
+          "compileStreaming",
+          150755.5,
+          7.699999988079071
+        ],
+        [
+          "instantiate",
+          150763.5,
+          0.5999999940395355
+        ]
+      ],
+      "manifest": 24476,
+      "s3": 26,
+      "ranges": 26,
+      "key": 3685,
+      "crs": null,
+      "rpc": [],
+      "kms": null,
+      "relayer": null,
+      "error": "Zama public storage unavailable. Check your connection and retry. · Check connectivity. Retry here to resume public downloads. Rel"
+    },
+    {
+      "file": "normal-2-warm.json",
+      "dom": 106700,
+      "fcp": 24620,
+      "success": false,
+      "ready": null,
+      "jsBytes": 105,
+      "wasmBytes": 0,
+      "wasmSpan": null,
+      "wasmCalls": [
+        [
+          "compileStreaming",
+          106813.90000000596,
+          10.900000005960464
+        ],
+        [
+          "instantiate",
+          106824.80000001192,
+          0.30000001192092896
+        ]
+      ],
+      "manifest": 25049,
+      "s3": 22,
+      "ranges": 22,
+      "key": 3,
+      "crs": null,
+      "rpc": [],
+      "kms": null,
+      "relayer": null,
+      "error": "Zama public storage unavailable. Check your connection and retry. · Check connectivity. Retry here to resume public downloads. Rel"
+    },
+    {
+      "file": "normal-3-cold.json",
+      "dom": 38744,
+      "fcp": 2360,
+      "success": false,
+      "ready": null,
+      "jsBytes": 130532,
+      "wasmBytes": 0,
+      "wasmSpan": null,
+      "wasmCalls": [],
+      "manifest": null,
+      "s3": 0,
+      "ranges": 0,
+      "key": null,
+      "crs": null,
+      "rpc": [],
+      "kms": null,
+      "relayer": null,
+      "error": "signal timed out · Check connectivity. Retry here to resume public downloads. Reload if the engine failed."
+    },
+    {
+      "file": "normal-3-warm.json",
+      "dom": 112406,
+      "fcp": 94284,
+      "success": false,
+      "ready": null,
+      "jsBytes": 105584,
+      "wasmBytes": 233203,
+      "wasmSpan": null,
+      "wasmCalls": [
+        [
+          "compileStreaming",
+          226133.70000001788,
+          7.699999988079071
+        ],
+        [
+          "instantiate",
+          226141.70000001788,
+          1
+        ]
+      ],
+      "manifest": 29090,
+      "s3": 29,
+      "ranges": 29,
+      "key": 4945,
+      "crs": null,
+      "rpc": [],
+      "kms": null,
+      "relayer": null,
+      "error": "Zama public storage unavailable. Check your connection and retry. · Check connectivity. Retry here to resume public downloads. Rel"
+    },
+    {
+      "file": "normal-4-cold.json",
+      "dom": 19438,
+      "fcp": 6624,
+      "success": false,
+      "ready": null,
+      "jsBytes": 190558,
+      "wasmBytes": 233295,
+      "wasmSpan": null,
+      "wasmCalls": [],
+      "manifest": 3625,
+      "s3": 44,
+      "ranges": 44,
+      "key": 10370,
+      "crs": null,
+      "rpc": [],
+      "kms": null,
+      "relayer": null,
+      "error": "Zama public storage unavailable. Check your connection and retry. · Check connectivity. Retry here to resume public downloads. Rel"
+    },
+    {
+      "file": "normal-4-warm.json",
+      "dom": 66387,
+      "fcp": 65484,
+      "success": false,
+      "ready": null,
+      "jsBytes": 105,
+      "wasmBytes": 0,
+      "wasmSpan": 1,
+      "wasmCalls": [
+        [
+          "compileStreaming",
+          66510.80000001192,
+          5.800000011920929
+        ],
+        [
+          "instantiate",
+          66516.60000002384,
+          0.3999999761581421
+        ],
+        [
+          "compileStreaming",
+          66576.20000001788,
+          33.79999998211861
+        ],
+        [
+          "instantiate",
+          66610.40000000596,
+          0.9000000059604645
+        ]
+      ],
+      "manifest": 1472,
+      "s3": 24,
+      "ranges": 24,
+      "key": 5,
+      "crs": null,
+      "rpc": [],
+      "kms": null,
+      "relayer": null,
+      "error": "Zama public storage unavailable. Check your connection and retry. · Check connectivity. Retry here to resume public downloads. Rel"
+    },
+    {
+      "file": "normal-5-cold.json",
+      "dom": 30863,
+      "fcp": 1872,
+      "success": false,
+      "ready": null,
+      "jsBytes": 197018,
+      "wasmBytes": 233251,
+      "wasmSpan": null,
+      "wasmCalls": [
+        [
+          "compileStreaming",
+          128695.90000000596,
+          8.199999988079071
+        ],
+        [
+          "instantiate",
+          128704.5,
+          0.9000000059604645
+        ]
+      ],
+      "manifest": 501,
+      "s3": 30,
+      "ranges": 30,
+      "key": null,
+      "crs": null,
+      "rpc": [],
+      "kms": null,
+      "relayer": null,
+      "error": "Zama public storage unavailable. Check your connection and retry. · Check connectivity. Retry here to resume public downloads. Rel"
+    },
+    {
+      "file": "normal-5-warm.json",
+      "dom": 47524,
+      "fcp": 31520,
+      "success": false,
+      "ready": null,
+      "jsBytes": 106,
+      "wasmBytes": 0,
+      "wasmSpan": null,
+      "wasmCalls": [
+        [
+          "compileStreaming",
+          47655.79999998212,
+          11.599999994039536
+        ],
+        [
+          "instantiate",
+          47667.39999997616,
+          0.30000001192092896
+        ]
+      ],
+      "manifest": 13788,
+      "s3": 18,
+      "ranges": 18,
+      "key": 4,
+      "crs": null,
+      "rpc": [],
+      "kms": null,
+      "relayer": null,
+      "error": "Zama public storage unavailable. Check your connection and retry. · Check connectivity. Retry here to resume public downloads. Rel"
+    }
+  ]
+}

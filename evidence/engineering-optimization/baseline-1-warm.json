@@ -1,0 +1,31 @@
+{
+  "base": "https://clearzero-bsc-4e80713f.vercel.app",
+  "i": 1,
+  "pass": "warm",
+  "net": [
+    {
+      "path": "clearzero-bsc-4e80713f.vercel.app/",
+      "at": 13,
+      "encoding": "br",
+      "status": 200,
+      "ms": 42290,
+      "bytes": 164
+    },
+    {
+      "path": "clearzero-bsc-4e80713f.vercel.app/app.js",
+      "at": 42303
+    }
+  ],
+  "error": "page.goto: Timeout 80000ms exceeded.\nCall log:\n\u001b[2m  - navigating to \"https://clearzero-bsc-4e80713f.vercel.app/\", waiting until \"",
+  "wasm": [],
+  "paint": [
+    [
+      "first-paint",
+      42312
+    ],
+    [
+      "first-contentful-paint",
+      42312
+    ]
+  ]
+}

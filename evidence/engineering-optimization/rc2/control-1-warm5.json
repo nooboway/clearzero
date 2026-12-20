@@ -1,0 +1,260 @@
+{
+  "base": "https://clearzero-rc2-0ebe026.vercel.app",
+  "i": 1,
+  "pass": "warm5",
+  "net": [
+    {
+      "path": "clearzero-rc2-0ebe026.vercel.app/",
+      "at": 8,
+      "status": 200,
+      "ms": 283,
+      "bytes": 249
+    },
+    {
+      "path": "clearzero-rc2-0ebe026.vercel.app/app.js",
+      "at": 291,
+      "status": 304,
+      "ms": 245,
+      "bytes": 249
+    },
+    {
+      "path": "clearzero-rc2-0ebe026.vercel.app/chunk-OM6642DS.js",
+      "at": 538,
+      "status": 200,
+      "ms": 0,
+      "bytes": 0
+    },
+    {
+      "path": "clearzero-rc2-0ebe026.vercel.app/chunk-RM77TWTZ.js",
+      "at": 538,
+      "status": 200,
+      "ms": 0,
+      "bytes": 0
+    },
+    {
+      "path": "clearzero-rc2-0ebe026.vercel.app/chunk-CYLST46G.js",
+      "at": 539,
+      "status": 200,
+      "ms": 0,
+      "bytes": 0
+    },
+    {
+      "path": "clearzero-rc2-0ebe026.vercel.app/chunk-E3HA5K63.js",
+      "at": 539,
+      "status": 200,
+      "ms": 0,
+      "bytes": 0
+    },
+    {
+      "path": "clearzero-rc2-0ebe026.vercel.app/chunk-RFR6PB2U.js",
+      "at": 539,
+      "status": 200,
+      "ms": 0,
+      "bytes": 0
+    },
+    {
+      "path": "clearzero-rc2-0ebe026.vercel.app/chunk-476ZUILE.js",
+      "at": 539,
+      "status": 200,
+      "ms": 0,
+      "bytes": 0
+    },
+    {
+      "path": "bsc-testnet-rpc.publicnode.com/",
+      "at": 554,
+      "encoding": "br",
+      "status": 200,
+      "ms": 955,
+      "bytes": 1528
+    },
+    {
+      "path": "clearzero-rc2-0ebe026.vercel.app/fhe-manifest.json",
+      "at": 643,
+      "status": 200,
+      "ms": 1526,
+      "bytes": 1033
+    },
+    {
+      "path": "clearzero-rc2-0ebe026.vercel.app/kms_lib_bg.wasm.base64-3BNVSB7Q.js",
+      "at": 643,
+      "status": 200,
+      "ms": 0,
+      "bytes": 0
+    },
+    {
+      "path": "clearzero-rc2-0ebe026.vercel.app/tfhe_bg.wasm.base64-7LPN346F.js",
+      "at": 643,
+      "status": 200,
+      "ms": 0,
+      "bytes": 0
+    },
+    {
+      "path": "clearzero-rc2-0ebe026.vercel.app/crypto-WMTUWYZS.js",
+      "at": 643,
+      "status": 200,
+      "ms": 1,
+      "bytes": 0
+    },
+    {
+      "path": "clearzero-rc2-0ebe026.vercel.app/kms_lib-GVAQKDIK.js",
+      "at": 665,
+      "status": 200,
+      "ms": 1,
+      "bytes": 0
+    },
+    {
+      "path": "clearzero-rc2-0ebe026.vercel.app/tfhe-BXNBTVSJ.js",
+      "at": 688,
+      "status": 200,
+      "ms": 0,
+      "bytes": 0
+    },
+    {
+      "path": "bsc-testnet-rpc.publicnode.com/",
+      "at": 1510,
+      "status": 200,
+      "ms": 246,
+      "bytes": 311
+    },
+    {
+      "path": "bsc-testnet-rpc.publicnode.com/",
+      "at": 1510,
+      "encoding": "br",
+      "status": 200,
+      "ms": 344,
+      "bytes": 366
+    },
+    {
+      "path": "bsc-testnet-rpc.publicnode.com/",
+      "at": 1510,
+      "encoding": "br",
+      "status": 200,
+      "ms": 1464,
+      "bytes": 420
+    },
+    {
+      "path": "bsc-testnet-rpc.publicnode.com/",
+      "at": 2219,
+      "encoding": "br",
+      "status": 200,
+      "ms": 966,
+      "bytes": 367
+    },
+    {
+      "path": "bsc-testnet-rpc.publicnode.com/",
+      "at": 3185,
+      "encoding": "br",
+      "status": 200,
+      "ms": 683,
+      "bytes": 377
+    },
+    {
+      "path": "bsc-testnet-rpc.publicnode.com/",
+      "at": 3869,
+      "encoding": "br",
+      "status": 200,
+      "ms": 280,
+      "bytes": 376
+    },
+    {
+      "path": "bsc-testnet-rpc.publicnode.com/",
+      "at": 4150,
+      "encoding": "br",
+      "status": 200,
+      "ms": 552,
+      "bytes": 378
+    },
+    {
+      "path": "ethereum-sepolia-rpc.publicnode.com/",
+      "at": 4702,
+      "status": 200,
+      "ms": 246,
+      "bytes": 315
+    },
+    {
+      "path": "ethereum-sepolia-rpc.publicnode.com/",
+      "at": 4948,
+      "encoding": "br",
+      "status": 200,
+      "ms": 1015,
+      "bytes": 377
+    },
+    {
+      "path": "ethereum-sepolia-rpc.publicnode.com/",
+      "at": 5964,
+      "encoding": "br",
+      "status": 200,
+      "ms": 249,
+      "bytes": 342
+    },
+    {
+      "path": "ethereum-sepolia-rpc.publicnode.com/",
+      "at": 6214,
+      "encoding": "br",
+      "status": 200,
+      "ms": 258,
+      "bytes": 341
+    },
+    {
+      "path": "ethereum-sepolia-rpc.publicnode.com/",
+      "at": 6473,
+      "encoding": "br",
+      "status": 200,
+      "ms": 244,
+      "bytes": 875
+    },
+    {
+      "path": "ethereum-sepolia-rpc.publicnode.com/",
+      "at": 6717,
+      "encoding": "br",
+      "status": 200,
+      "ms": 571,
+      "bytes": 800
+    }
+  ],
+  "http1": true,
+  "dom": 550,
+  "click": 612,
+  "ready": 6680,
+  "engine": {
+    "source": "cache",
+    "saved": true,
+    "importMs": 23,
+    "initMs": 123,
+    "parametersMs": 1572,
+    "verificationStartMs": 1575,
+    "verifiedMs": 6647
+  },
+  "wasm": [
+    [
+      "compileStreaming",
+      671.6999999880791,
+      6.800000011920929
+    ],
+    [
+      "instantiate",
+      678.5,
+      0.699999988079071
+    ],
+    [
+      "compileStreaming",
+      740,
+      38.19999998807907
+    ],
+    [
+      "instantiate",
+      778.2999999821186,
+      1.5
+    ]
+  ],
+  "paint": [
+    [
+      "first-paint",
+      312
+    ],
+    [
+      "first-contentful-paint",
+      312
+    ]
+  ]
+}

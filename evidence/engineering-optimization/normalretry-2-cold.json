@@ -1,0 +1,149 @@
+{
+  "base": "https://clearzero-rc-0ebe026.vercel.app",
+  "i": 2,
+  "pass": "cold",
+  "net": [
+    {
+      "path": "clearzero-rc-0ebe026.vercel.app/",
+      "at": 10,
+      "encoding": "br",
+      "status": 200,
+      "ms": 2962,
+      "bytes": 5683
+    },
+    {
+      "path": "clearzero-rc-0ebe026.vercel.app/app.js",
+      "at": 2971,
+      "encoding": "br",
+      "status": 200,
+      "ms": 1548,
+      "bytes": 14602
+    },
+    {
+      "path": "clearzero-rc-0ebe026.vercel.app/chunk-OM6642DS.js",
+      "at": 4522,
+      "encoding": "br",
+      "status": 200,
+      "ms": 12050,
+      "bytes": 1465
+    },
+    {
+      "path": "clearzero-rc-0ebe026.vercel.app/chunk-RM77TWTZ.js",
+      "at": 4522,
+      "encoding": "br",
+      "status": 200,
+      "ms": 31689,
+      "bytes": 59972
+    },
+    {
+      "path": "clearzero-rc-0ebe026.vercel.app/chunk-CYLST46G.js",
+      "at": 4522,
+      "encoding": "br",
+      "status": 200,
+      "ms": 33715,
+      "bytes": 16189
+    },
+    {
+      "path": "clearzero-rc-0ebe026.vercel.app/chunk-E3HA5K63.js",
+      "at": 4522,
+      "encoding": "br",
+      "status": 200,
+      "ms": 47702,
+      "bytes": 36102
+    },
+    {
+      "path": "clearzero-rc-0ebe026.vercel.app/chunk-RFR6PB2U.js",
+      "at": 4523,
+      "encoding": "br",
+      "status": 200,
+      "ms": 31680,
+      "bytes": 1431
+    },
+    {
+      "path": "clearzero-rc-0ebe026.vercel.app/chunk-476ZUILE.js",
+      "at": 4523,
+      "status": 200,
+      "ms": 48437,
+      "bytes": 499
+    },
+    {
+      "path": "bsc-testnet-rpc.publicnode.com/",
+      "at": 53053,
+      "status": 204,
+      "ms": 3048,
+      "bytes": 0
+    },
+    {
+      "path": "bsc-testnet-rpc.publicnode.com/",
+      "at": 53060,
+      "encoding": "br",
+      "status": 200,
+      "ms": 3546,
+      "bytes": 1177
+    },
+    {
+      "path": "clearzero-rc-0ebe026.vercel.app/favicon.ico",
+      "at": 53073,
+      "status": 404,
+      "ms": 3924,
+      "bytes": 288
+    },
+    {
+      "path": "clearzero-rc-0ebe026.vercel.app/fhe-manifest.json",
+      "at": 53175,
+      "encoding": "br",
+      "status": 200
+    },
+    {
+      "path": "clearzero-rc-0ebe026.vercel.app/kms_lib_bg.wasm.base64-3BNVSB7Q.js",
+      "at": 53175
+    },
+    {
+      "path": "clearzero-rc-0ebe026.vercel.app/tfhe_bg.wasm.base64-7LPN346F.js",
+      "at": 53175
+    },
+    {
+      "path": "clearzero-rc-0ebe026.vercel.app/crypto-WMTUWYZS.js",
+      "at": 53175
+    },
+    {
+      "path": "bsc-testnet-rpc.publicnode.com/",
+      "at": 56606,
+      "status": 200,
+      "ms": 230,
+      "bytes": 311
+    },
+    {
+      "path": "bsc-testnet-rpc.publicnode.com/",
+      "at": 56606,
+      "encoding": "br",
+      "status": 200,
+      "ms": 510,
+      "bytes": 367
+    },
+    {
+      "path": "bsc-testnet-rpc.publicnode.com/",
+      "at": 56606,
+      "encoding": "br",
+      "status": 200,
+      "ms": 782,
+      "bytes": 421
+    }
+  ],
+  "dom": 53051,
+  "click": 53139,
+  "ready": 15068,
+  "engine": null,
+  "error": "signal timed out · Check Zama and Sepolia access, then retry.",
+  "wasm": [],
+  "paint": [
+    [
+      "first-paint",
+      3136
+    ],
+    [
+      "first-contentful-paint",
+      3136
+    ]
+  ]
+}

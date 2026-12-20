@@ -1,0 +1,30 @@
+[
+  [
+    3052,
+    "Shell"
+  ],
+  [
+    3140,
+    "Reading Ethereum Sepolia…"
+  ],
+  [
+    5544,
+    "Sepolia ETH enabled · minimum 1 wei · screening fee 0 bps"
+  ],
+  [
+    5644,
+    "Request /proof-45HP7DTJ.js"
+  ],
+  [
+    5645,
+    "Loading Privacy Pools SDK · first download can take several minutes…"
+  ],
+  [
+    305669,
+    "Operation interrupted. Check wallet history before resubmitting. Check Sepolia RPC, the relayer and IPFS gateway, then reload and sign in again."
+  ],
+  [
+    305672,
+    "Finished"
+  ]
+]

@@ -1,0 +1,8 @@
+
+> fhevm-hardhat-template@0.0.0 test:treasury
+> node treasury/test.mjs && node treasury/test56.mjs
+
+SDK ETH true 0x0000000000000000000000000000000000000000000000000000000000000001 0x0000000000000000000000000000000000000000000000000000000000000000
+Verified 8 receipts and deposit calldata
+Minimum 0.02 BNB · 0 bps screening fee · root published · five verifier contracts match. Individual notes still require screening.
+Withdrawal alone (0.005 BNB) · 2.253511 USDC / With remaining gas reserve · 3.037484 USDC and 0.015 BNB still shielded / Full exit · 9.752665 USDC. These are alternative outcomes.

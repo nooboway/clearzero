@@ -1,0 +1,74 @@
+[
+  [
+    0,
+    "HTTP/1.1 transport control"
+  ],
+  [
+    2127,
+    "Shell"
+  ],
+  [
+    2216,
+    "Reading Ethereum Sepolia…"
+  ],
+  [
+    8013,
+    "Sepolia ETH enabled · minimum 1 wei · screening fee 0 bps"
+  ],
+  [
+    8134,
+    "Request /proof-45HP7DTJ.js"
+  ],
+  [
+    8135,
+    "Loading Privacy Pools SDK · first download can take several minutes…"
+  ],
+  [
+    233385,
+    "Received /proof-45HP7DTJ.js"
+  ],
+  [
+    233511,
+    "Checking Sepolia, wallet and provider. Proof assets may take several minutes. Check wallet prompts."
+  ],
+  [
+    241184,
+    "Account"
+  ],
+  [
+    241185,
+    "Confirm the Sepolia account in your wallet."
+  ],
+  [
+    242774,
+    "Sign derivation"
+  ],
+  [
+    242787,
+    "Signed"
+  ],
+  [
+    242788,
+    "Approve the treasury sign-in message in your wallet."
+  ],
+  [
+    242989,
+    "Preparing the private session and verifying proof assets. The first download can take several minutes."
+  ],
+  [
+    242996,
+    "Account"
+  ],
+  [
+    243010,
+    "Checking account registration on Sepolia…"
+  ],
+  [
+    246683,
+    "Register before depositing."
+  ],
+  [
+    246699,
+    "Finished"
+  ]
+]

@@ -1,0 +1,140 @@
+{
+  "base": "https://clearzero-rc2-0ebe026.vercel.app",
+  "i": 3,
+  "pass": "cold",
+  "net": [
+    {
+      "path": "clearzero-rc2-0ebe026.vercel.app/",
+      "at": 15,
+      "encoding": "br",
+      "status": 200,
+      "ms": 2220,
+      "bytes": 5728
+    },
+    {
+      "path": "clearzero-rc2-0ebe026.vercel.app/app.js",
+      "at": 2235,
+      "encoding": "br",
+      "status": 200,
+      "ms": 1245,
+      "bytes": 14744
+    },
+    {
+      "path": "clearzero-rc2-0ebe026.vercel.app/chunk-OM6642DS.js",
+      "at": 3482,
+      "encoding": "br",
+      "status": 200,
+      "ms": 2695,
+      "bytes": 1465
+    },
+    {
+      "path": "clearzero-rc2-0ebe026.vercel.app/chunk-RM77TWTZ.js",
+      "at": 3483,
+      "encoding": "br",
+      "status": 200,
+      "ms": 35206,
+      "bytes": 59999
+    },
+    {
+      "path": "clearzero-rc2-0ebe026.vercel.app/chunk-CYLST46G.js",
+      "at": 3483,
+      "encoding": "br",
+      "status": 200,
+      "ms": 2697,
+      "bytes": 16216
+    },
+    {
+      "path": "clearzero-rc2-0ebe026.vercel.app/chunk-E3HA5K63.js",
+      "at": 3483,
+      "encoding": "br",
+      "status": 200,
+      "ms": 8860,
+      "bytes": 36125
+    },
+    {
+      "path": "clearzero-rc2-0ebe026.vercel.app/chunk-RFR6PB2U.js",
+      "at": 3483,
+      "encoding": "br",
+      "status": 200,
+      "ms": 35199,
+      "bytes": 1458
+    },
+    {
+      "path": "clearzero-rc2-0ebe026.vercel.app/chunk-476ZUILE.js",
+      "at": 3484,
+      "status": 200,
+      "ms": 35195,
+      "bytes": 525
+    },
+    {
+      "path": "bsc-testnet-rpc.publicnode.com/",
+      "at": 38747,
+      "status": 204,
+      "ms": 3105,
+      "bytes": 0
+    },
+    {
+      "path": "bsc-testnet-rpc.publicnode.com/",
+      "at": 38753,
+      "encoding": "br",
+      "status": 200,
+      "ms": 3423,
+      "bytes": 1750
+    },
+    {
+      "path": "clearzero-rc2-0ebe026.vercel.app/fhe-manifest.json",
+      "at": 38846
+    },
+    {
+      "path": "clearzero-rc2-0ebe026.vercel.app/kms_lib_bg.wasm.base64-3BNVSB7Q.js",
+      "at": 38846
+    },
+    {
+      "path": "clearzero-rc2-0ebe026.vercel.app/tfhe_bg.wasm.base64-7LPN346F.js",
+      "at": 38846
+    },
+    {
+      "path": "clearzero-rc2-0ebe026.vercel.app/crypto-WMTUWYZS.js",
+      "at": 38846
+    },
+    {
+      "path": "bsc-testnet-rpc.publicnode.com/",
+      "at": 42176,
+      "status": 200,
+      "ms": 6288,
+      "bytes": 311
+    },
+    {
+      "path": "bsc-testnet-rpc.publicnode.com/",
+      "at": 42176,
+      "encoding": "br",
+      "status": 200,
+      "ms": 517,
+      "bytes": 366
+    },
+    {
+      "path": "bsc-testnet-rpc.publicnode.com/",
+      "at": 42176,
+      "encoding": "br",
+      "status": 200,
+      "ms": 6286,
+      "bytes": 420
+    }
+  ],
+  "dom": 38744,
+  "click": 38802,
+  "ready": 45077,
+  "engine": null,
+  "error": "signal timed out · Check connectivity. Retry here to resume public downloads. Reload if the engine failed.",
+  "wasm": [],
+  "paint": [
+    [
+      "first-paint",
+      2360
+    ],
+    [
+      "first-contentful-paint",
+      2360
+    ]
+  ]
+}

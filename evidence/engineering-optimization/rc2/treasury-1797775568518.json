@@ -1,0 +1,74 @@
+[
+  [
+    255,
+    "Local SDK transfer control, real RPC and circuit gateway"
+  ],
+  [
+    24580,
+    "Shell"
+  ],
+  [
+    24665,
+    "Reading Ethereum Sepolia…"
+  ],
+  [
+    28967,
+    "Sepolia ETH enabled · minimum 1 wei · screening fee 0 bps"
+  ],
+  [
+    29106,
+    "Loading Privacy Pools SDK · first download can take several minutes…"
+  ],
+  [
+    29108,
+    "Request /proof-45HP7DTJ.js"
+  ],
+  [
+    29271,
+    "Received /proof-45HP7DTJ.js"
+  ],
+  [
+    29389,
+    "Checking Sepolia, wallet and provider. Proof assets may take several minutes. Check wallet prompts."
+  ],
+  [
+    29644,
+    "Account"
+  ],
+  [
+    29645,
+    "Confirm the Sepolia account in your wallet."
+  ],
+  [
+    31074,
+    "Sign derivation"
+  ],
+  [
+    31089,
+    "Signed"
+  ],
+  [
+    31090,
+    "Approve the treasury sign-in message in your wallet."
+  ],
+  [
+    31286,
+    "Preparing the private session and verifying proof assets. The first download can take several minutes."
+  ],
+  [
+    31293,
+    "Account"
+  ],
+  [
+    31316,
+    "Checking account registration on Sepolia…"
+  ],
+  [
+    32816,
+    "Register before depositing."
+  ],
+  [
+    32829,
+    "Finished"
+  ]
+]
