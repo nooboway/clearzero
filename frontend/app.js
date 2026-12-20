@@ -186,6 +186,11 @@ async function sdk(){
  }).finally(()=>{clearInterval(timer);document.querySelector('#elapsed').textContent='';inFlight=undefined;$('#prime').disabled=false;$('#prime').textContent='Refresh and verify'})
  return inFlight
 }
+$('#startLive').onclick=event=>{
+ if(event.isTrusted&&event.button===0&&!event.ctrlKey&&!event.metaKey&&!event.altKey&&!event.shiftKey){
+  sdk().catch(()=>{}) // Preparation errors are displayed in the engine panel.
+ }
+}
 $('#prime').onclick=()=>{invalidate();sdk().catch(()=>{})}
 async function encrypted(params){
  const client=await sdk()

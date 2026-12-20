@@ -24,36 +24,68 @@ export async function validate(m,bytes){
  }
  return {metadata:{chainId:97,relayerUrl:root},publicKeyBytes:{id:m.publicKey.id,bytes:parts[0]},crsBytes:{id:m.crs.id,capacity:2048,bytes:parts[1]}}
 }
-export async function download(a,signal,tick,request=fetch,completed){
- const chunk=131072,bytes=new Uint8Array(a.byteLength)
- let next=0
- async function worker(){
- while(next<a.byteLength){
- const start=next,end=Math.min(start+chunk,a.byteLength)-1
- next+=chunk
- const partKey=a.sha256+':'+start+':'+end
- const prior=completed?.get(partKey)
- if(prior){bytes.set(prior,start);tick(prior.length);continue}
- let last
- for(let attempt=0;attempt<2;attempt++){
- try{
- const r=await request(a.url,{headers:{Range:'bytes='+start+'-'+end},credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',signal:AbortSignal.any([signal,AbortSignal.timeout(50000)])})
- if(r.status!==206)throw Error('Range unavailable')
- const part=new Uint8Array(await r.arrayBuffer())
- if(part.length!==end-start+1)throw Error('Interrupted')
+function pause(ms,signal){
  signal.throwIfAborted()
- completed?.set(partKey,part)
- bytes.set(part,start)
- tick(part.length)
- last=null
- break
- }catch(e){last=e;if(signal.aborted)throw e}
+ return new Promise((resolve,reject)=>{
+  const timer=setTimeout(()=>{signal.removeEventListener('abort',stop);resolve()},ms)
+  function stop(){clearTimeout(timer);reject(signal.reason)}
+  signal.addEventListener('abort',stop,{once:true})
+ })
+}
+
+// One pool covers the key and the CRS, including retries. A retry never
+// renews the enclosing preparation deadline or opens a seventh slot.
+async function downloadPair(m,signal,tick,request,completed,notify){
+ const jobs=[]
+ const buffers=names.map(name=>{
+  const artifact=m[name],bytes=new Uint8Array(artifact.byteLength)
+  for(let start=0;start<bytes.length;start+=131072){
+   jobs.push({artifact,bytes,start,end:Math.min(start+131072,bytes.length)-1})
+  }
+  return bytes
+ })
+ const group=new AbortController()
+ const active=AbortSignal.any([signal,group.signal])
+ async function worker(){
+  while(jobs.length){
+   active.throwIfAborted()
+   const {artifact,bytes,start,end}=jobs.shift()
+   const key=artifact.sha256+':'+start+':'+end
+   let part=completed?.get(key)
+   for(let attempt=0;!part&&attempt<4;attempt++){
+    if(attempt){
+     notify('Retrying a public range · attempt '+(attempt+1)+' of 4')
+     await pause(250*2**(attempt-1),active)
+    }
+    active.throwIfAborted()
+    try{
+     const r=await request(artifact.url,{
+      headers:{Range:'bytes='+start+'-'+end},credentials:'omit',
+      referrerPolicy:'no-referrer',redirect:'error',
+      signal:AbortSignal.any([active,AbortSignal.timeout(50000)])
+     })
+     if(r.status!==206){
+      void r.body?.cancel().catch(()=>{})
+      throw Error('Range unavailable')
+     }
+     const data=new Uint8Array(await r.arrayBuffer())
+     active.throwIfAborted()
+     if(data.length!==end-start+1)throw Error('Interrupted')
+     completed?.set(key,data)
+     part=data
+    }catch{
+     active.throwIfAborted()
+     if(attempt===3)throw Error('Zama public storage unavailable after four attempts. Retry to resume.')
+    }
+   }
+   bytes.set(part,start)
+   tick(part.length)
+  }
  }
- if(last)throw Error('Zama public storage unavailable. Check your connection and retry.')
- }
- }
- await Promise.all(Array.from({length:8},worker))
- return bytes
+ try{
+  await Promise.all(Array.from({length:Math.min(6,jobs.length)},worker))
+  return buffers
+ }finally{group.abort()}
 }
 export function shared(start){
  let pending
@@ -77,7 +109,7 @@ export async function loadPair(m,cache,notify,signal,request=fetch,resume){
  const total=m.publicKey.byteLength+m.crs.byteLength
  let done=0
  const tick=n=>notify('Preparing public encryption parameters · '+Math.floor(100*(done+=n)/total)+'%')
- const [pk,crs]=await Promise.all(names.map(name=>download(m[name],signal,tick,request,parts)))
+ const [pk,crs]=await downloadPair(m,signal,tick,request,parts,notify)
  const bytes=new Uint8Array(total)
  bytes.set(pk);bytes.set(crs,pk.length)
  try{return {supplied:await validate(m,bytes),source:'official',key,bytes}}
