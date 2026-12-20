@@ -1,5 +1,15 @@
 # ClearZero | BSC testnet
 
+## Verified browser delivery
+
+[Current FHE acceptance decision](FHE-REMEDIATION-STATUS.md) · [Signed three-party settlement](FHE-BROWSER-ACCEPTANCE.md) · [Public receipts](evidence/fhe-delivery/receipts.json) · [Measured performance](FHE-PERFORMANCE.md)
+
+On the [live application](https://clearzero-bsc-4e80713f.vercel.app), choose official cUSDCMock and use **Prepare encryption**. The first load can take over a minute. A verified pair is reused after refresh when browser storage is available. To inspect the latest receipt, paste the following round ID in **Selected round** and choose **Read round**.
+
+`0x32722aa5d78bf41438d102075dd00cac554786de0ad27c11f782f40409748e3b`
+
+The earlier remediation report below describes the prior deployment. Its FHE timeout was followed by a successful fresh browser round. Use [current setup and verification](FHE-RESEARCH-REPRODUCTION.md) for this release.
+
 [Remediation gate](REMEDIATION-STATUS.md) · [Wallet demo](https://clearzero-bsc-4e80713f.vercel.app) · [Guarded deployment](deployments/phase2.json) · [Sponsor matrix](SPONSORS.md)
 
 Use disposable accounts and synthetic test values only. GuardedClearing supports 2–5 participants and up to 20 obligations. The default workflow uses official cUSDCMock. The separate [Tidepool deployment](deployments/phase3.json) uses an unsupported historical wrapper dependency pairing. No production assurance or completed three-provider settlement.

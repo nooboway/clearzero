@@ -1,0 +1,38 @@
+import {readFileSync} from 'node:fs'
+import assert from 'node:assert/strict'
+import {guarded} from '../reference/model.mjs'
+const read=name=>readFileSync('evidence/fhe-delivery/'+name,'utf8')
+const receipts=JSON.parse(read('receipts.json'))
+const rows=read('round.ndjson').trim().split(/\r?\n/).map(JSON.parse).filter(r=>r.id===receipts.id)
+assert.equal(rows.at(-1).reconciled,true)
+const stages=rows.filter(x=>x.discharged)
+assert.deepEqual(stages.map(x=>[x.stage,x.version,x.discharged]),[[4,1,[false,false,false]],[5,2,[true,true,true]]])
+const [cold,warm]=rows.filter(x=>x.stats)
+assert.equal(cold.stats.source,'official')
+assert.equal(warm.stats.source,'cache')
+assert.equal(warm.ranges,0)
+assert.equal(rows.filter(x=>x.proof).length,7)
+assert.equal(receipts.records.length,32)
+assert.equal(new Set(receipts.records.map(x=>x.hash)).size,32)
+const invoices=receipts.records.filter(x=>x.op==='propose')
+assert.equal(new Set(invoices.map(x=>x.handle)).size,3)
+assert(invoices.every(x=>x.proofBytes===230))
+const unit=1000000n
+const edges=[100n,90n,80n].map((x,i)=>[invoices[i].handle,i,(i+1)%3,x*unit])
+const funds=[12n*unit,0n,0n]
+assert(!guarded(funds,edges,funds).ok)
+funds[0]+=8n*unit
+const model=guarded(funds,edges,funds)
+assert(model.ok)
+assert.equal(model.gross,270n*unit)
+assert.equal(model.net,20n*unit)
+const end=rows.slice(rows.indexOf(stages[1])+1)
+assert.deepEqual(end.filter(x=>x.op==='balance').map(x=>x.verifiedSynthetic),model.balances.map(x=>x/unit+' cUSDCMock'))
+assert.deepEqual(end.filter(x=>x.op==='reconcile').map(x=>x.verifiedSynthetic),['80 · 100 · 20 · 0','100 · 90 · 0 · 10','90 · 80 · 0 · 10'].map(x=>x+' cUSDCMock'))
+const before=JSON.parse(read('balances.json')),after=JSON.parse(read('remaining.json'))
+assert.deepEqual(before.addresses,after.addresses)
+const remaining=receipts.accounting.reduce((sum,a)=>sum+BigInt(a.remaining),0n)
+const fees=receipts.records.reduce((sum,a)=>sum+BigInt(a.fee),0n)
+assert.equal(BigInt(before.wei[0])-BigInt(after.wei[0]),remaining+fees)
+assert.deepEqual(before.wei.slice(1),after.wei.slice(1))
+console.log('Validated recorded fixtures, stages, public fees, residual balances and authorized read observations against the model.')

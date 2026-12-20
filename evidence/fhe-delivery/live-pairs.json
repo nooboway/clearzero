@@ -1,0 +1,40 @@
+{
+  "chain": 97,
+  "block": "149533665",
+  "guarded": {
+    "official": {
+      "vault": "0xf6de803c23e7ffc563dca42bf389cf573a6758cd",
+      "asset": "0xbd875fbc6048461f703691793049da082cef9e78"
+    },
+    "tidepool": {
+      "vault": "0x291a1dcb5f9cf3fd9748504d92e863c76ca12abd",
+      "asset": "0x1f636cbc430f5aae9f223fdc57575494d628da5e"
+    }
+  },
+  "address": "0x38d81431B9f76d9699AF7517040D5221D9dEA252",
+  "hash": "0xd2722868c4732ee49432038c5633af8c51c7aaa76ea89db64b95e79a3ff7f9bc",
+  "implementation": "0x0000000000000000000000000000000000000000000000000000000000000000",
+  "erc1363": "reverted or no data",
+  "selectors": {
+    "transferAndCall(address,uint256)": {
+      "selector": "0x1296ee62",
+      "push4": false
+    },
+    "transferAndCall(address,uint256,bytes)": {
+      "selector": "0x4000aea0",
+      "push4": false
+    },
+    "transferFromAndCall(address,address,uint256)": {
+      "selector": "0xd8fbe994",
+      "push4": false
+    },
+    "transferFromAndCall(address,address,uint256,bytes)": {
+      "selector": "0xc1d34b89",
+      "push4": false
+    },
+    "supportsInterface(bytes4)": {
+      "selector": "0x01ffc9a7",
+      "push4": false
+    }
+  }
+}

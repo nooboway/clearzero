@@ -1,0 +1,20 @@
+# Public FHE delivery architecture
+
+[Acceptance](FHE-REMEDIATION-STATUS.md) · [Rotation](FHE-ARTIFACT-LIFECYCLE.md) · [Reproduction](FHE-RESEARCH-REPRODUCTION.md)
+
+ClearZero sends no invoice plaintext to an application server. The browser encrypts locally with Zama's SDK. The relayer processes the input proof, the wallet signs and the existing vault checks the encrypted inputs. The graph, addresses, stages, feasibility, token entry amounts, timings and commitments can be public or inferable. The fixture below intentionally publishes synthetic amounts. Nothing here guarantees anonymity.
+
+## Paths and trust
+
+1. A static build copies the verified [manifest](evidence/fhe-delivery/manifest.json) as /fhe-manifest.json. It contains metadata and digests only. The browser validates both chain IDs, SDK compatibility, schema, relayer, KMS, sizes, capacity, timestamps, origin, IDs and URL suffixes. A manifest and its SHA-256 values are distribution metadata. The SDK independently authenticates the bytes against active KMSGeneration materials.
+2. The browser concurrently initializes the single-thread runtime and retrieves the public pair. It reads a whole-pair Cache Storage entry or fetches 128 KiB ranges directly from the official ID-addressed binary URLs. Requests omit credentials and referrers, forbid redirects, require HTTP 206 and check each size. Whole-artifact SHA-256 checks detect bad ordering and corruption. Each part gets two attempts of 30 seconds within a 150-second shared limit. Retry discards the pending incomplete assembly.
+3. The client receives publicKeyBytes, crsBytes with capacity 2048 and host metadata via options.fheEncryptionKey. fetchFheEncryptionKeyBytes must succeed before using the client or replacing the cache. The verification client uses Sepolia. Encryption, ACL, funds and transaction execution remain on host 97. The installed definitions share test gateway 10901. BSC testnet declares a KMS verifier but no KMSGeneration. Sepolia provides 0x77389113d7000EcBCfc2bDed57202f5f46109934. See the [Zama KMS overview](https://docs.zama.org/protocol/protocol/overview/kms) and [TFHE proof documentation](https://docs.zama.org/tfhe-rs/fhe-computation/advanced-features/zk-pok).
+4. SDK imports and initialization share a promise. Failed attempts release the application promise. Refresh requests a new manifest and client. Transaction preparation normally reuses a verified client for up to five minutes per page. The SDK can reuse internal in-memory data and verification work. We do not claim a fresh KMS RPC for every call in one document. The form handles encryption, the official relayer proof, simulation, wallet authorization and receipt confirmation as distinct steps. Long public preparation shows elapsed time. The user can start it before connecting a wallet.
+
+## Distribution decision
+
+Vercel and generic CDN copies would add a separate source and redistribution requirement. The [upstream license](https://github.com/zama-ai/fhevm/blob/main/LICENSE) addresses covered software. We did not establish that it grants rights to mirror these live network-generated binaries. No public key or CRS file is republished. The browser uses Zama's official origin directly, with no paid infrastructure or proxy. The operator cannot control origin response headers. Cache Storage handles immutable artifact identity. The Vercel staging script sets no-store for the manifests and a one-year immutable policy for fingerprinted JavaScript. Other application files retain revalidation.
+
+## Limits
+
+SDK import, runtime initialization, manifest read, public downloads, KMS and form proof requests have separate bounds. Their deadlines are not an end-to-end latency guarantee. A timeout releases the UI and need not stop every SDK internal operation. Synchronous cryptography can occupy the main thread. The wallet may keep a human authorization prompt open. Check the wallet and chain before retrying an uncertain submission. No automated resend of signed transactions is part of the application.

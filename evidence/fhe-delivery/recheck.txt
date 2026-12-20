@@ -1,0 +1,17 @@
+
+> fhevm-hardhat-template@0.0.0 fhe:artifacts:verify
+> node scripts/fhe-verify.mjs
+
+verified 3291
+{
+  at: '2026-12-20T07:10:30.885Z',
+  sdk: '0.14.9',
+  integrity: 'sha512-9YhuUspDjpc+HbzkEw8zetS/pea2kjsbsMbNLqmYKW1A4SHWasgmtsU14/qtnwmN9WZilmWpdfX7tjIDSh5LPg==',
+  importMs: 152,
+  runtimeMs: 88,
+  verificationMs: 3291,
+  beforeFirstRelayerRequestMs: 9698,
+  relayerAndValidationMs: 3395,
+  handles: 2,
+  proofBytes: 262
+}
