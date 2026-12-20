@@ -132,22 +132,61 @@ async function connect() {
 $('#connect').onclick = () => connect().catch((e) => message(e.code===4001?'Request rejected. Reconnect when ready.':e.message));
 window.ethereum?.on?.('chainChanged',()=>{account=w=undefined;$('#connect').textContent='Connect wallet';message('Network changed. Reconnect before signing.')});
 window.ethereum?.on?.('accountsChanged', () => location.reload());
-async function sdk() {
-  if (f) return f;
-  const { createFhevmClient, initFhevmRuntime, setFhevmRuntimeConfig, chain, sepolia } = await import('./crypto.js');
-  setFhevmRuntimeConfig({ singleThread: true });
-  await initFhevmRuntime();
-  f = createFhevmClient({
-    chain,
-    publicClient: c,
-    options: {
-      keyVerification: {
-        chain: sepolia,
-        client: createPublicClient({ transport: http('https://ethereum-sepolia-rpc.publicnode.com') }),
-      },
-    },
-  });
-  return f;
+import {shared,prepare,bounded} from './parameters.mjs'
+const state=document.querySelector('#parameters')
+const notify=s=>{state.textContent=s}
+const runtimeStats={}
+const engine=shared(async()=>{
+ const start=performance.now()
+ const runtime=await bounded(import('./crypto.js'),60000,'SDK import')
+ runtimeStats.importMs=Math.round(performance.now()-start)
+ runtime.setFhevmRuntimeConfig({singleThread:true,...new URLSearchParams(location.search).get('wasm')==='external'?{locateFile:name=>new URL('/'+name,location.origin)}:{}})
+ const init=performance.now()
+ await bounded(runtime.initFhevmRuntime(),300000,'WASM initialization')
+ runtimeStats.initMs=Math.round(performance.now()-init)
+ return runtime
+})
+async function manifest(signal){
+ const res=await fetch('/fhe-manifest.json',{cache:'no-store',signal:AbortSignal.any([signal,AbortSignal.timeout(15000)])})
+ if(!res.ok)throw Error('Manifest unavailable. Retry.')
+ return res.json()
+}
+const makeClient=({createFhevmClient,chain,sepolia},fheEncryptionKey)=>createFhevmClient({
+ chain,publicClient:c,options:{fheEncryptionKey,keyVerification:{chain:sepolia,client:createPublicClient({transport:http('https://ethereum-sepolia-rpc.publicnode.com',{timeout:12000,retryCount:1})})}}
+})
+let readyUntil=0,inFlight
+function invalidate(){f=undefined;readyUntil=0}
+async function sdk(){
+ if(f&&Date.now()<readyUntil)return f
+ if(inFlight)return inFlight
+ $('#prime').disabled=true
+ inFlight=prepare({engine,makeClient,notify,manifest,store:async()=>caches.open('clearzero-public-v1')}).then(({client,source,saved,timings})=>{
+ state.dataset.metrics=JSON.stringify({source,saved,...runtimeStats,...timings})
+ readyUntil=Date.now()+300000
+ f=client
+ return client
+ }).catch(error=>{
+ invalidate()
+ notify((error.message||'Preparation failed').slice(0,165)+' · Check Zama and Sepolia access, then retry.')
+ throw error
+ }).finally(()=>{clearInterval(timer);document.querySelector('#elapsed').textContent='';inFlight=undefined;$('#prime').disabled=false;$('#prime').textContent='Refresh and verify'})
+ return inFlight
+}
+$('#prime').onclick=()=>{invalidate();sdk().catch(()=>{})}
+async function encrypted(params){
+ const client=await sdk()
+ const begin=performance.now()
+ notify('Encrypting locally · generating input proof')
+ let relayer
+ try{
+ const result=await bounded(client.encryptValue({...params,options:{signal:AbortSignal.timeout(90000),onProgress:()=>{
+ relayer??=performance.now()
+ notify('Requesting Zama input proof')
+ }}}),95000,'Input proof')
+ state.dataset.proof=JSON.stringify({totalMs:Math.round(performance.now()-begin),firstProgressMs:relayer?Math.round(relayer-begin):null})
+ notify('Input proof received')
+ return result
+ }catch(error){invalidate();notify('Input proof failed. Refresh parameters and retry before signing.');throw error}
 }
 const actions = {
   ...(tide ? {
@@ -242,12 +281,12 @@ $('form').onsubmit = async (e) => {
         signer: { signTypedData: (data) => w.signTypedData({ ...data, account }) },
         transportKeyPair,
       });
-      const values = await client.decryptValues({
+      const values = await bounded(client.decryptValues({
         contractAddress: z,
         encryptedValues: handles,
         transportKeyPair,
         signedPermit,
-      });
+      }),90000,'Authorized decryption');
 
       const amount=values.map(v=>formatUnits(BigInt(v.value??v),6)).join(' · ')
       if(!edge)return message(amount+' '+unit)
@@ -277,9 +316,7 @@ $('form').onsubmit = async (e) => {
         return message('Receipt '+r.status+' · '+hash+' · Public test USDC remaining '+formatUnits(await balance(account),6))
       }
       if(op==='propose'&&(!isAddress(rest[0])||!/^0x[0-9a-f]{64}$/i.test(rest[1])||value>0xffffffffn))throw Error('Check creditor, salted commitment and uint32 amount.')
-      const input = await (
-        await sdk()
-      ).encryptValue({
+      const input = await encrypted({
         contractAddress: z,
         userAddress: account,
         value: { type: op === 'propose' ? 'euint32' : 'euint64', value },
@@ -297,9 +334,9 @@ $('form').onsubmit = async (e) => {
     if (op === 'finish') {
       const r = await read('rounds', [id]);
       if (r[1] !== 3) throw Error('Round is not pending');
-      const { checkSignaturesArgs: p } = await (
+      const { checkSignaturesArgs: p } = await bounded((
         await sdk()
-      ).decryptPublicValuesWithSignatures({ encryptedValues: [r[8]] });
+      ).decryptPublicValuesWithSignatures({ encryptedValues: [r[8]] }),90000,'Feasibility proof');
       args = [id, BigInt(p.abiEncodedCleartexts) === 1n, p.decryptionProof];
     }
     const call =
@@ -314,9 +351,10 @@ $('form').onsubmit = async (e) => {
     const { request } = await c.simulateContract({ ...call, account });
     if(!$('#extra').hidden&&op!=='open')deadlineGate(op,await read('rounds',[id]),(await c.getBlock()).timestamp)
     if(await w.getChainId()!==97)throw Error('Reconnect on BSC testnet.')
+    message('Awaiting wallet signature')
     const hash = await w.writeContract(request);
-    message('Submitted ' + hash);
-    const receipt = await c.waitForTransactionReceipt({ hash });
+    message('Confirming transaction · ' + hash);
+    const receipt = await c.waitForTransactionReceipt({ hash,timeout:90000 });
     if(!$('#extra').hidden)await refreshFunding()
     message('Receipt ' + receipt.status + ' · ' + hash + ' · Decrypt your balance to confirm any movement.');
   } catch (e) {

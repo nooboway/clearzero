@@ -1,0 +1,108 @@
+const root='https://relayer.testnet.zama.org'
+const names=['publicKey','crs']
+const hex=bytes=>[...new Uint8Array(bytes)].map(x=>x.toString(16).padStart(2,'0')).join('')
+export function parseManifest(m){
+ if(m?.schemaVersion!==1||m.sdkVersion!=='0.14.9'||m.hostChainId!==97||m.verificationChainId!==11155111||
+ m.relayerUrl!==root||m.kms!=='0x77389113d7000EcBCfc2bDed57202f5f46109934'||m.crs?.capacity!==2048||
+ !Number.isFinite(Date.parse(m.verifiedAt))||!(Date.parse(m.retrievedAt)<=Date.parse(m.verifiedAt)))throw Error('Incompatible public parameters. Refresh the application.')
+ for(const name of names){
+ const a=m[name]
+ if(!/^0x[0-9a-f]{64}$/.test(a?.id)||!Number.isSafeInteger(a.byteLength)||a.byteLength<1||a.byteLength>16000000||
+ !/^[a-f0-9]{64}$/.test(a.sha256)||!/^https:\/\/zama-mpc-testnet-public-[a-z0-9]+\.s3\.eu-west-1\.amazonaws\.com\/[\w/-]+$/.test(a.url)||
+ !a.url.endsWith('/'+a.id.slice(2)))throw Error('Invalid public artifact manifest.')
+ }
+ return m
+}
+export function cacheKey(m){
+ return '/fhe-public/'+[m.schemaVersion,m.sdkVersion,m.hostChainId,m.verificationChainId,encodeURIComponent(m.relayerUrl),m.publicKey.id,m.crs.id,m.crs.capacity,m.publicKey.sha256,m.crs.sha256].join('/')
+}
+export async function validate(m,bytes){
+ if(bytes.length!==m.publicKey.byteLength+m.crs.byteLength)throw Error('Incomplete public parameters. Retry download.')
+ const parts=[bytes.slice(0,m.publicKey.byteLength),bytes.slice(m.publicKey.byteLength)]
+ for(const [i,name] of names.entries()){
+ if(hex(await crypto.subtle.digest('SHA-256',parts[i]))!==m[name].sha256)throw Error('Public parameter checksum mismatch. Retry download.')
+ }
+ return {metadata:{chainId:97,relayerUrl:root},publicKeyBytes:{id:m.publicKey.id,bytes:parts[0]},crsBytes:{id:m.crs.id,capacity:2048,bytes:parts[1]}}
+}
+export async function download(a,signal,tick,request=fetch){
+ const chunk=131072,bytes=new Uint8Array(a.byteLength)
+ let next=0
+ async function worker(){
+ while(next<a.byteLength){
+ const start=next,end=Math.min(start+chunk,a.byteLength)-1
+ next+=chunk
+ let last
+ for(let attempt=0;attempt<2;attempt++){
+ try{
+ const r=await request(a.url,{headers:{Range:'bytes='+start+'-'+end},credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',signal:AbortSignal.any([signal,AbortSignal.timeout(30000)])})
+ if(r.status!==206)throw Error('Range unavailable')
+ const part=new Uint8Array(await r.arrayBuffer())
+ if(part.length!==end-start+1)throw Error('Interrupted')
+ bytes.set(part,start)
+ tick(part.length)
+ last=null
+ break
+ }catch(e){last=e;if(signal.aborted)throw e}
+ }
+ if(last)throw Error('Zama public storage unavailable. Check your connection and retry.')
+ }
+ }
+ await Promise.all(Array.from({length:8},worker))
+ return bytes
+}
+export function shared(start){
+ let pending
+ return ()=>pending??=Promise.resolve().then(start).catch(e=>{pending=undefined;throw e})
+}
+export function bounded(promise,ms,label){
+ let timer
+ return Promise.race([promise,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error(label+' timed out. Retry or refresh.')),ms)})]).finally(()=>clearTimeout(timer))
+}
+export async function loadPair(m,cache,notify,signal,request=fetch){
+ const key=cacheKey(m)
+ try{
+ const hit=await bounded(cache?.match(key),4000,'Cache')
+ if(hit){
+ const bytes=new Uint8Array(await bounded(hit.arrayBuffer(),4000,'Cache'))
+ return {supplied:await validate(m,bytes),source:'cache',key}
+ }
+ }catch{/* Invalid or unavailable storage is never trusted. */}
+ const total=m.publicKey.byteLength+m.crs.byteLength
+ let done=0
+ const tick=n=>notify('Preparing public encryption parameters · '+Math.floor(100*(done+=n)/total)+'%')
+ const [pk,crs]=await Promise.all(names.map(name=>download(m[name],signal,tick,request)))
+ const bytes=new Uint8Array(total)
+ bytes.set(pk);bytes.set(crs,pk.length)
+ return {supplied:await validate(m,bytes),source:'official',key,bytes}
+}
+export async function prepare({engine,makeClient,notify,manifest,store}){
+ const start=performance.now()
+ const abort=new AbortController()
+ const timings={}
+ const mark=name=>timings[name]=Math.round(performance.now()-start)
+ try{
+ notify('Preparing confidential transaction · loading cryptographic engine')
+ const engineTask=engine()
+ const [runtime,{m,cache,pair}]=await Promise.all([engineTask,(async()=>{
+ const m=parseManifest(await manifest(abort.signal))
+ const cache=await bounded(store(),3000,'Storage').catch(()=>null)
+ const pair=await loadPair(m,cache,notify,AbortSignal.any([abort.signal,AbortSignal.timeout(150000)]))
+ mark('parametersMs')
+ notify('Public bytes checked · waiting for cryptographic engine')
+ return {m,cache,pair}
+ })()])
+ if(runtime.chain.id!==m.hostChainId||runtime.chain.fhevm.relayerUrl!==m.relayerUrl||runtime.sepolia.id!==m.verificationChainId||runtime.sepolia.fhevm.contracts.kmsGeneration.address!==m.kms)throw Error('Zama network configuration mismatch.')
+ notify('Verifying parameters against Zama')
+ const client=makeClient(runtime,pair.supplied)
+ mark('verificationStartMs')
+ try{await bounded(client.fetchFheEncryptionKeyBytes(),45000,'KMS verification')}
+ catch{throw Error('Zama verification failed. Retry to refresh the manifest. If keys rotated the publisher must refresh the release.')}
+ mark('verifiedMs')
+ let saved=pair.source==='cache'
+ if(cache&&pair.bytes){
+ try{await bounded(cache.put(pair.key,new Response(pair.bytes)),4000,'Cache write');saved=true}catch{/* Cache is optional. */}
+ }
+ notify('Verified by Zama · '+(pair.source==='cache'?'cached parameters':saved?'downloaded and cached':'session only'))
+ return {client,source:pair.source,saved,timings}
+ }finally{abort.abort()}
+}

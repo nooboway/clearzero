@@ -45,7 +45,9 @@
     "build": "node scripts/build.mjs",
     "test:reference": "node --test reference/*.test.mjs reference/historical/*.test.mjs",
     "test:browser": "node scripts/accept-browser.mjs",
-    "test:treasury": "node treasury/test.mjs && node treasury/test56.mjs"
+    "test:treasury": "node treasury/test.mjs && node treasury/test56.mjs",
+    "fhe:artifacts:prepare": "node scripts/fhe-retrieve.mjs && node scripts/fhe-verify.mjs --record",
+    "fhe:artifacts:verify": "node scripts/fhe-verify.mjs"
   },
   "dependencies": {
     "@fhevm/solidity": "^0.14.9",

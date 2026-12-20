@@ -4,6 +4,8 @@ await import('./containment.mjs')
 const generated=new Set(["rounds.json","index.html","treasury.html","funding.html","shield.js","funding.js"])
 const dir = 'public-demo/';
 fs.mkdirSync(dir, { recursive: true });
+generated.add('fhe-manifest.json')
+fs.copyFileSync('evidence/fhe-delivery/manifest.json',dir+'fhe-manifest.json')
 fs.copyFileSync('evidence/benchmarks.json',dir+'rounds.json');
 fs.copyFileSync('frontend/index.html', dir + 'index.html');
 for (const family of ['tfhe', 'tkms']) {

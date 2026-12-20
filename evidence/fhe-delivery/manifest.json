@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "sdkVersion": "0.14.9",
+  "hostChainId": 97,
+  "verificationChainId": 11155111,
+  "relayerUrl": "https://relayer.testnet.zama.org",
+  "kms": "0x77389113d7000EcBCfc2bDed57202f5f46109934",
+  "discoveryMs": 1224,
+  "publicKey": {
+    "url": "https://zama-mpc-testnet-public-efd88e2b.s3.eu-west-1.amazonaws.com/PUB-p1/PublicKey/0400000000000000000000000000000000000000000000000000000000000003",
+    "id": "0x0400000000000000000000000000000000000000000000000000000000000003",
+    "byteLength": 33018,
+    "sha256": "1e18dd0084362fbe7cf1be0bb8a867ed8d568e66d0915f6d57145998cc15b2ba",
+    "elapsedMs": 3273
+  },
+  "crs": {
+    "url": "https://zama-mpc-testnet-public-efd88e2b.s3.eu-west-1.amazonaws.com/PUB-p1/CRS/0500000000000000000000000000000000000000000000000000000000000004",
+    "id": "0x0500000000000000000000000000000000000000000000000000000000000004",
+    "capacity": 2048,
+    "byteLength": 4571368,
+    "sha256": "23ea32659dc8e503e2c4d6381b9012ab1407a1b3f5aa13482c1280eff5434389",
+    "elapsedMs": 81283
+  },
+  "retrievedAt": "2026-12-19T21:53:16.876Z",
+  "verifiedAt": "2026-12-19T21:53:36.192Z"
+}

@@ -1,0 +1,12 @@
+{
+  "at": "2026-12-19T21:53:28.781Z",
+  "sdk": "0.14.9",
+  "integrity": "sha512-9YhuUspDjpc+HbzkEw8zetS/pea2kjsbsMbNLqmYKW1A4SHWasgmtsU14/qtnwmN9WZilmWpdfX7tjIDSh5LPg==",
+  "importMs": 280,
+  "runtimeMs": 152,
+  "verificationMs": 6964,
+  "beforeFirstRelayerRequestMs": 9307,
+  "relayerAndValidationMs": 7262,
+  "handles": 2,
+  "proofBytes": 262
+}
