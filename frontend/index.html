@@ -177,13 +177,40 @@
         padding: 8px;
       }
     }
-  [hidden]{display:none!important} input,select,button,form>*{max-width:100%;min-width:0} #live,details,footer,#out{overflow-wrap:anywhere} #out{white-space:pre-line} #live{background:white;padding:20px;border-radius:16px} @media(max-width:640px){main,header{padding:14px}h1{font-size:34px}form{display:flex;flex-wrap:wrap} form>*{width:100%}} </style>
+  [hidden]{display:none!important} input,select,button,form>*{max-width:100%;min-width:0} #live,details,footer,#out{overflow-wrap:anywhere} #out{white-space:pre-line} #live{background:white;padding:20px;border-radius:16px} @media(max-width:640px){main,header{padding:14px}h1{font-size:34px}form{display:flex;flex-wrap:wrap} form>*{width:100%}}
+    .path {display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:20px}
+    .path a:first-child {background:#153f34;color:white;padding:12px 18px;border-radius:6px;text-decoration:none}
+    #case {background:#fff;border-top:4px solid #18674e;padding:clamp(14px,3vw,30px);overflow-wrap:anywhere}
+    #case h2 {margin:6px 0;font-size:clamp(20px,3vw,30px)}
+    #case dl {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px}
+    #case dd {margin:0;font:600 28px system-ui;font-variant-numeric:tabular-nums;color:#116046}
+    #case dt {font-size:14px}
+    #case summary {cursor:pointer;color:#176349;font-weight:600}
+    #live,#case {scroll-margin-top:16px}
+    #next {border-left:3px solid #237553;padding-left:12px}
+    #out,#addresses {overflow-wrap:anywhere}
+    #roundId {max-width:100%}
+  </style>
   <header>
     <strong>ClearZero</strong><a href="/treasury.html">Shielded Treasury ↗</a><small>BNB SMART CHAIN · TESTNET 97</small><button id="connect">Connect wallet</button>
   </header>
   <main>
     <h1>Confidential clearing</h1>
-<p><a href="?asset=official">Official cUSDCMock</a> · <a href="?asset=tidepool">Experimental Tidepool ctUSDC</a> · <a href="/funding.html">Read-only mainnet preview</a></p><section id="live"><small>LIVE · GUARDED CLEARING · CHAIN 97</small><h2 id="selected">Loading deployment…</h2><p id="addresses"></p><label>Selected round <input id="roundId" size="68" spellcheck="false"></label> <button id="refreshFunding">Read round</button><p id="fundingStatus" role="status">Waiting for RPC…</p><p>2–5 members · 20 obligations maximum. Counterparties and feasibility are public. Use only test assets.</p></section>
+    <p>Settle only the net differences between invoices while keeping individual amounts encrypted.</p>
+    <div class="path"><a href="#case">Explore verified settlement</a><a href="#live">Start live clearing →</a></div>
+    <section id="case">
+      <small>HISTORICAL EXECUTION · BSC TESTNET · THREE PARTICIPANTS</small>
+      <h2>270 in invoices settled with 20 cUSDCMock</h2>
+      <dl><div><dt>Gross obligations</dt><dd>270</dd></div><div><dt>Net liquidity required</dt><dd>20</dd></div><div><dt>Initial funding</dt><dd>12</dd></div><div><dt>Shortfall</dt><dd>8</dd></div></dl>
+      <p><strong>92.59% less required settlement liquidity relative to gross prefunding.</strong> The first check withheld settlement. Adding 8 cleared all three invoices in the same round.</p>
+      <p>Final balances in cUSDCMock · <strong>A 0 &nbsp; B 10 &nbsp; C 10</strong><br>These synthetic figures come from authorized reconciliation. Encrypted balances are not publicly readable.</p>
+      <details><summary>Inspect contracts, receipts and reconciliation</summary>
+      <p>Signed on staging · existing chain 97 records · no new transaction</p>
+      <p>Round 0x32722aa5d78bf41438d102075dd00cac554786de0ad27c11f782f40409748e3b</p>
+      <p>Vault <a href="https://testnet.bscscan.com/address/0xf6de803c23e7ffc563dca42bf389cf573a6758cd">0xf6de803c23e7ffc563dca42bf389cf573a6758cd</a><br>cUSDCMock <a href="https://testnet.bscscan.com/address/0xbd875fbc6048461f703691793049da082cef9e78">0xbd875fbc6048461f703691793049da082cef9e78</a></p>
+      <p><a href="https://testnet.bscscan.com/tx/0xfe33993c9ba406336b844f353586a9ad9bb57ff3da2efdacb70fbf88f02f521a">Shortfall</a> · <a href="https://testnet.bscscan.com/tx/0x45cc0d7b821869fe2320a12a77b2d6ec7a7454a3df63111a90ba14063bcfd058">Additional funding</a> · <a href="https://testnet.bscscan.com/tx/0xcdb1846b081d63aca0663c496aabfc7e08ace4786fb9e7b9cf428982b77a19d8">Settlement</a> · <a href="https://github.com/nooboway/clearzero/blob/0ebe0261c512908037cc5a0a166c13a536b6c26d/FHE-BROWSER-ACCEPTANCE.md">Reconciliation and 32 receipts</a></p></details>
+    </section>
+<p><a href="?asset=official">Official cUSDCMock</a> · <a href="?asset=tidepool">Experimental Tidepool ctUSDC</a> · <a href="/funding.html">Read-only mainnet preview</a></p><section id="live"><small>LIVE · GUARDED CLEARING · CHAIN 97</small><h2 id="selected">Loading deployment…</h2><p id="addresses"></p><label>Selected round <input id="roundId" size="68" spellcheck="false"></label> <button id="refreshFunding">Read round</button><p id="next" aria-live="polite"></p><p id="fundingStatus" role="status">Waiting for RPC…</p><p>2–5 members · 20 obligations maximum. Counterparties and feasibility are public. Funding and timing can reveal amounts. Use only test assets. This demo is not approved for real funds.</p></section>
     <section id="engine"><small>CONFIDENTIAL TRANSACTIONS</small><p id="parameters" role="status">Prepare public parameters before signing. Only public key material is cached.</p><button id="prime">Prepare encryption</button> <small id="elapsed"></small></section>
     <details open>
       <summary id="workspace">Phase II · official cUSDCMock</summary>
@@ -201,7 +228,7 @@
       <small id="help"></small>
       <div id="out" role="status"></div>
     </details>
-    <details id="trial"><summary>Run a live shortfall test</summary>
+    <details id="trial"><summary>Run a live shortfall test · two-party trial</summary>
     <p>Generate two disposable wallets in this tab. Never send real assets. Closing or refreshing destroys the keys and access to test funds. Only use test gas on chain 97.</p>
     <p>The wallets sign a fixed sequence for a 20 cUSDCMock obligation. First mint and reserve 12, verify withholding, then mint another 8 and settle the same round. Authorized results and public receipts appear below.</p>
     <button id="prepare">Prepare test wallets</button> <button id="run" disabled>Sign and run test</button>

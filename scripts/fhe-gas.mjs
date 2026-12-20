@@ -14,13 +14,13 @@ assert.equal(await c.getChainId(),97)
 for(const [i,to] of addresses.entries()){
  if(extra&&i!==1)continue
  if(extra){
- const prior=fs.readFileSync('evidence/fhe-delivery/gas.ndjson','utf8').trim().split('\n').map(JSON.parse).filter(r=>r.to===to)
+ const prior=fs.readFileSync('evidence/engineering-optimization/gas.ndjson','utf8').trim().split('\n').map(JSON.parse).filter(r=>r.to===to)
  assert.equal(prior.length,1)
  assert.equal(prior[0].wei,'190000000000000')
  assert((await c.getBalance({address:to}))<120000000000000n)
  }else assert.equal(await c.getBalance({address:to}),0n)
  const value=extra?100000000000000n:[1050000000000000n,290000000000000n,190000000000000n][i]
  const hash=await wallet.sendTransaction({to,value,gasPrice:100000000n,gas:21000n})
- fs.appendFileSync('evidence/fhe-delivery/gas.ndjson',JSON.stringify({to,wei:String(value),hash})+'\n')
+ fs.appendFileSync('evidence/engineering-optimization/gas.ndjson',JSON.stringify({to,wei:String(value),hash})+'\n')
  assert.equal((await c.waitForTransactionReceipt({hash,confirmations:2,timeout:90000})).status,'success')
 }

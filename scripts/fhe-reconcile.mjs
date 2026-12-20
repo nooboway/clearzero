@@ -2,7 +2,7 @@ import {createPublicClient,http,decodeFunctionData,parseEventLogs,parseAbi} from
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import {guarded} from '../frontend/guard.mjs'
-const d='evidence/fhe-delivery/'
+const d='evidence/engineering-optimization/'
 const lines=name=>fs.readFileSync(d+name+'.ndjson','utf8').trim().split(/\r?\n/).map(JSON.parse)
 const attempts=lines('round'),id=process.argv[2]??attempts.at(-1).id
 const rows=attempts.filter(r=>r.id===id), parties=rows[0].parties

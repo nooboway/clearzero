@@ -21,16 +21,19 @@ export async function run(op:string){
  }
  const provider=(window as Window & {ethereum?: import("viem").EIP1193Provider}).ethereum
  if(!provider || BigInt(await provider.request({method:'eth_chainId'}))!==11155111n)throw Error('Connect a test wallet on Ethereum Sepolia (11155111).')
+ output('Confirm the Sepolia account in your wallet.')
  const [address]=await provider.request({method:'eth_requestAccounts'}) as Address[]
  if(op==='connect'){
  session=undefined
  const walletClient=createWalletClient({account:address,chain:sepolia,transport:custom(provider)})
- const details=await (await fetch(url+'/v1/details')).json() as {chains:(Parameters<typeof relayerInfoFromDetails>[1] & {id:number})[]}
+ const details=await (await fetch(url+'/v1/details',{signal:AbortSignal.timeout(20000)})).json() as {chains:(Parameters<typeof relayerInfoFromDetails>[1] & {id:number})[]}
  const info=details.chains.find(x=>x.id===11155111)
  if(!info||info.contracts.entrypoint!==deployment.entrypointAddress||info.contracts.poolVault!==deployment.poolAddress)throw Error('Relayer deployment mismatch')
  const payload=buildSecretDerivationPayload(address)
+ output("Approve the treasury sign-in message in your wallet.")
  const signature=await walletClient.signTypedData(payload)
  const keys=new CryptoService().deriveKeysFromSignature({signature,signerAddress:address,addressHash:payload.message.addressHash,revocableKeyIndex:'0x0'})
+ output("Preparing the private session and verifying proof assets. The first download can take several minutes.")
  session=await PoolSessionBuilder.fromConfig({chainId:11155111,rpcUrl,httpClientConfig:{timeout:300000,retryAttempts:1},ownerAddress:address,protocolKeys:{...keys,revocableKeyIndex:'0x0'},aspUrl,relayers:[relayerInfoFromDetails({url,name:'0xbow'},info)],walletInteractor:{type:'viem',walletClient},circuitGatewayUrls:['https://gateway.pinata.cloud/ipfs'],circuitManifest:JSON.parse(JSON.stringify(manifest,(k,v)=>k.endsWith("Sha256")?"0x"+v:v)),deploymentBlock:toHex(10932483)}).withCircuitCacheStore({
  async get(key:string){try{
  const hit=await (await caches.open('cz-v9')).match('/circuits/'+encodeURIComponent(key))
@@ -40,6 +43,7 @@ export async function run(op:string){
  await (await caches.open('cz-v9')).put('/circuits/'+encodeURIComponent(key),new Response(new Uint8Array(value)))
  }catch{/* Private browsing can disable storage. */}}
 }).withRpcInteractor(new ViemRPCInteractor({publicClient:archiveClient(),chunkSize:2000000n,minFromBlock:10932483n})).create()
+ output("Checking account registration on Sepolia…")
  ownerAddress=address
  return output(await session.isKeystoreRegistered()?'Registered · ready to sync':'Register before depositing.')
  }
@@ -52,6 +56,7 @@ export async function run(op:string){
  const amount=parseEther(el('shield-value').value)
  if(amount<=0n||amount>parseEther('0.01'))throw Error('Enter up to 0.01 test ETH.')
  if(op==='deposit')return output((await session.deposit({tokenId,value:toHex(amount)})).txHash)
+ output("Discovering authorized notes from the selected block…")
  await session.discoverNotes({fromBlock:toHex(BigInt(el('shield-block').value))})
  const notes=(await session.exportAccount()).notes
  const active=notes.filter(n=>n.status==='ACTIVE'&&n.tokenId.toLowerCase()===tokenId)

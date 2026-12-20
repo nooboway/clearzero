@@ -1,0 +1,57 @@
+import {chromium} from 'playwright-core'
+import fs from 'node:fs'
+const [base,label,n='1']=process.argv.slice(2)
+const dir='evidence/engineering-optimization/'
+if(!/^[a-z0-9-]+$/.test(label))throw Error()
+for(let i=1;i<=Number(n);i++){
+const browser=await chromium.launch({channel:'chrome'})
+try{
+const page=await browser.newPage()
+const c=await page.context().newCDPSession(page)
+await c.send('Network.enable')
+if(label.includes('limited'))await c.send('Network.emulateNetworkConditions',{offline:false,latency:150,downloadThroughput:625000,uploadThroughput:125000})
+await page.addInitScript(()=>{
+ window.wasmTimes=[]
+ for(const key of ['compile','instantiate','compileStreaming','instantiateStreaming']){
+ const fn=WebAssembly[key]
+ WebAssembly[key]=async(...a)=>{const start=performance.now();try{return await fn(...a)}finally{window.wasmTimes.push([key,start,performance.now()-start])}}
+ }
+})
+for(const pass of ['cold','warm']){
+ const start=Date.now(),net=[],ids=new Map()
+ const req=e=>{const u=new URL(e.request.url);if(!u.protocol.startsWith('http'))return
+ const r={path:u.host+u.pathname,range:e.request.headers.Range,at:Date.now()-start};net.push(r);ids.set(e.requestId,r)}
+ const end=e=>{const r=ids.get(e.requestId);if(r)Object.assign(r,{ms:Date.now()-start-r.at,bytes:e.encodedDataLength})}
+ const resp=e=>{const r=ids.get(e.requestId);if(r)Object.assign(r,{encoding:e.response.headers['content-encoding'],status:e.response.status})}
+ const events={'Network.requestWillBeSent':req,'Network.loadingFinished':end,'Network.responseReceived':resp}
+ for(const [k,f] of Object.entries(events))c.on(k,f)
+ const m={base,i,pass,net}
+ try{
+ await page.goto(base,{waitUntil:'domcontentloaded',timeout:80000})
+ m.dom=Date.now()-start
+ await page.click('#trial summary')
+ m.click=Date.now()-start
+ await page.click('#prime')
+ await page.waitForFunction(()=>document.querySelector('#parameters').dataset.metrics||/failed|timed out|unavailable/i.test(document.querySelector('#parameters').textContent),null,{timeout:365000})
+ m.ready=Date.now()-start-m.click
+ m.engine=JSON.parse(await page.getAttribute('#parameters','data-metrics'))
+ if(!m.engine)throw Error(await page.innerText('#parameters'))
+ if(i===1){
+ const t=Date.now()
+ await page.click('#prepare')
+ await page.waitForFunction(()=>/Inputs ready|Initialization:/.test(document.querySelector('#trace').textContent),null,{timeout:120000})
+ if(!(await page.innerText('#trace')).includes('Inputs ready'))throw Error('proof failed')
+ m.proof=Date.now()-t
+ m.beforeRelayer=net.find(r=>r.path.endsWith('/input-proof'))?.at-(t-start)
+ }
+ }catch(e){m.error=e.message.slice(0,130)}
+ finally{
+ for(const [k,f] of Object.entries(events))c.off(k,f)
+ m.wasm=await page.evaluate(()=>window.wasmTimes)
+ m.paint=await page.evaluate(()=>performance.getEntriesByType('paint').map(e=>[e.name,e.startTime]))
+ fs.writeFileSync(dir+label+'-'+i+'-'+pass+'.json',JSON.stringify(m,null,2),{flag:'wx'})
+ console.log(i,pass,m.ready,m.engine,m.proof,m.error)
+ }
+}
+}finally{await browser.close()}
+}

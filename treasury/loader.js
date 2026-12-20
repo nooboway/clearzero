@@ -13,26 +13,35 @@ async function read(){
  const [enabled,min,fee]=raw.slice(2).match(/.{64}/g).map(word=>BigInt('0x'+word))
  show(enabled===1n?'Sepolia ETH enabled · minimum '+min+' wei · screening fee '+fee+' bps':'Sepolia ETH disabled')
 }
+async function limit(task,ms){
+ let timer
+ try{return await Promise.race([task,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('timeout')),ms)})])}
+ finally{clearTimeout(timer)}
+}
 const url=PROOF_URL
 let ready=false
 for(const button of buttons)button.onclick=async()=>{
  const op=button.dataset.shield
+ const start=performance.now(),clock=document.querySelector('#shield-time')
+ const timer=setInterval(()=>clock.textContent=Math.floor((performance.now()-start)/1000)+' s · '+op+' in progress ',1000)
  buttons.forEach(b=>b.disabled=true)
  try{
   if(op==='read'){show('Reading Ethereum Sepolia…');return await read()}
-  if(!window.ethereum || BigInt(await window.ethereum.request({method:'eth_chainId'}))!==11155111n)return show('Connect a wallet on Ethereum Sepolia (11155111) and retry.')
+  if(!window.ethereum || BigInt(await limit(window.ethereum.request({method:'eth_chainId'}),15000))!==11155111n)return show('Connect a wallet on Ethereum Sepolia (11155111) and retry.')
   if(!ready&&op!=='connect')return show('Sign in with the treasury wallet first.')
   if(op==='connect')ready=false
   show('Loading Privacy Pools SDK…')
-  const sdk=await import(url)
+  const sdk=await limit(import(url),150000)
   show('Checking Sepolia, wallet and provider. Proof assets may take several minutes. Check wallet prompts.')
-  await sdk.run(op)
+  // Do not unlock a second submission while an irreversible wallet operation is pending.
+  if(op==='connect')await limit(sdk.run(op),420000)
+  else await sdk.run(op)
   if(op==='connect')ready=true
  }catch(error){
   show(op==='read'?'Pool unavailable. Check the Sepolia RPC connection and retry Check live pool.':
    error?.code===4001?'Wallet request declined. Review before retrying.':
    'Operation interrupted. Check wallet history before resubmitting. Check Sepolia RPC, the relayer and IPFS gateway, then reload and sign in again.')
- }finally{buttons.forEach(b=>b.disabled=false)}
+ }finally{clearInterval(timer);clock.textContent="";buttons.forEach(b=>b.disabled=false)}
 }
 for(const event of ['chainChanged','accountsChanged'])window.ethereum?.on?.(event,()=>location.reload())
 show('Ready · check the live pool or sign in on Sepolia.')

@@ -1,5 +1,5 @@
 import {requireGuarded,onboard,deadlineGate,reviewInvoice} from './guard.mjs'
-import official from '../deployments/phase2.json'
+
 import {
   createWalletClient,
   createPublicClient,
@@ -118,7 +118,7 @@ requireGuarded(mode,z,t)
 $('#selected').textContent=tide?'Experimental · Tidepool ctUSDC (unsupported wrapper dependency pairing)':'Phase II · official cUSDCMock'
 $('#addresses').textContent='Vault '+z+' · Settlement asset '+t
 $('#source').href='https://repo.sourcify.dev/97/'+z
-$('#roundId').value=tide?short.id:official.browser
+$('#roundId').value=tide?short.id:'0x32722aa5d78bf41438d102075dd00cac554786de0ad27c11f782f40409748e3b'
 const c = createPublicClient({ chain: bscTestnet, transport: http('https://bsc-testnet-rpc.publicnode.com') });
 const message = (x) => ($('#out').textContent = x);
 let account, w, f;
@@ -138,6 +138,16 @@ const notify=s=>{state.textContent=s}
 const runtimeStats={}
 const engine=shared(async()=>{
  const start=performance.now()
+ // Fetch only the two pinned single-thread modules once the user requests encryption.
+ if(new URLSearchParams(location.search).get('wasm')!=='external'){
+ for(const href of document.querySelector('meta[name="fhe-modules"]')?.content.split(',')??[]){
+ if(document.querySelector('link[href="'+href+'"]'))continue
+ const link=document.createElement('link')
+ link.rel='modulepreload'
+ link.href=href
+ document.head.append(link)
+ }
+ }
  const runtime=await bounded(import('./crypto.js'),60000,'SDK import')
  runtimeStats.importMs=Math.round(performance.now()-start)
  runtime.setFhevmRuntimeConfig({singleThread:true,...new URLSearchParams(location.search).get('wasm')==='external'?{locateFile:name=>new URL('/'+name,location.origin)}:{}})
@@ -357,6 +367,7 @@ $('form').onsubmit = async (e) => {
     message('Awaiting wallet signature')
     const hash = await w.writeContract(request);
     message('Confirming transaction · ' + hash);
+    message('Submitted · '+hash+' · Waiting for chain 97 confirmation. Do not resubmit.')
     const receipt = await c.waitForTransactionReceipt({ hash,timeout:90000 });
     if(!$('#extra').hidden)await refreshFunding()
     message('Receipt ' + receipt.status + ' · ' + hash + ' · Decrypt your balance to confirm any movement.');
@@ -388,11 +399,21 @@ async function refreshFunding(){
  if(network!==97)throw Error('RPC network mismatch')
  requireGuarded(mode,z,asset)
  if(seq!==sequence)return
- const stage=['Missing','Open','Frozen','Checking','Underfunded','Settled','Cancelled'][r[1]]
  const expired=block.timestamp>=r[2]&&r[1]>0&&r[1]<5
+ $('#next').textContent=expired?'Cancel the expired round to release reservations.':[
+ 'Connect a chain 97 wallet and create a round with your counterparties.',
+ 'Debtors propose encrypted invoices. Creditors review and approve each invoice before freezing.',
+ 'Aggregate the frozen invoices, then calculate each member’s net position.',
+ 'Check feasibility and submit the verified result. Wait for the receipt before retrying.',
+ 'Debtors deposit and reserve the missing liquidity, then check feasibility again.',
+ 'Settled. Participants can decrypt their own balances. To start a new round, connect a wallet and choose Create.',
+ 'Cancelled. Select a different round or create a new one.'
+ ][r[1]]
+ const stage=['Missing','Open','Frozen','Checking','Underfunded','Settled','Cancelled'][r[1]]
+
  status.textContent='Block '+block.number+' · '+unit+' · '+stage+(r[1]?' · '+r[4]+'/'+r[3]+' approvals · version '+r[7]+' · deadline '+new Date(Number(r[2])*1000).toUTCString():'')+(expired?' · Expired. Cancel to release reservations.':'')
  }catch{if(seq===sequence)status.textContent='Cannot verify round. Check the ID and chain 97 RPC, then retry.'}
 }
-$('#roundId').oninput=()=>{sequence++;$('#fundingStatus').textContent='Selection changed. Read this round.';$('#action').onchange()}
+$('#roundId').oninput=()=>{sequence++;$('#next').textContent='';$('#fundingStatus').textContent='Selection changed. Read this round.';$('#action').onchange()}
 $('#refreshFunding').onclick=refreshFunding
 refreshFunding()

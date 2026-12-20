@@ -34,7 +34,7 @@ export async function download(a,signal,tick,request=fetch){
  let last
  for(let attempt=0;attempt<2;attempt++){
  try{
- const r=await request(a.url,{headers:{Range:'bytes='+start+'-'+end},credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',signal:AbortSignal.any([signal,AbortSignal.timeout(30000)])})
+ const r=await request(a.url,{headers:{Range:'bytes='+start+'-'+end},credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',signal:AbortSignal.any([signal,AbortSignal.timeout(50000)])})
  if(r.status!==206)throw Error('Range unavailable')
  const part=new Uint8Array(await r.arrayBuffer())
  if(part.length!==end-start+1)throw Error('Interrupted')
@@ -47,7 +47,7 @@ export async function download(a,signal,tick,request=fetch){
  if(last)throw Error('Zama public storage unavailable. Check your connection and retry.')
  }
  }
- await Promise.all(Array.from({length:8},worker))
+ await Promise.all(Array.from({length:5},worker))
  return bytes
 }
 export function shared(start){
