@@ -24,13 +24,16 @@ export async function validate(m,bytes){
  }
  return {metadata:{chainId:97,relayerUrl:root},publicKeyBytes:{id:m.publicKey.id,bytes:parts[0]},crsBytes:{id:m.crs.id,capacity:2048,bytes:parts[1]}}
 }
-export async function download(a,signal,tick,request=fetch){
+export async function download(a,signal,tick,request=fetch,completed){
  const chunk=131072,bytes=new Uint8Array(a.byteLength)
  let next=0
  async function worker(){
  while(next<a.byteLength){
  const start=next,end=Math.min(start+chunk,a.byteLength)-1
  next+=chunk
+ const partKey=a.sha256+':'+start+':'+end
+ const prior=completed?.get(partKey)
+ if(prior){bytes.set(prior,start);tick(prior.length);continue}
  let last
  for(let attempt=0;attempt<2;attempt++){
  try{
@@ -38,6 +41,8 @@ export async function download(a,signal,tick,request=fetch){
  if(r.status!==206)throw Error('Range unavailable')
  const part=new Uint8Array(await r.arrayBuffer())
  if(part.length!==end-start+1)throw Error('Interrupted')
+ signal.throwIfAborted()
+ completed?.set(partKey,part)
  bytes.set(part,start)
  tick(part.length)
  last=null
@@ -47,7 +52,7 @@ export async function download(a,signal,tick,request=fetch){
  if(last)throw Error('Zama public storage unavailable. Check your connection and retry.')
  }
  }
- await Promise.all(Array.from({length:5},worker))
+ await Promise.all(Array.from({length:8},worker))
  return bytes
 }
 export function shared(start){
@@ -58,8 +63,10 @@ export function bounded(promise,ms,label){
  let timer
  return Promise.race([promise,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error(label+' timed out. Retry or refresh.')),ms)})]).finally(()=>clearTimeout(timer))
 }
-export async function loadPair(m,cache,notify,signal,request=fetch){
+export async function loadPair(m,cache,notify,signal,request=fetch,resume){
  const key=cacheKey(m)
+ if(resume&&resume.key!==key){resume.key=key;resume.parts=new Map()}
+ const parts=resume?.parts
  try{
  const hit=await bounded(cache?.match(key),4000,'Cache')
  if(hit){
@@ -70,12 +77,13 @@ export async function loadPair(m,cache,notify,signal,request=fetch){
  const total=m.publicKey.byteLength+m.crs.byteLength
  let done=0
  const tick=n=>notify('Preparing public encryption parameters · '+Math.floor(100*(done+=n)/total)+'%')
- const [pk,crs]=await Promise.all(names.map(name=>download(m[name],signal,tick,request)))
+ const [pk,crs]=await Promise.all(names.map(name=>download(m[name],signal,tick,request,parts)))
  const bytes=new Uint8Array(total)
  bytes.set(pk);bytes.set(crs,pk.length)
- return {supplied:await validate(m,bytes),source:'official',key,bytes}
+ try{return {supplied:await validate(m,bytes),source:'official',key,bytes}}
+ finally{parts?.clear()}
 }
-export async function prepare({engine,makeClient,notify,manifest,store}){
+export async function prepare({engine,makeClient,notify,manifest,store,resume}){
  const start=performance.now()
  const abort=new AbortController()
  const timings={}
@@ -86,7 +94,7 @@ export async function prepare({engine,makeClient,notify,manifest,store}){
  const [runtime,{m,cache,pair}]=await Promise.all([engineTask,(async()=>{
  const m=parseManifest(await manifest(abort.signal))
  const cache=await bounded(store(),3000,'Storage').catch(()=>null)
- const pair=await loadPair(m,cache,notify,AbortSignal.any([abort.signal,AbortSignal.timeout(150000)]))
+ const pair=await loadPair(m,cache,notify,AbortSignal.any([abort.signal,AbortSignal.timeout(225000)]),fetch,resume)
  mark('parametersMs')
  notify('Public bytes checked · waiting for cryptographic engine')
  return {m,cache,pair}

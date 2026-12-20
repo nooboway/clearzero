@@ -30,8 +30,8 @@ for(const button of buttons)button.onclick=async()=>{
   if(!window.ethereum || BigInt(await limit(window.ethereum.request({method:'eth_chainId'}),15000))!==11155111n)return show('Connect a wallet on Ethereum Sepolia (11155111) and retry.')
   if(!ready&&op!=='connect')return show('Sign in with the treasury wallet first.')
   if(op==='connect')ready=false
-  show('Loading Privacy Pools SDK…')
-  const sdk=await limit(import(url),150000)
+  show('Loading Privacy Pools SDK · first download can take several minutes…')
+  const sdk=await limit(import(url),300000)
   show('Checking Sepolia, wallet and provider. Proof assets may take several minutes. Check wallet prompts.')
   // Do not unlock a second submission while an irreversible wallet operation is pending.
   if(op==='connect')await limit(sdk.run(op),420000)

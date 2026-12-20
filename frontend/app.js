@@ -136,6 +136,7 @@ import {shared,prepare,bounded} from './parameters.mjs'
 const state=document.querySelector('#parameters')
 const notify=s=>{state.textContent=s}
 const runtimeStats={}
+const resume={} // Temporary public ranges only. Never persisted or trusted.
 const engine=shared(async()=>{
  const start=performance.now()
  // Fetch only the two pinned single-thread modules once the user requests encryption.
@@ -148,7 +149,7 @@ const engine=shared(async()=>{
  document.head.append(link)
  }
  }
- const runtime=await bounded(import('./crypto.js'),60000,'SDK import')
+ const runtime=await bounded(import('./crypto.js'),120000,'SDK import')
  runtimeStats.importMs=Math.round(performance.now()-start)
  runtime.setFhevmRuntimeConfig({singleThread:true,...new URLSearchParams(location.search).get('wasm')==='external'?{locateFile:name=>new URL('/'+name,location.origin)}:{}})
  const init=performance.now()
@@ -157,7 +158,7 @@ const engine=shared(async()=>{
  return runtime
 })
 async function manifest(signal){
- const res=await fetch('/fhe-manifest.json',{cache:'no-store',signal:AbortSignal.any([signal,AbortSignal.timeout(15000)])})
+ const res=await fetch('/fhe-manifest.json',{cache:'no-store',signal:AbortSignal.any([signal,AbortSignal.timeout(45000)])})
  if(!res.ok)throw Error('Manifest unavailable. Retry.')
  return res.json()
 }
@@ -173,14 +174,14 @@ async function sdk(){
  delete state.dataset.metrics
  const started=Date.now()
  const timer=setInterval(()=>{$('#elapsed').textContent=Math.floor((Date.now()-started)/1000)+'s elapsed · public downloads can take several minutes on slow links.'},1000)
- inFlight=prepare({engine,makeClient,notify,manifest,store:async()=>caches.open('clearzero-public-v1')}).then(({client,source,saved,timings})=>{
+ inFlight=prepare({resume,engine,makeClient,notify,manifest,store:async()=>caches.open('clearzero-public-v1')}).then(({client,source,saved,timings})=>{
  state.dataset.metrics=JSON.stringify({source,saved,...runtimeStats,...timings})
  readyUntil=Date.now()+300000
  f=client
  return client
  }).catch(error=>{
  invalidate()
- notify((error.message||'Preparation failed').slice(0,165)+' · Check Zama and Sepolia access, then retry.')
+ notify((error.message||'Preparation failed').slice(0,165)+' · Check connectivity. Retry here to resume public downloads. Reload if the engine failed.')
  throw error
  }).finally(()=>{clearInterval(timer);document.querySelector('#elapsed').textContent='';inFlight=undefined;$('#prime').disabled=false;$('#prime').textContent='Refresh and verify'})
  return inFlight
@@ -366,7 +367,7 @@ $('form').onsubmit = async (e) => {
     if(await w.getChainId()!==97)throw Error('Reconnect on BSC testnet.')
     message('Awaiting wallet signature')
     const hash = await w.writeContract(request);
-    message('Confirming transaction · ' + hash);
+
     message('Submitted · '+hash+' · Waiting for chain 97 confirmation. Do not resubmit.')
     const receipt = await c.waitForTransactionReceipt({ hash,timeout:90000 });
     if(!$('#extra').hidden)await refreshFunding()

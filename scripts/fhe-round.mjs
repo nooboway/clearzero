@@ -6,8 +6,8 @@ import {createPublicClient,http,keccak256,toHex} from 'viem'
 import {bscTestnet} from 'viem/chains'
 import assert from 'node:assert/strict'
 import {guarded} from '../frontend/guard.mjs'
-const base='https://clearzero-rc-0ebe026.vercel.app'
-const z=guarded.official.vault,dir='evidence/engineering-optimization/'
+const base='https://clearzero-rc2-0ebe026.vercel.app'
+const z=guarded.official.vault,dir='evidence/engineering-optimization/rc2/'
 const abi=JSON.parse(fs.readFileSync('artifacts/contracts/GuardedClearing.sol/GuardedClearing.json')).abi
 const c=createPublicClient({chain:bscTestnet,transport:http('https://bsc-testnet-rpc.publicnode.com',{timeout:15000})})
 assert.equal(await c.getChainId(),97)
@@ -53,16 +53,23 @@ try{
  const t=Date.now()
  ranges=0
  if(warm)await page.reload({waitUntil:'domcontentloaded',timeout:90000})
- else await page.goto(base,{waitUntil:'domcontentloaded',timeout:90000})
+ else await page.goto(base,{waitUntil:'domcontentloaded',timeout:140000})
  await page.waitForFunction(()=>document.querySelector('#selected').textContent.includes('official'))
  await page.click('#connect')
  await page.waitForFunction(()=>document.querySelector('#connect').textContent.includes('…'))
  const start=Date.now()
+ for(let attempt=1;attempt<=3;attempt++){
  await page.click('#prime')
- await page.waitForFunction(()=>!document.querySelector('#prime').disabled&&document.querySelector('#prime').textContent.includes('Refresh'),null,{timeout:360000})
+ await page.waitForFunction(()=>!document.querySelector('#prime').disabled&&document.querySelector('#prime').textContent.includes('Refresh'),null,{timeout:500000})
  const stats=await page.locator('#parameters').evaluate(el=>JSON.parse(el.dataset.metrics||'null'))
  log({id,parties,base,warm,navigationAndConnectMs:start-t,prepareMs:Date.now()-start,stats,ranges,status:await page.innerText('#parameters')})
+ if(!stats && !warm && attempt<3){
+ await page.waitForTimeout(10000)
+ continue
+ }
  assert(stats?.saved&&stats.source===(warm?'cache':'official')&&(warm?ranges===0:ranges>0))
+ break
+ }
  await page.fill('#roundId',id)
  }
  async function receipt(hash,op,signer){

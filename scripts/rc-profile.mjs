@@ -1,7 +1,7 @@
 import {chromium} from 'playwright-core'
 import fs from 'node:fs'
 const [base,label,n='1']=process.argv.slice(2)
-const dir='evidence/engineering-optimization/'
+const dir='evidence/engineering-optimization/rc2/'
 if(!/^[a-z0-9-]+$/.test(label))throw Error()
 for(let i=1;i<=Number(n);i++){
 const browser=await chromium.launch({channel:'chrome'})
@@ -17,7 +17,7 @@ await page.addInitScript(()=>{
  WebAssembly[key]=async(...a)=>{const start=performance.now();try{return await fn(...a)}finally{window.wasmTimes.push([key,start,performance.now()-start])}}
  }
 })
-for(const pass of ['cold','warm']){
+for(const pass of ['cold','warm',...(process.argv.includes('--repeat')?['warm2','warm3','warm4','warm5']:[])]){
  const start=Date.now(),net=[],ids=new Map()
  const req=e=>{const u=new URL(e.request.url);if(!u.protocol.startsWith('http'))return
  const r={path:u.host+u.pathname,range:e.request.headers.Range,at:Date.now()-start};net.push(r);ids.set(e.requestId,r)}
@@ -27,16 +27,16 @@ for(const pass of ['cold','warm']){
  for(const [k,f] of Object.entries(events))c.on(k,f)
  const m={base,i,pass,net}
  try{
- await page.goto(base,{waitUntil:'domcontentloaded',timeout:80000})
+ await page.goto(base,{waitUntil:'domcontentloaded',timeout:140000})
  m.dom=Date.now()-start
  await page.click('#trial summary')
  m.click=Date.now()-start
  await page.click('#prime')
- await page.waitForFunction(()=>document.querySelector('#parameters').dataset.metrics||/failed|timed out|unavailable/i.test(document.querySelector('#parameters').textContent),null,{timeout:365000})
+ await page.waitForFunction(()=>document.querySelector('#parameters').dataset.metrics||/failed|timed out|unavailable/i.test(document.querySelector('#parameters').textContent),null,{timeout:500000})
  m.ready=Date.now()-start-m.click
  m.engine=JSON.parse(await page.getAttribute('#parameters','data-metrics'))
  if(!m.engine)throw Error(await page.innerText('#parameters'))
- if(i===1){
+ if(i===1&&(pass==='cold'||pass==='warm')){
  const t=Date.now()
  await page.click('#prepare')
  await page.waitForFunction(()=>/Inputs ready|Initialization:/.test(document.querySelector('#trace').textContent),null,{timeout:120000})
@@ -47,11 +47,12 @@ for(const pass of ['cold','warm']){
  }catch(e){m.error=e.message.slice(0,130)}
  finally{
  for(const [k,f] of Object.entries(events))c.off(k,f)
- m.wasm=await page.evaluate(()=>window.wasmTimes)
- m.paint=await page.evaluate(()=>performance.getEntriesByType('paint').map(e=>[e.name,e.startTime]))
+ m.wasm=await page.evaluate(()=>window.wasmTimes).catch(()=>[])
+ m.paint=await page.evaluate(()=>performance.getEntriesByType('paint').map(e=>[e.name,e.startTime])).catch(()=>[])
  fs.writeFileSync(dir+label+'-'+i+'-'+pass+'.json',JSON.stringify(m,null,2),{flag:'wx'})
  console.log(i,pass,m.ready,m.engine,m.proof,m.error)
  }
+ if(pass==='warm'&&!m.engine)break
 }
 }finally{await browser.close()}
 }

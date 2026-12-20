@@ -44,3 +44,30 @@ test('runtime deduplicates concurrent calls and retries failures with a bound',a
  assert.deepEqual(await Promise.all([engine(),engine(),engine()]),[2,2,2])
  await assert.rejects(bounded(new Promise(()=>{}),5,'network'),/timed out/)
 })
+
+test('same-tab retry resumes only matching ranges and clears them on a bad digest',async()=>{
+ const resume={},calls=[]
+ const fetchPart=async url=>{
+ const index=Number(url.includes('CRS'))
+ calls.push(index)
+ if(index)throw Error('interrupted')
+ return new Response(parts[index],{status:206})
+ }
+ await assert.rejects(loadPair(fixture,null,notify,signal,fetchPart,resume))
+ assert.equal(resume.parts.size,1)
+ await assert.rejects(loadPair(fixture,null,notify,signal,async url=>{
+ assert(url.includes('CRS'))
+ return new Response(Uint8Array.of(5,6),{status:206})
+ },resume),/checksum/)
+ assert.equal(resume.parts.size,0)
+ await assert.rejects(loadPair(fixture,null,notify,signal,fetchPart,resume))
+ const changed={...fixture,schemaVersion:2}
+ let count=0
+ const result=await loadPair(changed,null,notify,signal,async url=>{
+ count++
+ return new Response(parts[Number(url.includes('CRS'))],{status:206})
+ },resume)
+ assert.equal(count,2)
+ assert.deepEqual(result.bytes,bytes)
+ assert.equal(resume.parts.size,0)
+})
