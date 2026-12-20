@@ -1,0 +1,2043 @@
+{
+  "units": "milliseconds and bytes, [min, median, max] for successes",
+  "summary": {
+    "base-cold": {
+      "attempts": 5,
+      "verified": 5,
+      "met": 2,
+      "retries": 0,
+      "operationMs": [
+        42858,
+        66310,
+        75208
+      ],
+      "visibleMs": [
+        42858,
+        66310,
+        75208
+      ],
+      "rangeSpanMs": [
+        15600,
+        25261,
+        38724
+      ],
+      "importMs": [
+        1137,
+        1504,
+        3707
+      ],
+      "initMs": [
+        37755,
+        61157,
+        67808
+      ],
+      "parametersMs": [
+        15843,
+        27279,
+        39268
+      ],
+      "verificationMs": [
+        3474,
+        3647,
+        3963
+      ],
+      "verifiedMs": [
+        42835,
+        66285,
+        75173
+      ],
+      "sessionMs": [
+        46491,
+        70102,
+        94678
+      ]
+    },
+    "base-warm": {
+      "attempts": 5,
+      "verified": 5,
+      "met": 5,
+      "retries": 0,
+      "operationMs": [
+        2752,
+        3069,
+        3617
+      ],
+      "visibleMs": [
+        2752,
+        3069,
+        3617
+      ],
+      "rangeSpanMs": null,
+      "importMs": [
+        20,
+        21,
+        35
+      ],
+      "initMs": [
+        148,
+        157,
+        195
+      ],
+      "parametersMs": [
+        229,
+        275,
+        927
+      ],
+      "verificationMs": [
+        2513,
+        2710,
+        3239
+      ],
+      "verifiedMs": [
+        2751,
+        3069,
+        3617
+      ],
+      "sessionMs": [
+        4364,
+        5338,
+        5626
+      ]
+    },
+    "base-proof": {
+      "attempts": 2,
+      "verified": 2,
+      "met": 2,
+      "retries": 0,
+      "operationMs": [
+        15101,
+        15626.5,
+        16152
+      ],
+      "visibleMs": [
+        15560,
+        16360.5,
+        17161
+      ],
+      "rangeSpanMs": null,
+      "importMs": [
+        13,
+        13.5,
+        14
+      ],
+      "initMs": [
+        135,
+        138,
+        141
+      ],
+      "parametersMs": [
+        290,
+        309,
+        328
+      ],
+      "verificationMs": [
+        2512,
+        2585.5,
+        2659
+      ],
+      "verifiedMs": [
+        2846,
+        2899,
+        2952
+      ],
+      "sessionMs": [
+        20653,
+        21502,
+        22351
+      ]
+    },
+    "rc2-cold": {
+      "attempts": 5,
+      "verified": 5,
+      "met": 3,
+      "retries": 0,
+      "operationMs": [
+        39494,
+        55759,
+        79526
+      ],
+      "visibleMs": [
+        39494,
+        55759,
+        79526
+      ],
+      "rangeSpanMs": [
+        18501,
+        22943,
+        30710
+      ],
+      "importMs": [
+        4148,
+        8139,
+        12230
+      ],
+      "initMs": [
+        31930,
+        44995,
+        63539
+      ],
+      "parametersMs": [
+        18784,
+        26849,
+        39708
+      ],
+      "verificationMs": [
+        3035,
+        3722,
+        4170
+      ],
+      "verifiedMs": [
+        39472,
+        55740,
+        79498
+      ],
+      "sessionMs": [
+        43168,
+        59620,
+        84110
+      ]
+    },
+    "rc2-warm": {
+      "attempts": 5,
+      "verified": 5,
+      "met": 5,
+      "retries": 0,
+      "operationMs": [
+        2812,
+        3078,
+        3242
+      ],
+      "visibleMs": [
+        2812,
+        3078,
+        3242
+      ],
+      "rangeSpanMs": null,
+      "importMs": [
+        29,
+        33,
+        51
+      ],
+      "initMs": [
+        133,
+        145,
+        192
+      ],
+      "parametersMs": [
+        228,
+        273,
+        294
+      ],
+      "verificationMs": [
+        2579,
+        2780,
+        2987
+      ],
+      "verifiedMs": [
+        2810,
+        3077,
+        3241
+      ],
+      "sessionMs": [
+        4498,
+        4983,
+        5427
+      ]
+    },
+    "rc2-proof": {
+      "attempts": 2,
+      "verified": 2,
+      "met": 2,
+      "retries": 0,
+      "operationMs": [
+        16279,
+        16301,
+        16323
+      ],
+      "visibleMs": [
+        16765,
+        17032,
+        17299
+      ],
+      "rangeSpanMs": null,
+      "importMs": [
+        30,
+        42,
+        54
+      ],
+      "initMs": [
+        111,
+        134.5,
+        158
+      ],
+      "parametersMs": [
+        264,
+        285,
+        306
+      ],
+      "verificationMs": [
+        3192,
+        3311,
+        3430
+      ],
+      "verifiedMs": [
+        3502,
+        3600.5,
+        3699
+      ],
+      "sessionMs": [
+        22611,
+        22723.5,
+        22836
+      ]
+    },
+    "rc3-cold": {
+      "attempts": 5,
+      "verified": 5,
+      "met": 4,
+      "retries": 0,
+      "operationMs": [
+        42299,
+        51890,
+        62526
+      ],
+      "visibleMs": [
+        42299,
+        51890,
+        62526
+      ],
+      "rangeSpanMs": [
+        12779,
+        24022,
+        31165
+      ],
+      "importMs": [
+        6548,
+        12051,
+        17869
+      ],
+      "initMs": [
+        30632,
+        31306,
+        43503
+      ],
+      "parametersMs": [
+        19606,
+        24759,
+        37318
+      ],
+      "verificationMs": [
+        3366,
+        4613,
+        5307
+      ],
+      "verifiedMs": [
+        42278,
+        51874,
+        62503
+      ],
+      "sessionMs": [
+        45996,
+        56746,
+        68720
+      ]
+    },
+    "rc3-warm": {
+      "attempts": 5,
+      "verified": 5,
+      "met": 5,
+      "retries": 0,
+      "operationMs": [
+        3023,
+        3194,
+        3779
+      ],
+      "visibleMs": [
+        3023,
+        3194,
+        3779
+      ],
+      "rangeSpanMs": null,
+      "importMs": [
+        34,
+        44,
+        82
+      ],
+      "initMs": [
+        133,
+        142,
+        229
+      ],
+      "parametersMs": [
+        279,
+        332,
+        374
+      ],
+      "verificationMs": [
+        2735,
+        2817,
+        3429
+      ],
+      "verifiedMs": [
+        3022,
+        3194,
+        3778
+      ],
+      "sessionMs": [
+        4889,
+        5220,
+        6046
+      ]
+    },
+    "rc3-proof": {
+      "attempts": 2,
+      "verified": 2,
+      "met": 2,
+      "retries": 0,
+      "operationMs": [
+        16343,
+        16374,
+        16405
+      ],
+      "visibleMs": [
+        16798,
+        16947,
+        17096
+      ],
+      "rangeSpanMs": null,
+      "importMs": [
+        20,
+        20.5,
+        21
+      ],
+      "initMs": [
+        132,
+        136.5,
+        141
+      ],
+      "parametersMs": [
+        295,
+        363.5,
+        432
+      ],
+      "verificationMs": [
+        3012,
+        3059,
+        3106
+      ],
+      "verifiedMs": [
+        3404,
+        3425,
+        3446
+      ],
+      "sessionMs": [
+        22118,
+        22236,
+        22354
+      ]
+    },
+    "rc4-cold": {
+      "attempts": 5,
+      "verified": 5,
+      "met": 5,
+      "retries": 0,
+      "operationMs": [
+        15715,
+        22843,
+        32308
+      ],
+      "visibleMs": [
+        15715,
+        22843,
+        32308
+      ],
+      "rangeSpanMs": [
+        8369,
+        9589,
+        12114
+      ],
+      "importMs": [
+        1571,
+        3661,
+        5012
+      ],
+      "initMs": [
+        3363,
+        16376,
+        25001
+      ],
+      "parametersMs": [
+        8617,
+        9817,
+        12413
+      ],
+      "verificationMs": [
+        3135,
+        3306,
+        3644
+      ],
+      "verifiedMs": [
+        15698,
+        22827,
+        32284
+      ],
+      "sessionMs": [
+        18433,
+        25403,
+        36135
+      ]
+    },
+    "rc4-warm": {
+      "attempts": 5,
+      "verified": 5,
+      "met": 5,
+      "retries": 0,
+      "operationMs": [
+        2851,
+        2989,
+        3480
+      ],
+      "visibleMs": [
+        2851,
+        2989,
+        3480
+      ],
+      "rangeSpanMs": null,
+      "importMs": [
+        32,
+        34,
+        44
+      ],
+      "initMs": [
+        149,
+        156,
+        162
+      ],
+      "parametersMs": [
+        229,
+        245,
+        306
+      ],
+      "verificationMs": [
+        2618,
+        2721,
+        3170
+      ],
+      "verifiedMs": [
+        2850,
+        2988,
+        3479
+      ],
+      "sessionMs": [
+        4819,
+        4979,
+        5488
+      ]
+    },
+    "rc4-proof": {
+      "attempts": 2,
+      "verified": 2,
+      "met": 2,
+      "retries": 0,
+      "operationMs": [
+        16779,
+        17489,
+        18199
+      ],
+      "visibleMs": [
+        17328,
+        18269,
+        19210
+      ],
+      "rangeSpanMs": null,
+      "importMs": [
+        25,
+        25.5,
+        26
+      ],
+      "initMs": [
+        152,
+        172,
+        192
+      ],
+      "parametersMs": [
+        256,
+        272,
+        288
+      ],
+      "verificationMs": [
+        2774,
+        2847,
+        2920
+      ],
+      "verifiedMs": [
+        3035,
+        3123.5,
+        3212
+      ],
+      "sessionMs": [
+        22038,
+        23265.5,
+        24493
+      ]
+    },
+    "page": {
+      "attempted": 5,
+      "initialized": 5,
+      "total": [
+        234.2999999821186,
+        352.09999999403954,
+        401.59999999403954
+      ],
+      "gap": [
+        47.900000005960464,
+        75,
+        92.40000000596046
+      ],
+      "longMs": [
+        0,
+        55,
+        67
+      ],
+      "heap": [
+        18485254,
+        18491594,
+        18556446
+      ]
+    },
+    "worker": {
+      "attempted": 5,
+      "initialized": 5,
+      "total": [
+        345.7999999821186,
+        368.2999999821186,
+        444.09999999403954
+      ],
+      "gap": [
+        17.19999998807907,
+        20.69999998807907,
+        29.299999982118607
+      ],
+      "longMs": [
+        0,
+        0,
+        0
+      ],
+      "heap": [
+        1869461,
+        1869569,
+        1869797
+      ]
+    }
+  },
+  "trials": [
+    {
+      "name": "base-cold-1",
+      "ok": true,
+      "failures": [
+        404
+      ],
+      "sessionMs": 94678,
+      "domMs": 10972,
+      "visibleMs": 75208,
+      "operationMs": 75208,
+      "within": false,
+      "source": "official",
+      "s3": 36,
+      "rangeSpanMs": 38724,
+      "retries": 0,
+      "wasmResourcesMs": [
+        26129,
+        65709
+      ],
+      "importMs": 3707,
+      "initMs": 67808,
+      "parametersMs": 39268,
+      "verificationMs": 3647,
+      "verifiedMs": 75173,
+      "longTasks": 2,
+      "heapAfter": 7744228,
+      "proofHTTP": []
+    },
+    {
+      "name": "base-cold-2",
+      "ok": true,
+      "failures": [
+        404
+      ],
+      "sessionMs": 70102,
+      "domMs": 2367,
+      "visibleMs": 66310,
+      "operationMs": 66310,
+      "within": false,
+      "source": "official",
+      "s3": 36,
+      "rangeSpanMs": 30398,
+      "retries": 0,
+      "wasmResourcesMs": [
+        13082,
+        59409
+      ],
+      "importMs": 1504,
+      "initMs": 61157,
+      "parametersMs": 31098,
+      "verificationMs": 3616,
+      "verifiedMs": 66285,
+      "longTasks": 2,
+      "heapAfter": 7829860,
+      "proofHTTP": []
+    },
+    {
+      "name": "base-cold-3",
+      "ok": true,
+      "failures": [
+        404
+      ],
+      "sessionMs": 46491,
+      "domMs": 2755,
+      "visibleMs": 42858,
+      "operationMs": 42858,
+      "within": true,
+      "source": "official",
+      "s3": 36,
+      "rangeSpanMs": 22391,
+      "retries": 0,
+      "wasmResourcesMs": [
+        4618,
+        36582
+      ],
+      "importMs": 1269,
+      "initMs": 37755,
+      "parametersMs": 22889,
+      "verificationMs": 3802,
+      "verifiedMs": 42835,
+      "longTasks": 3,
+      "heapAfter": 8490548,
+      "proofHTTP": []
+    },
+    {
+      "name": "base-cold-4",
+      "ok": true,
+      "failures": [
+        404
+      ],
+      "sessionMs": 77337,
+      "domMs": 5557,
+      "visibleMs": 70879,
+      "operationMs": 70879,
+      "within": false,
+      "source": "official",
+      "s3": 36,
+      "rangeSpanMs": 25261,
+      "retries": 0,
+      "wasmResourcesMs": [
+        15022,
+        61762
+      ],
+      "importMs": 1927,
+      "initMs": 65445,
+      "parametersMs": 27279,
+      "verificationMs": 3474,
+      "verifiedMs": 70858,
+      "longTasks": 3,
+      "heapAfter": 8404684,
+      "proofHTTP": []
+    },
+    {
+      "name": "base-cold-5",
+      "ok": true,
+      "failures": [
+        404
+      ],
+      "sessionMs": 47311,
+      "domMs": 2540,
+      "visibleMs": 43941,
+      "operationMs": 43941,
+      "within": true,
+      "source": "official",
+      "s3": 36,
+      "rangeSpanMs": 15600,
+      "retries": 0,
+      "wasmResourcesMs": [
+        5948,
+        37583
+      ],
+      "importMs": 1137,
+      "initMs": 38815,
+      "parametersMs": 15843,
+      "verificationMs": 3963,
+      "verifiedMs": 43919,
+      "longTasks": 1,
+      "heapAfter": 7818320,
+      "proofHTTP": []
+    },
+    {
+      "name": "base-warm-1",
+      "ok": true,
+      "failures": [
+        404
+      ],
+      "sessionMs": 4662,
+      "domMs": 1062,
+      "visibleMs": 2942,
+      "operationMs": 2942,
+      "within": true,
+      "source": "cache",
+      "s3": 0,
+      "rangeSpanMs": null,
+      "retries": 0,
+      "wasmResourcesMs": [
+        7,
+        18
+      ],
+      "importMs": 22,
+      "initMs": 169,
+      "parametersMs": 229,
+      "verificationMs": 2710,
+      "verifiedMs": 2941,
+      "longTasks": 1,
+      "heapAfter": 8714112,
+      "proofHTTP": []
+    },
+    {
+      "name": "base-warm-2",
+      "ok": true,
+      "failures": [
+        404
+      ],
+      "sessionMs": 5482,
+      "domMs": 1159,
+      "visibleMs": 3519,
+      "operationMs": 3519,
+      "within": true,
+      "source": "cache",
+      "s3": 0,
+      "rangeSpanMs": null,
+      "retries": 0,
+      "wasmResourcesMs": [
+        4,
+        11
+      ],
+      "importMs": 35,
+      "initMs": 195,
+      "parametersMs": 275,
+      "verificationMs": 3239,
+      "verifiedMs": 3518,
+      "longTasks": 1,
+      "heapAfter": 8592904,
+      "proofHTTP": []
+    },
+    {
+      "name": "base-warm-3",
+      "ok": true,
+      "failures": [
+        404
+      ],
+      "sessionMs": 5338,
+      "domMs": 1541,
+      "visibleMs": 3069,
+      "operationMs": 3069,
+      "within": true,
+      "source": "cache",
+      "s3": 0,
+      "rangeSpanMs": null,
+      "retries": 0,
+      "wasmResourcesMs": [
+        4,
+        11
+      ],
+      "importMs": 21,
+      "initMs": 157,
+      "parametersMs": 289,
+      "verificationMs": 2776,
+      "verifiedMs": 3069,
+      "longTasks": 1,
+      "heapAfter": 8626024,
+      "proofHTTP": []
+    },
+    {
+      "name": "base-warm-4",
+      "ok": true,
+      "failures": [
+        404
+      ],
+      "sessionMs": 5626,
+      "domMs": 1227,
+      "visibleMs": 3617,
+      "operationMs": 3617,
+      "within": true,
+      "source": "cache",
+      "s3": 0,
+      "rangeSpanMs": null,
+      "retries": 0,
+      "wasmResourcesMs": [
+        4,
+        11
+      ],
+      "importMs": 20,
+      "initMs": 148,
+      "parametersMs": 927,
+      "verificationMs": 2687,
+      "verifiedMs": 3617,
+      "longTasks": 1,
+      "heapAfter": 9024636,
+      "proofHTTP": []
+    },
+    {
+      "name": "base-warm-5",
+      "ok": true,
+      "failures": [
+        404
+      ],
+      "sessionMs": 4364,
+      "domMs": 954,
+      "visibleMs": 2752,
+      "operationMs": 2752,
+      "within": true,
+      "source": "cache",
+      "s3": 0,
+      "rangeSpanMs": null,
+      "retries": 0,
+      "wasmResourcesMs": [
+        4,
+        10
+      ],
+      "importMs": 20,
+      "initMs": 151,
+      "parametersMs": 235,
+      "verificationMs": 2513,
+      "verifiedMs": 2751,
+      "longTasks": 1,
+      "heapAfter": 10112004,
+      "proofHTTP": []
+    },
+    {
+      "name": "base-proof-1",
+      "ok": true,
+      "failures": [
+        404
+      ],
+      "sessionMs": 22351,
+      "domMs": 1405,
+      "visibleMs": 17161,
+      "operationMs": 16152,
+      "within": true,
+      "source": "cache",
+      "s3": 0,
+      "rangeSpanMs": null,
+      "retries": 0,
+      "wasmResourcesMs": [
+        4,
+        11
+      ],
+      "importMs": 13,
+      "initMs": 135,
+      "parametersMs": 290,
+      "verificationMs": 2659,
+      "verifiedMs": 2952,
+      "longTasks": 2,
+      "heapAfter": 8558464,
+      "proofHTTP": [
+        [
+          "POST",
+          202
+        ],
+        [
+          "OPTIONS",
+          200
+        ],
+        [
+          "GET",
+          200
+        ],
+        [
+          "OPTIONS",
+          200
+        ]
+      ]
+    },
+    {
+      "name": "base-proof-2",
+      "ok": true,
+      "failures": [
+        404
+      ],
+      "sessionMs": 20653,
+      "domMs": 1446,
+      "visibleMs": 15560,
+      "operationMs": 15101,
+      "within": true,
+      "source": "cache",
+      "s3": 0,
+      "rangeSpanMs": null,
+      "retries": 0,
+      "wasmResourcesMs": [
+        4,
+        10
+      ],
+      "importMs": 14,
+      "initMs": 141,
+      "parametersMs": 328,
+      "verificationMs": 2512,
+      "verifiedMs": 2846,
+      "longTasks": 3,
+      "heapAfter": 8477988,
+      "proofHTTP": [
+        [
+          "POST",
+          202
+        ],
+        [
+          "OPTIONS",
+          200
+        ],
+        [
+          "GET",
+          200
+        ],
+        [
+          "OPTIONS",
+          200
+        ]
+      ]
+    },
+    {
+      "name": "rc2-cold-1",
+      "ok": true,
+      "failures": [],
+      "sessionMs": 69267,
+      "domMs": 3386,
+      "visibleMs": 64614,
+      "operationMs": 64614,
+      "within": false,
+      "source": "official",
+      "s3": 36,
+      "rangeSpanMs": 30710,
+      "retries": 0,
+      "wasmResourcesMs": [
+        8917,
+        60248
+      ],
+      "importMs": 10446,
+      "initMs": 49959,
+      "parametersMs": 39708,
+      "verificationMs": 4170,
+      "verifiedMs": 64587,
+      "longTasks": 3,
+      "heapAfter": 8332604,
+      "proofHTTP": []
+    },
+    {
+      "name": "rc2-cold-2",
+      "ok": true,
+      "failures": [],
+      "sessionMs": 55116,
+      "domMs": 2378,
+      "visibleMs": 51935,
+      "operationMs": 51935,
+      "within": true,
+      "source": "official",
+      "s3": 36,
+      "rangeSpanMs": 26786,
+      "retries": 0,
+      "wasmResourcesMs": [
+        7098,
+        47728
+      ],
+      "importMs": 8139,
+      "initMs": 39743,
+      "parametersMs": 27047,
+      "verificationMs": 4022,
+      "verifiedMs": 51910,
+      "longTasks": 2,
+      "heapAfter": 7839360,
+      "proofHTTP": []
+    },
+    {
+      "name": "rc2-cold-3",
+      "ok": true,
+      "failures": [],
+      "sessionMs": 84110,
+      "domMs": 3677,
+      "visibleMs": 79526,
+      "operationMs": 79526,
+      "within": false,
+      "source": "official",
+      "s3": 36,
+      "rangeSpanMs": 22943,
+      "retries": 0,
+      "wasmResourcesMs": [
+        30178,
+        75630
+      ],
+      "importMs": 12230,
+      "initMs": 63539,
+      "parametersMs": 23270,
+      "verificationMs": 3722,
+      "verifiedMs": 79498,
+      "longTasks": 2,
+      "heapAfter": 7795320,
+      "proofHTTP": []
+    },
+    {
+      "name": "rc2-cold-4",
+      "ok": true,
+      "failures": [],
+      "sessionMs": 43168,
+      "domMs": 2777,
+      "visibleMs": 39494,
+      "operationMs": 39494,
+      "within": true,
+      "source": "official",
+      "s3": 36,
+      "rangeSpanMs": 18501,
+      "retries": 0,
+      "wasmResourcesMs": [
+        5443,
+        35954
+      ],
+      "importMs": 4148,
+      "initMs": 31930,
+      "parametersMs": 18784,
+      "verificationMs": 3385,
+      "verifiedMs": 39472,
+      "longTasks": 2,
+      "heapAfter": 7810732,
+      "proofHTTP": []
+    },
+    {
+      "name": "rc2-cold-5",
+      "ok": true,
+      "failures": [],
+      "sessionMs": 59620,
+      "domMs": 3087,
+      "visibleMs": 55759,
+      "operationMs": 55759,
+      "within": true,
+      "source": "official",
+      "s3": 36,
+      "rangeSpanMs": 19115,
+      "retries": 0,
+      "wasmResourcesMs": [
+        20583,
+        52564
+      ],
+      "importMs": 7703,
+      "initMs": 44995,
+      "parametersMs": 26849,
+      "verificationMs": 3035,
+      "verifiedMs": 55740,
+      "longTasks": 1,
+      "heapAfter": 7807344,
+      "proofHTTP": []
+    },
+    {
+      "name": "rc2-warm-1",
+      "ok": true,
+      "failures": [],
+      "sessionMs": 4849,
+      "domMs": 1053,
+      "visibleMs": 3087,
+      "operationMs": 3087,
+      "within": true,
+      "source": "cache",
+      "s3": 0,
+      "rangeSpanMs": null,
+      "retries": 0,
+      "wasmResourcesMs": [
+        28,
+        49
+      ],
+      "importMs": 51,
+      "initMs": 133,
+      "parametersMs": 273,
+      "verificationMs": 2809,
+      "verifiedMs": 3085,
+      "longTasks": 2,
+      "heapAfter": 8612960,
+      "proofHTTP": []
+    },
+    {
+      "name": "rc2-warm-2",
+      "ok": true,
+      "failures": [],
+      "sessionMs": 5144,
+      "domMs": 1139,
+      "visibleMs": 3078,
+      "operationMs": 3078,
+      "within": true,
+      "source": "cache",
+      "s3": 0,
+      "rangeSpanMs": null,
+      "retries": 0,
+      "wasmResourcesMs": [
+        8,
+        19
+      ],
+      "importMs": 33,
+      "initMs": 192,
+      "parametersMs": 294,
+      "verificationMs": 2780,
+      "verifiedMs": 3077,
+      "longTasks": 1,
+      "heapAfter": 8581084,
+      "proofHTTP": []
+    },
+    {
+      "name": "rc2-warm-3",
+      "ok": true,
+      "failures": [],
+      "sessionMs": 5427,
+      "domMs": 1395,
+      "visibleMs": 3242,
+      "operationMs": 3242,
+      "within": true,
+      "source": "cache",
+      "s3": 0,
+      "rangeSpanMs": null,
+      "retries": 0,
+      "wasmResourcesMs": [
+        10,
+        24
+      ],
+      "importMs": 33,
+      "initMs": 158,
+      "parametersMs": 252,
+      "verificationMs": 2987,
+      "verifiedMs": 3241,
+      "longTasks": 2,
+      "heapAfter": 8611096,
+      "proofHTTP": []
+    },
+    {
+      "name": "rc2-warm-4",
+      "ok": true,
+      "failures": [],
+      "sessionMs": 4983,
+      "domMs": 1311,
+      "visibleMs": 2928,
+      "operationMs": 2928,
+      "within": true,
+      "source": "cache",
+      "s3": 0,
+      "rangeSpanMs": null,
+      "retries": 0,
+      "wasmResourcesMs": [
+        6,
+        21
+      ],
+      "importMs": 29,
+      "initMs": 145,
+      "parametersMs": 286,
+      "verificationMs": 2639,
+      "verifiedMs": 2928,
+      "longTasks": 1,
+      "heapAfter": 8640612,
+      "proofHTTP": []
+    },
+    {
+      "name": "rc2-warm-5",
+      "ok": true,
+      "failures": [],
+      "sessionMs": 4498,
+      "domMs": 985,
+      "visibleMs": 2812,
+      "operationMs": 2812,
+      "within": true,
+      "source": "cache",
+      "s3": 0,
+      "rangeSpanMs": null,
+      "retries": 0,
+      "wasmResourcesMs": [
+        9,
+        21
+      ],
+      "importMs": 30,
+      "initMs": 134,
+      "parametersMs": 228,
+      "verificationMs": 2579,
+      "verifiedMs": 2810,
+      "longTasks": 1,
+      "heapAfter": 8615052,
+      "proofHTTP": []
+    },
+    {
+      "name": "rc2-proof-1",
+      "ok": true,
+      "failures": [],
+      "sessionMs": 22836,
+      "domMs": 1156,
+      "visibleMs": 17299,
+      "operationMs": 16279,
+      "within": true,
+      "source": "cache",
+      "s3": 0,
+      "rangeSpanMs": null,
+      "retries": 0,
+      "wasmResourcesMs": [
+        7,
+        17
+      ],
+      "importMs": 30,
+      "initMs": 111,
+      "parametersMs": 306,
+      "verificationMs": 3192,
+      "verifiedMs": 3502,
+      "longTasks": 2,
+      "heapAfter": 8585832,
+      "proofHTTP": [
+        [
+          "POST",
+          202
+        ],
+        [
+          "OPTIONS",
+          200
+        ],
+        [
+          "GET",
+          200
+        ],
+        [
+          "OPTIONS",
+          200
+        ]
+      ]
+    },
+    {
+      "name": "rc2-proof-2",
+      "ok": true,
+      "failures": [],
+      "sessionMs": 22611,
+      "domMs": 1196,
+      "visibleMs": 16765,
+      "operationMs": 16323,
+      "within": true,
+      "source": "cache",
+      "s3": 0,
+      "rangeSpanMs": null,
+      "retries": 0,
+      "wasmResourcesMs": [
+        13,
+        27
+      ],
+      "importMs": 54,
+      "initMs": 158,
+      "parametersMs": 264,
+      "verificationMs": 3430,
+      "verifiedMs": 3699,
+      "longTasks": 2,
+      "heapAfter": 9103456,
+      "proofHTTP": [
+        [
+          "OPTIONS",
+          200
+        ],
+        [
+          "POST",
+          202
+        ],
+        [
+          "GET",
+          200
+        ],
+        [
+          "OPTIONS",
+          200
+        ]
+      ]
+    },
+    {
+      "name": "rc3-cold-1",
+      "ok": true,
+      "failures": [],
+      "sessionMs": 68720,
+      "domMs": 4821,
+      "visibleMs": 62526,
+      "operationMs": 62526,
+      "within": false,
+      "source": "official",
+      "s3": 36,
+      "rangeSpanMs": 26117,
+      "retries": 0,
+      "wasmResourcesMs": [
+        11107,
+        56993
+      ],
+      "importMs": 13681,
+      "initMs": 43503,
+      "parametersMs": 37318,
+      "verificationMs": 5307,
+      "verifiedMs": 62503,
+      "longTasks": 2,
+      "heapAfter": 8368136,
+      "proofHTTP": []
+    },
+    {
+      "name": "rc3-cold-2",
+      "ok": true,
+      "failures": [],
+      "sessionMs": 59629,
+      "domMs": 2938,
+      "visibleMs": 55339,
+      "operationMs": 55339,
+      "within": true,
+      "source": "official",
+      "s3": 36,
+      "rangeSpanMs": 31165,
+      "retries": 0,
+      "wasmResourcesMs": [
+        5004,
+        48654
+      ],
+      "importMs": 11347,
+      "initMs": 39231,
+      "parametersMs": 31419,
+      "verificationMs": 4708,
+      "verifiedMs": 55306,
+      "longTasks": 5,
+      "heapAfter": 8317424,
+      "proofHTTP": []
+    },
+    {
+      "name": "rc3-cold-3",
+      "ok": true,
+      "failures": [],
+      "sessionMs": 51479,
+      "domMs": 2806,
+      "visibleMs": 47768,
+      "operationMs": 47768,
+      "within": true,
+      "source": "official",
+      "s3": 36,
+      "rangeSpanMs": 24022,
+      "retries": 0,
+      "wasmResourcesMs": [
+        10207,
+        42949
+      ],
+      "importMs": 12051,
+      "initMs": 31072,
+      "parametersMs": 24299,
+      "verificationMs": 4613,
+      "verifiedMs": 47743,
+      "longTasks": 2,
+      "heapAfter": 8332564,
+      "proofHTTP": []
+    },
+    {
+      "name": "rc3-cold-4",
+      "ok": true,
+      "failures": [],
+      "sessionMs": 45996,
+      "domMs": 2732,
+      "visibleMs": 42299,
+      "operationMs": 42299,
+      "within": true,
+      "source": "official",
+      "s3": 36,
+      "rangeSpanMs": 15445,
+      "retries": 0,
+      "wasmResourcesMs": [
+        9785,
+        37721
+      ],
+      "importMs": 6548,
+      "initMs": 31306,
+      "parametersMs": 19606,
+      "verificationMs": 4417,
+      "verifiedMs": 42278,
+      "longTasks": 2,
+      "heapAfter": 8591356,
+      "proofHTTP": []
+    },
+    {
+      "name": "rc3-cold-5",
+      "ok": true,
+      "failures": [],
+      "sessionMs": 56746,
+      "domMs": 4020,
+      "visibleMs": 51890,
+      "operationMs": 51890,
+      "within": true,
+      "source": "official",
+      "s3": 36,
+      "rangeSpanMs": 12779,
+      "retries": 0,
+      "wasmResourcesMs": [
+        21782,
+        48401
+      ],
+      "importMs": 17869,
+      "initMs": 30632,
+      "parametersMs": 24759,
+      "verificationMs": 3366,
+      "verifiedMs": 51874,
+      "longTasks": 2,
+      "heapAfter": 7899456,
+      "proofHTTP": []
+    },
+    {
+      "name": "rc3-warm-1",
+      "ok": true,
+      "failures": [],
+      "sessionMs": 5345,
+      "domMs": 1245,
+      "visibleMs": 3023,
+      "operationMs": 3023,
+      "within": true,
+      "source": "cache",
+      "s3": 0,
+      "rangeSpanMs": null,
+      "retries": 0,
+      "wasmResourcesMs": [
+        11,
+        27
+      ],
+      "importMs": 44,
+      "initMs": 135,
+      "parametersMs": 279,
+      "verificationMs": 2739,
+      "verifiedMs": 3022,
+      "longTasks": 2,
+      "heapAfter": 9290100,
+      "proofHTTP": []
+    },
+    {
+      "name": "rc3-warm-2",
+      "ok": true,
+      "failures": [],
+      "sessionMs": 5220,
+      "domMs": 988,
+      "visibleMs": 3225,
+      "operationMs": 3225,
+      "within": true,
+      "source": "cache",
+      "s3": 0,
+      "rangeSpanMs": null,
+      "retries": 0,
+      "wasmResourcesMs": [
+        43,
+        82
+      ],
+      "importMs": 63,
+      "initMs": 217,
+      "parametersMs": 305,
+      "verificationMs": 2916,
+      "verifiedMs": 3224,
+      "longTasks": 2,
+      "heapAfter": 10191856,
+      "proofHTTP": []
+    },
+    {
+      "name": "rc3-warm-3",
+      "ok": true,
+      "failures": [],
+      "sessionMs": 6046,
+      "domMs": 1147,
+      "visibleMs": 3779,
+      "operationMs": 3779,
+      "within": true,
+      "source": "cache",
+      "s3": 0,
+      "rangeSpanMs": null,
+      "retries": 0,
+      "wasmResourcesMs": [
+        92,
+        157
+      ],
+      "importMs": 82,
+      "initMs": 229,
+      "parametersMs": 346,
+      "verificationMs": 3429,
+      "verifiedMs": 3778,
+      "longTasks": 2,
+      "heapAfter": 8747360,
+      "proofHTTP": []
+    },
+    {
+      "name": "rc3-warm-4",
+      "ok": true,
+      "failures": [],
+      "sessionMs": 5114,
+      "domMs": 1160,
+      "visibleMs": 3194,
+      "operationMs": 3194,
+      "within": true,
+      "source": "cache",
+      "s3": 0,
+      "rangeSpanMs": null,
+      "retries": 0,
+      "wasmResourcesMs": [
+        11,
+        23
+      ],
+      "importMs": 34,
+      "initMs": 133,
+      "parametersMs": 374,
+      "verificationMs": 2817,
+      "verifiedMs": 3194,
+      "longTasks": 1,
+      "heapAfter": 10270040,
+      "proofHTTP": []
+    },
+    {
+      "name": "rc3-warm-5",
+      "ok": true,
+      "failures": [],
+      "sessionMs": 4889,
+      "domMs": 1093,
+      "visibleMs": 3072,
+      "operationMs": 3072,
+      "within": true,
+      "source": "cache",
+      "s3": 0,
+      "rangeSpanMs": null,
+      "retries": 0,
+      "wasmResourcesMs": [
+        11,
+        22
+      ],
+      "importMs": 36,
+      "initMs": 142,
+      "parametersMs": 332,
+      "verificationMs": 2735,
+      "verifiedMs": 3071,
+      "longTasks": 2,
+      "heapAfter": 8702956,
+      "proofHTTP": []
+    },
+    {
+      "name": "rc3-proof-1",
+      "ok": true,
+      "failures": [],
+      "sessionMs": 22354,
+      "domMs": 1118,
+      "visibleMs": 17096,
+      "operationMs": 16405,
+      "within": true,
+      "source": "cache",
+      "s3": 0,
+      "rangeSpanMs": null,
+      "retries": 0,
+      "wasmResourcesMs": [
+        11,
+        26
+      ],
+      "importMs": 21,
+      "initMs": 141,
+      "parametersMs": 432,
+      "verificationMs": 3012,
+      "verifiedMs": 3446,
+      "longTasks": 2,
+      "heapAfter": 8582336,
+      "proofHTTP": [
+        [
+          "POST",
+          202
+        ],
+        [
+          "OPTIONS",
+          200
+        ],
+        [
+          "GET",
+          200
+        ],
+        [
+          "OPTIONS",
+          200
+        ]
+      ]
+    },
+    {
+      "name": "rc3-proof-2",
+      "ok": true,
+      "failures": [],
+      "sessionMs": 22118,
+      "domMs": 1161,
+      "visibleMs": 16798,
+      "operationMs": 16343,
+      "within": true,
+      "source": "cache",
+      "s3": 0,
+      "rangeSpanMs": null,
+      "retries": 0,
+      "wasmResourcesMs": [
+        8,
+        20
+      ],
+      "importMs": 20,
+      "initMs": 132,
+      "parametersMs": 295,
+      "verificationMs": 3106,
+      "verifiedMs": 3404,
+      "longTasks": 2,
+      "heapAfter": 9246324,
+      "proofHTTP": [
+        [
+          "POST",
+          202
+        ],
+        [
+          "OPTIONS",
+          200
+        ],
+        [
+          "GET",
+          200
+        ],
+        [
+          "OPTIONS",
+          200
+        ]
+      ]
+    },
+    {
+      "name": "rc4-cold-1",
+      "ok": true,
+      "failures": [],
+      "sessionMs": 28364,
+      "domMs": 1948,
+      "visibleMs": 25435,
+      "operationMs": 25435,
+      "within": true,
+      "source": "official",
+      "s3": 36,
+      "rangeSpanMs": 9589,
+      "retries": 0,
+      "wasmResourcesMs": [
+        3489,
+        22177
+      ],
+      "importMs": 5012,
+      "initMs": 17267,
+      "parametersMs": 9817,
+      "verificationMs": 3135,
+      "verifiedMs": 25416,
+      "longTasks": 1,
+      "heapAfter": 9246756,
+      "proofHTTP": []
+    },
+    {
+      "name": "rc4-cold-2",
+      "ok": true,
+      "failures": [],
+      "sessionMs": 36135,
+      "domMs": 2942,
+      "visibleMs": 32308,
+      "operationMs": 32308,
+      "within": true,
+      "source": "official",
+      "s3": 36,
+      "rangeSpanMs": 10252,
+      "retries": 0,
+      "wasmResourcesMs": [
+        4206,
+        28844
+      ],
+      "importMs": 3970,
+      "initMs": 25001,
+      "parametersMs": 10561,
+      "verificationMs": 3306,
+      "verifiedMs": 32284,
+      "longTasks": 1,
+      "heapAfter": 7886324,
+      "proofHTTP": []
+    },
+    {
+      "name": "rc4-cold-3",
+      "ok": true,
+      "failures": [],
+      "sessionMs": 22266,
+      "domMs": 2396,
+      "visibleMs": 18891,
+      "operationMs": 18891,
+      "within": true,
+      "source": "official",
+      "s3": 36,
+      "rangeSpanMs": 8473,
+      "retries": 0,
+      "wasmResourcesMs": [
+        2789,
+        14507
+      ],
+      "importMs": 3661,
+      "initMs": 11816,
+      "parametersMs": 8966,
+      "verificationMs": 3393,
+      "verifiedMs": 18875,
+      "longTasks": 1,
+      "heapAfter": 9147036,
+      "proofHTTP": []
+    },
+    {
+      "name": "rc4-cold-4",
+      "ok": true,
+      "failures": [],
+      "sessionMs": 25403,
+      "domMs": 1731,
+      "visibleMs": 22843,
+      "operationMs": 22843,
+      "within": true,
+      "source": "official",
+      "s3": 36,
+      "rangeSpanMs": 8369,
+      "retries": 0,
+      "wasmResourcesMs": [
+        2793,
+        19078
+      ],
+      "importMs": 2803,
+      "initMs": 16376,
+      "parametersMs": 8617,
+      "verificationMs": 3644,
+      "verifiedMs": 22827,
+      "longTasks": 1,
+      "heapAfter": 9335576,
+      "proofHTTP": []
+    },
+    {
+      "name": "rc4-cold-5",
+      "ok": true,
+      "failures": [],
+      "sessionMs": 18433,
+      "domMs": 1845,
+      "visibleMs": 15715,
+      "operationMs": 15715,
+      "within": true,
+      "source": "official",
+      "s3": 36,
+      "rangeSpanMs": 12114,
+      "retries": 0,
+      "wasmResourcesMs": [
+        1561,
+        4623
+      ],
+      "importMs": 1571,
+      "initMs": 3363,
+      "parametersMs": 12413,
+      "verificationMs": 3281,
+      "verifiedMs": 15698,
+      "longTasks": 1,
+      "heapAfter": 8782712,
+      "proofHTTP": []
+    },
+    {
+      "name": "rc4-warm-1",
+      "ok": true,
+      "failures": [],
+      "sessionMs": 4881,
+      "domMs": 1096,
+      "visibleMs": 2970,
+      "operationMs": 2970,
+      "within": true,
+      "source": "cache",
+      "s3": 0,
+      "rangeSpanMs": null,
+      "retries": 0,
+      "wasmResourcesMs": [
+        8,
+        22
+      ],
+      "importMs": 34,
+      "initMs": 149,
+      "parametersMs": 245,
+      "verificationMs": 2721,
+      "verifiedMs": 2969,
+      "longTasks": 1,
+      "heapAfter": 8689688,
+      "proofHTTP": []
+    },
+    {
+      "name": "rc4-warm-2",
+      "ok": true,
+      "failures": [],
+      "sessionMs": 5488,
+      "domMs": 1213,
+      "visibleMs": 3480,
+      "operationMs": 3480,
+      "within": true,
+      "source": "cache",
+      "s3": 0,
+      "rangeSpanMs": null,
+      "retries": 0,
+      "wasmResourcesMs": [
+        8,
+        21
+      ],
+      "importMs": 32,
+      "initMs": 154,
+      "parametersMs": 306,
+      "verificationMs": 3170,
+      "verifiedMs": 3479,
+      "longTasks": 1,
+      "heapAfter": 8700300,
+      "proofHTTP": []
+    },
+    {
+      "name": "rc4-warm-3",
+      "ok": true,
+      "failures": [],
+      "sessionMs": 4819,
+      "domMs": 1144,
+      "visibleMs": 2851,
+      "operationMs": 2851,
+      "within": true,
+      "source": "cache",
+      "s3": 0,
+      "rangeSpanMs": null,
+      "retries": 0,
+      "wasmResourcesMs": [
+        8,
+        22
+      ],
+      "importMs": 33,
+      "initMs": 156,
+      "parametersMs": 229,
+      "verificationMs": 2618,
+      "verifiedMs": 2850,
+      "longTasks": 1,
+      "heapAfter": 8674860,
+      "proofHTTP": []
+    },
+    {
+      "name": "rc4-warm-4",
+      "ok": true,
+      "failures": [],
+      "sessionMs": 4979,
+      "domMs": 1147,
+      "visibleMs": 2989,
+      "operationMs": 2989,
+      "within": true,
+      "source": "cache",
+      "s3": 0,
+      "rangeSpanMs": null,
+      "retries": 0,
+      "wasmResourcesMs": [
+        8,
+        21
+      ],
+      "importMs": 37,
+      "initMs": 158,
+      "parametersMs": 300,
+      "verificationMs": 2684,
+      "verifiedMs": 2988,
+      "longTasks": 1,
+      "heapAfter": 8686488,
+      "proofHTTP": []
+    },
+    {
+      "name": "rc4-warm-5",
+      "ok": true,
+      "failures": [],
+      "sessionMs": 4993,
+      "domMs": 1116,
+      "visibleMs": 3065,
+      "operationMs": 3065,
+      "within": true,
+      "source": "cache",
+      "s3": 0,
+      "rangeSpanMs": null,
+      "retries": 0,
+      "wasmResourcesMs": [
+        7,
+        23
+      ],
+      "importMs": 44,
+      "initMs": 162,
+      "parametersMs": 237,
+      "verificationMs": 2824,
+      "verifiedMs": 3064,
+      "longTasks": 1,
+      "heapAfter": 9982472,
+      "proofHTTP": []
+    },
+    {
+      "name": "rc4-proof-1",
+      "ok": true,
+      "failures": [],
+      "sessionMs": 24493,
+      "domMs": 1321,
+      "visibleMs": 19210,
+      "operationMs": 18199,
+      "within": true,
+      "source": "cache",
+      "s3": 0,
+      "rangeSpanMs": null,
+      "retries": 0,
+      "wasmResourcesMs": [
+        11,
+        28
+      ],
+      "importMs": 25,
+      "initMs": 152,
+      "parametersMs": 288,
+      "verificationMs": 2920,
+      "verifiedMs": 3212,
+      "longTasks": 2,
+      "heapAfter": 8529924,
+      "proofHTTP": [
+        [
+          "POST",
+          202
+        ],
+        [
+          "OPTIONS",
+          200
+        ],
+        [
+          "GET",
+          200
+        ],
+        [
+          "OPTIONS",
+          200
+        ]
+      ]
+    },
+    {
+      "name": "rc4-proof-2",
+      "ok": true,
+      "failures": [],
+      "sessionMs": 22038,
+      "domMs": 941,
+      "visibleMs": 17328,
+      "operationMs": 16779,
+      "within": true,
+      "source": "cache",
+      "s3": 0,
+      "rangeSpanMs": null,
+      "retries": 0,
+      "wasmResourcesMs": [
+        11,
+        29
+      ],
+      "importMs": 26,
+      "initMs": 192,
+      "parametersMs": 256,
+      "verificationMs": 2774,
+      "verifiedMs": 3035,
+      "longTasks": 2,
+      "heapAfter": 9170572,
+      "proofHTTP": [
+        [
+          "POST",
+          202
+        ],
+        [
+          "OPTIONS",
+          200
+        ],
+        [
+          "GET",
+          200
+        ],
+        [
+          "OPTIONS",
+          200
+        ]
+      ]
+    }
+  ]
+}

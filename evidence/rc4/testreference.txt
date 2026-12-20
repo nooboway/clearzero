@@ -1,0 +1,37 @@
+
+> fhevm-hardhat-template@0.0.0 test:reference
+> node --test reference/*.test.mjs reference/historical/*.test.mjs
+
+✔ wallet already (2.9303ms)
+✔ wallet known (0.5896ms)
+✔ wallet unknown (3.2153ms)
+✔ wallet wrong (1.2006ms)
+✔ wallet rejected (1.366ms)
+✔ only the designated guarded pair per mode (0.8009ms)
+✔ review binds creditor, invoice and displays authorized value (2.7612ms)
+✔ exclusive progression deadline and inclusive release (1.7131ms)
+✔ release manifest rejects wrong networks, origins, schema, key IDs, digests and capacity (5.186ms)
+✔ truncation and same-size bit errors are rejected (35.3428ms)
+✔ reuses a complete pair offline and replaces corrupted data from real-format ranges (115.5268ms)
+✔ interrupted download never commits partial bytes (1788.013ms)
+✔ rotated KMS failure blocks use even with matching local checksum (9.1889ms)
+✔ runtime deduplicates concurrent calls and retries failures with a bound (9.8973ms)
+✔ same-tab retry resumes only matching ranges and clears them on a bad digest (3575.5117ms)
+✔ guarded edge, membership, conservation and reservation bounds (15.6366ms)
+✔ independent 2000-graph oracle stress: conservation, bounds and failure rollback (181.4147ms)
+✔ HISTORICAL DEFECT: zero-value obligation is rejected by oracle while contract documentation permits it (2.7895ms)
+✔ independent 2000-graph oracle stress: conservation, bounds and failure rollback (218.822ms)
+✔ A-D (14.0079ms)
+✔ bounds and duplicates (5.2364ms)
+✔ 1000 seeded graphs (135.5867ms)
+✔ six shared slots, exact tail and fourth attempt retain assembled ranges (1869.8016ms)
+✔ four failures exhaust a range and cancel remaining work (1783.7209ms)
+✔ enclosing deadline cancels backoff before a retry starts (17.0919ms)
+ℹ tests 25
+ℹ suites 0
+ℹ pass 25
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5896.5834

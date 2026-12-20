@@ -1,0 +1,55 @@
+{
+  "at": "2026-12-20T23:34:29.755Z",
+  "discovery": {
+    "fheKeyInfo": [
+      {
+        "fhePublicKey": {
+          "dataId": "1809251394333065553493296640760748560207343510400633813116524750123642650627",
+          "urls": [
+            "https://zama-mpc-testnet-public-efd88e2b.s3.eu-west-1.amazonaws.com/PUB-p1/PublicKey/0400000000000000000000000000000000000000000000000000000000000003"
+          ]
+        }
+      }
+    ],
+    "crs": {
+      "2048": {
+        "dataId": "2261564242916331941866620800950935700259179388000792266395655937654553313284",
+        "urls": [
+          "https://zama-mpc-testnet-public-efd88e2b.s3.eu-west-1.amazonaws.com/PUB-p1/CRS/0500000000000000000000000000000000000000000000000000000000000004"
+        ]
+      }
+    }
+  },
+  "headers": {
+    "publicKey": [
+      206,
+      {
+        "accept-ranges": "bytes",
+        "access-control-allow-methods": "GET, HEAD",
+        "access-control-allow-origin": "*",
+        "access-control-expose-headers": "Access-Control-Allow-Origin",
+        "access-control-max-age": "0",
+        "content-length": "1",
+        "content-range": "bytes 0-0/33018",
+        "content-type": "application/octet-stream",
+        "etag": "\"3f37c567486fa5647a1df695932cbff2\"",
+        "last-modified": "Fri, 31 Oct 2025 06:45:21 GMT"
+      }
+    ],
+    "crs": [
+      206,
+      {
+        "accept-ranges": "bytes",
+        "access-control-allow-methods": "GET, HEAD",
+        "access-control-allow-origin": "*",
+        "access-control-expose-headers": "Access-Control-Allow-Origin",
+        "access-control-max-age": "0",
+        "content-length": "1",
+        "content-range": "bytes 0-0/4571368",
+        "content-type": "application/octet-stream",
+        "etag": "\"15a5109573aa2e91257d7db10e2a973a\"",
+        "last-modified": "Tue, 28 Oct 2025 16:39:48 GMT"
+      }
+    ]
+  }
+}

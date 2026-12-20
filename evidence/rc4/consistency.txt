@@ -1,0 +1,4 @@
+Matched RC3 payloads 37
+Deployment, guarded source, historical files and frontend unchanged
+fhe-delivery 32 receipts, fee total in wei 881289900000000 and authorized synthetic balances matched
+engineering-optimization/rc2 31 receipts, fee total in wei 879165500000000 and authorized synthetic balances matched

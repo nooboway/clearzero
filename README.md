@@ -1,50 +1,43 @@
-# ClearZero | BSC testnet
+# ClearZero — Keep the books private.
 
-## Optimization branch · preview only
+A treasury team can owe money to a supplier that owes money to another member of the same group. Paying every invoice in full ties up cash. Sharing every invoice with a central operator exposes the books.
 
-[RC2 application](https://clearzero-rc2-0ebe026.vercel.app) · [Decision](ENGINEERING-SPRINT-STATUS.md) · [New signed round](RELEASE-CANDIDATE-ACCEPTANCE.md) · [31 receipts](evidence/engineering-optimization/rc2/receipts.json)
+ClearZero lets members of a settlement network approve obligations and compute what each party still owes using Zama fully homomorphic encryption on BNB Smart Chain testnet. The contract checks that every payer has reserved enough before releasing any credits. Participants can reconcile their own positions. Observers can see the outcome and the transaction graph.
 
-The preview opens the previously verified historical example. The new three-party round is separate. Use its ID from the acceptance report to inspect it. Only BSC testnet cUSDCMock is supported for this demonstration. The guarded limit is 2–5 participants and 20 obligations. No production financial readiness, professional audit or three-sponsor settlement is claimed. Browser delivery remains network-sensitive.
+[Explore the verified round without a wallet](https://clearzero-rc3-lab-964acfe.vercel.app/#case) · [Frozen live app](https://clearzero-bsc-4e80713f.vercel.app) · [Verified contract](https://repo.sourcify.dev/97/0xf6DE803c23E7fFc563dcA42Bf389CF573a6758CD) · [Release decision](RC4-ACCEPTANCE.md)
 
-## Frozen production baseline · verified browser delivery
+## Three invoices, one funding gap
 
-[Baseline FHE acceptance decision](FHE-REMEDIATION-STATUS.md) · [Signed three-party settlement](FHE-BROWSER-ACCEPTANCE.md) · [Public receipts](evidence/fhe-delivery/receipts.json) · [Measured performance](FHE-PERFORMANCE.md)
+A owes B 100, B owes C 90 and C owes A 80. Gross prefunding would require **270 cUSDCMock**. After netting, A needs **20 cUSDCMock** and B and C each receive 10.
 
-On the [live application](https://clearzero-bsc-4e80713f.vercel.app), choose official cUSDCMock and use **Prepare encryption**. The first load can take over a minute. A verified pair is reused after refresh when browser storage is available. To inspect the latest receipt, paste the following round ID in **Selected round** and choose **Read round**.
+A first reserved 12. The contract withheld settlement and left every invoice outstanding. A supplied another 8 in the same round. A new feasibility proof passed, and the vault settled all three obligations. [Receipts](evidence/engineering-optimization/rc2/receipts.json) and [authorized synthetic reconciliation](evidence/engineering-optimization/rc2/round.ndjson) document the run.
 
-`0x32722aa5d78bf41438d102075dd00cac554786de0ad27c11f782f40409748e3b`
+The **92.59% reduction** compares 20 with gross prefunding of 270 for this synthetic fixture. It says nothing about guaranteed savings, revenue, profitability or reduced transaction fees.
 
-The earlier remediation report below describes the prior deployment. Its FHE timeout was followed by a successful fresh browser round. Use [current setup and verification](FHE-RESEARCH-REPRODUCTION.md) for this release.
+## How it works
 
-[Remediation gate](REMEDIATION-STATUS.md) · [Wallet demo](https://clearzero-bsc-4e80713f.vercel.app) · [Guarded deployment](deployments/phase2.json) · [Sponsor matrix](SPONSORS.md)
+1. The browser verifies the public encryption materials, encrypts inputs and obtains input proofs. Wallets authorize actions.
+2. GuardedClearing tracks approved invoices, encrypted net positions and reserves. Zama coprocessors evaluate encrypted operations.
+3. The contract verifies a signed public feasibility result. Successful settlement updates confidential vault balances. External withdrawal is separate.
 
-Use disposable accounts and synthetic test values only. GuardedClearing supports 2–5 participants and up to 20 obligations. The default workflow uses official cUSDCMock. The separate [Tidepool deployment](deployments/phase3.json) uses an unsupported historical wrapper dependency pairing. No production assurance or completed three-provider settlement.
+[Architecture](ARCHITECTURE.md) · [Financial model](FINANCIAL-MODEL.md) · [Privacy boundaries](PRIVACY-MODEL.md)
 
-## Verify the supported application
+## Reproduce
 
-Use a fresh Git clone with Node 24.15, npm 11, installed Chrome stable and internet access for package, compiler, RPC and provider reads. Playwright Core is locked in the root package. No private credentials are required.
+Use Node 24, npm, Git and Chrome. From a fresh checkout run the following non-spending checks.
 
-```powershell
+~~~sh
 npm ci
 npm ci --prefix treasury --ignore-scripts
 npm run compile
 npm test
 npm run test:reference
-npm run build:ts
 npm run build
-npm run test:browser
-npm run test:treasury
-node treasury/browser-test.mjs read connect
-node scripts/verify-guarded.mjs
-git diff --exit-code -- evidence deployments
-```
+node scripts/rc4-release.mjs
+~~~
 
-The last browser check creates a disposable local profile and signs a Sepolia login. Use only the shown arguments. No transactions are needed. The two mobile and desktop tests use local static files and live reads. To compare a matching release build to production run `node scripts/accept-browser.mjs https://clearzero-bsc-4e80713f.vercel.app` at the implementation commit in the hosted release.json. From the documentation branch use `node scripts/verify-release.mjs` for an independent full-file comparison against the recorded manifest. Use `node scripts/hosted-login.mjs` to exercise sign-in and encryption without sending transactions. Only publish the release manifest and its listed files. Preserve the generated hashes and use a clean checkout.
+[Verification guide](VERIFICATION.md) includes browser checks, exact releases and evidence. The full signed runs used staging and preview. The production browser check covered proof preparation only.
 
-Historical evidence regeneration is separate. In a disposable copy only, `node treasury/test.mjs --record` refreshes the two Sepolia reconciliation records. Phase I launchers are retired. The independent assessments and recorded transactions remain historical, including demonstrations of duplicate reuse.
+## Limits
 
-## Records
-
-- [Guarded clearing](PHASE-II.md) and [Tidepool](PHASE-III.md)
-- [Sepolia treasury](PHASE-IV.md) and [browser evidence](PHASE-IV-B.md)
-- [Historical Phase I report](REPORT.md), [hardening](HARDENING.md) and [capacity limits](remediation/CAPACITY.md)
+Use synthetic test assets only. The guarded contract accepts 2–5 members and up to 20 obligations. Cold encryption preparation can exceed a minute. Public metadata can reveal business relationships. Historical Tidepool, NEAR and Privacy Pools work is separate. AnomaPay execution is blocked. ClearZero is a testnet prototype without a production security sign-off.
