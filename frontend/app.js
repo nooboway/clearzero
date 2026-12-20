@@ -160,6 +160,9 @@ async function sdk(){
  if(f&&Date.now()<readyUntil)return f
  if(inFlight)return inFlight
  $('#prime').disabled=true
+ delete state.dataset.metrics
+ const started=Date.now()
+ const timer=setInterval(()=>{$('#elapsed').textContent=Math.floor((Date.now()-started)/1000)+'s elapsed · public downloads can take several minutes on slow links.'},1000)
  inFlight=prepare({engine,makeClient,notify,manifest,store:async()=>caches.open('clearzero-public-v1')}).then(({client,source,saved,timings})=>{
  state.dataset.metrics=JSON.stringify({source,saved,...runtimeStats,...timings})
  readyUntil=Date.now()+300000
