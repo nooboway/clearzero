@@ -3,7 +3,7 @@ import {sepolia} from 'viem/chains'
 import {DEPLOYMENTS,ENTRYPOINT_DEPOSIT_ABI,ViemRPCInteractor,EvmEntrypointChainAdapter} from '@0xbow/privacy-pools-v2-sdk'
 import fs from 'node:fs'
 import assert from 'node:assert/strict'
-const client=createPublicClient({chain:sepolia,transport:http('https://ethereum-sepolia-rpc.publicnode.com')})
+const client=createPublicClient({chain:sepolia,transport:http(process.argv.includes('--drpc-read-only')?'https://sepolia.drpc.org':'https://ethereum-sepolia-rpc.publicnode.com')})
 assert.equal(await client.getChainId(),11155111)
 const dir='evidence/phase4/',load=name=>JSON.parse(fs.readFileSync(dir+name+'.json'))
 const deployment=DEPLOYMENTS[11155111],deposit=load('deposit')
