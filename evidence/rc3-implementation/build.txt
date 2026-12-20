@@ -1,0 +1,5 @@
+
+> fhevm-hardhat-template@0.0.0 build
+> node scripts/build.mjs
+
+107 reference files. No active legacy browser or script targets permitted.

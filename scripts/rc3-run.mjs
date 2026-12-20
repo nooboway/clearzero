@@ -8,12 +8,13 @@ const roots={base:'https://clearzero-bsc-4e80713f.vercel.app',rc2:'https://clear
 const manifest=JSON.parse(fs.readFileSync('evidence/fhe-delivery/manifest.json'))
 const commits={base:'46acad05edcb7867e3dfc624ae08823ec0d980d4',rc2:'f8d6eb4c457985bc82d71ff661790198758acafc'}
 export async function trial(name,origin,work,opts={}){
- const file=dir+name+'.json'
+ const file=(opts.dir??dir)+name+'.json'
  assert(!fs.existsSync(file),name)
- const t={name,origin,app:commits[Object.keys(roots).find(k=>origin.startsWith(roots[k]))]??'local RC2 diagnostic',os:[os.type(),os.release(),os.arch()],cpu:os.cpus()[0].model,cores:os.cpus().length,available:os.freemem(),sdk:'0.14.9',revision:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),start:new Date().toISOString(),profile:opts.profile?'persistent '+opts.pass:'empty',transport:opts.h1?'http1-control':'default',network:'unshaped shared workstation',net:[]}
+ const t={name,origin,app:opts.commit??commits[Object.keys(roots).find(k=>origin.startsWith(roots[k]))]??'local RC2 diagnostic',os:[os.type(),os.release(),os.arch()],cpu:os.cpus()[0].model,cores:os.cpus().length,available:os.freemem(),sdk:'0.14.9',revision:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),start:new Date().toISOString(),profile:opts.profile?'persistent '+opts.pass:'empty',transport:opts.h1?'http1-control':'default',network:'unshaped shared workstation',net:[]}
  const config={channel:'chrome',headless:true,args:opts.h1?['--disable-http2']:[]}
  const b=opts.profile?await chromium.launchPersistentContext(opts.profile,config):await chromium.launch(config)
  try{
+ t.version=opts.profile?b.browser()?.version():b.version()
  const page=await b.newPage()
  t.chrome=await page.evaluate(()=>navigator.userAgent)
  const c=await page.context().newCDPSession(page)
@@ -57,7 +58,7 @@ export async function trial(name,origin,work,opts={}){
  const metrics=async()=>Object.fromEntries((await c.send('Performance.getMetrics')).metrics.filter(r=>['TaskDuration','ScriptDuration','JSHeapUsedSize'].includes(r.name)).map(r=>[r.name,r.value]))
  const clock=Date.now()
  try{
- await page.goto(origin,{waitUntil:'domcontentloaded',timeout:65000})
+ await page.goto(origin,{waitUntil:'domcontentloaded',timeout:opts.navigation??65000})
  t.domMs=Date.now()-clock
  t.before=await metrics()
  await work(page,t)

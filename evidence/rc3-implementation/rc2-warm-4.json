@@ -1,0 +1,48 @@
+{
+  "name": "rc2-warm-4",
+  "origin": "https://clearzero-rc2-0ebe026.vercel.app/",
+  "app": "f8d6eb4c457985bc82d71ff661790198758acafc",
+  "os": [
+    "Windows_NT",
+    "10.0.26300",
+    "x64"
+  ],
+  "cpu": "Intel(R) Core(TM) i5-10310U CPU @ 1.70GHz",
+  "cores": 8,
+  "available": 6003138560,
+  "sdk": "0.14.9",
+  "revision": "b2378ef1b16a97f8f26fdc1d2ea6afaaebe80837",
+  "start": "2026-12-20T20:51:54.420Z",
+  "profile": "persistent warm",
+  "transport": "default",
+  "network": "unshaped shared workstation",
+  "net": [
+    {
+      "resource": "clearzero-rc2-0ebe026.vercel.app/",
+      "method": "GET",
+      "start": 193364.134242,
+      "failed": "net::ERR_NAME_NOT_RESOLVED",
+      "elapsed": 412,
+      "bodyMs": null,
+      "bytes": 184387,
+      "Mbps": 3.5803300970873786
+    }
+  ],
+  "version": "159.0.8154.108",
+  "chrome": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+  "ok": false,
+  "error": "page.goto: net::ERR_NAME_NOT_RESOLVED at [url]",
+  "after": {
+    "ScriptDuration": 0,
+    "TaskDuration": 0.016859,
+    "JSHeapUsedSize": 616720
+  },
+  "browser": {
+    "wasm": [],
+    "hash": [],
+    "long": [],
+    "events": [],
+    "paint": []
+  },
+  "end": "2026-12-20T20:51:55.450Z"
+}

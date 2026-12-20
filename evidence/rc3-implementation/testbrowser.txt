@@ -1,0 +1,19 @@
+
+> fhevm-hardhat-template@0.0.0 test:browser
+> node scripts/accept-browser.mjs
+
+2026-12-20T21:42:52.647Z https://clearzero.test b2378ef1b16a97f8f26fdc1d2ea6afaaebe80837
+PASS 1440 /funding.html 419 698 /funding.html /funding.js
+Sepolia ETH enabled · minimum 1 wei · screening fee 0 bps
+PASS 1440 /treasury.html 364 1983 /treasury.html /shield.js
+Block 149650428 · ctUSDC · Settled · 1/1 approvals · version 2 · deadline Sun, 20 Dec 2026 04:04:24 GMT
+PASS 1440 /?asset=tidepool 656 6340 / /app.js /chunk-OM6642DS.js /chunk-CYLST46G.js /chunk-RM77TWTZ.js /chunk-E3HA5K63.js /chunk-476ZUILE.js /chunk-RFR6PB2U.js
+Block 149650423 · cUSDCMock · Settled · 3/3 approvals · version 2 · deadline Mon, 21 Dec 2026 07:02:19 GMT
+PASS 1440 / 609 6405 / /app.js /chunk-OM6642DS.js /chunk-CYLST46G.js /chunk-RFR6PB2U.js /chunk-476ZUILE.js /chunk-E3HA5K63.js /chunk-RM77TWTZ.js
+PASS 390 /funding.html 226 379 /funding.html /funding.js
+Block 149650437 · cUSDCMock · Settled · 3/3 approvals · version 2 · deadline Mon, 21 Dec 2026 07:02:19 GMT
+PASS 390 / 385 2022 / /app.js /chunk-OM6642DS.js /chunk-CYLST46G.js /chunk-RFR6PB2U.js /chunk-476ZUILE.js /chunk-RM77TWTZ.js /chunk-E3HA5K63.js
+Block 149650439 · ctUSDC · Settled · 1/1 approvals · version 2 · deadline Sun, 20 Dec 2026 04:04:24 GMT
+PASS 390 /?asset=tidepool 398 2623 / /app.js /chunk-OM6642DS.js /chunk-476ZUILE.js /chunk-RFR6PB2U.js /chunk-CYLST46G.js /chunk-RM77TWTZ.js /chunk-E3HA5K63.js
+Sepolia ETH enabled · minimum 1 wei · screening fee 0 bps
+PASS 390 /treasury.html 211 4599 /treasury.html /shield.js

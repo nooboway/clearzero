@@ -1,0 +1,97 @@
+{
+  "name": "base-cold-5",
+  "origin": "https://clearzero-bsc-4e80713f.vercel.app/",
+  "app": "46acad05edcb7867e3dfc624ae08823ec0d980d4",
+  "os": [
+    "Windows_NT",
+    "10.0.26300",
+    "x64"
+  ],
+  "cpu": "Intel(R) Core(TM) i5-10310U CPU @ 1.70GHz",
+  "cores": 8,
+  "available": 6252748800,
+  "sdk": "0.14.9",
+  "revision": "b2378ef1b16a97f8f26fdc1d2ea6afaaebe80837",
+  "start": "2026-12-20T20:43:36.804Z",
+  "profile": "persistent cold",
+  "transport": "default",
+  "network": "unshaped shared workstation",
+  "net": [
+    {
+      "resource": "clearzero-bsc-4e80713f.vercel.app/",
+      "method": "GET",
+      "start": 192866.682643,
+      "status": 200,
+      "protocol": "h2",
+      "encoded": "br",
+      "disk": false,
+      "worker": false,
+      "cache": "HIT",
+      "head": 192896.939577,
+      "ttfb": 30252.368,
+      "connect": 488.3629999999994,
+      "elapsed": 30255,
+      "bodyMs": -1,
+      "bytes": 4426,
+      "Mbps": 0.001170318955544538
+    },
+    {
+      "resource": "clearzero-bsc-4e80713f.vercel.app/app.js",
+      "method": "GET",
+      "start": 192896.948422,
+      "failed": "net::ERR_NETWORK_CHANGED"
+    },
+    {
+      "resource": "clearzero-bsc-4e80713f.vercel.app/favicon.ico",
+      "method": "GET",
+      "start": 192900.826893,
+      "status": 404,
+      "protocol": "h2",
+      "disk": false,
+      "worker": false,
+      "head": 192904.006461,
+      "ttfb": 3177.171,
+      "connect": 501.0510000000004,
+      "elapsed": 3179,
+      "bodyMs": -1,
+      "bytes": 288,
+      "Mbps": 0.0007247562126454861
+    }
+  ],
+  "version": "159.0.8154.108",
+  "chrome": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+  "domMs": 34163,
+  "before": {
+    "ScriptDuration": 0.001958,
+    "TaskDuration": 0.099992,
+    "JSHeapUsedSize": 1512864
+  },
+  "pass": "cold",
+  "sourceTrial": 5,
+  "preIntentRequests": 0,
+  "attempts": [],
+  "ok": false,
+  "error": "page.waitForFunction: Timeout 450000ms exceeded.",
+  "after": {
+    "ScriptDuration": 1.103626,
+    "TaskDuration": 9.015311,
+    "JSHeapUsedSize": 2229792
+  },
+  "browser": {
+    "wasm": [],
+    "hash": [],
+    "long": [],
+    "events": [],
+    "paint": [
+      [
+        "first-paint",
+        30372
+      ],
+      [
+        "first-contentful-paint",
+        30372
+      ]
+    ]
+  },
+  "end": "2026-12-20T20:51:41.786Z"
+}
