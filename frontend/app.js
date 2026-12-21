@@ -42,7 +42,7 @@ function show(i) {
   $('#status').textContent = r.ok ? 'Settled' : 'Withheld';
   $('#explain').textContent = notes[i];
   $('#headline').textContent =
-    (r.ok ? gross + ' cleared' : '270 withheld') + ' · ' + (i && r.ok ? 20 : 0) + ' transferred';
+    (r.ok ? gross + ' cleared' : '270 withheld') + ' / ' + (i && r.ok ? 20 : 0) + ' transferred';
   $('#summary').textContent = r.ok
     ? ((1 - (i ? 20 : 0) / gross) * 100).toFixed(1) + '% less payer liquidity vs. gross funding'
     : '8 cUSDCMock funding gap';
@@ -90,13 +90,13 @@ function show(i) {
     r.hash +
     '">Block ' +
     r.block +
-    ' · View receipt ↗</a>';
+    ' / View receipt ↗</a>';
   $('#metrics').textContent =
-    r.transactions + ' transactions · ' + r.gas.toLocaleString() + ' gas · ' + r.ms / 1000 + 's proof retrieval';
+    r.transactions + ' transactions / ' + r.gas.toLocaleString() + ' gas / ' + r.ms / 1000 + 's proof retrieval';
 }
 names.forEach((n, i) => {
   let b = document.createElement('button');
-  b.textContent = '0' + (i + 1) + '  ' + n;
+  b.textContent = n;
   b.onclick = () => show(i);
   $('#archive nav').append(b);
 });
@@ -107,7 +107,7 @@ import short from '../evidence/phase3/short.json';
 const tide=new URLSearchParams(location.search).get('asset')==='tidepool';
 if(tide){
  $('#trial').hidden=true;
- $('#workspace').textContent='Phase III · Tidepool ctUSDC';
+ $('#workspace').textContent='Phase III / Tidepool ctUSDC';
 
 }
 const z = tide?tideVault.address:'0xf6DE803c23E7fFc563dcA42Bf389CF573a6758CD',
@@ -116,8 +116,8 @@ const z = tide?tideVault.address:'0xf6DE803c23E7fFc563dcA42Bf389CF573a6758CD',
 const mode=tide?'tidepool':'official'
 const unit=tide?'ctUSDC':'cUSDCMock'
 requireGuarded(mode,z,t)
-$('#selected').textContent=tide?'Experimental · Tidepool ctUSDC (unsupported wrapper dependency pairing)':'Phase II · official cUSDCMock'
-$('#addresses').textContent='Vault '+z+' · Settlement asset '+t
+$('#selected').textContent=tide?'Experimental / Tidepool ctUSDC (unsupported wrapper dependency pairing)':'Official cUSDCMock'
+$('#addresses').textContent='Vault '+z+' / Settlement asset '+t
 $('#source').href='https://repo.sourcify.dev/97/'+z
 $('#roundId').value=tide?short.id:'0x32722aa5d78bf41438d102075dd00cac554786de0ad27c11f782f40409748e3b'
 const c = createPublicClient({ chain: bscTestnet, transport: http('https://bsc-testnet-rpc.publicnode.com') });
@@ -128,7 +128,7 @@ async function connect() {
   await onboard(window.ethereum);
   [account] = await ethereum.request({ method: 'eth_requestAccounts' });
   w = createWalletClient({ account, chain: bscTestnet, transport: custom(ethereum) });
-  $('#walletState').textContent = 'Wallet connected · chain 97';
+  $('#walletState').textContent = 'Wallet connected / chain 97';
   $('#connect').textContent = account.slice(0, 6) + '…' + account.slice(-4);
 }
 $('#connect').onclick = () => connect().catch((e) => message(e.code===4001?'Request rejected. Reconnect when ready.':e.message));
@@ -175,7 +175,7 @@ async function sdk(){
  $('#prime').disabled=true;$('#stop').hidden=false
  delete state.dataset.metrics
  const started=Date.now()
- const timer=setInterval(()=>{$('#elapsed').textContent=Math.floor((Date.now()-started)/1000)+'s elapsed · public downloads can take several minutes on slow links.'},1000)
+ const timer=setInterval(()=>{$('#elapsed').textContent=Math.floor((Date.now()-started)/1000)+'s elapsed / public downloads can take several minutes on slow links.'},1000)
  inFlight=prepare({resume,engine,makeClient,notify,manifest,store:async()=>caches.open('clearzero-public-v1')}).then(({client,source,saved,timings})=>{
  state.dataset.metrics=JSON.stringify({source,saved,...runtimeStats,...timings})
  readyUntil=Date.now()+300000
@@ -183,7 +183,7 @@ async function sdk(){
  return client
  }).catch(error=>{
  invalidate()
- notify((error.message||'Preparation failed').slice(0,165)+' · Check connectivity. Retry here to resume public downloads. Reload if the engine failed.')
+ notify((error.message||'Preparation failed').slice(0,165)+' / Check connectivity. Retry here to resume public downloads. Reload if the engine failed.')
  throw error
  }).finally(()=>{clearInterval(timer);document.querySelector('#elapsed').textContent='';inFlight=undefined;$('#stop').hidden=true;$('#prime').disabled=false;$('#prime').textContent=f?'Refresh and verify':'Retry preparation'})
  return inFlight
@@ -198,7 +198,7 @@ $('#prime').onclick=()=>{invalidate();sdk().catch(()=>{})}
 async function encrypted(params){
  const client=await sdk()
  const begin=performance.now()
- notify('Encrypting locally · generating input proof')
+ notify('Encrypting locally / generating input proof')
  let relayer
  try{
  const result=await bounded(client.encryptValue({...params,options:{signal:AbortSignal.timeout(90000),onProgress:()=>{
@@ -310,7 +310,7 @@ $('form').onsubmit = async (e) => {
         signedPermit,
       }),90000,'Authorized decryption');
 
-      const amount=values.map(v=>formatUnits(BigInt(v.value??v),6)).join(' · ')
+      const amount=values.map(v=>formatUnits(BigInt(v.value??v),6)).join(' / ')
       if(!edge)return message(amount+' '+unit)
       const invoice=await read('invoiceCommitment',[id,BigInt(rest[0])])
       if(op==='inspect')return message('Debtor '+edge[0]+' → creditor '+edge[1]+'\nInvoice '+invoice+'\n'+amount+' '+unit)
@@ -335,7 +335,7 @@ $('form').onsubmit = async (e) => {
         const hash=await w.writeContract(request)
         message('Submitted '+hash)
         const r=await c.waitForTransactionReceipt({hash})
-        return message('Receipt '+r.status+' · '+hash+' · Public test USDC remaining '+formatUnits(await balance(account),6))
+        return message('Receipt '+r.status+' / '+hash+' / Public test USDC remaining '+formatUnits(await balance(account),6))
       }
       if(op==='propose'&&(!isAddress(rest[0])||!/^0x[0-9a-f]{64}$/i.test(rest[1])||value>0xffffffffn))throw Error('Check creditor, salted commitment and uint32 amount.')
       const input = await encrypted({
@@ -376,10 +376,10 @@ $('form').onsubmit = async (e) => {
     message('Awaiting wallet signature')
     const hash = await w.writeContract(request);
 
-    message('Submitted · '+hash+' · Waiting for chain 97 confirmation. Do not resubmit.')
+    message('Submitted / '+hash+' / Waiting for chain 97 confirmation. Do not resubmit.')
     const receipt = await c.waitForTransactionReceipt({ hash,timeout:90000 });
     if(!$('#extra').hidden)await refreshFunding()
-    message('Receipt ' + receipt.status + ' · ' + hash + ' · Decrypt your balance to confirm any movement.');
+    message('Receipt ' + receipt.status + ' / ' + hash + ' / Decrypt your balance to confirm any movement.');
   } catch (e) {
     message(e.code===4001?'Wallet request declined. Reconnect when ready.':(e.shortMessage || e.message).slice(0, 180)+' Check chain 97 RPC and wallet, then retry.');
   } finally {
@@ -420,7 +420,7 @@ async function refreshFunding(){
  ][r[1]]
  const stage=['Missing','Open','Frozen','Checking','Underfunded','Settled','Cancelled'][r[1]]
 
- status.textContent='Block '+block.number+' · '+unit+' · '+stage+(r[1]?' · '+r[4]+'/'+r[3]+' approvals · version '+r[7]+' · deadline '+new Date(Number(r[2])*1000).toUTCString():'')+(expired?' · Expired. Cancel to release reservations.':'')
+ status.textContent='Block '+block.number+' / '+unit+' / '+stage+(r[1]?' / '+r[4]+'/'+r[3]+' approvals / version '+r[7]+' / deadline '+new Date(Number(r[2])*1000).toUTCString():'')+(expired?' / Expired. Cancel to release reservations.':'')
  }catch{if(seq===sequence)status.textContent='Cannot verify round. Check the ID and chain 97 RPC, then retry.'}
 }
 $('#roundId').oninput=()=>{sequence++;$('#next').textContent='';$('#fundingStatus').textContent='Selection changed. Read this round.';$('#action').onchange()}

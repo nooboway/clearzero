@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ClearZero · Keep the books private.</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12' fill='none' stroke='%23ff6534' stroke-width='7'/%3E%3C/svg%3E">
+<link rel="preload" href="/newsreader.woff2" as="font" type="font/woff2" crossorigin><meta name="theme-color" content="#10283b"><title>ClearZero — Keep the books private.</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12' fill='none' stroke='%23005e59' stroke-width='7'/%3E%3C/svg%3E">
 <style>/*theme*/</style>
 </head>
 <body>
@@ -15,16 +15,16 @@
 </div></header>
 <main class="wrap" id="main" tabindex="-1">
 <section id="demo" data-view>
-<div class="heading"><div><h1>Clearing simulator</h1><p>Treasury teams can offset invoices and fund only the difference. Live clearing keeps amounts encrypted.</p></div>
+<div class="heading"><div><h1>Keep the books private.</h1><p>Clear invoices across treasury accounts without revealing individual amounts on-chain. Try this local example without a wallet.</p><p id="overview" aria-live="polite"></p></div>
 <button id="reset" class="plain"><span aria-hidden="true">↺</span> Reset example</button></div>
 <div class="columns">
 <div class="card map">
-<div class="canvas"><div class="maphead"><h2>Obligation network</h2><div class="switch"><button aria-pressed="true" id="grossView">Gross</button><button aria-pressed="false" id="netView">Net</button></div></div>
+<div class="canvas"><div class="maphead"><h2>Who owes whom</h2><div class="switch"><button aria-pressed="true" id="grossView">Gross</button><button aria-pressed="false" id="netView">Net</button></div></div>
 <svg id="cycle" role="img" viewBox="0 0 560 308"></svg>
-<div class="mapfoot"><span>3 participants</span><span>cUSDCMock</span></div></div>
-<div class="editor"><div class="row"><h2>Invoice amounts</h2><small>Synthetic · editable</small></div><div id="inputs"></div><p id="invalid" role="alert"></p></div>
+<div class="mapfoot"><span>Three participants</span><span>cUSDCMock</span></div></div>
+<div class="editor"><div class="row"><h2>Invoice amounts</h2><small>Edit to recalculate</small></div><div id="inputs"></div><p id="invalid" role="alert"></p></div>
 </div>
-<section class="card result"><div class="row"><h2>Liquidity required</h2><span class="tag">Simulation</span></div>
+<section class="card result"><div class="row"><h2>Net liquidity required</h2><span class="tag">Local demo</span></div>
 <div class="big"><span id="netValue"></span> <small>cUSDCMock</small></div>
 <p class="saving" id="saving"></p>
 <div class="row">Gross prefunding <b id="grossValue"></b></div><div class="bar"><div id="grossBar"></div></div>
@@ -34,64 +34,63 @@
 </section></div>
 <section class="card positions"><div class="row"><h2>Participant positions</h2><small>cUSDCMock</small></div><div id="positions"></div></section>
 <p class="note">Local simulation only. No wallet, encryption or transactions. The percentage compares required liquidity with gross prefunding for these invoices, not fees or guaranteed savings.</p>
-<a class="jump" href="#case">Inspect the recorded 270 → 20 settlement →</a>
+<a class="jump" href="#case">See both signed testnet rounds and all 63 receipts →</a>
 </section>
 <section id="case" data-view hidden>
 <h1>Verified settlements</h1><p>Two browser-signed BSC testnet rounds. The figures below are published synthetic values from real executions.</p>
 <div id="records"></div>
 </section>
 <section data-view id="live" hidden>
-<div class="heading"><div><h1>Live clearing</h1><p>Confidential computing with Zama FHE · BSC testnet 97 · <span id="walletState">Wallet disconnected</span></p></div><button id="connect">Connect wallet</button></div>
+<div class="heading"><div><h1>Live clearing</h1><p>Zama FHE on BSC testnet 97. <span id="walletState">Wallet disconnected</span></p></div><button id="connect">Connect wallet</button></div>
 <div class="card pad" id="engine">
-<h2>Prepare confidential computing</h2>
-<p>Your browser downloads and verifies public encryption resources. First use may take several minutes. Verified resources can be reused on later visits. You can explore other tabs here while preparation continues.</p>
+<h2>Prepare encrypted operations</h2>
+<p>Your browser verifies public encryption files. The first download can take several minutes on slow connections. You can explore the demo or records while it runs.</p>
 <p role="status" id="parameters">Choose Prepare encryption to begin.</p><small id="elapsed"></small>
 <div class="actions"><button id="prime">Prepare encryption</button><button class="plain" id="stop" hidden>Cancel and reload</button></div></div>
 <details open><summary>Round workflow</summary><ol><li>Create the round and invite 2–5 participants.</li><li>Propose encrypted invoices. Creditors inspect and approve each one.</li><li>Freeze, aggregate and calculate each participant’s net position.</li><li>Deposit and reserve funds. Check feasibility and submit the signed result.</li><li>If short, add reserves and check again. Once settled, reconcile your private position.</li></ol></details>
-<section class="card pad"><small>LIVE · GUARDED CLEARING · CHAIN 97</small><h2 id="selected">Loading deployment…</h2><p id="addresses"></p><label>Selected round <input id="roundId" size="68" spellcheck="false"></label> <button id="refreshFunding">Read round</button><p id="next" aria-live="polite"></p><p id="fundingStatus" role="status">Waiting for RPC…</p><p>2–5 members · 20 obligations maximum. Counterparties and feasibility are public. Funding and timing can reveal amounts. Use only test assets. This demo is not approved for real funds.</p></section>
+<section class="card pad"><h2 id="selected">Loading deployment…</h2><p id="addresses"></p><label>Selected round <input id="roundId" size="68" spellcheck="false"></label> <button id="refreshFunding">Read round</button><p id="next" aria-live="polite"></p><p id="fundingStatus" role="status">Waiting for RPC…</p><p>2–5 members / 20 obligations maximum. Counterparties and feasibility are public. Funding and timing can reveal amounts. Use only test assets. This demo is not approved for real funds.</p></section>
     
     <details open>
-      <summary id="workspace">Phase II · official cUSDCMock</summary>
+      <summary id="workspace">Phase II / official cUSDCMock</summary>
       <p>
         Choose an action by role. Use a test wallet on chain 97. Values use six decimals. Compare the creditor, amount and salted invoice commitment with your private records. Never enter invoice text. Each write requires a wallet signature and test gas.
       </p>
       <form>
-        <select id="action" aria-label="Wallet operation"></select
-        ><input id="extra" aria-label="Action parameters" placeholder="Action parameters" /><input
+        <label>Wallet operation<select id="action" aria-label="Wallet operation"></select></label><label>Action parameters<input id="extra" aria-label="Action parameters" placeholder="Follow the instructions below" /></label><label>Amount<input inputmode="decimal"
           id="amount" aria-label="Amount"
           placeholder="Amount"
           size="11"
-        /><button id="submit">Continue</button>
+        /></label><button id="submit">Continue</button>
       </form>
       <small id="help"></small>
       <div id="out" role="status"></div>
     </details>
-    <details id="trial"><summary>Run a live shortfall test · two-party trial</summary>
+    <details id="trial"><summary>Run a live shortfall test / two-party trial</summary>
     <p>Generate two disposable wallets in this tab. Never send real assets. Closing or refreshing destroys the keys and access to test funds. Only use test gas on chain 97.</p>
     <p>The wallets sign a fixed sequence for a 20 cUSDCMock obligation. First mint and reserve 12, verify withholding, then mint another 8 and settle the same round. Authorized results and public receipts appear below.</p>
     <button id="prepare">Prepare test wallets</button> <button id="run" disabled>Sign and run test</button>
     <pre id="trace" style="white-space:pre-wrap;overflow-wrap:anywhere" aria-live="polite"></pre></details>
         <details>
-      <summary>Historical Phase III · Base Sepolia → BSC testnet</summary>
+      <summary>Historical Phase III / Base Sepolia → BSC testnet</summary>
 
       <p>Community-operated testnet route. Base Sepolia sent 1.012633 Tidepool test USDC. BSC testnet received 1 USDC for the original invoice. The external transfers are public.</p>
-      <p><a href="https://sepolia.basescan.org/tx/0x4b81c3d85d9aa8088e131818ce486088dcc26a8092b347e132f18a9828b55bc2">Gas bridge</a> · <a href="https://testnet.nearblocks.io/txns/3GTZdZr8GyquA3GesJ88jnHEhdT3V1JQRjtbzcVgy43x">OutLayer quote</a> · <a href="https://sepolia.basescan.org/tx/0x12e51c3c8a6565352d7c5c3be99885077b3c13063d53fd8679612a2b874a8e27">Source</a> · <a href="https://testnet.bscscan.com/tx/0xd12e78011c64c3ebf6f37eb5d8f1631762618c0c6dea14fec093d5a3fcc02ec2">Delivery</a> · <a href="https://testnet.bscscan.com/tx/0x0e0de438232fe8cfaa8cbf8cab6df4a427e77c36462037c867627b0cbc84aef3">Wrap</a> · <a href="https://testnet.bscscan.com/tx/0x4e59acbbc33d31a761ef576adc97b96239bf52b537fc7a62d3737f37e395927d">Deposit</a> · <a href="https://testnet.bscscan.com/tx/0x3a34a2fa0995a851d94af2cc28395ba3f65cb2a997661d054655a5d130f19e0c">Settlement</a></p>
+      <p><a href="https://sepolia.basescan.org/tx/0x4b81c3d85d9aa8088e131818ce486088dcc26a8092b347e132f18a9828b55bc2">Gas bridge</a> / <a href="https://testnet.nearblocks.io/txns/3GTZdZr8GyquA3GesJ88jnHEhdT3V1JQRjtbzcVgy43x">OutLayer quote</a> / <a href="https://sepolia.basescan.org/tx/0x12e51c3c8a6565352d7c5c3be99885077b3c13063d53fd8679612a2b874a8e27">Source</a> / <a href="https://testnet.bscscan.com/tx/0xd12e78011c64c3ebf6f37eb5d8f1631762618c0c6dea14fec093d5a3fcc02ec2">Delivery</a> / <a href="https://testnet.bscscan.com/tx/0x0e0de438232fe8cfaa8cbf8cab6df4a427e77c36462037c867627b0cbc84aef3">Wrap</a> / <a href="https://testnet.bscscan.com/tx/0x4e59acbbc33d31a761ef576adc97b96239bf52b537fc7a62d3737f37e395927d">Deposit</a> / <a href="https://testnet.bscscan.com/tx/0x3a34a2fa0995a851d94af2cc28395ba3f65cb2a997661d054655a5d130f19e0c">Settlement</a></p>
 
-      <p><a href="?asset=tidepool">Tidepool workspace</a> · <a href="?asset=official">Official cUSDCMock workspace</a> · <a href="https://github.com/nooboway/clearzero/tree/main/evidence/phase3">Evidence</a></p>
-      <p><a href="https://repo.sourcify.dev/97/0x1f636cbc430f5aae9f223fdc57575494d628da5e">Wrapper source</a> · <a href="https://repo.sourcify.dev/97/0x291a1dcb5f9cf3fd9748504d92e863c76ca12abd">Vault source</a></p>
+      <p><a href="?asset=tidepool">Tidepool workspace</a> / <a href="?asset=official">Official cUSDCMock workspace</a> / <a href="https://github.com/nooboway/clearzero/tree/main/evidence/phase3">Evidence</a></p>
+      <p><a href="https://repo.sourcify.dev/97/0x1f636cbc430f5aae9f223fdc57575494d628da5e">Wrapper source</a> / <a href="https://repo.sourcify.dev/97/0x291a1dcb5f9cf3fd9748504d92e863c76ca12abd">Vault source</a></p>
     </details>
     <details>
-      <summary>Historical Phase IV-B · BSC testnet redemption and browser funding</summary>
+      <summary>Historical Phase IV-B / BSC testnet redemption and browser funding</summary>
       <p>The settlement recipient redeemed 1 Tidepool test USDC. A separate browser wallet wrapped and deposited 0.1 of that USDC. No Privacy Pools funding route is available for this vault.</p>
-      <p><a href="https://testnet.bscscan.com/tx/0xbf710d2e307367228294066d93d55175ccb64d1cd400d01bcd9a1948032949e8">Redemption</a> · <a href="https://testnet.bscscan.com/tx/0xb33514d8fe727ad6133c0faf636b9407261f4afa1b05a5c3e51da4f35c6c7d37">Browser deposit</a> · <a href="https://github.com/nooboway/clearzero/blob/main/PHASE-IV-B.md">Report and limits</a></p>
+      <p><a href="https://testnet.bscscan.com/tx/0xbf710d2e307367228294066d93d55175ccb64d1cd400d01bcd9a1948032949e8">Redemption</a> / <a href="https://testnet.bscscan.com/tx/0xb33514d8fe727ad6133c0faf636b9407261f4afa1b05a5c3e51da4f35c6c7d37">Browser deposit</a> / <a href="https://github.com/nooboway/clearzero/blob/main/PHASE-IV-B.md">Report and limits</a></p>
     </details>
-<details id="archive"><summary>Historical Phase I · deprecated, read only</summary>    <small>SETTLEMENT RECORDS / 01–05</small>
+<details id="archive"><summary>Historical Phase I / deprecated, read only</summary>    
 
     <p>Explore five testnet outcomes. Amounts are published synthetic fixtures in cUSDCMock.</p>
-    <p>Deprecated Phase I · synthetic examples with historical receipts only</p><nav aria-label="Historical examples"></nav>
+    <p>Deprecated Phase I / synthetic examples with historical receipts only</p><nav aria-label="Historical examples"></nav>
     <article>
       <section class="dark">
-        <small>APPROVED OBLIGATIONS</small>
+        <small>Approved obligations</small>
         <div id="graph"></div>
         <div id="headline"></div>
         <div id="summary"></div>
@@ -116,9 +115,9 @@
         <div id="proof"></div>
         <p id="metrics"></p>
       </section>
-    </article></details><p><a href="?asset=official#live">Official cUSDCMock</a> · <a href="?asset=tidepool#live">Historical Tidepool asset</a> · <a href="/funding.html">Archived quote comparison</a></p>
+    </article></details><p><a href="?asset=official#live">Official cUSDCMock</a> / <a href="?asset=tidepool#live">Historical Tidepool asset</a> / <a href="/funding.html">Archived quote comparison</a></p>
 </section>
 </main>
-<footer class="wrap"><div><b>ClearZero</b> · Keep the books private.<p>Live clearing encrypts amounts. Participants and feasibility remain public.</p></div>
+<footer class="wrap"><div><b>ClearZero</b> / Keep the books private.<p>Live clearing encrypts amounts. Participants and feasibility remain public.</p></div>
 <div><a id="source">Verified source ↗</a> <a href="https://github.com/nooboway/clearzero/blob/release/final-product-experience/VERIFICATION.md">Documentation ↗</a> <a href="/treasury.html">Test treasury ↗</a> <a href="https://github.com/nooboway/clearzero/blob/release/final-product-experience/PRIVACY-MODEL.md">Privacy &amp; limits ↗</a></div></footer>
 <script type="module" src="/app.js"></script></body></html>

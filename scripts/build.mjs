@@ -4,6 +4,11 @@ await import('./containment.mjs')
 const generated=new Set(["rounds.json","index.html","treasury.html","funding.html","shield.js","funding.js"])
 const dir = 'public-demo/';
 fs.mkdirSync(dir, { recursive: true });
+for(const f of fs.readdirSync('frontend/fonts')){generated.add(f);fs.copyFileSync('frontend/fonts/'+f,dir+f)}
+generated.add('ledger.css')
+fs.copyFileSync('frontend/theme.css',dir+'ledger.css')
+generated.add('404.html')
+fs.writeFileSync(dir+'404.html','<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/ledger.css"><title>Page unavailable | ClearZero</title><body class="aux"><main><h1>Page unavailable</h1><a href="/">Return to ClearZero</a></main></body></html>')
 generated.add('fhe-manifest.json')
 fs.copyFileSync('evidence/fhe-delivery/manifest.json',dir+'fhe-manifest.json')
 fs.copyFileSync('evidence/benchmarks.json',dir+'rounds.json');
