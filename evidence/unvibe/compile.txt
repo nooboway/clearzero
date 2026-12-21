@@ -1,0 +1,4 @@
+> fhevm-hardhat-template@0.0.0 compile
+> hardhat build
+
+No contracts to compile

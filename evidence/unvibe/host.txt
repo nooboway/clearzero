@@ -1,0 +1,6 @@
+1440 demo ms 11096 [ [ 'first-paint', 2956 ], [ 'first-contentful-paint', 2956 ] ]
+PASS 1440 keyboard, demo, recovery, receipts, wallet-free isolation, layout hosted
+390 demo ms 12554 [ [ 'first-paint', 1512 ], [ 'first-contentful-paint', 1512 ] ]
+PASS 390 keyboard, demo, recovery, receipts, wallet-free isolation, layout hosted
+320 demo ms 9961 [ [ 'first-paint', 1904 ], [ 'first-contentful-paint', 1904 ] ]
+PASS 320 keyboard, demo, recovery, receipts, wallet-free isolation, layout hosted
