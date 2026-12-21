@@ -4,7 +4,7 @@ A treasury team can owe money to a supplier that owes money to another member of
 
 ClearZero lets members of a settlement network approve obligations and compute what each party still owes using Zama fully homomorphic encryption on BNB Smart Chain testnet. The contract checks that every payer has reserved enough before releasing any credits. Participants can reconcile their own positions. Observers can see the outcome and the transaction graph.
 
-[Try the simulator](https://clearzero-product-2b696a1.vercel.app/) · [Inspect recorded rounds](https://clearzero-product-2b696a1.vercel.app/#case) · [Frozen live app](https://clearzero-bsc-4e80713f.vercel.app) · [Verified contract](https://repo.sourcify.dev/97/0xf6DE803c23E7fFc563dcA42Bf389CF573a6758CD) · [Release decision](FINAL-PRODUCT-ACCEPTANCE.md)
+[Try the simulator](https://clearzero-zama-edeaab3.vercel.app/) · [Inspect recorded rounds](https://clearzero-zama-edeaab3.vercel.app/#case) · [Frozen live app](https://clearzero-bsc-4e80713f.vercel.app) · [Verified contract](https://repo.sourcify.dev/97/0xf6DE803c23E7fFc563dcA42Bf389CF573a6758CD) · [Design acceptance](FINAL-DESIGN-ACCEPTANCE.md) · [Design system](DESIGN-SYSTEM.md) · [Accessibility](ACCESSIBILITY-REPORT.md)
 
 ## Three invoices, one funding gap
 
@@ -37,7 +37,7 @@ node scripts/product-check.mjs
 node scripts/product-boundaries.mjs
 ~~~
 
-[Release guide](RELEASE-MANIFEST.md) includes browser checks, exact releases and evidence. The full signed runs used staging and preview. The production browser check covered proof preparation only.
+[Candidate checks](USER-EXPERIENCE-ACCEPTANCE.md) cover the Unvibe baseline. The [preview manifest](https://clearzero-zama-edeaab3.vercel.app/release.json) identifies the presentation correction. The full signed runs used staging and preview. The production browser check covered proof preparation only.
 
 ## Limits
 
