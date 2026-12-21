@@ -1,3 +1,4 @@
+import {product} from './product.js'
 import {requireGuarded,onboard,deadlineGate,reviewInvoice} from './guard.mjs'
 
 import {
@@ -36,7 +37,7 @@ function show(i) {
     v = rows[i],
     n = v.length,
     gross = v.reduce((a, b) => a + b);
-  document.querySelectorAll('nav button').forEach((b, j) => b.classList.toggle('active', i === j));
+  document.querySelectorAll('#archive nav button').forEach((b, j) => b.classList.toggle('active', i === j));
   $('#name').textContent = names[i];
   $('#status').textContent = r.ok ? 'Settled' : 'Withheld';
   $('#explain').textContent = notes[i];
@@ -45,7 +46,7 @@ function show(i) {
   $('#summary').textContent = r.ok
     ? ((1 - (i ? 20 : 0) / gross) * 100).toFixed(1) + '% less payer liquidity vs. gross funding'
     : '8 cUSDCMock funding gap';
-  $('tbody').innerHTML = v
+  $('#archive tbody').innerHTML = v
     .map((out, j) => {
       const inc = v[(j + n - 1) % n];
       return (
@@ -97,7 +98,7 @@ names.forEach((n, i) => {
   let b = document.createElement('button');
   b.textContent = '0' + (i + 1) + '  ' + n;
   b.onclick = () => show(i);
-  $('nav').append(b);
+  $('#archive nav').append(b);
 });
 show(1);
 import tideVault from '../evidence/phase3/vault.json';
@@ -127,10 +128,11 @@ async function connect() {
   await onboard(window.ethereum);
   [account] = await ethereum.request({ method: 'eth_requestAccounts' });
   w = createWalletClient({ account, chain: bscTestnet, transport: custom(ethereum) });
+  $('#walletState').textContent = 'Wallet connected · chain 97';
   $('#connect').textContent = account.slice(0, 6) + '…' + account.slice(-4);
 }
 $('#connect').onclick = () => connect().catch((e) => message(e.code===4001?'Request rejected. Reconnect when ready.':e.message));
-window.ethereum?.on?.('chainChanged',()=>{account=w=undefined;$('#connect').textContent='Connect wallet';message('Network changed. Reconnect before signing.')});
+window.ethereum?.on?.('chainChanged',()=>{account=w=undefined;$('#walletState').textContent='Wallet disconnected';$('#connect').textContent='Connect wallet';message('Network changed. Reconnect before signing.')});
 window.ethereum?.on?.('accountsChanged', () => location.reload());
 import {shared,prepare,bounded} from './parameters.mjs'
 const state=document.querySelector('#parameters')
@@ -170,7 +172,7 @@ function invalidate(){f=undefined;readyUntil=0}
 async function sdk(){
  if(f&&Date.now()<readyUntil)return f
  if(inFlight)return inFlight
- $('#prime').disabled=true
+ $('#prime').disabled=true;$('#stop').hidden=false
  delete state.dataset.metrics
  const started=Date.now()
  const timer=setInterval(()=>{$('#elapsed').textContent=Math.floor((Date.now()-started)/1000)+'s elapsed · public downloads can take several minutes on slow links.'},1000)
@@ -183,9 +185,10 @@ async function sdk(){
  invalidate()
  notify((error.message||'Preparation failed').slice(0,165)+' · Check connectivity. Retry here to resume public downloads. Reload if the engine failed.')
  throw error
- }).finally(()=>{clearInterval(timer);document.querySelector('#elapsed').textContent='';inFlight=undefined;$('#prime').disabled=false;$('#prime').textContent='Refresh and verify'})
+ }).finally(()=>{clearInterval(timer);document.querySelector('#elapsed').textContent='';inFlight=undefined;$('#stop').hidden=true;$('#prime').disabled=false;$('#prime').textContent=f?'Refresh and verify':'Retry preparation'})
  return inFlight
 }
+$('#stop').onclick=()=>{if(confirm('Stop by reloading this page? Unsaved edits and disposable trial wallets will be lost. This cannot cancel a submitted transaction.'))location.reload()}
 $('#startLive').onclick=event=>{
  if(event.isTrusted&&event.button===0&&!event.ctrlKey&&!event.metaKey&&!event.altKey&&!event.shiftKey){
   sdk().catch(()=>{}) // Preparation errors are displayed in the engine panel.
@@ -422,4 +425,6 @@ async function refreshFunding(){
 }
 $('#roundId').oninput=()=>{sequence++;$('#next').textContent='';$('#fundingStatus').textContent='Selection changed. Read this round.';$('#action').onchange()}
 $('#refreshFunding').onclick=refreshFunding
-refreshFunding()
+product({c,abi})
+if(!$('#live').hidden)refreshFunding()
+window.addEventListener('hashchange',()=>{if(location.hash==='#live')refreshFunding()})

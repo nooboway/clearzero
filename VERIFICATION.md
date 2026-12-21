@@ -2,7 +2,7 @@
 
 ## Release map
 
-Use the tip of **fix/rc4-infrastructure-and-integrations** for the reports and raw data. Record the full evidence revision with git rev-parse HEAD. Verify that the remote branch points at the same commit. The application code is frozen at the RC3 release. No RC4 deployment is necessary to serve identical files.
+For RC4-specific checks, use the tip of **fix/rc4-infrastructure-and-integrations** for the reports and raw data. Record the full evidence revision with git rev-parse HEAD. Verify that the remote branch points at the same commit. The application code is frozen at the RC3 release. No RC4 deployment is necessary to serve identical files.
 
 | Purpose | Implementation | Evidence |
 |---|---|---|
@@ -43,7 +43,10 @@ node scripts/rc4-replay.mjs
 npm run test:browser
 node scripts/accept-browser.mjs https://clearzero-rc3-lab-964acfe.vercel.app --pages-only
 node scripts/rc4-explorer.mjs
+# PublicNode may return no historical Sepolia receipt. Keep that failure and run the two read-only alternatives below.
 npm run test:treasury
+# node treasury/test.mjs --drpc-read-only
+# node treasury/test56.mjs
 ~~~
 
 The [local checks](evidence/rc4/testbrowser.txt) use built assets and real read-only RPC. The [hosted checks](evidence/rc4/hosted.txt) use the existing lab. For a missing historical Sepolia receipt, keep the default failure and separately run these read-only controls.

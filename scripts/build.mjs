@@ -31,7 +31,7 @@ const pinned=Object.entries(app.metafile.outputs).filter(([name,out])=>
  name.includes('.wasm.base64-')&&Object.keys(out.inputs).some(key=>/v(1\.6\.2|0\.14\.3)\//.test(key))
 ).map(([name])=>'/'+name.split('/').pop())
 if(pinned.length!==2)throw Error('Review pinned SDK modules '+JSON.stringify(pinned))
-fs.writeFileSync(dir+'index.html',fs.readFileSync(dir+'index.html','utf8').replace('<style>', '<meta name="fhe-modules" content="'+pinned.join(',')+'"><style>'))
+fs.writeFileSync(dir+'index.html',fs.readFileSync(dir+'index.html','utf8').replace('/*theme*/',()=>fs.readFileSync('frontend/theme.css','utf8')).replace('<style>', '<meta name="fhe-modules" content="'+pinned.join(',')+'"><style>'))
 if(fs.existsSync('treasury/node_modules/@0xbow/privacy-pools-v2-sdk')){generated.add((await import('../treasury/browser-build.mjs')).entry.split('/').pop());fs.copyFileSync('frontend/treasury.html','public-demo/treasury.html')}else throw Error('Install treasury dependencies with npm ci --prefix treasury')
 await build({entryPoints:['treasury/funding.mjs'],bundle:true,platform:'browser',format:'esm',outfile:'public-demo/funding.js',minify:true})
 fs.copyFileSync('frontend/funding.html','public-demo/funding.html')

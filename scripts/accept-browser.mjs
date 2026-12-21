@@ -25,7 +25,7 @@ for(const width of [1440,390]){
  })
  const start=Date.now()
  try{
- await page.goto(base+path,{waitUntil:'domcontentloaded',timeout:30000})
+ await page.goto(base+path+(path==='/'?'#live':''),{waitUntil:'domcontentloaded',timeout:30000})
  const render=Date.now()-start
  if(path.includes('treasury')){
  assert(!assets.some(x=>x.includes('proof-')))

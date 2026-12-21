@@ -1,217 +1,55 @@
 <!doctype html>
 <html lang="en">
-  <link rel="icon" href="data:,"><meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" /><title>
-    ClearZero — Keep the books private.
-  </title>
-  <style>
-    * {
-      box-sizing: border-box;
-    }
-    body {
-      margin: 0;
-      background: #f4f5ef;
-      color: #182e29;
-      font: 15px/1.5 system-ui;
-    }
-    header,
-    main {
-      max-width: 1160px;
-      margin: auto;
-      padding: 22px 4%;
-    }
-    header,
-    .bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-    header strong {
-      font-size: 23px;
-      letter-spacing: -1px;
-    }
-    header strong:before {
-      content: '◒';
-      color: #197d5c;
-      margin-right: 9px;
-    }
-    h1 {
-      font-size: clamp(34px, 5vw, 52px);
-      letter-spacing: -0.05em;
-      margin: 0;
-    }
-    h2 {
-      letter-spacing: -0.03em;
-      margin: 0;
-    }
-    small,
-    label {
-      font: 12px/1.5 monospace;
-      letter-spacing: 0.04em;
-    }
-    button,
-    input,
-    select {
-      font: inherit;
-      border: 1px solid #c6cec5;
-      background: white;
-      padding: 11px 15px;
-      border-radius: 7px;
-      color: inherit;
-      max-width: 100%;
-    }
-    button {
-      cursor: pointer;
-      font-weight: 550;
-    }
-    button:hover,
-    button.active {
-      background: #d7f4ad;
-      color: #12392f;
-    }
-    button:disabled {
-      opacity: 0.6;
-    }
-    a {
-      color: #146349;
-    }
-    nav {
-      display: flex;
-      gap: 6px;
-      margin: 24px 0 12px;
-      flex-wrap: wrap;
-    }
-    article {
-      display: grid;
-      grid-template-columns: 1.1fr 1fr;
-      background: white;
-      border: 1px solid #dde1d8;
-      border-radius: 14px;
-      overflow: hidden;
-    }
-    section {
-      padding: 26px;
-      min-width: 0;
-    }
-    .dark,
-    #connect {
-      background: #103e34;
-      color: #f4faed;
-    }
-    .dark small {
-      color: #a7d6bd;
-    }
-    svg {
-      display: block;
-      width: 100%;
-      max-height: 310px;
-    }
-    td,
-    th {
-      text-align: right;
-      padding: 10px 3px;
-      border-bottom: 1px solid #e5eae1;
-    }
-    td:first-child,
-    th:first-child {
-      text-align: left;
-    }
-    table {
-      width: 100%;
-      font-variant-numeric: tabular-nums;
-      border-collapse: collapse;
-    }
-    #proof {
-      padding-top: 20px;
-    }
-    #out {
-      white-space: pre-wrap;
-      overflow-wrap: anywhere;
-    }
-    details {
-      border-top: 1px solid #c7cfc6;
-      margin-top: 26px;
-      padding: 16px 0;
-    }
-    summary {
-      cursor: pointer;
-      font-size: 19px;
-      font-weight: 650;
-    }
-    form {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin: 12px 0;
-    }
-    #extra {
-      flex: 1;
-      min-width: 200px;
-    }
-    p {
-      margin: 9px 0;
-    }
-    #headline {
-      font-size: 29px;
-      font-weight: 600;
-      letter-spacing: -1px;
-    }
-    #status {
-      color: #297653;
-    }
-    footer {
-      color: #53655c;
-      font-size: 13px;
-      padding-bottom: 24px;
-    }
-    @media (max-width: 740px) {
-      article {
-        grid-template-columns: 1fr;
-      }
-      section {
-        padding: 18px;
-      }
-      nav button {
-        font-size: 13px;
-        padding: 8px;
-      }
-    }
-  [hidden]{display:none!important} input,select,button,form>*{max-width:100%;min-width:0} #live,details,footer,#out{overflow-wrap:anywhere} #out{white-space:pre-line} #live{background:white;padding:20px;border-radius:16px} @media(max-width:640px){main,header{padding:14px}h1{font-size:34px}form{display:flex;flex-wrap:wrap} form>*{width:100%}}
-    .path {display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:20px}
-    .path a:first-child {background:#153f34;color:white;padding:12px 18px;border-radius:6px;text-decoration:none}
-    #case {background:#fff;border-top:4px solid #18674e;padding:clamp(14px,3vw,30px);overflow-wrap:anywhere}
-    #case h2 {margin:6px 0;font-size:clamp(20px,3vw,30px)}
-    #case dl {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px}
-    #case dd {margin:0;font:600 28px system-ui;font-variant-numeric:tabular-nums;color:#116046}
-    #case dt {font-size:14px}
-    #case summary {cursor:pointer;color:#176349;font-weight:600}
-    #live,#case {scroll-margin-top:16px}
-    #next {border-left:3px solid #237553;padding-left:12px}
-    #out,#addresses {overflow-wrap:anywhere}
-    #roundId {max-width:100%}
-  </style>
-  <header>
-    <strong>ClearZero</strong><a href="/treasury.html">Shielded Treasury ↗</a><small>BNB SMART CHAIN · TESTNET 97</small><button id="connect">Connect wallet</button>
-  </header>
-  <main>
-    <h1>Confidential clearing</h1>
-    <p>Settle only the net differences between invoices while keeping individual amounts encrypted.</p>
-    <div class="path"><a href="#case">Explore verified settlement</a><a href="#live" id="startLive">Start live clearing &amp; prepare encryption →</a></div>
-    <section id="case">
-      <small>HISTORICAL EXECUTION · BSC TESTNET · THREE PARTICIPANTS</small>
-      <h2>270 in invoices settled with 20 cUSDCMock</h2>
-      <dl><div><dt>Gross obligations</dt><dd>270</dd></div><div><dt>Net liquidity required</dt><dd>20</dd></div><div><dt>Initial funding</dt><dd>12</dd></div><div><dt>Shortfall</dt><dd>8</dd></div></dl>
-      <p><strong>92.59% less required settlement liquidity relative to gross prefunding.</strong> The first check withheld settlement. Adding 8 cleared all three invoices in the same round.</p>
-      <p>Final balances in cUSDCMock · <strong>A 0 &nbsp; B 10 &nbsp; C 10</strong><br>These synthetic figures come from authorized reconciliation. Encrypted balances are not publicly readable.</p>
-      <details><summary>Inspect contracts, receipts and reconciliation</summary>
-      <p>Signed on staging · existing chain 97 records · no new transaction</p>
-      <p>Round 0x32722aa5d78bf41438d102075dd00cac554786de0ad27c11f782f40409748e3b</p>
-      <p>Vault <a href="https://testnet.bscscan.com/address/0xf6de803c23e7ffc563dca42bf389cf573a6758cd">0xf6de803c23e7ffc563dca42bf389cf573a6758cd</a><br>cUSDCMock <a href="https://testnet.bscscan.com/address/0xbd875fbc6048461f703691793049da082cef9e78">0xbd875fbc6048461f703691793049da082cef9e78</a></p>
-      <p><a href="https://testnet.bscscan.com/tx/0xfe33993c9ba406336b844f353586a9ad9bb57ff3da2efdacb70fbf88f02f521a">Shortfall</a> · <a href="https://testnet.bscscan.com/tx/0x45cc0d7b821869fe2320a12a77b2d6ec7a7454a3df63111a90ba14063bcfd058">Additional funding</a> · <a href="https://testnet.bscscan.com/tx/0xcdb1846b081d63aca0663c496aabfc7e08ace4786fb9e7b9cf428982b77a19d8">Settlement</a> · <a href="https://github.com/nooboway/clearzero/blob/0ebe0261c512908037cc5a0a166c13a536b6c26d/FHE-BROWSER-ACCEPTANCE.md">Reconciliation and 32 receipts</a></p></details>
-    </section>
-<p><a href="?asset=official">Official cUSDCMock</a> · <a href="?asset=tidepool">Experimental Tidepool ctUSDC</a> · <a href="/funding.html">Read-only mainnet preview</a></p><section id="live"><small>LIVE · GUARDED CLEARING · CHAIN 97</small><h2 id="selected">Loading deployment…</h2><p id="addresses"></p><label>Selected round <input id="roundId" size="68" spellcheck="false"></label> <button id="refreshFunding">Read round</button><p id="next" aria-live="polite"></p><p id="fundingStatus" role="status">Waiting for RPC…</p><p>2–5 members · 20 obligations maximum. Counterparties and feasibility are public. Funding and timing can reveal amounts. Use only test assets. This demo is not approved for real funds.</p></section>
-    <section id="engine"><small>CONFIDENTIAL TRANSACTIONS</small><p id="parameters" role="status">Prepare public parameters before signing. Only public key material is cached.</p><button id="prime">Prepare encryption</button> <small id="elapsed"></small></section>
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ClearZero · Keep the books private.</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12' fill='none' stroke='%23ff6534' stroke-width='7'/%3E%3C/svg%3E">
+<style>/*theme*/</style>
+</head>
+<body>
+<a href="#main" class="skip">Skip to workspace</a>
+<header><div class="wrap">
+<a class="logo" href="#demo"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M30 11a14 14 0 1 0 0 14M10 30 26 6" fill="none" stroke="currentColor" stroke-width="5"/></svg>ClearZero</a>
+<nav aria-label="Workspace"><a href="#demo">Interactive demo</a><a href="#case">Verified settlements</a><a href="#live" id="startLive">Live clearing</a></nav>
+<span class="network"><i></i>BSC Testnet</span>
+</div></header>
+<main class="wrap" id="main" tabindex="-1">
+<section id="demo" data-view>
+<div class="heading"><div><h1>Clearing simulator</h1><p>Treasury teams can offset invoices and fund only the difference. Live clearing keeps amounts encrypted.</p></div>
+<button id="reset" class="plain"><span aria-hidden="true">↺</span> Reset example</button></div>
+<div class="columns">
+<div class="card map">
+<div class="canvas"><div class="maphead"><h2>Obligation network</h2><div class="switch"><button aria-pressed="true" id="grossView">Gross</button><button aria-pressed="false" id="netView">Net</button></div></div>
+<svg id="cycle" role="img" viewBox="0 0 560 308"></svg>
+<div class="mapfoot"><span>3 participants</span><span>cUSDCMock</span></div></div>
+<div class="editor"><div class="row"><h2>Invoice amounts</h2><small>Synthetic · editable</small></div><div id="inputs"></div><p id="invalid" role="alert"></p></div>
+</div>
+<section class="card result"><div class="row"><h2>Liquidity required</h2><span class="tag">Simulation</span></div>
+<div class="big"><span id="netValue"></span> <small>cUSDCMock</small></div>
+<p class="saving" id="saving"></p>
+<div class="row">Gross prefunding <b id="grossValue"></b></div><div class="bar"><div id="grossBar"></div></div>
+<div class="row">After netting <b id="netLabel"></b></div><div class="bar"><div id="netBar"></div></div>
+<div class="fund"><div class="row"><h2>Funding check</h2><b id="phase"></b></div>
+<p id="explainFund" role="status"></p><button id="advance"></button></div>
+</section></div>
+<section class="card positions"><div class="row"><h2>Participant positions</h2><small>cUSDCMock</small></div><div id="positions"></div></section>
+<p class="note">Local simulation only. No wallet, encryption or transactions. The percentage compares required liquidity with gross prefunding for these invoices, not fees or guaranteed savings.</p>
+<a class="jump" href="#case">Inspect the recorded 270 → 20 settlement →</a>
+</section>
+<section id="case" data-view hidden>
+<h1>Verified settlements</h1><p>Two browser-signed BSC testnet rounds. The figures below are published synthetic values from real executions.</p>
+<div id="records"></div>
+</section>
+<section data-view id="live" hidden>
+<div class="heading"><div><h1>Live clearing</h1><p>Confidential computing with Zama FHE · BSC testnet 97 · <span id="walletState">Wallet disconnected</span></p></div><button id="connect">Connect wallet</button></div>
+<div class="card pad" id="engine">
+<h2>Prepare confidential computing</h2>
+<p>Your browser downloads and verifies public encryption resources. First use may take several minutes. Verified resources can be reused on later visits. You can explore other tabs here while preparation continues.</p>
+<p role="status" id="parameters">Choose Prepare encryption to begin.</p><small id="elapsed"></small>
+<div class="actions"><button id="prime">Prepare encryption</button><button class="plain" id="stop" hidden>Cancel and reload</button></div></div>
+<details open><summary>Round workflow</summary><ol><li>Create the round and invite 2–5 participants.</li><li>Propose encrypted invoices. Creditors inspect and approve each one.</li><li>Freeze, aggregate and calculate each participant’s net position.</li><li>Deposit and reserve funds. Check feasibility and submit the signed result.</li><li>If short, add reserves and check again. Once settled, reconcile your private position.</li></ol></details>
+<section class="card pad"><small>LIVE · GUARDED CLEARING · CHAIN 97</small><h2 id="selected">Loading deployment…</h2><p id="addresses"></p><label>Selected round <input id="roundId" size="68" spellcheck="false"></label> <button id="refreshFunding">Read round</button><p id="next" aria-live="polite"></p><p id="fundingStatus" role="status">Waiting for RPC…</p><p>2–5 members · 20 obligations maximum. Counterparties and feasibility are public. Funding and timing can reveal amounts. Use only test assets. This demo is not approved for real funds.</p></section>
+    
     <details open>
       <summary id="workspace">Phase II · official cUSDCMock</summary>
       <p>
@@ -250,7 +88,7 @@
 <details id="archive"><summary>Historical Phase I · deprecated, read only</summary>    <small>SETTLEMENT RECORDS / 01–05</small>
 
     <p>Explore five testnet outcomes. Amounts are published synthetic fixtures in cUSDCMock.</p>
-    <p>Deprecated Phase I · synthetic examples with historical receipts only</p><nav></nav>
+    <p>Deprecated Phase I · synthetic examples with historical receipts only</p><nav aria-label="Historical examples"></nav>
     <article>
       <section class="dark">
         <small>APPROVED OBLIGATIONS</small>
@@ -259,7 +97,7 @@
         <div id="summary"></div>
       </section>
       <section>
-        <div class="bar">
+        <div class="row">
           <h2 id="name"></h2>
           <b id="status"></b>
         </div>
@@ -278,10 +116,9 @@
         <div id="proof"></div>
         <p id="metrics"></p>
       </section>
-    </article></details><footer>
-      These test contracts are unaudited. Addresses, relationships and feasibility are public. Only use test assets.
-      <a href="https://repo.sourcify.dev/97/0xf6DE803c23E7fFc563dcA42Bf389CF573a6758CD" id="source">Verified source ↗</a>
-    </footer>
-  </main>
-  <script type="module" src="/app.js"></script>
-</html>
+    </article></details><p><a href="?asset=official#live">Official cUSDCMock</a> · <a href="?asset=tidepool#live">Historical Tidepool asset</a> · <a href="/funding.html">Archived quote comparison</a></p>
+</section>
+</main>
+<footer class="wrap"><div><b>ClearZero</b> · Keep the books private.<p>Live clearing encrypts amounts. Participants and feasibility remain public.</p></div>
+<div><a id="source">Verified source ↗</a> <a href="https://github.com/nooboway/clearzero/blob/release/final-product-experience/VERIFICATION.md">Documentation ↗</a> <a href="/treasury.html">Test treasury ↗</a> <a href="https://github.com/nooboway/clearzero/blob/release/final-product-experience/PRIVACY-MODEL.md">Privacy &amp; limits ↗</a></div></footer>
+<script type="module" src="/app.js"></script></body></html>
