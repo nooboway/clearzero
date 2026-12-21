@@ -1,0 +1,6 @@
+1440 demo ms 378 []
+PASS 1440 keyboard, demo, recovery, receipts, wallet-free isolation, layout and forced preparation failure/retry
+390 demo ms 203 [ [ 'first-paint', 132 ], [ 'first-contentful-paint', 132 ] ]
+PASS 390 keyboard, demo, recovery, receipts, wallet-free isolation, layout and forced preparation failure/retry
+320 demo ms 230 [ [ 'first-paint', 132 ], [ 'first-contentful-paint', 132 ] ]
+PASS 320 keyboard, demo, recovery, receipts, wallet-free isolation, layout and forced preparation failure/retry

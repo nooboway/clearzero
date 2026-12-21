@@ -1,0 +1,15 @@
+2026-12-21T01:47:29.816Z https://clearzero-product-2b696a1.vercel.app 2b696a18e6e2e88beab0762eda5ed28f51658b99
+PASS 1440 /funding.html 1914 1997 /funding.html /funding.js
+Sepolia ETH enabled · minimum 1 wei · screening fee 0 bps
+PASS 1440 /treasury.html 1541 2260 /treasury.html /shield.js
+Block 149682967 · cUSDCMock · Settled · 3/3 approvals · version 2 · deadline Mon, 21 Dec 2026 07:02:19 GMT
+PASS 1440 / 1951 3702 / /app.js /chunk-CBBWG3SL.js /chunk-E3HA5K63.js /chunk-476ZUILE.js /chunk-RFR6PB2U.js /chunk-RM77TWTZ.js /chunk-CYLST46G.js
+Block 149682967 · ctUSDC · Settled · 1/1 approvals · version 2 · deadline Sun, 20 Dec 2026 04:04:24 GMT
+PASS 1440 /?asset=tidepool 1807 3725 / /app.js /chunk-CBBWG3SL.js /chunk-476ZUILE.js /chunk-CYLST46G.js /chunk-RM77TWTZ.js /chunk-RFR6PB2U.js /chunk-E3HA5K63.js
+PASS 390 /funding.html 1511 1591 /funding.html /funding.js
+Sepolia ETH enabled · minimum 1 wei · screening fee 0 bps
+PASS 390 /treasury.html 1113 1967 /treasury.html /shield.js
+Block 149682978 · cUSDCMock · Settled · 3/3 approvals · version 2 · deadline Mon, 21 Dec 2026 07:02:19 GMT
+PASS 390 / 1632 2370 / /app.js /chunk-RFR6PB2U.js /chunk-CYLST46G.js /chunk-476ZUILE.js /chunk-CBBWG3SL.js /chunk-E3HA5K63.js /chunk-RM77TWTZ.js
+Block 149682978 · ctUSDC · Settled · 1/1 approvals · version 2 · deadline Sun, 20 Dec 2026 04:04:24 GMT
+PASS 390 /?asset=tidepool 1812 2613 / /app.js /chunk-CBBWG3SL.js /chunk-RFR6PB2U.js /chunk-RM77TWTZ.js /chunk-E3HA5K63.js /chunk-476ZUILE.js /chunk-CYLST46G.js

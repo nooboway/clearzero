@@ -1,6 +1,10 @@
 # ClearZero — Keep the books private.
 
-## Release map
+## Final product candidate
+
+[Hosted candidate](https://clearzero-product-2b696a1.vercel.app/) · [Final reproduction and release manifest](RELEASE-MANIFEST.md) · [User journeys](USER-JOURNEY-ACCEPTANCE.md). The RC4 payload assertions below apply only to a detached 4cefc5d checkout.
+
+## RC4 release map
 
 For RC4-specific checks, use the tip of **fix/rc4-infrastructure-and-integrations** for the reports and raw data. Record the full evidence revision with git rev-parse HEAD. Verify that the remote branch points at the same commit. The application code is frozen at the RC3 release. No RC4 deployment is necessary to serve identical files.
 

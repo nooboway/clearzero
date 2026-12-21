@@ -1,0 +1,459 @@
+{
+  "url": "https://data-seed-prebsc-1-s1.bnbchain.org:8545",
+  "chain": 97,
+  "time": "2026-12-21T01:46:59.509Z",
+  "address": "0xf6de803c23e7ffc563dca42bf389cf573a6758cd",
+  "asset": "0xbD875FBC6048461f703691793049Da082CeF9e78",
+  "rounds": [
+    {
+      "id": "0x32722aa5d78bf41438d102075dd00cac554786de0ad27c11f782f40409748e3b",
+      "gasTotalWei": "881289900000000",
+      "verified": [
+        {
+          "hash": "0xc83b4e3f5a00bee7c5bfbea4738232ec2a8d0790479392ec8c45fdc3fe76f337",
+          "block": "149533443",
+          "feeWei": "2100000000000",
+          "transitions": []
+        },
+        {
+          "hash": "0xf520860946efb5754bdf562bee83bcd4f435aeeb4bd072fa41030c2b7a700653",
+          "block": "149533457",
+          "feeWei": "2100000000000",
+          "transitions": []
+        },
+        {
+          "hash": "0x2ebf37e040952e5a7200ade42dbcbf251d10a90078a72ac25e29b41c2dec940d",
+          "block": "149533469",
+          "feeWei": "2100000000000",
+          "transitions": []
+        },
+        {
+          "hash": "0x2d56a3af881c4bbd84cdf8a6a55cc22c0552bec071f9ce8ed0f68fbe46937a02",
+          "block": "149533943",
+          "feeWei": "2100000000000",
+          "transitions": []
+        },
+        {
+          "hash": "0xf5d2ccb946e8ca057b7e34da6935ac34bdd53a032cc21497887fd08a2af64e4f",
+          "block": "149533494",
+          "feeWei": "21044700000000",
+          "transitions": [
+            [
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          "hash": "0xe0a0d0b339fe06c412a8644cdad41e13c135d8c075f3befe9af00e576a5927d5",
+          "block": "149533551",
+          "feeWei": "49580000000000",
+          "transitions": []
+        },
+        {
+          "hash": "0xc816d83950d260b44eb069ee539bdc2bd462711e9cde02f8f2f98733af454671",
+          "block": "149533575",
+          "feeWei": "7182000000000",
+          "transitions": []
+        },
+        {
+          "hash": "0xcf7a875dda895d5b039e914ea5535296ff5239449912ac814543891d0003c32a",
+          "block": "149533648",
+          "feeWei": "49580000000000",
+          "transitions": []
+        },
+        {
+          "hash": "0x86aab0fea14583db12958949af83d0c316e3e0ba01b68836b9c8b33c57ea3d8f",
+          "block": "149533671",
+          "feeWei": "5473200000000",
+          "transitions": []
+        },
+        {
+          "hash": "0x7c74ea54e6e55444ede2225673410f6b113e2fae2ced4bf9e8a61637774e11c6",
+          "block": "149533711",
+          "feeWei": "49580000000000",
+          "transitions": []
+        },
+        {
+          "hash": "0xbd8fea6f5a6cb13d9347f92797b47e7e1faf3ba17995172fc4914a0bf79b7251",
+          "block": "149533733",
+          "feeWei": "5473200000000",
+          "transitions": []
+        },
+        {
+          "hash": "0xe2ab3388061dfd759ad3b36a3f57c9818a2b238bd2436a8196e8262a13da024f",
+          "block": "149533746",
+          "feeWei": "3274700000000",
+          "transitions": [
+            [
+              2,
+              0
+            ]
+          ]
+        },
+        {
+          "hash": "0x592e570ed1a5f8f4835a53dc4fe7c44caeb033182451c2dd960d8cc6d4b68dd4",
+          "block": "149533757",
+          "feeWei": "50117700000000",
+          "transitions": []
+        },
+        {
+          "hash": "0x2e7c3bb334031e9cac6d7a1163667cf7f2f98d65a2f5fc598949bb5ebd1b5587",
+          "block": "149533768",
+          "feeWei": "36907200000000",
+          "transitions": []
+        },
+        {
+          "hash": "0xac29f9035c415bb08ba29585dca459095592b8b4901de89a3669bc1c73f6c8f3",
+          "block": "149533778",
+          "feeWei": "36907200000000",
+          "transitions": []
+        },
+        {
+          "hash": "0x6549a1547fc3016c8f68d192f65412f3d72806bb4147a548457d1ff1556d2c32",
+          "block": "149533790",
+          "feeWei": "36907200000000",
+          "transitions": []
+        },
+        {
+          "hash": "0x000bec6cdbd99653c89d724de85e740fe6f4c710698390a4852cd76006da90f5",
+          "block": "149533800",
+          "feeWei": "5256300000000",
+          "transitions": []
+        },
+        {
+          "hash": "0x5bb5aaf210b1020057a96ac0d89a123262b0820332df59868d0df389c67e3efb",
+          "block": "149533813",
+          "feeWei": "4688000000000",
+          "transitions": []
+        },
+        {
+          "hash": "0x80e4e45400f72bfe60645db657606dd847dd975580417e796b8d5af37375946d",
+          "block": "149533826",
+          "feeWei": "37494900000000",
+          "transitions": []
+        },
+        {
+          "hash": "0x106da3b96458fe8b0b9ecfa7f27efc46974d80d7bc41ac4d1a28e686ebf131d2",
+          "block": "149533841",
+          "feeWei": "5121000000000",
+          "transitions": []
+        },
+        {
+          "hash": "0x7d4b301c8fe3da69aba8df7a2fbc70ad63f4293840eb7c1c1f537bdf33d85c13",
+          "block": "149533878",
+          "feeWei": "72130000000000",
+          "transitions": []
+        },
+        {
+          "hash": "0x3e4552a8f8ad2b8e93fd1c23cea02649b5085cf36ede61cb28d33b7ad0566625",
+          "block": "149533932",
+          "feeWei": "46334100000000",
+          "transitions": []
+        },
+        {
+          "hash": "0x5a2a1064573084e290b0d53fa6757370f33aa5c982e20d2faaa08682768cea8a",
+          "block": "149533956",
+          "feeWei": "32034200000000",
+          "transitions": [
+            [
+              3,
+              1
+            ]
+          ]
+        },
+        {
+          "hash": "0xfe33993c9ba406336b844f353586a9ad9bb57ff3da2efdacb70fbf88f02f521a",
+          "block": "149533982",
+          "feeWei": "38347800000000",
+          "transitions": [
+            [
+              4,
+              1
+            ]
+          ]
+        },
+        {
+          "hash": "0xf645d949cb49abf9818d14bde5590cec3709cc2979a4a2d7e235629864ae8ef2",
+          "block": "149533993",
+          "feeWei": "5256300000000",
+          "transitions": []
+        },
+        {
+          "hash": "0x4b64ec0f79ec6c20d17b54bf90fc19fd3cc478cf1cccd596ba1d7b924a92adb2",
+          "block": "149534005",
+          "feeWei": "4688000000000",
+          "transitions": []
+        },
+        {
+          "hash": "0x913581a7bd6073e6432dca36a85db605c1505c11de749505792532d321b12588",
+          "block": "149534019",
+          "feeWei": "34954800000000",
+          "transitions": []
+        },
+        {
+          "hash": "0xc93228e8c5e6748570a724f46958cb5bd375ec468e935040021067c96ca85870",
+          "block": "149534035",
+          "feeWei": "3411000000000",
+          "transitions": []
+        },
+        {
+          "hash": "0x45cc0d7b821869fe2320a12a77b2d6ec7a7454a3df63111a90ba14063bcfd058",
+          "block": "149534080",
+          "feeWei": "68022300000000",
+          "transitions": []
+        },
+        {
+          "hash": "0x113a46d1566e71eac895125f4534efa018ef5aed49004f1d7453c5b0e4165e60",
+          "block": "149534132",
+          "feeWei": "43959400000000",
+          "transitions": []
+        },
+        {
+          "hash": "0xaba6bdc6f7efdeeb0fb74169fcfbdf983beecb9b1b720325d6f3baa4cd39dad3",
+          "block": "149534145",
+          "feeWei": "30349600000000",
+          "transitions": [
+            [
+              3,
+              2
+            ]
+          ]
+        },
+        {
+          "hash": "0xcdb1846b081d63aca0663c496aabfc7e08ace4786fb9e7b9cf428982b77a19d8",
+          "block": "149534167",
+          "feeWei": "88815100000000",
+          "transitions": [
+            [
+              5,
+              2
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "0x9ec5d20cfdc7c8d2622de53e433db06900b141266229a1a33085d18458e03ecb",
+      "gasTotalWei": "879165500000000",
+      "verified": [
+        {
+          "hash": "0xe8b53ec072b2d44bfb01f0fbdf27df3a90e38befad620763c13971b155a74e5c",
+          "block": "149594474",
+          "feeWei": "2100000000000",
+          "transitions": []
+        },
+        {
+          "hash": "0x91ff75a0580cf882e4f4ae24c112b419b68c3648c0c519b28dcc04241c089288",
+          "block": "149594489",
+          "feeWei": "2100000000000",
+          "transitions": []
+        },
+        {
+          "hash": "0xccff2ec652e7bf1bf0f6cfd91cb1315698cffb33f83c94940c1a07d415377964",
+          "block": "149594495",
+          "feeWei": "2100000000000",
+          "transitions": []
+        },
+        {
+          "hash": "0x9461b432e10b21c23723bce5e8451cefc7a087dc23df1a388a179e9914ffac42",
+          "block": "149594518",
+          "feeWei": "21043500000000",
+          "transitions": [
+            [
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          "hash": "0xf4773932b76faa0bdfa6cfc42b66a203da2f0c7e3b95d8e2b9ed4a4c0cdf6445",
+          "block": "149594601",
+          "feeWei": "49577600000000",
+          "transitions": []
+        },
+        {
+          "hash": "0x09482a7ef11c9a5de5bc3f31b3e51eadc0c3c0ec815d560c1d33f2fa002adece",
+          "block": "149594657",
+          "feeWei": "7180800000000",
+          "transitions": []
+        },
+        {
+          "hash": "0x82c2247777ec7dc072d1d7c4f1e5b7ffaa6923ff1a92b6b89d5dd5947084237f",
+          "block": "149594728",
+          "feeWei": "49578800000000",
+          "transitions": []
+        },
+        {
+          "hash": "0x517e8e91c51906db481c6a6dd9075ba7faedd2886797e1bb0e37f04e3b331bcd",
+          "block": "149594780",
+          "feeWei": "5472000000000",
+          "transitions": []
+        },
+        {
+          "hash": "0xb7ccd5baf49925b5b79c970335bcf56498a548bfe710c62b841afa19c9308de9",
+          "block": "149594854",
+          "feeWei": "49578800000000",
+          "transitions": []
+        },
+        {
+          "hash": "0x484ea92b6328e1adf3f8dc39cbd45fceb8cc01e3f5b3f67fb07bb1b6c97f42e9",
+          "block": "149594900",
+          "feeWei": "5472000000000",
+          "transitions": []
+        },
+        {
+          "hash": "0xa9d758aae62c6aab308ef96e8ad848188512d50d7d5f3f4747fcb61457f805b1",
+          "block": "149594931",
+          "feeWei": "3273500000000",
+          "transitions": [
+            [
+              2,
+              0
+            ]
+          ]
+        },
+        {
+          "hash": "0x8ba16269e982693895e864d86a848a330ae75c584d3aec6a07ccba69ef29f634",
+          "block": "149594966",
+          "feeWei": "50116500000000",
+          "transitions": []
+        },
+        {
+          "hash": "0x7d56b9a63f2ff1ec882a28a398d97c70254803a0604e1aa7974c2ad4cc382970",
+          "block": "149594989",
+          "feeWei": "36906000000000",
+          "transitions": []
+        },
+        {
+          "hash": "0x25c341aa7977129e2ac80cc4de5eaceef73d01902cfc17e52b4234d469923c73",
+          "block": "149595017",
+          "feeWei": "36906000000000",
+          "transitions": []
+        },
+        {
+          "hash": "0x1da792653e53467c2edc9b92a294b8d59769eabbcc853c0a561f0911b1ba60f4",
+          "block": "149595048",
+          "feeWei": "36906000000000",
+          "transitions": []
+        },
+        {
+          "hash": "0x1991eae8fac908d4d182dcd59e38c81307636031f2d4d5bd8f2226ec582d9907",
+          "block": "149595060",
+          "feeWei": "5256300000000",
+          "transitions": []
+        },
+        {
+          "hash": "0x19f1bea0f67d95df1fc4f9feb9461ca4e8f9bdb1b6e406bcd3de68b7f48c934b",
+          "block": "149595078",
+          "feeWei": "4688000000000",
+          "transitions": []
+        },
+        {
+          "hash": "0x7c01acf8eb26e796d4ea3f2a26b09bb0f249cd9e11b2f930c4d9bec332fdd24f",
+          "block": "149595091",
+          "feeWei": "37494900000000",
+          "transitions": []
+        },
+        {
+          "hash": "0x084463b9b92876f06a75aceea435959f142f94c858e8890a867ba840f84062f8",
+          "block": "149595124",
+          "feeWei": "5121000000000",
+          "transitions": []
+        },
+        {
+          "hash": "0x725fd0769d345dc3ed0deaba41d1eb4e8c810b00d21d09a4ef4728a7738cb2ec",
+          "block": "149595174",
+          "feeWei": "72133200000000",
+          "transitions": []
+        },
+        {
+          "hash": "0xb0aacc8a277dcf6324fbfce8a32ce5cc6ee7db3df83c566771cc020d13afe268",
+          "block": "149595254",
+          "feeWei": "46329300000000",
+          "transitions": []
+        },
+        {
+          "hash": "0xd3e4a85003a69337e327017d9efc8b349977d94dbd8a620aedb86742730b66f2",
+          "block": "149595308",
+          "feeWei": "32033000000000",
+          "transitions": [
+            [
+              3,
+              1
+            ]
+          ]
+        },
+        {
+          "hash": "0x1432cf4eb6522fad2d63a0321254e6d77d9e4888818a96da44e85872f8af4830",
+          "block": "149595358",
+          "feeWei": "38344200000000",
+          "transitions": [
+            [
+              4,
+              1
+            ]
+          ]
+        },
+        {
+          "hash": "0xb1f8883e9c5e42932533ae1e124768341af98ba8d7a93523cc9ca45acdc90106",
+          "block": "149595393",
+          "feeWei": "5256300000000",
+          "transitions": []
+        },
+        {
+          "hash": "0xe9473c63599cb89610e51e93a2fc35ecfc342b4c1f7c76337c4e57b018607230",
+          "block": "149595408",
+          "feeWei": "4688000000000",
+          "transitions": []
+        },
+        {
+          "hash": "0x54de8326e4fc1b73d54fcec03be755568d14b320b56a498b6b5fce113bae787e",
+          "block": "149595431",
+          "feeWei": "34954800000000",
+          "transitions": []
+        },
+        {
+          "hash": "0x2967a96a541d347a306341abaefdb09fd50d64bdb2a7e578e9ce9a58650af89a",
+          "block": "149595455",
+          "feeWei": "3411000000000",
+          "transitions": []
+        },
+        {
+          "hash": "0x8b8cb7a942b44712906363191ee735624ac9f42e236b55e8b7aa7dc60976a013",
+          "block": "149595562",
+          "feeWei": "68023500000000",
+          "transitions": []
+        },
+        {
+          "hash": "0x914651f1e892c1da0439a0bd99f57701468b7b8e860acf72ee0608089ab6cbdb",
+          "block": "149595656",
+          "feeWei": "43957000000000",
+          "transitions": []
+        },
+        {
+          "hash": "0x90c60f7047ddf169fbeb1b38c2f17283598e803e6c5bedc9156aed4fb5c6dd8e",
+          "block": "149595682",
+          "feeWei": "30348400000000",
+          "transitions": [
+            [
+              3,
+              2
+            ]
+          ]
+        },
+        {
+          "hash": "0xbe4d3a59d2aea17a08c9db9cd66df0d07342231463ea5b2f030b084f8dc4bcb2",
+          "block": "149595744",
+          "feeWei": "88815100000000",
+          "transitions": [
+            [
+              5,
+              2
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}
