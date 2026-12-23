@@ -35,9 +35,19 @@ Recorded in `evidence/final-sprint/local-suite/` (`suite-summary.json` + one log
 
 ## 4. Clean-room acceptance (fresh clone of the exact candidate commit)
 
-Performed in `C:\Users\dev\clearzero-final-clean` via `git clone --branch redesign/product-experience --single-branch C:\Users\dev\clearzero-redesign` (or the pushed remote after publication — recorded in §7), fresh `npm ci`, `npm ci --prefix treasury --ignore-scripts`, then `node scripts/verify-suite.mjs --out=evidence/final-sprint/clean-room` plus `health-check.mjs` against a preview server started from the clean build and a hosted-preview acceptance run. No files were copied from the development worktree. The clean-room log, commit SHA and outcomes are recorded in §7 and `evidence/final-sprint/clean-room/` (in the development worktree; the clean clone is disposable).
+Performed in `C:\Users\dev\clearzero-final-clean` (disposable) from the **published remote**, not the development worktree:
 
-Checks in the clean room: dependency installation, compile, build, 16 contract tests, 25 reference checks, release integrity, product check, product boundaries, redesign check, browser acceptance, degradation check, historical evidence/contract/deployment hash comparison against `00-baseline.json`, credential scan, documentation consistency (`README`, `FINAL-SPRINT-*`, `REDESIGN-*` links), hosted preview acceptance and health checks.
+```sh
+git clone --branch redesign/product-experience --single-branch https://github.com/nooboway/clearzero.git C:\Users\dev\clearzero-final-clean
+git checkout 056daaf6b13e455fc8766027c90754ed22104ef3
+npm ci
+npm ci --prefix treasury --ignore-scripts
+node scripts/verify-suite.mjs --out=evidence/final-sprint/clean-room-final
+node scripts/health-check.mjs http://localhost:4174 --out=evidence/final-sprint/clean-room-final/health-local.json
+node evidence/final-sprint/00-baseline.mjs
+```
+
+Environment: Node v24.15.0, npm 11.12.1, win32 x64. Clean clone HEAD verified as `056daaf6b13e455fc8766027c90754ed22104ef3` before install. `npm ci` exit 0, treasury install exit 0. No files were copied from the development worktree into the clean clone; logs were copied back to `evidence/final-sprint/clean-room-final/` for the record. The clean-room preview server served the clean clone's own fresh `public-demo/` build. Git-level comparison against base `9bdcdb3` in the clean clone: `contracts/`, `deployments/`, `test/`, `reference/` diff empty; historical evidence diff empty (only new files under `evidence/final-sprint/` and `evidence/redesign/`); `package-lock.json` and `treasury/package-lock.json` unchanged (only two npm scripts were added to `package.json`). Documentation link check: all 13 local README links resolve and all 11 FINAL-SPRINT/REDESIGN documents are present. Exact log: `evidence/final-sprint/clean-room-final/` (`suite-summary.json`, ten stage logs, `health-local.txt`, `baseline-recompute.txt`, `clean-room-meta.json`, install logs).
 
 ## 5. Wallet and financial execution regression — traceability matrix (Stage 5)
 
@@ -116,13 +126,32 @@ Additional retained non-counted flow: **disposable two-party trial** (`#trial` i
 | Existing production alias | HTTP 200, original title, untouched | `hosted-extra.txt` |
 | Live reads observed on hosted preview | Round settled at block 150218751 (cUSDCMock, 3/3 approvals, v2); Tidepool vault round settled (1/1 approvals); Privacy Pools pool “Sepolia ETH enabled” | `hosted-accept-browser.txt` |
 
-### 7.3 Clean-room acceptance
+### 7.3 Clean-room acceptance (fresh clone of `056daaf6b13e455fc8766027c90754ed22104ef3`)
 
-Recorded in §7.4 after execution from a fresh clone of the final candidate commit. The clean clone directory is disposable; logs are copied to `evidence/final-sprint/clean-room-final/`.
+| Stage / check | Exit | Result |
+|---|---:|---|
+| `npm ci` / `npm ci --prefix treasury --ignore-scripts` | 0 / 0 | Installed from lockfiles on fresh clone |
+| compile | 0 | 6 contracts compiled |
+| contract-tests | 0 | **16 passing**, 0 failing |
+| reference-tests | 0 | **25 passing**, 0 failing |
+| build | 0 | 52 artifacts emitted; `release.json` commit = `056daaf` |
+| release-integrity | 0 | 53 artifacts; hashes match; no credential/legacy patterns |
+| product-check | 0 | PASS (1440 / 390 / 320) |
+| product-boundaries | 0 | PASS (320 / 390 / 1440) |
+| redesign-check | 0 | 9 check groups passed |
+| accept-browser (local harness, real live reads) | 0 | 18 PASS / 0 FAIL |
+| degradation-check | 0 | PASS (1440 / 390; all external hosts blocked) |
+| `health-check.mjs` against clean-clone build | 0 | core 23/23 · optional 4/4 |
+| Baseline recomputation | 0 | contracts unchanged from `9bdcdb3`: true · lockfiles unchanged: true · only two npm scripts added to `package.json` |
+| Hosted preview acceptance | — | Performed against the exact deployed code commit `299bc723` before the documentation-only commits `056daaf` (see §7.2); hosted artifacts were not rebuilt after that point |
 
-### 7.4 Clean-room record
+All 10 verification stages passed sequentially; `suite-summary.json` reports `failedStep: null`. Environment and logs: `evidence/final-sprint/clean-room-final/clean-room-meta.json` and the ten stage logs. The clean clone was created from `https://github.com/nooboway/clearzero.git` branch `redesign/product-experience`; nothing was copied from the development worktree.
 
-_Pending — appended by the final record commit after the clean-room run._
+### 7.4 Commit relationship
+
+- `299bc723aa3d5d2efe2f48f62e8f34c464f17082` — code deployed and hash-verified at the hosted preview.
+- `056daaf6b13e455fc8766027c90754ed22104ef3` — adds the final-sprint documents, hosted acceptance records and screenshots-related records only; **clean-room tested commit**; its build output is identical to `299bc723` apart from the `commit` field in `release.json` (line-ending normalisation was already in `299bc723`).
+- The final record commit (HEAD after this file was written) adds only this clean-room record and the updated release decision; see `git log -1` / `FINAL-SPRINT-RELEASE-DECISION.md` §2.
 
 ## 8. Remaining issues by severity
 

@@ -1,0 +1,1 @@
+056daaf6b13e455fc8766027c90754ed22104ef3 53 artifacts checked. Manifest and hashes match. No credential patterns or legacy addresses detected.

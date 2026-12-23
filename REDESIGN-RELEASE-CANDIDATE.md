@@ -39,7 +39,7 @@ Recorded after the commits were created (a commit cannot contain its own SHA; th
 - `scripts/product-check.mjs`, `scripts/product-boundaries.mjs`, `scripts/accept-browser.mjs` — updated to the new routes with all original assertions retained.
 - `scripts/redesign-check.mjs` — new 9-group acceptance check (semantics, links, contrast, six widths, reduced motion, demo math vs model, evidence, workspace, redirects).
 - `scripts/check-release.mjs`, `scripts/containment.mjs` — the containment assertion that named `frontend/app.js` now names `frontend/workspace.js`; no weakening.
-- `scripts/health-check.mjs` + `.github/workflows/health-check.yml` — zero-cost read-only availability/integrity probe (pages, manifest hashes, FHE manifest, chain-97 RPC; optional webhook on failure) every 6 hours.
+- `scripts/health-check.mjs` + `ops/health-check.workflow.yml` (owner-activation workflow template; the publishing token lacks the GitHub `workflow` scope, so the scheduled workflow is not active until the owner copies it to `.github/workflows/health-check.yml` — see `FINAL-SPRINT-OPERATIONS.md`) — zero-cost read-only availability/integrity probe (pages, manifest hashes, FHE manifest, optional dependency probes; optional webhook on failure) every 6 hours.
 - `README.md` — rewritten for the redesigned product, routes, reproduction and redesign documents. `ARCHITECTURE.md` — one line corrected from `frontend/app.js` to `frontend/workspace.js` (bundled as `/app.js`).
 - Removed superseded source files: `frontend/app.js`, `frontend/product.js`, `frontend/theme.css`.
 

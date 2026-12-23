@@ -21,7 +21,8 @@ Three things are deliberately **not** claimed: the redesigned workspace's funded
 | Preview deployment | project `nooboway/clearzero-final-rc` (new, isolated), deployment `clearzero-final-4qnm57bkn-nooboway.vercel.app`, Vercel-reported environment Production *within this new project only* (first deployment of a new project is labelled Production by Vercel; no existing domain or project was touched) |
 | Existing production | `https://clearzero-bsc-4e80713f.vercel.app` — untouched, still serving “ClearZero · Clearing console”; frozen baseline implementation `46acad0` / docs `0ebe026` per `RELEASE-MANIFEST.md` |
 | Rollback baseline | For the preview: delete/ignore project `clearzero-final-rc` (existing production unaffected). For a future promotion: the existing `clearzero-bsc-4e80713f` production deployment is the pinned rollback target (Vercel instant rollback); no contracts or data are involved. |
-| Final documentation/record commit (HEAD) | Recorded in §9 after the record commits; changes after `299bc723` are documentation and `evidence/final-sprint/` records only and do not alter the built site |
+| Hosted-record / clean-room-tested commit | `056daaf6b13e455fc8766027c90754ed22104ef3` — adds final-sprint documents, hosted acceptance records and `evidence/final-sprint/` records only (no frontend/build change after `299bc723`) |
+| Final record commit (HEAD) | The commit that adds this clean-room record; it changes only `FINAL-SPRINT-ACCEPTANCE.md` and `FINAL-SPRINT-RELEASE-DECISION.md` (§9). Obtain its SHA with `git rev-parse HEAD`. |
 
 ## 3. What materially improved
 
@@ -39,7 +40,7 @@ Three things are deliberately **not** claimed: the redesigned workspace's funded
 | Build & release integrity | **PASS** — 52 artifacts, 53 manifest entries, no credential/legacy patterns | `local-suite/release-integrity.txt` | `artifacts/` requires `npm run compile` on fresh machines |
 | Local browser suites | **PASS** — product-check ×3, boundaries ×3, redesign 9 groups, accept-browser 18, degradation ×2 | `local-suite/*.txt`, `suite-summary.json` | — |
 | Hosted preview acceptance | **PASS** — 18 PASS / 0 FAIL, 53/53 hashes matched, hosted product-check ×3, headers/redirects/404/deep-links, hosted health 23/23 + 4/4 | `hosted-accept-browser.txt`, `hosted-product-check.txt`, `hosted-health.txt`, `hosted-extra.txt`, `lighthouse/hosted-summary.json` | TBT slightly above 200 ms target on `/` and `/app` hosted medians |
-| Clean-room acceptance | **See §9** (fresh clone, fresh installs, full suite, baseline hash comparison) | `evidence/final-sprint/clean-room-final/` | — |
+| Clean-room acceptance | **PASS** — fresh clone of `056daaf`, fresh installs, 10/10 stages, health 23/23 + 4/4, contract/lockfile baseline unchanged, docs links resolve | `evidence/final-sprint/clean-room-final/` (§9) | Hosted preview was accepted on `299bc72`; later commits are docs/records only |
 | Financial calculations | **PASS** — demo matches reference model on 10 input sets, shortfall/ready/settled path, bounds/validation; 92.59% recomputed; fixture and receipt counts verified | `redesign-check.txt`, `test-reference.txt` | Synthetic fixture only; not savings/TVL/guarantee |
 | Contracts / deployments / evidence | **UNCHANGED** — git-identical to `9bdcdb3`; baseline hashes confirmed in clean room | `00-baseline.json` | Prototype unaudited; testnet only |
 | Read-only chain reads (fresh) | **PASS** — `/app` Read round (official and Tidepool) returned settled rounds with approvals/version/deadline; `/evidence` fresh read labeled with UTC time; hosted health RPC probe | `hosted-accept-browser.txt`, `redesign-check.txt` | Public RPC dependency |
@@ -87,8 +88,20 @@ Three things are deliberately **not** claimed: the redesigned workspace's funded
 
 ## 9. Clean-room record and final commits
 
-- Final record commit chain: `299bc723` (deployed code) → documentation/records commit(s) that added the final sprint documents and hosted results (`git log --oneline -8` lists them) → final record commit (HEAD) that appends this clean-room record. The identity of HEAD and the clean-room outcome are recorded below by that final commit; only documentation and `evidence/final-sprint/` files changed after `299bc723`, so the hosted preview's manifest remains valid for the deployed code commit.
-- **Clean-room run (fresh clone of the record commit, fresh installs, exact commands/outcomes):** appended below after execution.
+- Commit chain: `299bc723` (code deployed and hash-verified at the hosted preview) → `056daaf6b13e455fc8766027c90754ed22104ef3` (final-sprint documents, hosted acceptance records and evidence; **clean-room tested commit**) → final record commit (the commit containing this paragraph; documentation only). Only documentation and `evidence/final-sprint/` files changed after `299bc723`, so the hosted preview's manifest remains valid for the deployed code commit.
+- **Clean-room run (fresh clone from `https://github.com/nooboway/clearzero.git`, branch `redesign/product-experience`, checked out `056daaf`; Node v24.15.0, npm 11.12.1, win32 x64):**
+
+| Step | Result |
+|---|---|
+| `npm ci`, `npm ci --prefix treasury --ignore-scripts` | exit 0, exit 0 |
+| `node scripts/verify-suite.mjs --out=evidence/final-sprint/clean-room-final` | **10/10 stages passed**, `failedStep: null` (compile; 16 contract tests; 25 reference checks; build 52 artifacts; release integrity 53 artifacts; product-check ×3; product-boundaries ×3; redesign 9 groups; accept-browser 18; degradation ×2) |
+| `node scripts/health-check.mjs http://localhost:4174` (clean-clone build served locally) | exit 0 · core 23/23 · optional 4/4 |
+| Baseline recomputation vs `evidence/final-sprint/00-baseline.json` | contracts unchanged from `9bdcdb3`: **true** · lockfiles unchanged: **true** |
+| git compare `9bdcdb3..HEAD` for `contracts/ deployments/ test/ reference/` and historical `evidence/` | empty diffs |
+| Docs consistency | all 13 README local links resolve; 11 FINAL-SPRINT/REDESIGN documents present |
+| Logs | `evidence/final-sprint/clean-room-final/` (`suite-summary.json`, ten stage logs, `health-local.txt`, `baseline-recompute.txt`, `clean-room-meta.json`) |
+
+No check was left unclassified: the only items not executed in the clean room were the hosted-preview run (already executed against the identical deployed code commit `299bc723`, hashes unchanged) and the funded wallet write path (NOT RUN; see §7 decision C).
 
 ## 10. Owner actions (only what genuinely needs the owner)
 

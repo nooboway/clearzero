@@ -18,7 +18,7 @@
 
 `README.md`, `ARCHITECTURE.md`, `FINANCIAL-MODEL.md`, `PRIVACY-MODEL.md`, `RELEASE-MANIFEST.md`, `UNVIBE-AUDIT.md`, `FINAL-DESIGN-ACCEPTANCE.md`, `VERIFICATION.md`, `SPONSORS.md`, `PHASE-II.md`–`PHASE-IV-B.md`, `REMEDIATION-STATUS.md`, `FHE-DELIVERY-ARCHITECTURE.md`, `docs/*.md`, `deployments/*.json`, the receipt and round files under `evidence/`, and the playbook checkpoints `hackathon-playbook/projects/clearzero/2026-12-23.md` and `2026-12-23-2.md`.
 
-Playbook lessons applied: do not claim NEAR or Privacy Pools track completion that the evidence does not support; label Zama/BSC testnet scope precisely; keep local review artifacts durable; document rollback, provider limits and a zero-cost dependency probe (see `scripts/health-check.mjs` and `.github/workflows/health-check.yml`); do not start funded transactions without authorization.
+Playbook lessons applied: do not claim NEAR or Privacy Pools track completion that the evidence does not support; label Zama/BSC testnet scope precisely; keep local review artifacts durable; document rollback, provider limits and a zero-cost dependency probe (see `scripts/health-check.mjs` and the workflow template `ops/health-check.workflow.yml`, activation steps in `FINAL-SPRINT-OPERATIONS.md`); do not start funded transactions without authorization.
 
 ## 2. Current frontend assessment (baseline `9bdcdb3`)
 

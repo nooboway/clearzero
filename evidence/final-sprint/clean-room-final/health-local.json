@@ -1,0 +1,169 @@
+{
+  "base": "http://localhost:4174",
+  "checkedAt": "2026-12-23T21:09:42.734Z",
+  "commit": "056daaf6b13e455fc8766027c90754ed22104ef3",
+  "results": [
+    {
+      "group": "core",
+      "name": "page /",
+      "ok": true,
+      "detail": "status 200 · 44031 bytes · marker present"
+    },
+    {
+      "group": "core",
+      "name": "page /app",
+      "ok": true,
+      "detail": "status 200 · 23267 bytes · marker present"
+    },
+    {
+      "group": "core",
+      "name": "page /evidence",
+      "ok": true,
+      "detail": "status 200 · 20267 bytes · marker present"
+    },
+    {
+      "group": "core",
+      "name": "page /protocol",
+      "ok": true,
+      "detail": "status 200 · 19787 bytes · marker present"
+    },
+    {
+      "group": "core",
+      "name": "page /docs",
+      "ok": true,
+      "detail": "status 200 · 17807 bytes · marker present"
+    },
+    {
+      "group": "core",
+      "name": "page /about",
+      "ok": true,
+      "detail": "status 200 · 14221 bytes · marker present"
+    },
+    {
+      "group": "core",
+      "name": "page /treasury.html",
+      "ok": true,
+      "detail": "status 200 · 3012 bytes · marker present"
+    },
+    {
+      "group": "core",
+      "name": "page /funding.html",
+      "ok": true,
+      "detail": "status 200 · 2556 bytes · marker present"
+    },
+    {
+      "group": "core",
+      "name": "compatibility /app?asset=tidepool",
+      "ok": true,
+      "detail": "status 200 · tidepool mode markup present"
+    },
+    {
+      "group": "core",
+      "name": "invalid route returns branded 404",
+      "ok": true,
+      "detail": "status 404"
+    },
+    {
+      "group": "core",
+      "name": "release manifest",
+      "ok": true,
+      "detail": "commit 056daaf · 52 files"
+    },
+    {
+      "group": "core",
+      "name": "hash index.html",
+      "ok": true,
+      "detail": "2bb3d319946c"
+    },
+    {
+      "group": "core",
+      "name": "hash home.js",
+      "ok": true,
+      "detail": "b94c03b182bf"
+    },
+    {
+      "group": "core",
+      "name": "hash site.css",
+      "ok": true,
+      "detail": "cd6d796884bf"
+    },
+    {
+      "group": "core",
+      "name": "hash app.html",
+      "ok": true,
+      "detail": "d41ae7100042"
+    },
+    {
+      "group": "core",
+      "name": "hash app.js",
+      "ok": true,
+      "detail": "4fec2d80173a"
+    },
+    {
+      "group": "core",
+      "name": "hash evidence.js",
+      "ok": true,
+      "detail": "cde21ba47bd0"
+    },
+    {
+      "group": "core",
+      "name": "hash fhe-manifest.json",
+      "ok": true,
+      "detail": "6040fe936cfd"
+    },
+    {
+      "group": "core",
+      "name": "hash protocol.html",
+      "ok": true,
+      "detail": "295e83d7ef87"
+    },
+    {
+      "group": "core",
+      "name": "hash evidence.html",
+      "ok": true,
+      "detail": "a58041f120bf"
+    },
+    {
+      "group": "core",
+      "name": "hash docs.html",
+      "ok": true,
+      "detail": "b8849c009eac"
+    },
+    {
+      "group": "core",
+      "name": "hash about.html",
+      "ok": true,
+      "detail": "746a2b1fdbdf"
+    },
+    {
+      "group": "core",
+      "name": "FHE manifest metadata",
+      "ok": true,
+      "detail": "sdk 0.14.9 · host 97 · key 0x04000000…"
+    },
+    {
+      "group": "optional",
+      "name": "BSC testnet RPC (round reads)",
+      "ok": true,
+      "detail": "bsc-testnet-rpc.publicnode.com · chainId 0x61"
+    },
+    {
+      "group": "optional",
+      "name": "Sepolia RPC (FHE key verification)",
+      "ok": true,
+      "detail": "ethereum-sepolia-rpc.publicnode.com · chainId 0xaa36a7"
+    },
+    {
+      "group": "optional",
+      "name": "Zama relayer reachability",
+      "ok": true,
+      "detail": "HTTP 404"
+    },
+    {
+      "group": "optional",
+      "name": "Tidepool discovery API (historical workspace)",
+      "ok": true,
+      "detail": "HTTP 200 · enabled true"
+    }
+  ]
+}
