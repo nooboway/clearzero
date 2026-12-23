@@ -15,10 +15,11 @@
 
 ## 2. Commit record
 
-Recorded after the commit was created (a commit cannot contain its own SHA):
+Recorded after the commits were created (a commit cannot contain its own SHA; the final documentation commit is the commit that adds this paragraph):
 
-- Implementation commit: `<fill>`
-- Final documentation commit (HEAD): `<fill>`
+- Implementation commit (all site, workspace, tooling, evidence and documentation changes): `74e7f3463709bd9c5a583ef9c4439efe9a8b786f`
+- Final documentation commit (HEAD): the commit containing this record; obtain it with `git rev-parse HEAD`. It changes only this section of this file.
+- Branch: `redesign/product-experience`, based on `9bdcdb3f0983db5107af4ab2f34a1c89fea00db3`.
 
 ## 3. What changed and why
 
