@@ -1,0 +1,204 @@
+{
+  "recordedAt": "2026-12-23T20:09:51.314Z",
+  "baseCommit": "9bdcdb3f0983db5107af4ab2f34a1c89fea00db3",
+  "headAtRecording": "e0879f1e460620283833df2d747b5fa74350f2f9",
+  "contractSources": {
+    "contracts/GuardedClearing.sol": "e5edb7ad5e2a6499f0948d0517b938567a9ef2f7b77594d8ed6fc992848610d9",
+    "contracts/GuardedClearing.sol::unchangedFromBase": true,
+    "contracts/ClearZero.sol": "6671de21465dc9e416a2133f145e8d079b062e9475b5074495d82388cd30ca52",
+    "contracts/ClearZero.sol::unchangedFromBase": true,
+    "contracts/CapacityTrial.sol": "33c0c8d02e0504a1e94f3597c2fdc7d236d610bde811dc02886367e73d91ccb7",
+    "contracts/CapacityTrial.sol::unchangedFromBase": true,
+    "contracts/FHECounter.sol": "94c9f56233c32a9c3334656663167ec2161fb787bc8306ccdfc2186068748a02",
+    "contracts/FHECounter.sol::unchangedFromBase": true,
+    "contracts/FixtureToken.sol": "e09c75562d906d57325dc4172e023cca8b034bf2baf5ad5935e3f8dd28a16f11",
+    "contracts/FixtureToken.sol::unchangedFromBase": true,
+    "contracts/SumBench.sol": "ed9e97be27b08d19e5ecb55bf5ebc043b20c765def687ed4942b344d09d218e4",
+    "contracts/SumBench.sol::unchangedFromBase": true
+  },
+  "deployments": {
+    "deployments/phase2.json": {
+      "sha256": "90d182b0f0a72b1b5550cdfc723e39d66a7fad156187a23a6543c9143bff87c7",
+      "data": {
+        "address": "0xf6de803c23e7ffc563dca42bf389cf573a6758cd",
+        "hash": "0x00f83b7a4df0522b925f2324350a2a79d824f608f23287629747890a3b2192ee",
+        "block": "149265751",
+        "chainId": 97,
+        "contract": "GuardedClearing",
+        "sourceSha256": "7502d6ec0daa6f7d09846604c22e1f6ea442be8c9073e5130219c8ae61e2e44f",
+        "token": "0xbD875FBC6048461f703691793049Da082CeF9e78",
+        "verification": {
+          "match": "exact_match",
+          "creationMatch": "exact_match",
+          "runtimeMatch": "exact_match",
+          "chainId": "97",
+          "address": "0xf6DE803c23E7fFc563dcA42Bf389CF573a6758CD",
+          "verifiedAt": "2026-12-18T21:31:02Z",
+          "matchId": "62578007"
+        },
+        "browser": "0x8e61a20ada492f27588f5446d4040ceab6fb5fd460324ac67904b9b5c9862843",
+        "baseline": "2ad00f9"
+      }
+    },
+    "deployments/phase3.json": {
+      "sha256": "4674090369d85025bfc62bc45ec84ca5005c11fd06142214cb4439dd6a19a2fe",
+      "data": {
+        "baseline": "edd8c11",
+        "chain": 97,
+        "underlying": "0x38d81431B9f76d9699AF7517040D5221D9dEA252",
+        "wrapper": {
+          "address": "0x1f636cbc430f5aae9f223fdc57575494d628da5e",
+          "hash": "0x20cee456ff9c7c51fb0cce57ed2b19a496fdbedd47f025b9ae68ab4bf7c32cde",
+          "block": "149318062",
+          "chain": 97,
+          "args": []
+        },
+        "vault": {
+          "address": "0x291a1dcb5f9cf3fd9748504d92e863c76ca12abd",
+          "hash": "0x72cad98aae1fdae9d12cc2b0b7d08551504169547a96184b50ba397431023d92",
+          "block": "149318077",
+          "chain": 97,
+          "args": [
+            "0x1f636cbc430f5aae9f223fdc57575494d628da5e"
+          ]
+        },
+        "wrapperMatch": "exact_match",
+        "vaultMatch": "exact_match",
+        "round": "0x4323ecc48225789a2fe9d1ef4d918f8df282743a66545d38f877e36d390c6a74"
+      }
+    },
+    "deployments/bsc-testnet.json": {
+      "sha256": "d2f621b077da269a4ded62dde97022742524d9a09c10cb16fe22d7d7c9dcd76a",
+      "data": {
+        "chainId": 97,
+        "network": "BSC Testnet",
+        "sourceCommit": "df6624be4fff55f2dfd209bd1a369201f0d39dd6",
+        "compiler": "0.8.27",
+        "evm": "cancun",
+        "profile": "default",
+        "optimizer": false,
+        "template": "6243e615c4d7a82b1ef55c7b6d08bec065902778",
+        "dependencies": {
+          "hardhat": "3.25.0",
+          "@fhevm/solidity": "0.14.9",
+          "@fhevm/sdk": "0.14.9",
+          "@fhevm/hardhat-plugin-v3": "0.14.1",
+          "viem": "2.55.19",
+          "esbuild": "0.28.2"
+        },
+        "assets": {
+          "wrapper": "0xbD875FBC6048461f703691793049Da082CeF9e78",
+          "underlying": "0xf468c93b4f9c5fc72698d0674b7c5c61ced124dc"
+        },
+        "contracts": {
+          "FHECounter": {
+            "address": "0x9bee26bc653f512652e73ab15651a6d2a29b7206",
+            "hash": "0x0e573b472ea5032fc1efd1516cdf0ec88ae1fe44b811b4c6d2e9e15963a37801",
+            "args": [],
+            "block": "149236020",
+            "gasUsed": "920739",
+            "verification": "https://repo.sourcify.dev/97/0x9bee26bc653f512652e73ab15651a6d2a29b7206"
+          },
+          "ClearZero": {
+            "address": "0x4e80713f6d0d3e48ccb87d67624be7844e1aef0c",
+            "hash": "0x6b62043ed8fc0ddeec9683a47763de87346673ec93a1ffe8b8a1d1a9e9e58bb6",
+            "args": [
+              "0xbD875FBC6048461f703691793049Da082CeF9e78"
+            ],
+            "block": "149237001",
+            "gasUsed": "3800872",
+            "verification": "https://repo.sourcify.dev/97/0x4e80713f6d0d3e48ccb87d67624be7844e1aef0c"
+          }
+        }
+      }
+    }
+  },
+  "evidenceHashes": {
+    "evidence/manifest.json": "5a532e9be88497a8432748a07f9ccfa1916335ed39a7e01adcb94bab1114f5e1",
+    "evidence/benchmarks.json": "42c38fa7b8407f3bc07ef4e13dc35bf9b9c7309d5103b37d01b0c99ba7f5acf9",
+    "evidence/fhe-delivery/receipts.json": "e8b82567bebcf5846c955095b65956a993cbe9358e60d315c2cbb0c692601eee",
+    "evidence/engineering-optimization/rc2/receipts.json": "c286079be9b338680f3fcbb611b300ed9d9ec11387a7d5dc27a11c08a2c2aef8",
+    "evidence/engineering-optimization/rc2/round.ndjson": "c2fd0fbfd43fbddfad932c89ed80d9e4e7c9fda628199c6377ecf5ddd7ce3e80",
+    "reference/model.mjs": "c38c5f98dc6c19318ba143e109fb79db49ed3f830358e1ac84f182f27ebfe8f2",
+    "reference/model.test.mjs": "c9f840abc7845213d575901dd0def54d0a247130cd49a64d8b5b3346dde1ca89",
+    "evidence/fhe-delivery/manifest.json": "a61e059db322d58017cae8eeaa701fd79ed3ee94e6af9bcb1fdbd557d3a86aed"
+  },
+  "tests": [
+    "Assessment.ts",
+    "Benchmark.ts",
+    "ClearZero.ts",
+    "FHECounter.ts",
+    "Hardening.ts",
+    "Oracle.ts",
+    "ZeroEdge.ts"
+  ],
+  "referenceTests": [
+    "browser.test.mjs",
+    "fhe-delivery.test.mjs",
+    "guarded.test.mjs",
+    "independent.test.mjs",
+    "model.test.mjs",
+    "rc3-delivery.test.mjs"
+  ],
+  "walletOperations": [
+    "open",
+    "propose",
+    "inspect",
+    "approve",
+    "freeze",
+    "aggregate",
+    "net",
+    "balance",
+    "operator",
+    "deposit",
+    "withdraw",
+    "reserve",
+    "check",
+    "finish",
+    "reconcile",
+    "cancel",
+    "routes",
+    "allowWrap",
+    "wrap"
+  ],
+  "walletOperationsNote": "17 operations in the default official mode; allowWrap and wrap are Tidepool-only historical mode operations (19 paths total).",
+  "routes": [
+    "/",
+    "/app",
+    "/protocol",
+    "/evidence",
+    "/docs",
+    "/about",
+    "/treasury.html",
+    "/funding.html",
+    "/app?asset=tidepool",
+    "/#case (legacy → /evidence)",
+    "/#live (legacy → /app)"
+  ],
+  "publicFilesAtBase": [
+    "frontend/app.js",
+    "frontend/crypto.js",
+    "frontend/fonts/newsreader-LICENSE.txt",
+    "frontend/fonts/newsreader.woff2",
+    "frontend/fonts/public-sans-LICENSE.txt",
+    "frontend/fonts/public-sans.woff2",
+    "frontend/funding.html",
+    "frontend/guard.mjs",
+    "frontend/index.html",
+    "frontend/parameters.mjs",
+    "frontend/product.js",
+    "frontend/theme.css",
+    "frontend/treasury.html",
+    "frontend/trial.js"
+  ],
+  "packageLock": {
+    "sha256": "776f2d8123eda2b39b50b2dbf6e48a10ecdc82009eb58f87cbcbf4cd6b1ab0b8",
+    "baseSha256": "776f2d8123eda2b39b50b2dbf6e48a10ecdc82009eb58f87cbcbf4cd6b1ab0b8"
+  },
+  "notes": [
+    "Contracts, deployments, tests, reference model and historical evidence files are identical to base commit 9bdcdb3 at this point.",
+    "Deployment addresses: GuardedClearing 0xf6DE803c23E7fFc563dcA42Bf389CF573a6758CD (chain 97, block 149265751, Sourcify exact match 2026-12-18T21:31:02Z); settlement asset cUSDCMock 0xbD875FBC6048461f703691793049Da082CeF9e78.",
+    "Historical Tidepool: wrapper 0x1f636cbc430f5aae9f223fdc57575494d628da5e, vault 0x291a1dcb5f9cf3fd9748504d92e863c76ca12abd (chain 97).",
+    "Production baseline: project clearzero-bsc-4e80713f, implementation 46acad0 / docs 0ebe026 per RELEASE-MANIFEST.md; hosted at https://clearzero-bsc-4e80713f.vercel.app."
+  ]
+}

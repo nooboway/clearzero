@@ -1,7 +1,4 @@
 // ClearZero Evidence page — recorded settlement receipts, live read-only round check and the legacy archive.
-import { createPublicClient, http } from 'viem';
-import { bscTestnet } from 'viem/chains';
-import { abi } from '../artifacts/contracts/GuardedClearing.sol/GuardedClearing.json';
 import { guarded as pairs } from './guard.mjs';
 import staging from '../evidence/fhe-delivery/receipts.json';
 import preview from '../evidence/engineering-optimization/rc2/receipts.json';
@@ -9,7 +6,15 @@ import rounds from '../evidence/benchmarks.json';
 
 const $ = (s) => document.querySelector(s);
 const repo = 'https://github.com/nooboway/clearzero/';
-const c = createPublicClient({ chain: bscTestnet, transport: http('https://bsc-testnet-rpc.publicnode.com') });
+// Chain-verification dependencies (viem + contract ABI) are imported only when a visitor explicitly asks
+// for a fresh read-only check. The recorded evidence above never waits for the RPC or downloads viem.
+let verifierPromise;
+async function verifier() {
+  if (!verifierPromise) {
+    verifierPromise = import('./chain.js').then((chain) => ({ abi: chain.abi, c: chain.c })).catch((error) => { verifierPromise = undefined; throw error; });
+  }
+  return verifierPromise;
+}
 
 function records() {
   const box = $('#records');
@@ -43,8 +48,10 @@ function records() {
     const status = section.querySelector('span[role=status]');
     btn.onclick = async () => {
       btn.disabled = true;
-      status.textContent = 'Reading BSC testnet…';
+      status.textContent = 'Loading the read-only verification client…';
       try {
+        const { c, abi } = await verifier();
+        status.textContent = 'Reading BSC testnet…';
         const address = pairs.official.vault;
         const blockNumber = await c.getBlockNumber();
         const [chain, asset, r] = await Promise.all([
@@ -53,7 +60,7 @@ function records() {
           c.readContract({ address, abi, functionName: 'rounds', args: [id], blockNumber }),
         ]);
         if (chain !== 97 || asset.toLowerCase() !== pairs.official.asset) throw Error();
-        status.textContent = 'Live RPC / block ' + blockNumber + ' / ' + (['Missing', 'Open', 'Frozen', 'Checking', 'Short', 'Settled', 'Cancelled'][r[1]] ?? 'Unknown');
+        status.textContent = 'Live RPC / block ' + blockNumber + ' / ' + (['Missing', 'Open', 'Frozen', 'Checking', 'Short', 'Settled', 'Cancelled'][r[1]] ?? 'Unknown') + ' · fresh read, ' + new Date().toISOString().slice(11, 19) + ' UTC';
       } catch {
         status.textContent = 'Live check unavailable. Recorded evidence remains accessible.';
       } finally {

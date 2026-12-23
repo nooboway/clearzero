@@ -1,0 +1,159 @@
+{
+  "label": "local",
+  "base": "http://localhost:4173",
+  "runsPerRoute": 3,
+  "measuredAt": "2026-12-23T19:46:32.248Z",
+  "tool": "Lighthouse 12.2.1",
+  "routes": {
+    "home": {
+      "performance": 95,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "fcp": 1.5,
+      "lcp": 2,
+      "tbt": 220,
+      "cls": 0,
+      "speedIndex": 1.5,
+      "transferKB": 186,
+      "runs": [
+        {
+          "performance": 98,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100,
+          "fcp": 1.3,
+          "lcp": 2,
+          "tbt": 90,
+          "cls": 0,
+          "speedIndex": 1.3,
+          "transferKB": 186
+        },
+        {
+          "performance": 95,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100,
+          "fcp": 1.5,
+          "lcp": 2,
+          "tbt": 220,
+          "cls": 0,
+          "speedIndex": 1.5,
+          "transferKB": 186
+        },
+        {
+          "performance": 93,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100,
+          "fcp": 1.6,
+          "lcp": 2,
+          "tbt": 280,
+          "cls": 0,
+          "speedIndex": 1.6,
+          "transferKB": 186
+        }
+      ]
+    },
+    "evidence": {
+      "performance": 98,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "fcp": 1.7,
+      "lcp": 2.3,
+      "tbt": 0,
+      "cls": 0.017,
+      "speedIndex": 1.7,
+      "transferKB": 194,
+      "runs": [
+        {
+          "performance": 98,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100,
+          "fcp": 1.7,
+          "lcp": 2.3,
+          "tbt": 0,
+          "cls": 0.017,
+          "speedIndex": 1.7,
+          "transferKB": 194
+        },
+        {
+          "performance": 98,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100,
+          "fcp": 1.7,
+          "lcp": 2.3,
+          "tbt": 0,
+          "cls": 0.017,
+          "speedIndex": 1.7,
+          "transferKB": 194
+        },
+        {
+          "performance": 98,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100,
+          "fcp": 1.6,
+          "lcp": 2.1,
+          "tbt": 10,
+          "cls": 0.017,
+          "speedIndex": 1.6,
+          "transferKB": 194
+        }
+      ]
+    },
+    "app": {
+      "performance": 98,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "fcp": 1.7,
+      "lcp": 2.3,
+      "tbt": 0,
+      "cls": 0.019,
+      "speedIndex": 1.7,
+      "transferKB": 186,
+      "runs": [
+        {
+          "performance": 98,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100,
+          "fcp": 1.7,
+          "lcp": 2.3,
+          "tbt": 0,
+          "cls": 0.019,
+          "speedIndex": 1.7,
+          "transferKB": 186
+        },
+        {
+          "performance": 98,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100,
+          "fcp": 1.7,
+          "lcp": 2.3,
+          "tbt": 0,
+          "cls": 0.019,
+          "speedIndex": 1.7,
+          "transferKB": 186
+        },
+        {
+          "performance": 98,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100,
+          "fcp": 1.7,
+          "lcp": 2.3,
+          "tbt": 0,
+          "cls": 0.019,
+          "speedIndex": 1.7,
+          "transferKB": 186
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,6 @@
+
+> fhevm-hardhat-template@0.0.0 build
+> node scripts/build.mjs
+
+118 reference files. No active legacy browser or script targets permitted.
+Built 52 artifacts into public-demo/

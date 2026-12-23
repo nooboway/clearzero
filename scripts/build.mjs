@@ -45,35 +45,12 @@ for (const page of ['index.html', 'app.html', 'protocol.html', 'evidence.html', 
   fs.copyFileSync('frontend/' + page, dir + page);
 }
 
-// Homepage bundle (reference netting model + local demonstration; no wallet, no network)
-const home = await build({
-  entryPoints: ['frontend/home.js'],
-  outfile: 'public-demo/home.js',
-  bundle: true,
-  format: 'esm',
-  minify: true,
-  target: 'es2022',
-  metafile: true,
-  define: { 'process.env.NODE_ENV': '"production"' },
-});
-for (const name of Object.keys(home.metafile.outputs)) generated.add(name.split('/').pop());
-
-// Evidence bundle (receipts, archive, read-only chain check)
-const evidence = await build({
-  entryPoints: ['frontend/evidence.js'],
-  outfile: 'public-demo/evidence.js',
-  bundle: true,
-  format: 'esm',
-  minify: true,
-  target: 'es2022',
-  metafile: true,
-  define: { 'process.env.NODE_ENV': '"production"' },
-});
-for (const name of Object.keys(evidence.metafile.outputs)) generated.add(name.split('/').pop());
-
-// Workspace bundle (viem + lazy FHE SDK chunks; splitting preserved for the pinned WASM modules)
-const app = await build({
-  entryPoints: { app: 'frontend/workspace.js' },
+// One split build for every public entry:
+//   home.js     — reference netting model + local demonstration only (no viem, no network, no FHE)
+//   evidence.js — recorded receipts/archive only; viem + ABI live in an on-demand chunk for the chain check
+//   app.js      — workspace shell and guards; viem + ABI and the FHE SDK are on-demand chunks
+const site = await build({
+  entryPoints: { home: 'frontend/home.js', evidence: 'frontend/evidence.js', app: 'frontend/workspace.js' },
   outdir: dir,
   splitting: true,
   bundle: true,
@@ -85,13 +62,13 @@ const app = await build({
   metafile: true,
   define: { 'process.env.NODE_ENV': '"production"' },
 });
-const pinned = Object.entries(app.metafile.outputs)
+const pinned = Object.entries(site.metafile.outputs)
   .filter(([name, out]) => name.includes('.wasm.base64-') && Object.keys(out.inputs).some((key) => /v(1\.6\.2|0\.14\.3)\//.test(key)))
   .map(([name]) => '/' + name.split('/').pop());
 if (pinned.length !== 2) throw Error('Review pinned SDK modules ' + JSON.stringify(pinned));
 // Insert the pinned module list only on the workspace page.
 fs.writeFileSync(dir + 'app.html', fs.readFileSync(dir + 'app.html', 'utf8').replace('</head>', '<meta name="fhe-modules" content="' + pinned.join(',') + '"></head>'));
-for (const name of Object.keys(app.metafile.outputs)) generated.add(name.split('/').pop());
+for (const name of Object.keys(site.metafile.outputs)) generated.add(name.split('/').pop());
 
 // Treasury / funding research tools (unchanged browser bundles)
 if (fs.existsSync('treasury/node_modules/@0xbow/privacy-pools-v2-sdk')) {
@@ -114,7 +91,7 @@ for (const name of [...generated].sort()) {
   files[name] = createHash('sha256').update(buffer).digest('hex');
 }
 fs.writeFileSync(dir + 'release.json', JSON.stringify({
-  imports: Object.fromEntries(Object.entries(app.metafile.outputs).map(([file, m]) => [file, m.imports])),
+  imports: Object.fromEntries(Object.entries(site.metafile.outputs).map(([file, m]) => [file, m.imports])),
   commit: execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim(),
   files,
 }, null, 2));

@@ -1,22 +1,23 @@
 // ClearZero clearing workspace — wallet-authorized operations on BNB Smart Chain testnet 97.
 // All state-changing calls keep the original guards: guarded deployment allowlist, deadline checks,
 // invoice commitment checks, simulate-before-sign, receipt confirmation before reporting success.
-import {
-  createWalletClient,
-  createPublicClient,
-  http,
-  custom,
-  parseAbi,
-  parseUnits,
-  formatUnits,
-  isAddress,
-  zeroHash,
-} from 'viem';
-import { bscTestnet } from 'viem/chains';
-import { abi } from '../artifacts/contracts/GuardedClearing.sol/GuardedClearing.json';
 import { guarded, requireGuarded, onboard, deadlineGate, reviewInvoice } from './guard.mjs';
 import { shared, prepare, bounded } from './parameters.mjs';
 import short from '../evidence/phase3/short.json';
+
+// viem and the contract ABI are loaded on demand — only when the visitor reads a round, connects a wallet
+// or submits an action. The workspace shell, area guidance and encryption preparation button render with
+// no blockchain client loaded at all.
+let chainPromise;
+let C;
+async function loadChain() {
+  if (chainPromise) return chainPromise;
+  chainPromise = import('./chain.js').then((chain) => {
+    C = { v: chain, c: chain.c, abi: chain.abi, bscTestnet: chain.bscTestnet };
+    return C;
+  }).catch((error) => { chainPromise = undefined; throw error; });
+  return chainPromise;
+}
 
 const $ = (s) => document.querySelector(s);
 const qs = new URLSearchParams(location.search);
@@ -35,8 +36,6 @@ $('#addresses').textContent = 'Vault ' + z + ' / Settlement asset ' + t;
 $('#source').href = 'https://repo.sourcify.dev/97/' + z;
 $('#roundId').value = tide ? short.id : '0x32722aa5d78bf41438d102075dd00cac554786de0ad27c11f782f40409748e3b';
 for (const el of document.querySelectorAll('[data-tidepool]')) el.hidden = !tide;
-
-const c = createPublicClient({ chain: bscTestnet, transport: http('https://bsc-testnet-rpc.publicnode.com') });
 
 // ---------------------------------------------------------------- wallet states
 let account;
@@ -57,6 +56,10 @@ async function connect() {
     wallet('Wallet unavailable · open this page in a browser with an EVM wallet', 'err');
     throw Error('Open this workspace in a browser with an EVM wallet.');
   }
+  wallet('Loading the chain client and checking wallet…', 'warn');
+  let chain;
+  try { chain = await loadChain(); } catch { wallet('Could not load the chain client · check connectivity and retry', 'err'); throw Error('Could not load the wallet/chain client. Check connectivity and retry.'); }
+  const { v, c, bscTestnet } = chain;
   wallet('Checking wallet and network…', 'warn');
   try {
     await onboard(window.ethereum);
@@ -70,12 +73,12 @@ async function connect() {
     wallet('Wrong network · switch to BSC Testnet 97 and reconnect', 'warn');
     throw Error('Wrong network. Switch to BSC Testnet 97 and retry.');
   }
-  w = createWalletClient({ account, chain: bscTestnet, transport: custom(window.ethereum) });
+  w = v.createWalletClient({ account, chain: bscTestnet, transport: v.custom(window.ethereum) });
   $('#connect').textContent = shortAddress(account);
   $('#connectWallet').textContent = shortAddress(account);
   let gas = 0n;
   try { gas = await c.getBalance({ address: account }); } catch { /* RPC read is advisory */ }
-  if (gas < 500000000000000n) wallet('Connected · low test gas (' + formatUnits(gas, 18) + ' tBNB) · top up before writing', 'warn');
+  if (gas < 500000000000000n) wallet('Connected · low test gas (' + v.formatUnits(gas, 18) + ' tBNB) · top up before writing', 'warn');
   else wallet('Connected · ' + shortAddress(account) + ' · BSC Testnet 97', 'ok');
 }
 function disconnectWallet(reason) {
@@ -119,8 +122,8 @@ async function manifest(signal) {
 }
 const makeClient = ({ createFhevmClient, chain, sepolia }, fheEncryptionKey) => createFhevmClient({
   chain,
-  publicClient: c,
-  options: { fheEncryptionKey, keyVerification: { chain: sepolia, client: createPublicClient({ transport: http('https://ethereum-sepolia-rpc.publicnode.com', { timeout: 12000, retryCount: 1 }) }) } },
+  publicClient: C.c,
+  options: { fheEncryptionKey, keyVerification: { chain: sepolia, client: C.v.sepoliaClient() } },
 });
 let readyUntil = 0;
 let inFlight;
@@ -133,10 +136,10 @@ async function sdk() {
   delete state.dataset.metrics;
   const started = Date.now();
   const timer = setInterval(() => { $('#elapsed').textContent = Math.floor((Date.now() - started) / 1000) + 's elapsed · public downloads can take several minutes on slow links.'; }, 1000);
-  inFlight = prepare({
+  inFlight = loadChain().then(() => prepare({
     resume, engine, makeClient, notify, manifest,
     store: async () => caches.open('clearzero-public-v1'),
-  }).then(({ client, source, saved, timings }) => {
+  })).then(({ client, source, saved, timings }) => {
     state.dataset.metrics = JSON.stringify({ source, saved, ...runtimeStats, ...timings });
     readyUntil = Date.now() + 300000;
     f = client;
@@ -258,6 +261,8 @@ $('#action-form').onsubmit = async (e) => {
   try {
     await connect();
     if ((await w.getChainId()) !== 97) throw Error('Switch to BSC testnet');
+    const { v, c, abi } = await loadChain();
+    const { parseAbi, parseUnits, formatUnits, isAddress, zeroHash } = v;
     const op = $('#action').value;
     const [id, ...rest] = $('#extra').value.trim().split(/[ ,]+/);
     if (!$('#extra').hidden && !/^0x[0-9a-f]{64}$/i.test(id)) throw Error('Use a 32-byte hex round ID');
@@ -370,7 +375,7 @@ $('#action-form').onsubmit = async (e) => {
 $('#prepare').onclick = async () => {
   $('#prepare').disabled = true;
   $('#trace').textContent = 'Preparing local test wallets…';
-  try { await (await import('./trial.js')).prepare({ sdk, c, z, t, abi }); }
+  try { const { c, abi } = await loadChain(); await (await import('./trial.js')).prepare({ sdk, c, z, t, abi }); }
   catch (e) { $('#trace').textContent = (e.shortMessage || e.message).slice(0, 250); $('#prepare').disabled = false; }
 };
 
@@ -381,9 +386,12 @@ async function refreshFunding() {
   const chip = $('#roundStage');
   const id = $('#roundId').value.trim();
   const seq = ++sequence;
-  status.textContent = 'Querying BSC testnet…';
   try {
     if (!/^0x[a-fA-F0-9]{64}$/.test(id)) throw Error('Enter a 32-byte round ID.');
+    status.textContent = 'Loading the read-only chain client…';
+    const { c, abi } = await loadChain();
+    if (seq !== sequence) return;
+    status.textContent = 'Querying BSC testnet…';
     const block = await c.getBlock();
     const read = (functionName, args) => c.readContract({ address: z, abi, functionName, args, blockNumber: block.number });
     const [network, asset, r] = await Promise.all([c.getChainId(), read('asset', []), read('rounds', [id])]);
@@ -428,7 +436,11 @@ $('#roundId').oninput = () => {
   $('#action').onchange();
 };
 $('#refreshFunding').onclick = refreshFunding;
-refreshFunding();
+// The initial view is wallet-free and client-free. Reading a round is one explicit, read-only action;
+// no viem chunk, RPC request or FHE material is fetched until the visitor asks for it.
+$('#fundingStatus').textContent = 'Not read yet. Choose Read round to query the public BSC Testnet RPC — no wallet needed.';
+$('#roundStage').textContent = 'Round not read';
+$('#roundStage').dataset.stage = 'pending';
 
 // ---------------------------------------------------------------- area navigation highlight
 const navLinks = [...document.querySelectorAll('.ws-nav a')];

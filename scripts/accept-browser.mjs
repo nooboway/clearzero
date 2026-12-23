@@ -44,6 +44,9 @@ try {
           await page.waitForFunction(() => document.querySelector('#addresses').textContent.includes('Vault'), null, { timeout: 15000 });
           const addresses = (await page.innerText('#addresses')).toLowerCase();
           assert(addresses.includes(conf.vault) && addresses.includes(conf.asset));
+          // The workspace no longer loads a chain client on page load; reading remains wallet-free and explicit.
+          assert((await page.innerText('#fundingStatus')).startsWith('Not read yet'), 'initial round state should be client-free');
+          await page.click('#refreshFunding');
           await page.waitForFunction(() => document.querySelector('#fundingStatus').textContent.startsWith('Block'), null, { timeout: 30000 });
           console.log(await page.innerText('#fundingStatus'));
           assert(!(await page.isVisible('#metrics')));

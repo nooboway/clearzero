@@ -189,7 +189,8 @@ try {
       '0xbe4d3a59d2aea17a08c9db9cd66df0d07342231463ea5b2f030b084f8dc4bcb2',
     ]) assert(await p.locator('a[href="https://testnet.bscscan.com/tx/' + hash + '"]').count() >= 1, 'shortfall receipt ' + hash);
     await p.locator('.record-check').first().click();
-    await p.waitForFunction(() => /Live RPC|Live check unavailable/.test(document.querySelector('.record [role=status]').textContent), null, { timeout: 30000 });
+    // Real public RPC: pass on a fresh chain read, or on the explicit unavailable state if the provider is slow/down.
+    await p.waitForFunction(() => /Live RPC|Live check unavailable/.test(document.querySelector('.record [role=status]').textContent), null, { timeout: 45000 });
     const live = await p.locator('.record [role=status]').first().innerText();
     console.log('   evidence live check:', live);
     await p.locator('#archive summary').click();
@@ -206,6 +207,11 @@ try {
   {
     const { context: ctx, page: p, errors } = await makePage(1440, 990);
     await p.goto(origin + '/app', { waitUntil: 'domcontentloaded' });
+    await settle(p);
+    // Initial workspace view is client-free: no RPC read until the visitor asks for one.
+    assert((await p.innerText('#fundingStatus')).startsWith('Not read yet'), 'workspace initial state should not auto-query');
+    assert.equal(await p.locator('#roundStage').innerText(), 'Round not read');
+    await p.click('#refreshFunding');
     await p.waitForFunction(() => document.querySelector('#fundingStatus').textContent.startsWith('Block'), null, { timeout: 30000 });
     const ops = await p.locator('#action option').evaluateAll((o) => o.map((x) => x.value));
     for (const op of ['open', 'freeze', 'check', 'balance', 'operator', 'deposit', 'withdraw', 'propose', 'inspect', 'approve', 'reserve', 'reconcile', 'aggregate', 'net', 'finish', 'cancel', 'routes']) assert(ops.includes(op), 'missing operation ' + op);

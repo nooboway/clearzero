@@ -181,14 +181,19 @@ function hero() {
   if (!figure) return;
   const gross = $('#heroGross');
   const net = $('#heroNet');
-  const set = (view, focus) => {
+  const caption = $('#heroCaption');
+  const copy = {
+    gross: '<strong>The problem:</strong> A owes B 100, B owes C 90 and C owes A 80. Paying every invoice in full would tie up <b>270 cUSDCMock</b> across the group — much of that cash simply circulates.',
+    net: '<strong>After netting:</strong> the same three obligations offset to <b>20 cUSDCMock</b>. A pays 20; B and C each receive 10. Only the difference has to be funded.',
+  };
+  const set = (view) => {
     figure.dataset.view = view;
     gross.setAttribute('aria-pressed', String(view === 'gross'));
     net.setAttribute('aria-pressed', String(view === 'net'));
-    if (focus) figure.dataset.touched = 'true';
+    if (caption) caption.innerHTML = copy[view];
   };
-  gross.onclick = () => set('gross', true);
-  net.onclick = () => set('net', true);
+  gross.onclick = () => set('gross');
+  net.onclick = () => set('net');
   // Reduced-motion visitors see the netted outcome immediately with no animated transition.
   // Other visitors start on gross obligations and switch with the toggle, so page load stays free of
   // animation work (measurably lowers blocking time on throttled mobile devices).

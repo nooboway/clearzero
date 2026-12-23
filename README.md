@@ -33,28 +33,40 @@ Use Node 24.15+, npm 11, Git and Chrome. From a fresh checkout:
 npm ci
 npm ci --prefix treasury --ignore-scripts
 npm run compile
-npm test
+npm run verify:suite        # compile, contract tests, reference tests, build, integrity, browser + degradation checks, sequential
+```
+
+Or individually:
+
+```sh
+npm test                    # contract tests — run alone, not concurrently with browser suites (FHEVM mock timing)
 npm run test:reference
-npm run build
+npm run build               # emits the static site into public-demo/ with release.json (file hashes, bundle imports, commit)
 node scripts/product-check.mjs
 node scripts/product-boundaries.mjs
 node scripts/redesign-check.mjs
+node scripts/accept-browser.mjs            # or: node scripts/accept-browser.mjs https://<hosted-url>
+node scripts/degradation-check.mjs
+node scripts/health-check.mjs <url>        # zero-cost read-only availability, manifest-hash and dependency probe
 ```
 
-The build emits the static site into `public-demo/` with a `release.json` manifest of every file hash. `scripts/accept-browser.mjs` runs the wider browser sweep (including the treasury and funding research pages) against a local route harness or a hosted URL. Optional read-only treasury/sponsor checks are described in [REDESIGN-RELEASE-CANDIDATE.md](REDESIGN-RELEASE-CANDIDATE.md).
+`scripts/verify-suite.mjs` runs the stages strictly one at a time. That matters: the FHEVM Hardhat mock dates decryption permits at wall-clock − 3 s and checks them against the latest mock block, so concurrent CPU-heavy browser runs can produce spurious `CleartextErrorStartTimestampInFuture` failures. Contract tests pass consistently when run alone (three independent runs recorded in `evidence/final-sprint/tests/`).
 
-## Redesign release candidate
+Performance notes: the homepage ships ~7 KB of JS and no chain/FHE code; `/evidence` (~38 KB initial JS) and `/app` (~27 KB initial JS) load viem and the contract ABI in an on-demand chunk (`frontend/chain.js`) only when the visitor reads a round, opens a wallet, submits an action or requests a fresh chain check. `npm run verify:suite`, `npm test` and the build require no wallet and spend nothing.
 
-The product experience, brand identity and frontend reconstruction are documented in:
+The build emits the static site into `public-demo/` with a `release.json` manifest of every file hash. `scripts/accept-browser.mjs` runs the wider browser sweep (including the treasury and funding research pages) against a local route harness or a hosted URL. Optional read-only treasury/sponsor checks are described in [FINAL-SPRINT-OPERATIONS.md](FINAL-SPRINT-OPERATIONS.md).
 
-- [REDESIGN-REFERENCE-ASSESSMENT.md](REDESIGN-REFERENCE-ASSESSMENT.md) — reference sites inspected in a real browser and the transferable principles.
-- [REDESIGN-BASELINE.md](REDESIGN-BASELINE.md) — repository discovery, branch/commit resolution, current-frontend assessment and feature-preservation matrix.
-- [REDESIGN-POSITIONING.md](REDESIGN-POSITIONING.md) — positioning and messaging alternatives, selection rationale and information architecture.
-- [REDESIGN-CREATIVE-DIRECTIONS.md](REDESIGN-CREATIVE-DIRECTIONS.md) — three creative directions, evaluation and the selected design-system specification.
-- [REDESIGN-ACCEPTANCE.md](REDESIGN-ACCEPTANCE.md) — accessibility and performance measurements, regression results, functional acceptance and before/after comparison.
-- [REDESIGN-RELEASE-CANDIDATE.md](REDESIGN-RELEASE-CANDIDATE.md) — branch and commit, deployment and rollback instructions, operational checks and residual risks.
+## Final-sprint release records
 
-Screenshots are in `evidence/redesign/`. Historical release documents from earlier milestones remain unchanged for traceability.
+- [FINAL-SPRINT-ACCEPTANCE.md](FINAL-SPRINT-ACCEPTANCE.md) — baseline, test and clean-room results, wallet-operation traceability matrix, visual/accessibility acceptance and the release-candidate acceptance matrix.
+- [FINAL-SPRINT-PERFORMANCE.md](FINAL-SPRINT-PERFORMANCE.md) — measured before/after Lighthouse results (local and hosted), bundle changes and the FHEVM test-isolation investigation.
+- [FINAL-SPRINT-CLAIM-EVIDENCE-MATRIX.md](FINAL-SPRINT-CLAIM-EVIDENCE-MATRIX.md) — every material claim mapped to evidence category, artifact, verification result and limitation.
+- [FINAL-SPRINT-OPERATIONS.md](FINAL-SPRINT-OPERATIONS.md) — dependency inventory, free-tier and expiry risks, graceful degradation, health monitoring, recovery/rollback runbook and expected ongoing cost.
+- [FINAL-SPRINT-RELEASE-DECISION.md](FINAL-SPRINT-RELEASE-DECISION.md) — release identity, hosted preview acceptance, open issues and the five independent release decisions.
+- [REDESIGN-ACCEPTANCE.md](REDESIGN-ACCEPTANCE.md), [REDESIGN-BASELINE.md](REDESIGN-BASELINE.md), [REDESIGN-POSITIONING.md](REDESIGN-POSITIONING.md), [REDESIGN-CREATIVE-DIRECTIONS.md](REDESIGN-CREATIVE-DIRECTIONS.md), [REDESIGN-REFERENCE-ASSESSMENT.md](REDESIGN-REFERENCE-ASSESSMENT.md), [REDESIGN-RELEASE-CANDIDATE.md](REDESIGN-RELEASE-CANDIDATE.md) — the redesign phase records.
+- `evidence/final-sprint/` — screenshots (seven widths), Lighthouse JSON, test logs, clean-room logs, hosted acceptance and monitoring outputs. `evidence/redesign/` retains the redesign-phase captures and logs.
+
+Historical release documents from earlier milestones remain unchanged for traceability.
 
 ## Layout
 

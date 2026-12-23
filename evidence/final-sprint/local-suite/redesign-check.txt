@@ -1,0 +1,13 @@
+PASS semantics, landmarks, single h1, no duplicate ids, skip link, visible focus, contrast 6 pages
+PASS no placeholder text or empty links 
+PASS internal links and fragments resolve 153 links
+PASS responsive layouts without horizontal overflow 360, 390, 768, 1024, 1440, 1920 px · 6 pages
+PASS reduced-motion alternative and hero gross/net toggle 
+PASS clearing demonstration math matches reference model 10 input sets + shortfall → ready → settled path + validation
+   evidence live check: Live RPC / block 150212519 / Settled · fresh read, 20:06:34 UTC
+PASS evidence page receipts, shortfall transactions, archive and live chain check 
+PASS workspace areas, 17 operations, tidepool mode, invalid-round handling, missing-wallet and selected-round states 
+PASS 404 page and legacy #case / #live anchor compatibility 
+
+9 redesign checks passed.
+note: SVG <text> colours are verified by fixed palette tokens, not by this DOM contrast loop.

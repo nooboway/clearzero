@@ -50,51 +50,52 @@
       <figure class="hero-figure" id="heroFigure" data-view="gross" aria-labelledby="hero-fig-cap">
         <div class="figure-bar">
           <figcaption id="hero-fig-cap">Illustrative three-party cycle</figcaption>
-          <div class="seg" role="group" aria-label="Diagram view">
-            <button type="button" id="heroGross" aria-pressed="true">Gross obligations</button>
-            <button type="button" id="heroNet" aria-pressed="false">After netting</button>
+          <div class="seg" role="group" aria-label="Choose how the cycle is settled">
+            <button type="button" id="heroGross" aria-pressed="true">Pay every invoice</button>
+            <button type="button" id="heroNet" aria-pressed="false">Net the cycle</button>
           </div>
         </div>
         <svg class="hero-diagram" viewBox="0 0 520 340" role="img" aria-labelledby="heroSvgTitle heroSvgDesc">
-          <title id="heroSvgTitle">Three institutions replace three gross payments with two net settlement flows</title>
-          <desc id="heroSvgDesc">A owes B 100, B owes C 90 and C owes A 80: 270 in gross obligations. After multilateral netting, A pays 20 in total and B and C each receive 10.</desc>
+          <title id="heroSvgTitle">Paying every invoice in full needs 270 cUSDCMock; netting the cycle needs only 20</title>
+          <desc id="heroSvgDesc">A owes B 100, B owes C 90 and C owes A 80. Paying each invoice in full requires 270 across the group. After multilateral netting, A pays 20 in total and B and C each receive 10.</desc>
           <defs>
             <marker id="arrow-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10 1.8 5Z" fill="#a3afa7"/></marker>
             <marker id="arrow-n" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10 1.8 5Z" fill="#0d4a38"/></marker>
           </defs>
 
           <g class="gross-layer">
-            <text class="state-label" x="20" y="30">Gross obligations · 3 payments</text>
+            <text class="state-label" x="20" y="30">Pay every invoice in full</text>
+            <text class="state-total" x="500" y="30" text-anchor="end">3 payments · 270 prefunded</text>
             <path class="edge" d="M285 105 Q430 150 401 239" marker-end="url(#arrow-g)"/>
             <path class="edge" d="M388 268 Q260 318 132 268" marker-end="url(#arrow-g)"/>
             <path class="edge" d="M121 236 Q90 150 239 105" marker-end="url(#arrow-g)"/>
             <g class="pill"><rect x="359" y="145" width="58" height="30" rx="3"/><text x="388" y="165" text-anchor="middle">100</text></g>
             <g class="pill"><rect x="231" y="279" width="58" height="30" rx="3"/><text x="260" y="299" text-anchor="middle">90</text></g>
             <g class="pill"><rect x="108" y="146" width="58" height="30" rx="3"/><text x="137" y="166" text-anchor="middle">80</text></g>
+            <g class="node" transform="translate(260 76)"><circle r="38"/><text class="letter" text-anchor="middle" y="3">A</text><text class="amt" text-anchor="middle" y="19">owes 100</text></g>
+            <g class="node" transform="translate(426 268)"><circle r="38"/><text class="letter" text-anchor="middle" y="3">B</text><text class="amt" text-anchor="middle" y="19">owes 90</text></g>
+            <g class="node" transform="translate(94 268)"><circle r="38"/><text class="letter" text-anchor="middle" y="3">C</text><text class="amt" text-anchor="middle" y="19">owes 80</text></g>
           </g>
 
           <g class="net-layer">
-            <text class="state-label" x="20" y="30">Net settlement · 2 flows</text>
+            <text class="state-label" x="20" y="30">Offset the obligations</text>
+            <text class="state-total" x="500" y="30" text-anchor="end">2 net flows · 20 required</text>
             <path class="net-flow" d="M287 108 L398 237" marker-end="url(#arrow-n)"/>
             <path class="net-flow delay" d="M233 108 L122 237" marker-end="url(#arrow-n)"/>
             <g class="pill net-pill"><rect x="316" y="157" width="52" height="30" rx="3"/><text x="342" y="177" text-anchor="middle">10</text></g>
             <g class="pill net-pill"><rect x="152" y="157" width="52" height="30" rx="3"/><text x="178" y="177" text-anchor="middle">10</text></g>
-          </g>
-
-          <g class="node" transform="translate(260 76)">
-            <circle r="38"/><text class="letter" text-anchor="middle" y="3">A</text><text class="amt" text-anchor="middle" y="19">pays 20</text>
-          </g>
-          <g class="node" transform="translate(426 268)">
-            <circle r="38"/><text class="letter" text-anchor="middle" y="3">B</text><text class="amt" text-anchor="middle" y="19">receives 10</text>
-          </g>
-          <g class="node" transform="translate(94 268)">
-            <circle r="38"/><text class="letter" text-anchor="middle" y="3">C</text><text class="amt" text-anchor="middle" y="19">receives 10</text>
+            <g class="node node--payer" transform="translate(260 76)"><circle r="38"/><text class="letter" text-anchor="middle" y="3">A</text><text class="amt" text-anchor="middle" y="19">pays 20</text></g>
+            <g class="node" transform="translate(426 268)"><circle r="38"/><text class="letter" text-anchor="middle" y="3">B</text><text class="amt" text-anchor="middle" y="19">receives 10</text></g>
+            <g class="node" transform="translate(94 268)"><circle r="38"/><text class="letter" text-anchor="middle" y="3">C</text><text class="amt" text-anchor="middle" y="19">receives 10</text></g>
           </g>
         </svg>
+        <p class="hero-caption" id="heroCaption" aria-live="polite"><strong>The problem:</strong> A owes B 100, B owes C 90 and C owes A 80. Paying every invoice in full would tie up <b>270 cUSDCMock</b> across the group — much of that cash simply circulates.</p>
         <div class="figure-foot">
-          <span>Gross prefunding</span><b>270</b><span class="to" aria-hidden="true">→</span><span>Required liquidity</span><b>20</b><span class="delta">−92.59%</span>
+          <div class="ff"><span>Gross prefunding</span><b>270</b><small>cUSDCMock</small></div>
+          <div class="ff"><span>Required after netting</span><b>20</b><small>cUSDCMock</small></div>
+          <div class="ff ff--delta"><span>Less liquidity</span><b>−92.59%</b><small>for this cycle</small></div>
         </div>
-        <p class="figure-note">cUSDCMock · A owes B 100, B owes C 90, C owes A 80. Illustrative amounts, not a guarantee of savings.</p>
+        <p class="figure-note">Illustrative amounts; not a guarantee of savings. Fees and gas excluded.</p>
       </figure>
     </div>
   </section>
