@@ -15,7 +15,8 @@ for (const f of fs.readdirSync('frontend/fonts')) {
   fs.copyFileSync('frontend/fonts/' + f, dir + f);
 }
 generated.add('site.css');
-fs.copyFileSync('frontend/site.css', dir + 'site.css');
+// Normalise text assets to LF so artifact hashes are identical regardless of the checkout's line endings.
+fs.writeFileSync(dir + 'site.css', fs.readFileSync('frontend/site.css', 'utf8').replaceAll('\r\n', '\n'));
 generated.add('fhe-manifest.json');
 fs.copyFileSync('evidence/fhe-delivery/manifest.json', dir + 'fhe-manifest.json');
 generated.add('rounds.json');
@@ -81,7 +82,7 @@ generated.add('funding.js');
 // Normalise text line endings, verify budgets and forbidden patterns, hash every artifact.
 const files = {};
 for (const name of [...generated].sort()) {
-  if (/\.(html)$/.test(name)) {
+  if (/\.(html|css)$/.test(name)) {
     const text = fs.readFileSync(dir + name, 'utf8').replaceAll('\r\n', '\n');
     fs.writeFileSync(dir + name, text);
   }
