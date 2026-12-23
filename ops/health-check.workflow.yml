@@ -1,3 +1,12 @@
+﻿# ClearZero health check - owner-activation workflow template
+# GitHub refused the branch push while this file lived in .github/workflows because the publishing token
+# lacks the `workflow` scope. To activate it (one-time owner action):
+#   gh auth refresh -h github.com -s workflow
+#   New-Item -ItemType Directory -Force .github/workflows | Out-Null
+#   Copy-Item ops/health-check.workflow.yml .github/workflows/health-check.yml
+#   git add .github/workflows/health-check.yml; git commit -m 'Activate ClearZero health check workflow'; git push
+# Then set repository variable CLEARZERO_URL to the promoted URL (default is the frozen production URL),
+# optionally add secret HEALTH_WEBHOOK_URL, and run the workflow manually once (Actions > ClearZero health check > Run workflow).
 name: ClearZero health check
 
 # Zero-cost, read-only availability and integrity probe.
@@ -26,3 +35,4 @@ jobs:
           # Optional: repository secret pointing at a chat/webhook endpoint for owner notification.
           HEALTH_WEBHOOK_URL: ${{ secrets.HEALTH_WEBHOOK_URL }}
         run: node scripts/health-check.mjs "$CLEARZERO_URL"
+
