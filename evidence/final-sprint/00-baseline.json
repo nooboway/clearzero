@@ -1,7 +1,7 @@
 {
-  "recordedAt": "2026-12-23T20:09:51.314Z",
+  "recordedAt": "2026-12-23T21:03:47.056Z",
   "baseCommit": "9bdcdb3f0983db5107af4ab2f34a1c89fea00db3",
-  "headAtRecording": "e0879f1e460620283833df2d747b5fa74350f2f9",
+  "headAtRecording": "299bc723aa3d5d2efe2f48f62e8f34c464f17082",
   "contractSources": {
     "contracts/GuardedClearing.sol": "e5edb7ad5e2a6499f0948d0517b938567a9ef2f7b77594d8ed6fc992848610d9",
     "contracts/GuardedClearing.sol::unchangedFromBase": true,

@@ -56,7 +56,15 @@ Raw JSON for every run: `evidence/final-sprint/lighthouse/local-{home,evidence,a
 
 ## 3. Hosted preview measurements
 
-See `evidence/final-sprint/lighthouse/hosted-summary.json` (three runs per route against the preview URL, same tool and flags) and `FINAL-SPRINT-RELEASE-DECISION.md` for the recorded scores. Hosted runs reflect Vercel compression and caching; results and any difference from local measurements are recorded there without re-running to chase a score.
+Preview: `https://clearzero-final-rc.vercel.app` (isolated project `clearzero-final-rc`, serving commit `299bc723aa3d5d2efe2f48f62e8f34c464f17082`). Same tool, flags and 3-run median method as local; raw JSON in `evidence/final-sprint/lighthouse/hosted-*.json`, summary in `hosted-summary.json`.
+
+| Route | Performance (median, runs) | Accessibility | Best practices | SEO | LCP median | TBT median (runs) | CLS | Transfer |
+|---|---|---|---|---:|---:|---|---:|---:|
+| `/` | **95** (99, 95, 94) | 100 | 100 | 100 | 1.6 s | 230 ms (20, 230, 250) | 0 | 113 KB |
+| `/evidence` | **99** (100, 99, 89) | 100 | 100 | 100 | 1.4 s | 110 ms (60, 110, 420) | 0 | 118 KB |
+| `/app` | **92** (94, 92, 91) | 100 | 100 | 100 | 1.4 s | 350 ms (280, 350, 380) | 0 | 115 KB |
+
+Hosted runs show Vercel's compression and caching at work (transfer 186–194 KB local → 113–118 KB hosted). All three routes meet the performance, accessibility, best-practices, SEO, LCP (≤ 2.5 s) and CLS (≤ 0.1) targets. **TBT remains above the 200 ms “where practical” target on hosted mobile emulation for `/` (230 ms median) and `/app` (350 ms median)**, and individual Lighthouse runs vary widely (evidence performance 89–100, TBT 60–420 ms) on this shared machine and network. This is reported as measured, not smoothed: the pages still load in ~1.4–1.6 s LCP with CLS 0, and no further TBT optimization was attempted after the large improvement. Hosted `product-check.mjs` passed at 1440 / 390 / 320 (`evidence/final-sprint/hosted-product-check.txt`).
 
 ## 4. FHEVM contract-test isolation investigation
 

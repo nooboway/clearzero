@@ -1,0 +1,159 @@
+{
+  "label": "hosted",
+  "base": "https://clearzero-final-rc.vercel.app",
+  "runsPerRoute": 3,
+  "measuredAt": "2026-12-23T20:59:19.182Z",
+  "tool": "Lighthouse 12.2.1",
+  "routes": {
+    "home": {
+      "performance": 95,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "fcp": 1.5,
+      "lcp": 1.6,
+      "tbt": 230,
+      "cls": 0,
+      "speedIndex": 2.2,
+      "transferKB": 113,
+      "runs": [
+        {
+          "performance": 95,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100,
+          "fcp": 1.5,
+          "lcp": 1.5,
+          "tbt": 230,
+          "cls": 0,
+          "speedIndex": 2,
+          "transferKB": 113
+        },
+        {
+          "performance": 94,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100,
+          "fcp": 1.6,
+          "lcp": 1.8,
+          "tbt": 250,
+          "cls": 0,
+          "speedIndex": 2.2,
+          "transferKB": 113
+        },
+        {
+          "performance": 99,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100,
+          "fcp": 1.4,
+          "lcp": 1.6,
+          "tbt": 20,
+          "cls": 0,
+          "speedIndex": 2.3,
+          "transferKB": 113
+        }
+      ]
+    },
+    "evidence": {
+      "performance": 99,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "fcp": 1.3,
+      "lcp": 1.4,
+      "tbt": 110,
+      "cls": 0,
+      "speedIndex": 1.8,
+      "transferKB": 118,
+      "runs": [
+        {
+          "performance": 100,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100,
+          "fcp": 1.2,
+          "lcp": 1.4,
+          "tbt": 60,
+          "cls": 0,
+          "speedIndex": 1.6,
+          "transferKB": 118
+        },
+        {
+          "performance": 89,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100,
+          "fcp": 1.4,
+          "lcp": 1.5,
+          "tbt": 420,
+          "cls": 0,
+          "speedIndex": 2.4,
+          "transferKB": 118
+        },
+        {
+          "performance": 99,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100,
+          "fcp": 1.3,
+          "lcp": 1.4,
+          "tbt": 110,
+          "cls": 0,
+          "speedIndex": 1.8,
+          "transferKB": 118
+        }
+      ]
+    },
+    "app": {
+      "performance": 92,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "fcp": 1.2,
+      "lcp": 1.4,
+      "tbt": 350,
+      "cls": 0,
+      "speedIndex": 2,
+      "transferKB": 115,
+      "runs": [
+        {
+          "performance": 94,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100,
+          "fcp": 1.2,
+          "lcp": 1.4,
+          "tbt": 280,
+          "cls": 0,
+          "speedIndex": 1.9,
+          "transferKB": 115
+        },
+        {
+          "performance": 92,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100,
+          "fcp": 1.3,
+          "lcp": 1.4,
+          "tbt": 350,
+          "cls": 0,
+          "speedIndex": 2,
+          "transferKB": 115
+        },
+        {
+          "performance": 91,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100,
+          "fcp": 1.1,
+          "lcp": 1.5,
+          "tbt": 380,
+          "cls": 0,
+          "speedIndex": 2.4,
+          "transferKB": 115
+        }
+      ]
+    }
+  }
+}

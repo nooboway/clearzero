@@ -87,7 +87,42 @@ Additional retained non-counted flow: **disposable two-party trial** (`#trial` i
 
 ## 7. Recorded results
 
-(Filled from the final sequential suite, clean-room run, hosted preview acceptance, hosted Lighthouse and workflow execution after Stage 4. See `evidence/final-sprint/local-suite/`, `evidence/final-sprint/clean-room/`, `evidence/final-sprint/hosted/`, `evidence/final-sprint/lighthouse/`.)
+### 7.1 Local sequential verification (`node scripts/verify-suite.mjs --out=evidence/final-sprint/local-suite`)
+
+| Stage | Exit | Time | Result |
+|---|---:|---:|---|
+| compile | 0 | 1.1 s | 6 contracts compiled (solc 0.8.27, cancun) |
+| contract-tests | 0 | 19.5 s | 16 passing, 0 failing |
+| reference-tests | 0 | 6.2 s | 25 passing, 0 failing |
+| build | 0 | 2.3 s | 52 artifacts emitted |
+| release-integrity | 0 | 0.3 s | 53 artifacts checked; hashes match; no credential patterns or legacy addresses |
+| product-check | 0 | 20.4 s | PASS 1440 / 390 / 320 |
+| product-boundaries | 0 | 16.0 s | PASS 320 / 390 / 1440 |
+| redesign-check | 0 | 30.7 s | 9 check groups passed (6 pages, 153 links, six widths, contrast, reduced motion, demo math, evidence, workspace, redirects) |
+| accept-browser | 0 | 12.0 s | 18 route×width checks passed (live round reads, Privacy Pools pool, NEAR quote comparison) |
+| degradation-check | 0 | 7.8 s | PASS 1440 / 390 with every external host blocked |
+
+`suite-summary.json`: 10 steps, `failedStep: null`. Contract suite also passed three independent standalone runs (`evidence/final-sprint/tests/contract-run-{1,2,3}.txt`: 16 passing each).
+
+### 7.2 Hosted preview acceptance (`https://clearzero-final-rc.vercel.app`, commit `299bc723aa3d5d2efe2f48f62e8f34c464f17082`)
+
+| Check | Result | Evidence |
+|---|---|---|
+| `accept-browser.mjs <preview>` | **exit 0** · 18 PASS, 0 FAIL · **53/53 manifest entries hash-matched** (release.json + 52 artifacts) | `evidence/final-sprint/hosted-accept-browser.txt` |
+| Hosted `product-check.mjs` | PASS 1440 / 390 / 320 (hosted mode: demo, presets, hero, confidentiality, 63 receipts, archive, wallet-free isolation, lazy preparation) | `evidence/final-sprint/hosted-product-check.txt` |
+| Hosted `health-check.mjs` | exit 0 · core 23/23 · optional 4/4 | `evidence/final-sprint/hosted-health.txt`, `health-hosted.json` |
+| Headers, legacy anchors, deep link, Tidepool mode, 404 | PASS (see `FINAL-SPRINT-OPERATIONS.md` §6) | `evidence/final-sprint/hosted-extra.txt` |
+| Hosted Lighthouse medians (3 runs) | `/` 95 · `/evidence` 99 · `/app` 92 · a11y/BP/SEO 100 on all three | `evidence/final-sprint/lighthouse/hosted-summary.json` |
+| Existing production alias | HTTP 200, original title, untouched | `hosted-extra.txt` |
+| Live reads observed on hosted preview | Round settled at block 150218751 (cUSDCMock, 3/3 approvals, v2); Tidepool vault round settled (1/1 approvals); Privacy Pools pool “Sepolia ETH enabled” | `hosted-accept-browser.txt` |
+
+### 7.3 Clean-room acceptance
+
+Recorded in §7.4 after execution from a fresh clone of the final candidate commit. The clean clone directory is disposable; logs are copied to `evidence/final-sprint/clean-room-final/`.
+
+### 7.4 Clean-room record
+
+_Pending — appended by the final record commit after the clean-room run._
 
 ## 8. Remaining issues by severity
 

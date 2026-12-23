@@ -1,0 +1,13 @@
+PASS header x-content-type-options · nosniff
+PASS header referrer-policy · strict-origin-when-cross-origin
+PASS header permissions-policy · camera=(), microphone=(), geolocation=()
+PASS header /fhe-manifest.json cache-control · no-store
+PASS legacy /#case → https://clearzero-final-rc.vercel.app/evidence
+PASS legacy /#live → https://clearzero-final-rc.vercel.app/app
+PASS deep link /evidence#shortfall
+PASS invalid route → HTTP 404 branded page
+PASS /app?asset=tidepool · historical Tidepool vault bound
+PASS existing production alias still HTTP 200 (untouched; title: 
+    ClearZero · Clearing console
+  )
+PASS no uncaught page errors during hosted navigation
