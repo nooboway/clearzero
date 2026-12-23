@@ -21,6 +21,6 @@ for(const file of files){
  report[file]={category,lines:refs}
  }
 }
-for(const file of ['frontend/app.js','frontend/trial.js','phase3/round.mjs','phase3/exit.mjs','phase3/fund.mjs','scripts/phase2/vault.mjs'])assert.match(fs.readFileSync(file,'utf8'),/requireGuarded\(/,file)
+for(const file of ['frontend/workspace.js','frontend/trial.js','phase3/round.mjs','phase3/exit.mjs','phase3/fund.mjs','scripts/phase2/vault.mjs'])assert.match(fs.readFileSync(file,'utf8'),/requireGuarded\(/,file)
 if(process.argv.includes('--record'))fs.writeFileSync('remediation/legacy.json',JSON.stringify(report,null,2)+'\n')
 console.log(Object.keys(report).length,'reference files. No active legacy browser or script targets permitted.')

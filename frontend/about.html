@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>About &amp; limitations — ClearZero</title>
+<meta name="description" content="ClearZero's product scope, integration status, known limitations and honest disclosures for a testnet clearing prototype.">
+<meta name="theme-color" content="#f6f3ea">
+<link rel="preload" href="/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11.5' fill='none' stroke='%230d4a38' stroke-width='3.4'/%3E%3Cpath d='M4.5 16h23' stroke='%230d4a38' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="/" aria-label="ClearZero home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11.5" fill="none" stroke="currentColor" stroke-width="3.2"/><path d="M4.5 16h23" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg>
+      ClearZero
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/protocol">Protocol</a>
+      <a href="/evidence">Evidence</a>
+      <a href="/docs">Docs</a>
+      <a href="/about" aria-current="page">About</a>
+    </nav>
+    <a class="btn btn--sm" href="/app">Launch app <span class="arr" aria-hidden="true">→</span></a>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">About ClearZero</p>
+      <h1>A working prototype, described honestly.</h1>
+      <p class="lede">ClearZero exists to show one focused idea: interconnected financial obligations can be settled with far less liquidity when they are netted multilaterally, and the amounts involved can stay confidential while the rules and outcome remain verifiable.</p>
+      <div class="page-meta"><span class="tag tag--ok"><span class="status-dot"></span>Live on BSC testnet 97</span><span class="tag">Unaudited</span><span class="tag">Synthetic test assets</span></div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap with-toc">
+      <nav class="toc" aria-label="On this page">
+        <h2>On this page</h2>
+        <a href="#scope">Scope</a>
+        <a href="#status">Integration status</a>
+        <a href="#limitations">Limitations</a>
+        <a href="#operations">Operations</a>
+        <a href="#credits">Credits</a>
+      </nav>
+      <div class="prose">
+        <section id="scope" style="display:grid;gap:14px">
+          <p class="eyebrow eyebrow--plain">01 · Scope</p>
+          <h2>What ClearZero is — and what it is not</h2>
+          <div class="two-col">
+            <div class="card card--mint">
+              <span class="card__label">It is</span>
+              <ul style="margin:0;padding-left:20px;display:grid;gap:8px">
+                <li>A confidential multilateral clearing prototype for 2–5 institutions and up to 20 obligations per round.</li>
+                <li>Netting arithmetic computed with Zama FHE on BNB Smart Chain testnet 97.</li>
+                <li>A funding-feasibility check that withholds settlement when liquidity is short.</li>
+                <li>A browser wallet that encrypts locally and signs every state change.</li>
+                <li>An evidence-first project: contracts, receipts, tests and limits are public.</li>
+              </ul>
+            </div>
+            <div class="card">
+              <span class="card__label">It is not</span>
+              <ul style="margin:0;padding-left:20px;display:grid;gap:8px">
+                <li>Audited, production-ready or approved for real funds.</li>
+                <li>Deployed on BNB Chain mainnet or any mainnet.</li>
+                <li>An anonymity system: membership, direction, timing and funding are public.</li>
+                <li>A bank, custodian, broker or regulated clearing house.</li>
+                <li>A partner or endorsed product of Zama, BNB Chain, Privacy Pools or NEAR.</li>
+                <li>A record of platform volume, TVL or institutional adoption.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section id="status" style="display:grid;gap:14px">
+          <p class="eyebrow eyebrow--plain">02 · Integration status</p>
+          <h2>What each integration has actually demonstrated</h2>
+          <div class="table-scroll">
+            <table class="ledger">
+              <caption>Status is scoped to recorded evidence. No integration in this table is a commercial partnership.</caption>
+              <thead><tr><th scope="col">Integration</th><th scope="col">Role</th><th scope="col">Demonstrated</th><th scope="col">Status &amp; gap</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Zama FHEVM</strong></td><td>Core encrypted computation</td><td>SDK 0.14.9; encrypted inputs, input proofs, coprocessor netting, public feasibility bit, authorized decryption on BSC testnet 97. Two browser-signed rounds.</td><td><span class="tag tag--ok">Core · verified testnet</span><p style="margin-top:6px">Cold preparation can exceed one minute; depends on Zama relayer, KMS and S3-hosted public parameters.</p></td></tr>
+                <tr><td><strong>BNB Smart Chain</strong></td><td>Settlement &amp; registry (chain 97)</td><td>GuardedClearing exact-match verified on Sourcify; deployment block 149,265,751; 63 receipts across two rounds.</td><td><span class="tag tag--ok">Verified testnet</span><p style="margin-top:6px">Testnet only. No mainnet deployment, audit or economic-security review.</p></td></tr>
+                <tr><td><strong>Privacy Pools v2</strong></td><td>Shielded treasury research</td><td>Browser-signed deposit, private transfer and withdrawal of test ETH on Ethereum Sepolia; chain-56 configuration reads only.</td><td><span class="tag tag--warn">Separate testnet</span><p style="margin-top:6px">Not connected to the BSC clearing vault. No chain-97 pool identified; no BNB Chain private flow executed.</p></td></tr>
+                <tr><td><strong>NEAR Intents (1Click)</strong></td><td>Cross-chain treasury funding research</td><td>32 authenticated dry quotes from Base and Solana origins to a native BNB payout; one community Tidepool quote-seal observation on NEAR testnet.</td><td><span class="tag tag--warn">Research only</span><p style="margin-top:6px">No binding quote, private-shard swap or payout. Execution is locked in the preview; partner credentials are never in the hosted app.</p></td></tr>
+                <tr><td><strong>Tidepool</strong></td><td>Historical confidential-token route</td><td>ERC-7984 wrapper and vault on chain 97; one community Base Sepolia → BSC testnet delivery and settlement of the original test invoice.</td><td><span class="tag tag--warn">Historical · experimental</span><p style="margin-top:6px">Wrapper used an unsupported OpenZeppelin/FHEVM peer combination. Not sponsor-qualified; not on the supported path.</p></td></tr>
+                <tr><td><strong>AnomaPay</strong></td><td>Evaluated, not integrated</td><td>Feasibility and acceptance notes only.</td><td><span class="tag tag--risk">Blocked</span><p style="margin-top:6px">No execution. Intents and witness exposure would need separate review.</p></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>These statements follow the repository’s sponsor acceptance matrix; the long-form evidence is in <a href="https://github.com/nooboway/clearzero/blob/release/zama-presentation/SPONSORS.md" target="_blank" rel="noopener">SPONSORS.md ↗</a>.</p>
+        </section>
+
+        <section id="limitations" style="display:grid;gap:14px">
+          <p class="eyebrow eyebrow--plain">03 · Limitations</p>
+          <h2>What the prototype does not do</h2>
+          <ul>
+            <li><strong>No security audit.</strong> The contracts and frontend are unaudited. The legacy Phase I contracts remain on chain 97 with a reproduced duplicate-input flaw; the supported GuardedClearing deployment blocks duplicate inputs and duplicate invoice commitments, but a fresh encryption of the same economic obligation remains undetectable on-chain.</li>
+            <li><strong>Testnet only.</strong> cUSDCMock and test ETH are synthetic. No mainnet deployment, production key management, monitoring or service-level commitment exists.</li>
+            <li><strong>Bounded rounds.</strong> 2–5 distinct members and at most 20 obligations per round; invoices are limited to uint32 raw units (4,294.967295 tokens at six decimals). These are input limits, not throughput claims.</li>
+            <li><strong>Partial confidentiality.</strong> Amounts, net positions and vault balances are encrypted. Participants, obligation direction, invoice commitments, approvals, timing, stage changes, public funding and the feasibility result are public. Small groups, repeated shortfalls and known invoices can still reveal values. ClearZero is not an anonymity system.</li>
+            <li><strong>Trust in FHE infrastructure.</strong> Correctness and confidentiality depend on the Zama host, coprocessor, gateway, KMS and verifier configuration and on the integrity of the public parameters the browser downloads. A compromised browser is outside the guarantee.</li>
+            <li><strong>External dependencies.</strong> Browser preparation depends on Zama’s relayer, KMS reads on Sepolia and S3-hosted public parameters. Chain reads depend on public RPC endpoints; providers can fail or throttle. Cold preparation can exceed one minute.</li>
+            <li><strong>Economic scope.</strong> The 92.59% figure is arithmetic for one disclosed fixture (gross 270 → net 20). It excludes gas, timing and financing costs, is not a fee reduction and is not a general guarantee of savings.</li>
+            <li><strong>Separate research streams.</strong> Privacy Pools, NEAR Intents and Tidepool do not form a continuous route into the supported vault. No partner endorsement or production qualification is claimed.</li>
+            <li><strong>No real funds.</strong> Do not send real assets to any address shown on this site. Use disposable test wallets only.</li>
+          </ul>
+        </section>
+
+        <section id="operations" style="display:grid;gap:14px">
+          <p class="eyebrow eyebrow--plain">04 · Operations</p>
+          <h2>Sustainability and availability</h2>
+          <p>The public site is a static build with no database, no paid infrastructure and no background jobs. It performs no chain writes on load. Evidence files and release manifests live in Git so a hosting outage does not destroy the record.</p>
+          <p>Availability still depends on free-tier static hosting, public RPC providers and Zama’s testnet services. The repository documents a zero-cost operational check, rollback procedure and residual risks; no continuous monitoring or uptime guarantee is claimed. See the release candidate operations section in the repository.</p>
+        </section>
+
+        <section id="credits" style="display:grid;gap:14px">
+          <p class="eyebrow eyebrow--plain">05 · Credits</p>
+          <h2>Built with</h2>
+          <p>Contracts in Solidity 0.8.27 using <code>@fhevm/solidity</code> 0.14.9. Frontend bundled with esbuild, wallet and chain reads through viem, browser verification through Playwright. Typefaces: Newsreader and Public Sans, both under the SIL Open Font License (licence texts are bundled with the fonts).</p>
+          <p>Source code and release documentation: <a href="https://github.com/nooboway/clearzero" target="_blank" rel="noopener">github.com/nooboway/clearzero ↗</a>. ClearZero is an independent prototype and is not affiliated with or endorsed by any of the technology providers named on this site.</p>
+        </section>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="site-footer__grid">
+      <div>
+        <a class="brand" href="/" aria-label="ClearZero home">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11.5" fill="none" stroke="currentColor" stroke-width="3.2"/><path d="M4.5 16h23" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg>
+          ClearZero
+        </a>
+        <p>Confidential multilateral clearing infrastructure. Settle interconnected obligations by funding only the net difference.</p>
+      </div>
+      <div>
+        <h3 class="foot-h">Product</h3>
+        <ul><li><a href="/app">Clearing workspace</a></li><li><a href="/#demo">Interactive demo</a></li><li><a href="/protocol">Protocol &amp; mechanism</a></li><li><a href="/protocol#privacy">Privacy model</a></li></ul>
+      </div>
+      <div>
+        <h3 class="foot-h">Proof</h3>
+        <ul><li><a href="/evidence">Verified evidence</a></li><li><a href="/evidence#shortfall">Shortfall recovery</a></li><li><a href="/docs">Documentation</a></li><li><a href="https://github.com/nooboway/clearzero" target="_blank" rel="noopener">Source repository ↗</a></li></ul>
+      </div>
+      <div>
+        <h3 class="foot-h">Research</h3>
+        <ul><li><a href="/treasury.html">Shielded treasury (Sepolia)</a></li><li><a href="/funding.html">Treasury funding preview</a></li><li><a href="/about">About &amp; limitations</a></li><li><a href="/about#status">Integration status</a></li></ul>
+      </div>
+    </div>
+    <div class="site-footer__legal">
+      <p><strong style="color:#d7e2dc">Prototype disclosure.</strong> ClearZero is a testnet research prototype on BNB Smart Chain testnet 97. It is unaudited and not approved for real funds. All amounts shown are synthetic test fixtures. Live clearing encrypts amounts; participants, obligation direction, funding and feasibility remain public. Privacy Pools and NEAR work is separate testnet research and does not connect to the clearing vault.</p>
+      <p>© 2026 ClearZero · Newsreader &amp; Public Sans under the SIL Open Font License</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

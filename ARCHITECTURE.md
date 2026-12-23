@@ -58,7 +58,7 @@ The diagram uses the owner as payer for illustration. All creditors approve thei
 
 ## Browser lifecycle
 
-[app.js](frontend/app.js) defers SDK loading to live intent. Single-thread WASM initialization overlaps [parameter retrieval](frontend/parameters.mjs). The release supplies the reviewed manifest. The browser verifies both digests, constructs the SDK client and performs active key checks before saving one atomic cache entry. Wallet access remains separate from preparation. [Delivery constraints](ARTIFACT-DELIVERY-COMPATIBILITY.md) and [worker study](BROWSER-LIFECYCLE-OPTIMIZATION.md) explain why RC4 retains the existing payload.
+[workspace.js](frontend/workspace.js) (bundled as `/app.js`) defers SDK loading to live intent. The public homepage runs a wallet-free demonstration from [home.js](frontend/home.js) and the independent reference model; no FHE material is downloaded there. Single-thread WASM initialization overlaps [parameter retrieval](frontend/parameters.mjs). The release supplies the reviewed manifest. The browser verifies both digests, constructs the SDK client and performs active key checks before saving one atomic cache entry. Wallet access remains separate from preparation. [Delivery constraints](ARTIFACT-DELIVERY-COMPATIBILITY.md) and [worker study](BROWSER-LIFECYCLE-OPTIMIZATION.md) explain why RC4 retains the existing payload.
 
 ## Other paths
 

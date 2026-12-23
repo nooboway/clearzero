@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Evidence — ClearZero</title>
+<meta name="description" content="Independently verifiable evidence for ClearZero: verified contract, two browser-signed settlement rounds, 63 testnet receipts, shortfall recovery and reproducible tests.">
+<meta name="theme-color" content="#f6f3ea">
+<link rel="preload" href="/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11.5' fill='none' stroke='%230d4a38' stroke-width='3.4'/%3E%3Cpath d='M4.5 16h23' stroke='%230d4a38' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="/" aria-label="ClearZero home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11.5" fill="none" stroke="currentColor" stroke-width="3.2"/><path d="M4.5 16h23" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg>
+      ClearZero
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/protocol">Protocol</a>
+      <a href="/evidence" aria-current="page">Evidence</a>
+      <a href="/docs">Docs</a>
+      <a href="/about">About</a>
+    </nav>
+    <a class="btn btn--sm" href="/app">Launch app <span class="arr" aria-hidden="true">→</span></a>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">Evidence</p>
+      <h1>Every claim has a receipt.</h1>
+      <p class="lede">This page organizes ClearZero’s evidence by claim. Each item links to a verified contract, a testnet transaction, a source file or a command you can run. Nothing here requires a wallet.</p>
+      <div class="page-meta">
+        <span class="tag tag--ok"><span class="status-dot"></span>BSC Testnet 97</span>
+        <span class="tag">2 browser-signed rounds</span>
+        <span class="tag">63 receipts</span>
+        <span class="tag">Synthetic test assets only</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight" aria-labelledby="claims-title">
+    <div class="wrap">
+      <div class="section-title section-title--row">
+        <div>
+          <p class="eyebrow">Evidence by claim</p>
+          <h2 id="claims-title">What was shown, and where to check it</h2>
+        </div>
+      </div>
+      <div class="table-scroll">
+        <table class="ledger claim-table">
+          <caption>Verified items are testnet executions or locally reproducible checks. They are not mainnet operations, revenue or a security audit.</caption>
+          <thead><tr><th scope="col">Claim</th><th scope="col">What is recorded</th><th scope="col">Check it</th></tr></thead>
+          <tbody>
+            <tr><td data-label="Claim">Netting reduces 270 gross to 20 required</td><td data-label="What is recorded">Synthetic three-party fixture: A owes B 100, B owes C 90, C owes A 80. Reference oracle and seeded test graphs agree with the contract logic.</td><td data-label="Check it"><a href="/protocol#netting">Formulas</a> · <a href="/#demo">Interactive demo</a></td></tr>
+            <tr><td data-label="Claim">GuardedClearing is deployed and source-verified</td><td data-label="What is recorded">Chain 97, block 149,265,751. Sourcify reports an exact match for creation and runtime bytecode.</td><td data-label="Check it"><a href="#contracts">Deployment record</a></td></tr>
+            <tr><td data-label="Claim">Two browser-signed rounds settled</td><td data-label="What is recorded">Staging round (32 receipts) and RC2 round (31 receipts), all signed by participants’ wallets in Chrome. Authorized reconciliation: final balances 0 / 10 / 10 after the top-up.</td><td data-label="Check it"><a href="#rounds">All 63 receipts</a></td></tr>
+            <tr><td data-label="Claim">A shortfall is withheld, then released after +8</td><td data-label="What is recorded">Reserve 12 → feasibility false (funds stay held, obligations open) → reserve 8 more → feasibility true → settled.</td><td data-label="Check it"><a href="#shortfall">Four transactions</a></td></tr>
+            <tr><td data-label="Claim">Amounts encrypted; metadata public</td><td data-label="What is recorded">Zama FHE handles on-chain, ACL grants, signed decryption permits. Participants, direction, stage and feasibility are public.</td><td data-label="Check it"><a href="/protocol#privacy">Privacy model</a></td></tr>
+            <tr><td data-label="Claim">Tests pass at this baseline</td><td data-label="What is recorded">16 contract tests, 25 reference checks, build and browser checks executed on 2026-12-23.</td><td data-label="Check it"><a href="#tests">Test baseline</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Settlement rounds -->
+  <section class="section section--surface section--rule" id="rounds" aria-labelledby="rounds-title">
+    <div class="wrap">
+      <div class="section-title">
+        <p class="eyebrow">Recorded execution</p>
+        <h2 id="rounds-title">Two signed rounds, 63 receipts</h2>
+        <p>Both rounds used the same synthetic fixture on the official cUSDCMock deployment. Each receipt below is a real BSC testnet transaction. Expand a round to see every receipt; the live check reads the round’s current stage from chain 97.</p>
+      </div>
+      <div id="records" class="records" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- Shortfall -->
+  <section class="section" id="shortfall" aria-labelledby="shortfall-title">
+    <div class="wrap resilience-grid">
+      <div class="resilience-copy">
+        <p class="eyebrow">Shortfall &amp; recovery · RC2 round</p>
+        <h2 id="shortfall-title">12 reserved. Withheld. +8. Settled.</h2>
+        <p>These four transactions are the heart of the treasury-resilience claim. After the first reservation, the feasibility result was negative: settlement was not executed and the 12 cUSDCMock stayed reserved. The payer added 8 in the same round and a second signed result released settlement.</p>
+        <dl class="kv">
+          <dt>Round identifier</dt><dd class="mono">0x9ec5d20cfdc7c8d2622de53e433db06900b141266229a1a33085d18458e03ecb</dd>
+          <dt>Net payable</dt><dd>20 cUSDCMock (participant A)</dd>
+          <dt>Receivable</dt><dd>10 cUSDCMock each (participants B and C)</dd>
+          <dt>Final balances</dt><dd>A 0 · B 10 · C 10 cUSDCMock (authorized decryption)</dd>
+        </dl>
+      </div>
+      <div class="timeline-card">
+        <ol class="timeline">
+          <li><span class="dot">1</span><div><div class="t-title">Reserve 12 cUSDCMock</div><div class="t-sub">Block 149,595,254 · top-up reservation follows later</div></div><span class="t-val"><a href="https://testnet.bscscan.com/tx/0xb0aacc8a277dcf6324fbfce8a32ce5cc6ee7db3df83c566771cc020d13afe268" target="_blank" rel="noopener">Receipt ↗</a></span></li>
+          <li class="hold"><span class="dot">!</span><div><div class="t-title">Feasibility result: short — withheld</div><div class="t-sub">Block 149,595,358 · false result relayed; obligations stay open; 12 remains held</div></div><span class="t-val"><a href="https://testnet.bscscan.com/tx/0x1432cf4eb6522fad2d63a0321254e6d77d9e4888818a96da44e85872f8af4830" target="_blank" rel="noopener">Receipt ↗</a></span></li>
+          <li><span class="dot">2</span><div><div class="t-title">Reserve 8 cUSDCMock more</div><div class="t-sub">Block 149,595,656 · same round, invoices not resubmitted</div></div><span class="t-val"><a href="https://testnet.bscscan.com/tx/0x914651f1e892c1da0439a0bd99f57701468b7b8e860acf72ee0608089ab6cbdb" target="_blank" rel="noopener">Receipt ↗</a></span></li>
+          <li class="done"><span class="dot">✓</span><div><div class="t-title">Feasibility result: sufficient — settled</div><div class="t-sub">Block 149,595,744 · all obligations discharged; 20 applied; receivers credited</div></div><span class="t-val"><a href="https://testnet.bscscan.com/tx/0xbe4d3a59d2aea17a08c9db9cd66df0d07342231463ea5b2f030b084f8dc4bcb2" target="_blank" rel="noopener">Receipt ↗</a></span></li>
+        </ol>
+      </div>
+    </div>
+    <div class="wrap" style="margin-top:22px">
+      <p class="demo-note">The same sequence was exercised in the earlier staging round: reserve, withheld, top-up, settled. Receipts for both rounds are listed above. Transaction success shows the calls were mined; the private balances were confirmed separately by authorized decryption, recorded in the round evidence. Public observers cannot read those balances.</p>
+    </div>
+  </section>
+
+  <!-- Contracts -->
+  <section class="section section--rule" id="contracts" aria-labelledby="contracts-title">
+    <div class="wrap two-col">
+      <div>
+        <p class="eyebrow">Deployment record</p>
+        <h2 id="contracts-title">Contracts and addresses</h2>
+        <p style="margin-top:14px">The supported path uses the official cUSDCMock pair on BSC testnet. The wallet console binds the selected mode to these addresses and refuses any other vault or asset.</p>
+        <dl class="kv" style="margin-top:20px">
+          <dt>Network</dt><dd>BNB Smart Chain Testnet · chain ID 97</dd>
+          <dt>GuardedClearing</dt><dd class="mono">0xf6DE803c23E7fFc563dcA42Bf389CF573a6758CD</dd>
+          <dt>Deployment tx</dt><dd class="mono">0x00f83b7a4df0522b925f2324350a2a79d824f608f23287629747890a3b2192ee</dd>
+          <dt>Deployment block</dt><dd>149,265,751</dd>
+          <dt>Settlement asset</dt><dd class="mono">0xbD875FBC6048461f703691793049Da082CeF9e78 (cUSDCMock)</dd>
+          <dt>Source verification</dt><dd>Exact match (creation and runtime) · Sourcify · 2026-12-18</dd>
+          <dt>Round limits</dt><dd>2–5 members · 20 obligations · uint32 invoice amounts · 64-bit balances</dd>
+        </dl>
+        <p style="margin-top:16px"><a href="https://repo.sourcify.dev/97/0xf6DE803c23E7fFc563dcA42Bf389CF573a6758CD" target="_blank" rel="noopener">Sourcify verification ↗</a> · <a href="https://testnet.bscscan.com/address/0xf6DE803c23E7fFc563dcA42Bf389CF573a6758CD" target="_blank" rel="noopener">BscScan address ↗</a> · <a href="https://github.com/nooboway/clearzero/blob/release/zama-presentation/contracts/GuardedClearing.sol" target="_blank" rel="noopener">Source code ↗</a></p>
+      </div>
+      <div class="card card--flush">
+        <div class="card__pad">
+          <span class="card__label">Recorded balances · authorized decryption</span>
+          <div class="table-scroll">
+            <table class="ledger">
+              <caption>Synthetic fixture: A→B 100, B→C 90, C→A 80. Final free vault balances after the top-up settled the round.</caption>
+              <thead><tr><th scope="col">Participant</th><th scope="col">Pays</th><th scope="col">Receives</th><th scope="col">Final balance</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">A</th><td>20</td><td>0</td><td>0</td></tr>
+                <tr><th scope="row">B</th><td>0</td><td>10</td><td>10</td></tr>
+                <tr><th scope="row">C</th><td>0</td><td>10</td><td>10</td></tr>
+              </tbody>
+              <tfoot><tr><td>Total</td><td>20</td><td>20</td><td>20</td></tr></tfoot>
+            </table>
+          </div>
+          <p style="margin-top:14px;font-size:.88rem">The public chain shows the stage changes and the feasibility result, not these balances. They were read by the authorized participants using signed permits and are published as synthetic values.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tests -->
+  <section class="section section--surface section--rule" id="tests" aria-labelledby="tests-title">
+    <div class="wrap">
+      <div class="section-title">
+        <p class="eyebrow">Reproducible checks</p>
+        <h2 id="tests-title">Test baseline at this release</h2>
+        <p>Run from a fresh checkout with Node 24 and npm. These commands spend nothing and need no wallet or credentials.</p>
+      </div>
+      <div class="three-col">
+        <div class="card">
+          <span class="card__label">Contract tests</span>
+          <div class="big" style="font-size:3rem">16 <small>passing</small></div>
+          <p style="margin-top:8px">Hardhat integration tests: vault, approvals, isolated rounds, signed recovery and discharge, 20-edge dense graph, duplicate-input rejection, ACL and forged-proof checks.</p>
+        </div>
+        <div class="card">
+          <span class="card__label">Reference checks</span>
+          <div class="big" style="font-size:3rem">25 <small>passing</small></div>
+          <p style="margin-top:8px">Independent BigInt oracle, 2,000-graph conservation stress, guarded edge/membership bounds, FHE delivery range retry logic and the historical zero-value defect record.</p>
+        </div>
+        <div class="card">
+          <span class="card__label">Build &amp; browser</span>
+          <div class="big" style="font-size:3rem">Pass <small>measured</small></div>
+          <p style="margin-top:8px">Static build, product checks at 1440 / 390 / 320 px, invoice bounds, wallet-free isolation, forced preparation failure and recovery, and the redesigned page checks.</p>
+        </div>
+      </div>
+      <pre class="code-block" style="margin-top:24px" aria-label="Commands to reproduce the checks"><span class="c"># from a fresh checkout — no spending, no wallet required</span>
+npm ci
+npm ci --prefix treasury --ignore-scripts
+npm run compile
+npm test
+npm run test:reference
+npm run build
+node scripts/product-check.mjs
+node scripts/product-boundaries.mjs
+node scripts/redesign-check.mjs</pre>
+      <p class="demo-note">Measured on 2026-12-23 in the redesign worktree. See the <a href="/docs#reproduce">documentation</a> for the full reproduction guide, including the optional read-only chain checks for the treasury and sponsor evidence. Previous release reports remain in the repository for historical comparison.</p>
+    </div>
+  </section>
+
+  <!-- Integration evidence -->
+  <section class="section" aria-labelledby="other-title">
+    <div class="wrap two-col">
+      <div>
+        <p class="eyebrow">Separate evidence streams</p>
+        <h2 id="other-title">What the other integrations did — and did not — demonstrate</h2>
+        <p style="margin-top:14px">ClearZero records sponsor-related work separately so a testnet experiment is not mistaken for a working production route.</p>
+        <ul style="margin-top:14px;padding-left:20px;display:grid;gap:8px;color:var(--ink-soft)">
+          <li><strong>Privacy Pools:</strong> browser-signed deposit, private transfer and withdrawal of test ETH on Ethereum Sepolia; chain-56 configuration reads only. No chain-97 pool; no BNB Chain private flow executed.</li>
+          <li><strong>NEAR Intents:</strong> 32 authenticated 1Click dry quotes (Base and Solana origins → BNB payout). Execution locked; no binding quote, swap or payout. One community Tidepool quote-seal observation on NEAR testnet.</li>
+          <li><strong>Tidepool delivery:</strong> a historical community-operated Base Sepolia → BSC testnet route delivered 1 test USDC for the original invoice. The wrapper is experimental and used an unsupported dependency pairing.</li>
+        </ul>
+        <p style="margin-top:14px"><a href="/about#status">Full integration status →</a> · <a href="/treasury.html">Shielded treasury page</a> · <a href="/funding.html">Funding preview page</a></p>
+      </div>
+      <div>
+        <div class="callout callout--warn">
+          <strong>How to read this page.</strong>
+          <p style="margin-top:6px">Transactions prove that calls were mined and state changed. They do not reveal private balances and they are not an audit. Recorded fixture amounts are published synthetic values. Any performance or savings figure is arithmetic for the disclosed fixture, not a production service-level claim.</p>
+        </div>
+        <div class="card" style="margin-top:16px">
+          <span class="card__label">Historical archive</span>
+          <h3>Legacy demonstration rounds · deprecated, read-only</h3>
+          <p>Five earlier demonstration rounds were produced with the superseded Phase I contract, before the guarded deployment. They are kept for historical traceability only and are not connected to the current workspace.</p>
+          <details id="archive" style="margin-top:12px;border-top:1px solid var(--rule);padding-top:10px">
+            <summary style="font-weight:650;cursor:pointer;min-height:40px;display:flex;align-items:center">Open the historical archive</summary>
+            <nav class="archive-tabs" id="archive-nav" aria-label="Historical examples"></nav>
+            <article>
+              <div class="archive-graph dark">
+                <small>Approved obligations · synthetic fixture</small>
+                <div id="graph"></div>
+                <div id="headline" class="headline"></div>
+                <div id="summary" class="summary"></div>
+              </div>
+              <div class="row" style="display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap">
+                <h3 id="name"></h3>
+                <b id="status"></b>
+              </div>
+              <p id="explain"></p>
+              <div class="table-scroll">
+                <table class="ledger" style="margin-top:8px">
+                  <thead><tr><th scope="col">Party</th><th scope="col">In</th><th scope="col">Out</th><th scope="col">Net</th></tr></thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+              <div id="proof" style="margin-top:10px"></div>
+              <p id="metrics" style="font-size:.82rem;color:var(--faint);margin-top:6px"></p>
+            </article>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="site-footer__grid">
+      <div>
+        <a class="brand" href="/" aria-label="ClearZero home">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11.5" fill="none" stroke="currentColor" stroke-width="3.2"/><path d="M4.5 16h23" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg>
+          ClearZero
+        </a>
+        <p>Confidential multilateral clearing infrastructure. Settle interconnected obligations by funding only the net difference.</p>
+      </div>
+      <div>
+        <h3 class="foot-h">Product</h3>
+        <ul><li><a href="/app">Clearing workspace</a></li><li><a href="/#demo">Interactive demo</a></li><li><a href="/protocol">Protocol &amp; mechanism</a></li><li><a href="/protocol#privacy">Privacy model</a></li></ul>
+      </div>
+      <div>
+        <h3 class="foot-h">Proof</h3>
+        <ul><li><a href="/evidence">Verified evidence</a></li><li><a href="/evidence#shortfall">Shortfall recovery</a></li><li><a href="/docs">Documentation</a></li><li><a href="https://github.com/nooboway/clearzero" target="_blank" rel="noopener">Source repository ↗</a></li></ul>
+      </div>
+      <div>
+        <h3 class="foot-h">Research</h3>
+        <ul><li><a href="/treasury.html">Shielded treasury (Sepolia)</a></li><li><a href="/funding.html">Treasury funding preview</a></li><li><a href="/about">About &amp; limitations</a></li><li><a href="/about#status">Integration status</a></li></ul>
+      </div>
+    </div>
+    <div class="site-footer__legal">
+      <p><strong style="color:#d7e2dc">Prototype disclosure.</strong> ClearZero is a testnet research prototype on BNB Smart Chain testnet 97. It is unaudited and not approved for real funds. All amounts shown are synthetic test fixtures. Live clearing encrypts amounts; participants, obligation direction, funding and feasibility remain public. Privacy Pools and NEAR work is separate testnet research and does not connect to the clearing vault.</p>
+      <p>© 2026 ClearZero · Newsreader &amp; Public Sans under the SIL Open Font License</p>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="/evidence.js"></script>
+</body>
+</html>

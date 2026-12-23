@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Protocol &amp; mechanism — ClearZero</title>
+<meta name="description" content="How ClearZero nets obligations: financial formulas, clearing workflow, settlement invariants, privacy model and contract limits.">
+<meta name="theme-color" content="#f6f3ea">
+<link rel="preload" href="/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11.5' fill='none' stroke='%230d4a38' stroke-width='3.4'/%3E%3Cpath d='M4.5 16h23' stroke='%230d4a38' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="/" aria-label="ClearZero home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11.5" fill="none" stroke="currentColor" stroke-width="3.2"/><path d="M4.5 16h23" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg>
+      ClearZero
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/protocol" aria-current="page">Protocol</a>
+      <a href="/evidence">Evidence</a>
+      <a href="/docs">Docs</a>
+      <a href="/about">About</a>
+    </nav>
+    <a class="btn btn--sm" href="/app">Launch app <span class="arr" aria-hidden="true">→</span></a>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">Protocol &amp; mechanism</p>
+      <h1>Clearing, stated precisely.</h1>
+      <p class="lede">How obligations become net positions, how encrypted computation keeps invoice amounts private, and the exact conditions under which funds move. No blockchain background required.</p>
+      <div class="page-meta"><span class="tag tag--ok"><span class="status-dot"></span>GuardedClearing · BSC testnet 97</span><span class="tag">Zama FHEVM 0.14.9</span><span class="tag">Unaudited prototype</span></div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap with-toc">
+      <nav class="toc" aria-label="On this page">
+        <h2>On this page</h2>
+        <a href="#overview">Overview</a>
+        <a href="#netting">Netting arithmetic</a>
+        <a href="#workflow">Clearing workflow</a>
+        <a href="#settlement">Settlement invariants</a>
+        <a href="#privacy">Privacy model</a>
+        <a href="#contract">Contract &amp; limits</a>
+      </nav>
+      <div class="prose">
+        <section id="overview" style="display:grid;gap:16px">
+          <p class="eyebrow eyebrow--plain">01 · Overview</p>
+          <h2>What ClearZero does</h2>
+          <p>ClearZero is a confidential multilateral clearing system. A group of 2–5 institutions establishes their mutual obligations in a <strong>clearing round</strong>. The system computes each participant’s net payable or receivable position, checks whether every net payer has reserved enough liquidity, and settles all obligations together inside a confidential vault — or withholds settlement if the money is not there.</p>
+          <p>Two properties matter, and they are separate from “using a blockchain”:</p>
+          <ul>
+            <li><strong>Liquidity efficiency.</strong> Interconnected obligations offset one another. Participants fund their net positions rather than their gross outflows.</li>
+            <li><strong>Confidential amounts.</strong> Invoice amounts, net positions and vault balances are encrypted on-chain and computed with Zama’s fully homomorphic encryption. The counterparties, direction and stage of clearing remain public.</li>
+          </ul>
+          <div class="three-col" style="margin-top:8px">
+            <div class="card"><span class="card__label">Owner (opening member)</span><p>Opens the round with 2–5 members, freezes approved obligations, and triggers the feasibility check.</p></div>
+            <div class="card"><span class="card__label">Participants</span><p>Propose and approve obligations, deposit and reserve funds, reconcile their own position with a signed permit.</p></div>
+            <div class="card"><span class="card__label">Relay · any address</span><p>Aggregates encrypted obligations, computes net positions and submits the signed feasibility result. No special privilege beyond the round state.</p></div>
+          </div>
+          <div class="callout"><strong>System boundary.</strong> Clearing settles inside the vault as internal confidential balances. Moving funds in or out of the vault is a separate public deposit or withdrawal. Privacy Pools, NEAR Intents and Tidepool work are recorded separately and do not sit on this path.</div>
+        </section>
+
+        <section id="netting" style="display:grid;gap:16px">
+          <p class="eyebrow eyebrow--plain">02 · Netting arithmetic</p>
+          <h2>Settle the difference, not the debt</h2>
+          <p>For each approved obligation from debtor <em>i</em> to creditor <em>j</em>, let <em>x<sub>ij</sub></em> be its amount. Invoices are added independently even when two amounts are equal. For each member:</p>
+          <div class="formula" role="group" aria-label="Netting formulas">
+            <b>O<sub>i</sub></b> = Σ<sub>j</sub> x<sub>ij</sub> &nbsp;(outgoing) &nbsp;&nbsp; <b>I<sub>i</sub></b> = Σ<sub>j</sub> x<sub>ji</sub> &nbsp;(incoming)<br>
+            <b>M<sub>i</sub></b> = min(O<sub>i</sub>, I<sub>i</sub>) &nbsp;(matched)<br>
+            <b>P<sub>i</sub></b> = O<sub>i</sub> − M<sub>i</sub> &nbsp;(payable) &nbsp;&nbsp; <b>R<sub>i</sub></b> = I<sub>i</sub> − M<sub>i</sub> &nbsp;(receivable)<br>
+            <b>G</b> = Σ O<sub>i</sub> &nbsp;(gross prefunding) &nbsp;&nbsp; <b>L</b> = Σ P<sub>i</sub> &nbsp;(required net liquidity)<br>
+            reduction = 100 × (G − L) / G &nbsp;&nbsp;for G &gt; 0
+          </div>
+          <p>At most one of <em>P<sub>i</sub></em> and <em>R<sub>i</sub></em> is positive for any member. Each edge contributes once to outgoing and once to incoming totals, so total payables equal total receivables (ΣP = ΣR).</p>
+          <div class="table-scroll">
+            <table class="ledger">
+              <caption>Worked fixture: A→B 100, B→C 90, C→A 80. All figures in cUSDCMock.</caption>
+              <thead><tr><th scope="col">Member</th><th scope="col">Incoming I</th><th scope="col">Outgoing O</th><th scope="col">Matched M</th><th scope="col">Pay P</th><th scope="col">Receive R</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">A</th><td>80</td><td>100</td><td>80</td><td class="neg">20</td><td>0</td></tr>
+                <tr><th scope="row">B</th><td>100</td><td>90</td><td>90</td><td>0</td><td class="pos">10</td></tr>
+                <tr><th scope="row">C</th><td>90</td><td>80</td><td>80</td><td>0</td><td class="pos">10</td></tr>
+              </tbody>
+              <tfoot><tr><td>Total</td><td>270</td><td>270</td><td>250</td><td>20</td><td>20</td></tr></tfoot>
+            </table>
+          </div>
+          <p><strong>Liquidity reduction:</strong> G = 270, L = 20, so 100 × (270 − 20) / 270 = <strong>92.59%</strong>. This is arithmetic for the disclosed fixture. A one-directional network without offsets can require all of its gross liquidity; a balanced cycle can require zero. Gas, timing and other financing costs are excluded, and a zero gross amount makes the percentage undefined.</p>
+          <p>The <a href="/#demo">demo on the homepage</a> lets you change the three amounts and recomputes positions with the same model. The live contract performs these operations on encrypted values: aggregate adds each edge into its debtor’s outgoing and creditor’s incoming handles; net computes <code>matched = min(incoming, outgoing)</code> with homomorphic operations.</p>
+        </section>
+
+        <section id="workflow" style="display:grid;gap:16px">
+          <p class="eyebrow eyebrow--plain">03 · Clearing workflow</p>
+          <h2>From proposal to discharge</h2>
+          <div class="table-scroll">
+            <table class="ledger">
+              <caption>Stage names match the contract enum; the workspace shows “Checking” for Pending and “Underfunded” for Short.</caption>
+              <thead><tr><th scope="col">Step</th><th scope="col">Who can call it</th><th scope="col">Condition</th><th scope="col">What changes</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Open</th><td>Any member, named in the list</td><td>New round, 2–5 distinct addresses</td><td>Owner recorded, one-day deadline set, stage Open</td></tr>
+                <tr><th scope="row">Propose</th><td>Debtor member</td><td>Stage Open, &lt; 20 obligations, distinct input handle and salted invoice commitment</td><td>Encrypted amount stored, creditor granted access, creditor approval pending</td></tr>
+                <tr><th scope="row">Approve</th><td>Creditor of that obligation</td><td>Stage Open, not yet approved</td><td>Obligation approved; approved count incremented</td></tr>
+                <tr><th scope="row">Freeze</th><td>Round owner</td><td>Stage Open, all proposed obligations approved, at least one</td><td>Obligation set closed; stage Frozen</td></tr>
+                <tr><th scope="row">Aggregate</th><td>Any address</td><td>Stage Frozen, batch fits remaining edges</td><td>Encrypted incoming/outgoing totals updated per member</td></tr>
+                <tr><th scope="row">Net</th><td>Any address</td><td>All edges aggregated; member not yet netted</td><td>Member’s encrypted pay and receive residuals set</td></tr>
+                <tr><th scope="row">Deposit</th><td>Any participant</td><td>Confidential transfer approved to the vault</td><td>Free balance increases by the actual transferred amount</td></tr>
+                <tr><th scope="row">Reserve</th><td>Netted member</td><td>Stage Frozen or Short, before deadline</td><td>min(requested, free) moved to that round’s held balance</td></tr>
+                <tr><th scope="row">Check</th><td>Round owner</td><td>All members netted, stage Frozen or Short, before deadline</td><td>Feasibility bit computed (held ≥ pay for every member) and made publicly decryptable; stage Pending</td></tr>
+                <tr><th scope="row">Finish</th><td>Any address (relay)</td><td>Stage Pending, before deadline, valid signature on the public bit</td><td>If false: stage Short, reservations retained. If true: settlement applied; stage Settled, obligations discharged</td></tr>
+                <tr><th scope="row">Cancel</th><td>Any address</td><td>Deadline passed, stage Open through Short</td><td>Held balances returned to each member’s free balance; stage Cancelled</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>After a <strong>Short</strong> result, the round stays alive. Payers reserve more funds and the owner runs <em>Check</em> again; a fresh signed result can settle the same round without resubmitting any invoice. A settled or cancelled round cannot be reopened.</p>
+        </section>
+
+        <section id="settlement" style="display:grid;gap:16px">
+          <p class="eyebrow eyebrow--plain">04 · Settlement invariants</p>
+          <h2>How the money is held and released</h2>
+          <ul>
+            <li><strong>Deposit</strong> credits the free balance with the actual result of the confidential transfer, not the requested amount.</li>
+            <li><strong>Withdrawal</strong> transfers the lesser of the requested amount and the free balance; held funds are never withdrawable while a round is live.</li>
+            <li><strong>Reservation</strong> moves min(requested, free) into the round’s held balance. The sum of free and held balances is preserved.</li>
+            <li><strong>Feasibility</strong> holds when held<sub>i</sub> ≥ pay<sub>i</sub> for every member. The result is a single encrypted bit, made publicly decryptable once and verified on-chain by signature.</li>
+            <li><strong>Settlement</strong> credits each member with held<sub>i</sub> − pay<sub>i</sub> + receive<sub>i</sub> and clears the held balance. Since Σpay = Σreceive, total value is conserved.</li>
+            <li><strong>Cancellation</strong> after the one-day deadline returns held<sub>i</sub> to free<sub>i</sub> without any payment; obligations are not discharged.</li>
+            <li><strong>Exit</strong> from the vault to a wallet is a separate withdrawal transaction.</li>
+          </ul>
+          <div class="callout"><strong>Verified example.</strong> Reserve 12 against a pay of 20 → check false → 12 remains held, all obligations open → reserve 8 more → check true → settled with final balances 0 / 10 / 10. <a href="/evidence#shortfall">Inspect the four receipts →</a></div>
+          <p>The contract accepts 2–5 members and at most 20 obligations per round. Invoice amounts are unsigned 32-bit values (maximum 4,294.967295 tokens at six decimals); round totals and vault balances are 64-bit. These are input limits, not throughput guarantees.</p>
+        </section>
+
+        <section id="privacy" style="display:grid;gap:16px">
+          <p class="eyebrow eyebrow--plain">05 · Privacy model</p>
+          <h2>Who learns what</h2>
+          <div class="table-scroll">
+            <table class="ledger">
+              <thead><tr><th scope="col">Observer</th><th scope="col">What they can learn</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Public chain reader</strong></td><td>Addresses, round membership, obligation direction, invoice commitments, encrypted handles, approvals, timing, transaction costs, stage changes and the public feasibility result.</td></tr>
+                <tr><td><strong>Submitting browser</strong></td><td>Plaintext inputs before encryption and values the participant is authorized to decrypt. A compromised browser is outside the guarantee.</td></tr>
+                <tr><td><strong>Authorized participant</strong></td><td>Their own permitted incoming, outgoing, payable, receivable and vault values via a signed time-limited permit. Counterparties’ amounts are not disclosed by the protocol.</td></tr>
+                <tr><td><strong>Contract and FHE infrastructure</strong></td><td>Permissioned ciphertext operations and access-control grants. Correctness depends on the Zama host, coprocessors, gateway, KMS and verifier configuration.</td></tr>
+                <tr><td><strong>RPC, relayer and hosting providers</strong></td><td>Request timing, network metadata and requested public objects or chain reads. Public parameter delivery does not require invoice plaintext.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><strong>Mechanisms actually used.</strong> Zama FHEVM encrypted types (<code>euint32</code> for invoices, <code>euint64</code> for totals and balances), on-chain ACL grants so the contract and the relevant participant can access a handle, and EIP-712-style signed decryption permits for the participant’s own values. The feasibility bit is deliberately public and verified on-chain by <code>FHE.checkSignatures</code>.</p>
+          <p><strong>What is not promised.</strong> ClearZero does not provide anonymity or hide the existence of a relationship. Small groups, repeated shortfalls, known invoices, timing and public funding can reveal bounds or exact values. Onboarding, wrapping and withdrawals can link identities and amounts. An approval proves agreement with an obligation index; it does not prove the encrypted amount matches an off-chain invoice — agree the salted commitment with your counterparty and verify the reference.</p>
+        </section>
+
+        <section id="contract" style="display:grid;gap:16px">
+          <p class="eyebrow eyebrow--plain">06 · Contract &amp; limits</p>
+          <h2>What is deployed</h2>
+          <dl class="kv">
+            <dt>Contract</dt><dd><code>GuardedClearing</code> · BNB Smart Chain testnet 97</dd>
+            <dt>Address</dt><dd class="mono">0xf6DE803c23E7fFc563dcA42Bf389CF573a6758CD</dd>
+            <dt>Settlement asset</dt><dd class="mono">0xbD875FBC6048461f703691793049Da082CeF9e78 · cUSDCMock</dd>
+            <dt>Verification</dt><dd>Sourcify exact match for creation and runtime bytecode</dd>
+            <dt>Limits</dt><dd>2–5 members · 20 obligations · 24-hour deadline · uint32 invoices · uint64 balances</dd>
+            <dt>Duplicates</dt><dd>Each encrypted input handle can be proposed once; the same debtor–creditor–invoice commitment cannot be reused in a non-cancelled round</dd>
+            <dt>Source</dt><dd><a href="https://github.com/nooboway/clearzero/blob/release/zama-presentation/contracts/GuardedClearing.sol" target="_blank" rel="noopener">contracts/GuardedClearing.sol ↗</a> · <a href="https://repo.sourcify.dev/97/0xf6DE803c23E7fFc563dcA42Bf389CF573a6758CD" target="_blank" rel="noopener">Sourcify ↗</a></dd>
+          </dl>
+          <p>The legacy Phase I contracts remain on chain 97 and are not used by this workspace; their duplicate-input flaw is documented in the repository review history. A fresh encryption of the same economic obligation cannot be detected by the contract — that is a commercial-control responsibility, not a cryptographic one.</p>
+          <p>The prototype is unaudited. See <a href="/about#limitations">scope and limitations</a> and the <a href="/evidence">evidence page</a>.</p>
+        </section>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="site-footer__grid">
+      <div>
+        <a class="brand" href="/" aria-label="ClearZero home">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11.5" fill="none" stroke="currentColor" stroke-width="3.2"/><path d="M4.5 16h23" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg>
+          ClearZero
+        </a>
+        <p>Confidential multilateral clearing infrastructure. Settle interconnected obligations by funding only the net difference.</p>
+      </div>
+      <div>
+        <h3 class="foot-h">Product</h3>
+        <ul><li><a href="/app">Clearing workspace</a></li><li><a href="/#demo">Interactive demo</a></li><li><a href="/protocol">Protocol &amp; mechanism</a></li><li><a href="/protocol#privacy">Privacy model</a></li></ul>
+      </div>
+      <div>
+        <h3 class="foot-h">Proof</h3>
+        <ul><li><a href="/evidence">Verified evidence</a></li><li><a href="/evidence#shortfall">Shortfall recovery</a></li><li><a href="/docs">Documentation</a></li><li><a href="https://github.com/nooboway/clearzero" target="_blank" rel="noopener">Source repository ↗</a></li></ul>
+      </div>
+      <div>
+        <h3 class="foot-h">Research</h3>
+        <ul><li><a href="/treasury.html">Shielded treasury (Sepolia)</a></li><li><a href="/funding.html">Treasury funding preview</a></li><li><a href="/about">About &amp; limitations</a></li><li><a href="/about#status">Integration status</a></li></ul>
+      </div>
+    </div>
+    <div class="site-footer__legal">
+      <p><strong style="color:#d7e2dc">Prototype disclosure.</strong> ClearZero is a testnet research prototype on BNB Smart Chain testnet 97. It is unaudited and not approved for real funds. All amounts shown are synthetic test fixtures. Live clearing encrypts amounts; participants, obligation direction, funding and feasibility remain public. Privacy Pools and NEAR work is separate testnet research and does not connect to the clearing vault.</p>
+      <p>© 2026 ClearZero · Newsreader &amp; Public Sans under the SIL Open Font License</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

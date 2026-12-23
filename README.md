@@ -1,32 +1,35 @@
-# ClearZero — Keep the books private.
+# ClearZero — Settle the difference, not the debt.
 
-A treasury team can owe money to a supplier that owes money to another member of the same group. Paying every invoice in full ties up cash. Sharing every invoice with a central operator exposes the books.
+ClearZero is confidential multilateral clearing infrastructure. Institutions that owe one another in a network approve encrypted obligations, net them with Zama fully homomorphic encryption on BNB Smart Chain testnet, and fund only their residual position instead of every gross invoice.
 
-ClearZero lets members of a settlement network approve obligations and compute what each party still owes using Zama fully homomorphic encryption on BNB Smart Chain testnet. The contract checks that every payer has reserved enough before releasing any credits. Participants can reconcile their own positions. Observers can see the outcome and the transaction graph.
+**Prototype disclosure.** ClearZero is an unaudited testnet research prototype on BNB Smart Chain testnet 97. Use synthetic test assets and disposable wallets only. It is not approved for real funds, is not deployed on mainnet, and does not claim to be an anonymity system. Invoice amounts, net positions and vault balances are encrypted; participants, obligation direction, approvals, timing, funding and the feasibility result are public.
 
-[Try the simulator](https://clearzero-zama-edeaab3.vercel.app/) · [Inspect recorded rounds](https://clearzero-zama-edeaab3.vercel.app/#case) · [Frozen live app](https://clearzero-bsc-4e80713f.vercel.app) · [Verified contract](https://repo.sourcify.dev/97/0xf6DE803c23E7fFc563dcA42Bf389CF573a6758CD) · [Design acceptance](FINAL-DESIGN-ACCEPTANCE.md) · [Design system](DESIGN-SYSTEM.md) · [Accessibility](ACCESSIBILITY-REPORT.md)
+## Product routes
 
-## Three invoices, one funding gap
+| Route | Purpose |
+|---|---|
+| `/` | Product homepage: the liquidity problem, wallet-free interactive clearing demonstration, verified evidence band, mechanism, confidentiality comparison, treasury resilience, integrations, verification path. |
+| `/app` | Clearing workspace: active round, clearing rounds, obligations, treasury, settlement, reconciliation, funding routes, evidence and the wallet/transaction panel. Reading and exploring need no wallet. |
+| `/protocol` | Financial mechanism: netting formulas, workflow and guards, settlement invariants, privacy model, contract limits. |
+| `/evidence` | Claim-organized evidence: verified contract, two signed rounds with all 63 receipts, shortfall recovery transactions, test baseline, legacy archive. |
+| `/docs` | Documentation: using the workspace, reproducing locally, contract interface, architecture. |
+| `/about` | Scope, integration status, limitations, operational sustainability and credits. |
+| `/treasury.html` | Separate Privacy Pools v2 shielded-treasury research on Ethereum Sepolia (test ETH only). |
+| `/funding.html` | Separate NEAR 1Click dry-quote treasury-funding preview (read-only). |
 
-A owes B 100, B owes C 90 and C owes A 80. Gross prefunding would require **270 cUSDCMock**. After netting, A needs **20 cUSDCMock** and B and C each receive 10.
+Legacy anchors are preserved: `/#case` opens `/evidence`, `/#live` opens `/app`, and `/?asset=tidepool` selects the historical Tidepool workspace on `/app`. The root route is no longer the operational console.
 
-A first reserved 12. The contract withheld settlement and left every invoice outstanding. A supplied another 8 in the same round. A new feasibility proof passed, and the vault settled all three obligations. [Receipts](evidence/engineering-optimization/rc2/receipts.json) and [authorized synthetic reconciliation](evidence/engineering-optimization/rc2/round.ndjson) document the run.
+## Verified scenario
 
-The **92.59% reduction** compares 20 with gross prefunding of 270 for this synthetic fixture. It says nothing about guaranteed savings, revenue, profitability or reduced transaction fees.
+A owed B 100, B owed C 90 and C owed A 80 (synthetic fixture, cUSDCMock). Gross prefunding would be **270**; after multilateral netting A pays **20** and B and C each receive **10**. A first reserved 12: feasibility returned false, settlement was withheld and all invoices remained outstanding. A reserved 8 more in the same round, a fresh signed result passed, and settlement completed with authorized final balances 0 / 10 / 10.
 
-## How it works
-
-1. The browser verifies the public encryption materials, encrypts inputs and obtains input proofs. Wallets authorize actions.
-2. GuardedClearing tracks approved invoices, encrypted net positions and reserves. Zama coprocessors evaluate encrypted operations.
-3. The contract verifies a signed public feasibility result. Successful settlement updates confidential vault balances. External withdrawal is separate.
-
-[Architecture](ARCHITECTURE.md) · [Financial model](FINANCIAL-MODEL.md) · [Privacy boundaries](PRIVACY-MODEL.md)
+The **92.59%** figure is 1 − 20/270 for this disclosed fixture. It is not TVL, revenue, a fee reduction or a guaranteed saving. Two browser-signed rounds (32 staging + 31 RC2 receipts) executed on chain 97 against the verified [GuardedClearing](deployments/phase2.json) deployment.
 
 ## Reproduce
 
-Use Node 24, npm, Git and Chrome. From a fresh checkout run the following non-spending checks.
+Use Node 24.15+, npm 11, Git and Chrome. From a fresh checkout:
 
-~~~sh
+```sh
 npm ci
 npm ci --prefix treasury --ignore-scripts
 npm run compile
@@ -35,10 +38,31 @@ npm run test:reference
 npm run build
 node scripts/product-check.mjs
 node scripts/product-boundaries.mjs
-~~~
+node scripts/redesign-check.mjs
+```
 
-[Candidate checks](USER-EXPERIENCE-ACCEPTANCE.md) cover the Unvibe baseline. The [preview manifest](https://clearzero-zama-edeaab3.vercel.app/release.json) identifies the presentation correction. The full signed runs used staging and preview. The production browser check covered proof preparation only.
+The build emits the static site into `public-demo/` with a `release.json` manifest of every file hash. `scripts/accept-browser.mjs` runs the wider browser sweep (including the treasury and funding research pages) against a local route harness or a hosted URL. Optional read-only treasury/sponsor checks are described in [REDESIGN-RELEASE-CANDIDATE.md](REDESIGN-RELEASE-CANDIDATE.md).
 
-## Limits
+## Redesign release candidate
 
-Use synthetic test assets only. The guarded contract accepts 2–5 members and up to 20 obligations. Cold encryption preparation can exceed a minute. Public metadata can reveal business relationships. Historical Tidepool, NEAR and Privacy Pools work is separate. AnomaPay execution is blocked. ClearZero is a testnet prototype without a production security sign-off.
+The product experience, brand identity and frontend reconstruction are documented in:
+
+- [REDESIGN-REFERENCE-ASSESSMENT.md](REDESIGN-REFERENCE-ASSESSMENT.md) — reference sites inspected in a real browser and the transferable principles.
+- [REDESIGN-BASELINE.md](REDESIGN-BASELINE.md) — repository discovery, branch/commit resolution, current-frontend assessment and feature-preservation matrix.
+- [REDESIGN-POSITIONING.md](REDESIGN-POSITIONING.md) — positioning and messaging alternatives, selection rationale and information architecture.
+- [REDESIGN-CREATIVE-DIRECTIONS.md](REDESIGN-CREATIVE-DIRECTIONS.md) — three creative directions, evaluation and the selected design-system specification.
+- [REDESIGN-ACCEPTANCE.md](REDESIGN-ACCEPTANCE.md) — accessibility and performance measurements, regression results, functional acceptance and before/after comparison.
+- [REDESIGN-RELEASE-CANDIDATE.md](REDESIGN-RELEASE-CANDIDATE.md) — branch and commit, deployment and rollback instructions, operational checks and residual risks.
+
+Screenshots are in `evidence/redesign/`. Historical release documents from earlier milestones remain unchanged for traceability.
+
+## Layout
+
+- `contracts/` — GuardedClearing plus historical Phase I contracts and fixtures. Unchanged by the redesign.
+- `test/`, `reference/` — Hardhat integration tests and the independent BigInt oracle/reference tests.
+- `frontend/` — Source for the public site and workspace: `index.html`, `app.html`, `protocol.html`, `evidence.html`, `docs.html`, `about.html`, `site.css`, `home.js`, `workspace.js`, `evidence.js`, plus unchanged `guard.mjs`, `parameters.mjs`, `crypto.js`, `trial.js`, `treasury.html`, `funding.html` and local fonts.
+- `scripts/` — Testnet clients, replay, reporting and the browser acceptance checks. `scripts/build.mjs` emits `public-demo/`.
+- `evidence/`, `deployments/` — Recorded testnet runs, receipts and deployment records; `evidence/redesign/` holds the redesign captures and measurements.
+- `treasury/` — Privacy Pools, NEAR quote and chain-56 research tooling (unchanged).
+
+Use only synthetic amounts and disposable BSC testnet accounts. No security audit.

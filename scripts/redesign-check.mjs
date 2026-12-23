@@ -1,0 +1,272 @@
+import { chromium } from 'playwright-core';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { guarded } from '../reference/model.mjs';
+// Redesign acceptance checks: IA, internal links, accessibility basics, contrast, responsive widths,
+// reduced motion, demonstration math (independent reference model), evidence and workspace behaviour.
+const origin = 'https://clearzero.test';
+const routes = { '/': 'index.html', '/app': 'app.html', '/evidence': 'evidence.html', '/protocol': 'protocol.html', '/docs': 'docs.html', '/about': 'about.html', '/treasury.html': 'treasury.html', '/funding.html': 'funding.html' };
+const pages = ['/', '/protocol', '/evidence', '/docs', '/about', '/app'];
+const results = [];
+const pass = (name, extra = '') => { results.push('PASS ' + name + (extra ? ' · ' + extra : '')); console.log('PASS', name, extra); };
+const browser = await chromium.launch({ channel: 'chrome', headless: true });
+
+async function makePage(width = 1440, height = 990, opts = {}) {
+  const context = await browser.newContext({ viewport: { width, height }, ...opts });
+  const page = await context.newPage();
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  await page.route('**/*', (route) => {
+    const u = new URL(route.request().url());
+    if (u.origin !== origin) return route.continue();
+    const file = routes[u.pathname] || u.pathname.slice(1);
+    const full = 'public-demo/' + file;
+    if (!fs.existsSync(full)) return route.fulfill({ status: 404, body: 'missing ' + file });
+    return route.fulfill({ path: full });
+  });
+  return { context, page, errors };
+}
+const settle = async (page) => { await page.evaluate(() => document.fonts.ready); await page.waitForTimeout(120); };
+
+try {
+  // ---------- A. per-page semantics, accessibility basics, contrast, links
+  const links = [];
+  const { context: ctxA, page: page } = await makePage();
+  for (const path of pages) {
+    await page.goto(origin + path, { waitUntil: 'domcontentloaded' });
+    await settle(page);
+    const meta = await page.evaluate(() => {
+      const ids = [...document.querySelectorAll('[id]')].map((e) => e.id);
+      const dup = ids.filter((id, i) => ids.indexOf(id) !== i);
+      const h1 = [...document.querySelectorAll('h1')];
+      const skip = document.querySelector('a.skip');
+      const anchors = [...document.querySelectorAll('a[href]')].map((a) => a.getAttribute('href'));
+      const rgb = (s) => { const m = s.match(/[\d.]+/g); return m ? m.map(Number) : null; };
+      const lum = ([r, g, b]) => { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
+      const contrast = (a, b) => { const l1 = lum(a), l2 = lum(b); return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05); };
+      const bgOf = (el) => {
+        let n = el;
+        while (n) {
+          const c = getComputedStyle(n).backgroundColor;
+          const v = rgb(c);
+          if (v && (v[3] === undefined || v[3] > 0.5)) return v.slice(0, 3);
+          n = n.parentElement;
+        }
+        return [246, 243, 234];
+      };
+      const bad = [];
+      for (const el of document.querySelectorAll('main p, main li, main a, main span, main td, main th, main small, main b, main strong, main h1, main h2, main h3, main button, main label, footer p, footer a, footer h4, footer li')) {
+        if (el.closest('svg') || el.closest('[hidden]')) continue;
+        const own = [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim().length > 1);
+        if (!own) continue;
+        const r = el.getBoundingClientRect();
+        if (r.width < 2 || r.height < 2) continue;
+        if (el.closest('details:not([open])') && !el.closest('summary')) continue;
+        const s = getComputedStyle(el);
+        if (s.visibility === 'hidden' || Number(s.opacity) === 0) continue;
+        const fg = rgb(s.color); if (!fg) continue;
+        const ratio = contrast(fg.slice(0, 3), bgOf(el));
+        const size = parseFloat(s.fontSize), bold = Number(s.fontWeight) >= 600;
+        const large = size >= 24 || (size >= 18.66 && bold);
+        if (ratio < (large ? 3 : 4.5)) bad.push({ text: el.textContent.trim().slice(0, 40), ratio: +ratio.toFixed(2), size, cls: el.className, tag: el.tagName });
+      }
+      return {
+        title: document.title, desc: document.querySelector('meta[name=description]')?.content || '',
+        lang: document.documentElement.lang, h1: h1.map((h) => h.innerText.trim()), dup,
+        skip: skip ? skip.getAttribute('href') : null, main: !!document.querySelector('main#main'),
+        header: !!document.querySelector('header.site-header nav'), footer: !!document.querySelector('footer.site-footer'),
+        anchors, badContrast: bad.slice(0, 8),
+        text: document.body.innerText,
+      };
+    });
+    assert(meta.title.length > 8, 'title ' + path);
+    assert(meta.desc.length > 30, 'description ' + path);
+    assert.equal(meta.lang, 'en', 'lang ' + path);
+    assert.equal(meta.h1.length, 1, 'single h1 ' + path);
+    assert(meta.h1[0].length > 8, 'h1 text ' + path);
+    assert.deepEqual(meta.dup, [], 'duplicate ids ' + path);
+    assert.equal(meta.skip, '#main', 'skip link ' + path);
+    assert(meta.main && meta.header && meta.footer, 'landmarks ' + path);
+    assert(!/lorem ipsum|\[object|TODO\b|TBD\b|\bplaceholder\b/i.test(meta.text), 'placeholder text ' + path);
+    assert(!meta.anchors.includes('#') && !meta.anchors.includes(''), 'empty anchors ' + path);
+    assert(meta.anchors.every((h) => !/^javascript:/i.test(h)), 'javascript href ' + path);
+    assert.deepEqual(meta.badContrast, [], 'contrast ' + path + ' ' + JSON.stringify(meta.badContrast));
+    for (const a of meta.anchors) if (a.startsWith('/') && !a.startsWith('//')) links.push({ from: path, href: a });
+    // keyboard: first Tab reaches the skip link, visible on focus
+    await page.keyboard.press('Tab');
+    const focused = await page.evaluate(() => ({ cls: document.activeElement.className, top: document.activeElement.getBoundingClientRect().top }));
+    assert.equal(focused.cls, 'skip', 'first tab stop skip link ' + path);
+    assert(focused.top >= 0, 'skip link visible on focus ' + path);
+  }
+  pass('semantics, landmarks, single h1, no duplicate ids, skip link, visible focus, contrast', pages.length + ' pages');
+  pass('no placeholder text or empty links');
+  await ctxA.close();
+
+  // ---------- B. internal links and fragments resolve
+  const idCache = {};
+  const idsOf = (file) => idCache[file] || (idCache[file] = new Set([...fs.readFileSync('public-demo/' + file, 'utf8').matchAll(/\sid="([^"]+)"/g)].map((m) => m[1])));
+  let linkCount = 0;
+  for (const { from, href } of links) {
+    const [pathPart, hash] = href.split('#');
+    const basePath = pathPart.split('?')[0] || '/';
+    const file = routes[basePath];
+    assert(file && fs.existsSync('public-demo/' + file), 'internal link target ' + href + ' from ' + from);
+    if (hash) assert(idsOf(file).has(hash), 'fragment #' + hash + ' missing in ' + file + ' (from ' + from + ')');
+    linkCount++;
+  }
+  pass('internal links and fragments resolve', linkCount + ' links');
+
+  // ---------- C. responsive widths, no horizontal overflow, hero heading in first viewport
+  for (const width of [360, 390, 768, 1024, 1440, 1920]) {
+    const { context: ctx, page: p, errors } = await makePage(width, 900);
+    for (const path of pages) {
+      await p.goto(origin + path, { waitUntil: 'domcontentloaded' });
+      await settle(p);
+      const m = await p.evaluate(() => ({ sw: document.documentElement.scrollWidth, iw: innerWidth, h1: document.querySelector('h1').getBoundingClientRect().toJSON() }));
+      assert(m.sw <= m.iw, 'overflow ' + path + ' @' + width + ' (' + m.sw + ' > ' + m.iw + ')');
+      assert(m.h1.left >= -1 && m.h1.right <= width + 1, 'h1 clipped ' + path + ' @' + width);
+    }
+    assert.deepEqual(errors, [], 'page errors @' + width + ': ' + errors.join(' | '));
+    await ctx.close();
+  }
+  pass('responsive layouts without horizontal overflow', '360, 390, 768, 1024, 1440, 1920 px · 6 pages');
+
+  // ---------- D. reduced motion + hero transformation
+  {
+    const { context: ctx, page: p } = await makePage(1440, 990, { reducedMotion: 'reduce' });
+    await p.goto(origin + '/', { waitUntil: 'domcontentloaded' });
+    await p.waitForTimeout(200);
+    assert.equal(await p.getAttribute('#heroFigure', 'data-view'), 'net', 'reduced motion should present the netted state immediately');
+    await p.click('#heroGross');
+    assert.equal(await p.getAttribute('#heroFigure', 'data-view'), 'gross');
+    await p.click('#heroNet');
+    assert.equal(await p.getAttribute('#heroFigure', 'data-view'), 'net');
+    await ctx.close();
+    pass('reduced-motion alternative and hero gross/net toggle');
+  }
+
+  // ---------- E. demonstration math against the deterministic reference model
+  {
+    const { context: ctx, page: p } = await makePage(1440, 990);
+    await p.goto(origin + '/', { waitUntil: 'domcontentloaded' });
+    await p.waitForFunction(() => document.querySelector('#netValue').textContent === '20');
+    const cases = [[100, 90, 80], [100, 100, 100], [100, 0, 0], [60, 120, 45], [4294, 4294, 4294], [0, 0, 0], [1, 2, 3], [250, 10, 0], [5, 5, 5], [400, 300, 200]];
+    for (const amounts of cases) {
+      for (const [i, v] of amounts.entries()) await p.locator('#inputs input').nth(i).fill(String(v));
+      const edges = amounts.map((v, i) => ['e' + i, i, (i + 1) % 3, BigInt(v)]);
+      const ref = guarded([0n, 0n, 0n], edges, [0n, 0n, 0n]);
+      assert.equal(await p.innerText('#netValue'), Number(ref.net).toLocaleString('en-US'), 'net mismatch ' + amounts);
+      assert.equal(await p.innerText('#grossValue'), Number(ref.gross).toLocaleString('en-US'), 'gross mismatch ' + amounts);
+      const expected = ref.gross ? (100 * (1 - Number(ref.net) / Number(ref.gross))).toFixed(2) + '%' : 'No invoices';
+      assert((await p.innerText('#saving')).includes(expected), 'saving mismatch ' + amounts);
+    }
+    await p.click('#reset');
+    assert.equal(await p.innerText('#phase'), 'Short by 8');
+    assert.deepEqual(await p.locator('#positions tbody td:last-child').allTextContents(), ['12', '0', '0']);
+    await p.click('#advance');
+    assert.equal(await p.innerText('#phase'), 'Ready');
+    assert.equal(await p.innerText('#explainFund'), '20 of 20 cUSDCMock reserved. All positions are covered.');
+    await p.click('#advance');
+    assert.equal(await p.innerText('#phase'), 'Settled');
+    assert.deepEqual(await p.locator('#positions tbody td:last-child').allTextContents(), ['0', '10', '10']);
+    await p.fill('#inputs input >> nth=0', '5000');
+    assert(await p.isVisible('#invalid'));
+    assert.equal(await p.locator('#invalid').innerText(), 'Enter whole amounts from 0 to 4,294 cUSDCMock.');
+    await ctx.close();
+    pass('clearing demonstration math matches reference model', cases.length + ' input sets + shortfall → ready → settled path + validation');
+  }
+
+  // ---------- F. evidence: receipts, shortfall transactions, live chain read, archive
+  {
+    const { context: ctx, page: p, errors } = await makePage(1440, 990);
+    await p.goto(origin + '/evidence', { waitUntil: 'domcontentloaded' });
+    await p.waitForSelector('#records details a', { state: 'attached' });
+    assert.equal(await p.locator('#records details a').count(), 63);
+    for (const hash of [
+      '0xb0aacc8a277dcf6324fbfce8a32ce5cc6ee7db3df83c566771cc020d13afe268',
+      '0x1432cf4eb6522fad2d63a0321254e6d77d9e4888818a96da44e85872f8af4830',
+      '0x914651f1e892c1da0439a0bd99f57701468b7b8e860acf72ee0608089ab6cbdb',
+      '0xbe4d3a59d2aea17a08c9db9cd66df0d07342231463ea5b2f030b084f8dc4bcb2',
+    ]) assert(await p.locator('a[href="https://testnet.bscscan.com/tx/' + hash + '"]').count() >= 1, 'shortfall receipt ' + hash);
+    await p.locator('.record-check').first().click();
+    await p.waitForFunction(() => /Live RPC|Live check unavailable/.test(document.querySelector('.record [role=status]').textContent), null, { timeout: 30000 });
+    const live = await p.locator('.record [role=status]').first().innerText();
+    console.log('   evidence live check:', live);
+    await p.locator('#archive summary').click();
+    assert.equal(await p.locator('#archive-nav button').count(), 5);
+    await p.locator('#archive-nav button').nth(4).click();
+    assert.equal(await p.innerText('#name'), 'Five parties');
+    assert.equal(await p.locator('#archive tbody tr').count(), 5);
+    assert.deepEqual(errors, []);
+    await ctx.close();
+    pass('evidence page receipts, shortfall transactions, archive and live chain check');
+  }
+
+  // ---------- G. workspace: areas, operations, states, tidepool mode
+  {
+    const { context: ctx, page: p, errors } = await makePage(1440, 990);
+    await p.goto(origin + '/app', { waitUntil: 'domcontentloaded' });
+    await p.waitForFunction(() => document.querySelector('#fundingStatus').textContent.startsWith('Block'), null, { timeout: 30000 });
+    const ops = await p.locator('#action option').evaluateAll((o) => o.map((x) => x.value));
+    for (const op of ['open', 'freeze', 'check', 'balance', 'operator', 'deposit', 'withdraw', 'propose', 'inspect', 'approve', 'reserve', 'reconcile', 'aggregate', 'net', 'finish', 'cancel', 'routes']) assert(ops.includes(op), 'missing operation ' + op);
+    assert.equal(await p.locator('[data-tidepool]:visible').count(), 0, 'tidepool actions hidden in official mode');
+    // area buttons select the operation and explain it
+    for (const op of ['open', 'freeze', 'net', 'balance', 'check', 'finish', 'reconcile', 'cancel']) {
+      await p.locator('.ws-action[data-op="' + op + '"]:visible').click();
+      assert.equal(await p.inputValue('#action'), op, 'area button selects ' + op);
+      assert((await p.innerText('#help')).length > 20);
+    }
+    await p.locator('.ws-action[data-op="balance"]:visible').click();
+    assert(!(await p.isVisible('#extra')));
+    assert(!(await p.isVisible('#amount')));
+    await p.locator('.ws-action[data-op="open"]:visible').click();
+    assert(await p.isVisible('#extra'));
+    assert((await p.inputValue('#extra')).startsWith(await p.inputValue('#roundId')));
+    // malformed round id handled without throwing
+    await p.fill('#roundId', 'not-a-round');
+    await p.click('#refreshFunding');
+    await p.waitForFunction(() => document.querySelector('#fundingStatus').textContent.includes('Cannot verify round'));
+    // missing wallet gives a clear recoverable state
+    await p.click('#connect');
+    await p.waitForFunction(() => /Open this workspace in a browser with an EVM wallet/.test(document.querySelector('#out').textContent));
+    assert((await p.getAttribute('#walletState', 'data-state')) === 'err');
+    // selected round readout populated
+    await p.fill('#roundId', '0x32722aa5d78bf41438d102075dd00cac554786de0ad27c11f782f40409748e3b');
+    await p.click('#refreshFunding');
+    await p.waitForFunction(() => document.querySelector('#fundingStatus').textContent.startsWith('Block'), null, { timeout: 30000 });
+    assert.equal(await p.innerText('#roundStageValue'), 'Settled');
+    assert.match(await p.innerText('#roundApprovals'), /3 \/ 3/);
+    assert.deepEqual(errors, []);
+    await ctx.close();
+
+    const tide = await makePage(1440, 990);
+    await tide.page.goto(origin + '/app?asset=tidepool', { waitUntil: 'domcontentloaded' });
+    await tide.page.waitForFunction(() => document.querySelector('#addresses').textContent.includes('Vault'), null, { timeout: 15000 });
+    const tideAddr = (await tide.page.innerText('#addresses')).toLowerCase();
+    assert(tideAddr.includes('0x291a1dcb5f9cf3fd9748504d92e863c76ca12abd') && tideAddr.includes('0x1f636cbc430f5aae9f223fdc57575494d628da5e'));
+    assert((await tide.page.locator('[data-tidepool]:visible').count()) >= 3, 'tidepool actions available in tidepool mode');
+    assert((await tide.page.locator('#action option[value="allowWrap"]').count()) === 1);
+    await tide.context.close();
+    pass('workspace areas, 17 operations, tidepool mode, invalid-round handling, missing-wallet and selected-round states');
+  }
+
+  // ---------- H. 404 and legacy redirects
+  {
+    const { context: ctx, page: p } = await makePage(1440, 990);
+    await p.goto(origin + '/', { waitUntil: 'domcontentloaded' });
+    const body = await p.evaluate(() => fetch('/404.html').then((r) => r.text()));
+    assert(body.includes('Page unavailable') && body.includes('href="/"'));
+    await p.goto(origin + '/#case', { waitUntil: 'domcontentloaded' });
+    await p.waitForFunction(() => location.pathname === '/evidence' && document.querySelectorAll('#records .record').length === 2, null, { timeout: 15000 });
+    await p.goto(origin + '/#live', { waitUntil: 'domcontentloaded' });
+    await p.waitForFunction(() => location.pathname === '/app' && !!document.querySelector('#prime'), null, { timeout: 15000 });
+    await ctx.close();
+    pass('404 page and legacy #case / #live anchor compatibility');
+  }
+
+  fs.writeFileSync('.local/redesign-check.txt', results.join('\n') + '\n');
+  console.log('\n' + results.length + ' redesign checks passed.');
+  console.log('note: SVG <text> colours are verified by fixed palette tokens, not by this DOM contrast loop.');
+} finally {
+  await browser.close();
+}

@@ -1,0 +1,28 @@
+name: ClearZero health check
+
+# Zero-cost, read-only availability and integrity probe.
+# Runs on GitHub's scheduled workflow runner and on demand.
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Probe hosted pages, release manifest, FHE manifest and chain 97 RPC
+        env:
+          # Set repository variable CLEARZERO_URL to the promoted preview/production URL.
+          CLEARZERO_URL: ${{ vars.CLEARZERO_URL || 'https://clearzero-bsc-4e80713f.vercel.app' }}
+          # Optional: repository secret pointing at a chat/webhook endpoint for owner notification.
+          HEALTH_WEBHOOK_URL: ${{ secrets.HEALTH_WEBHOOK_URL }}
+        run: node scripts/health-check.mjs "$CLEARZERO_URL"

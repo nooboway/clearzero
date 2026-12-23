@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Documentation — ClearZero</title>
+<meta name="description" content="ClearZero documentation: using the clearing workspace, reproducibility commands, contract interface, architecture and repository references.">
+<meta name="theme-color" content="#f6f3ea">
+<link rel="preload" href="/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11.5' fill='none' stroke='%230d4a38' stroke-width='3.4'/%3E%3Cpath d='M4.5 16h23' stroke='%230d4a38' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="/" aria-label="ClearZero home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11.5" fill="none" stroke="currentColor" stroke-width="3.2"/><path d="M4.5 16h23" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg>
+      ClearZero
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/protocol">Protocol</a>
+      <a href="/evidence">Evidence</a>
+      <a href="/docs" aria-current="page">Docs</a>
+      <a href="/about">About</a>
+    </nav>
+    <a class="btn btn--sm" href="/app">Launch app <span class="arr" aria-hidden="true">→</span></a>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">Documentation</p>
+      <h1>Understand it. Read it. Run it.</h1>
+      <p class="lede">Guidance for visitors, operators and reviewers: what the workspace does, how to reproduce every claim locally, and where the deeper technical documents live.</p>
+      <div class="page-meta"><span class="tag">Node 24 · npm 11</span><span class="tag">No wallet required to explore</span><span class="tag">Testnet only</span></div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap with-toc">
+      <nav class="toc" aria-label="On this page">
+        <h2>On this page</h2>
+        <a href="#start">Start here</a>
+        <a href="#workspace">Using the workspace</a>
+        <a href="#reproduce">Reproduce locally</a>
+        <a href="#interface">Contract interface</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#repository">Repository documents</a>
+      </nav>
+      <div class="prose">
+        <section id="start" style="display:grid;gap:14px">
+          <p class="eyebrow eyebrow--plain">01 · Start here</p>
+          <h2>Three ways in, none requiring a wallet</h2>
+          <p><strong>If you want to understand the product:</strong> start on the <a href="/">homepage</a>, change the invoice amounts in the interactive demonstration, then read the <a href="/protocol">protocol explanation</a> for the formulas and privacy model.</p>
+          <p><strong>If you want to verify the claims:</strong> go to <a href="/evidence">Evidence</a>. It lists the verified contract, all 63 receipts from two signed testnet rounds, the shortfall recovery transactions and the reproducible test commands.</p>
+          <p><strong>If you want to operate a round:</strong> open the <a href="/app">clearing workspace</a>. Reading a round and preparing encryption are wallet-free. Creating, approving, funding and settling require a BSC Testnet wallet with test gas and synthetic cUSDCMock.</p>
+          <div class="callout callout--warn"><strong>Before you connect a wallet.</strong> Use only a disposable testnet wallet. ClearZero is unaudited, operates on BNB Smart Chain testnet 97 with synthetic test assets, and must not be used with real funds. Never paste a private key or seed phrase anywhere.</div>
+        </section>
+
+        <section id="workspace" style="display:grid;gap:14px">
+          <p class="eyebrow eyebrow--plain">02 · Using the workspace</p>
+          <h2>What each area does</h2>
+          <div class="table-scroll">
+            <table class="ledger">
+              <caption>Every write is preceded by simulation and requires a wallet signature. Success is reported only after the transaction receipt confirms.</caption>
+              <thead><tr><th scope="col">Area</th><th scope="col">What you can do</th><th scope="col">Wallet</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Overview</strong></td><td>Read the selected round’s stage, approvals, deadline and version; prepare the encryption runtime.</td><td>No</td></tr>
+                <tr><td><strong>Clearing rounds</strong></td><td>Open a round, freeze approved obligations, aggregate encrypted totals, compute each member’s net position.</td><td>Yes</td></tr>
+                <tr><td><strong>Obligations</strong></td><td>Propose an encrypted invoice, inspect an obligation as creditor, approve the inspected obligation.</td><td>Yes</td></tr>
+                <tr><td><strong>Treasury</strong></td><td>Decrypt your balance, authorize the vault, deposit, reserve for a round, withdraw free funds.</td><td>Yes</td></tr>
+                <tr><td><strong>Settlement</strong></td><td>Check feasibility, submit the signed result, cancel an expired round.</td><td>Yes</td></tr>
+                <tr><td><strong>Reconciliation</strong></td><td>Decrypt your own incoming, outgoing, payable and receivable amounts.</td><td>Yes</td></tr>
+                <tr><td><strong>Funding routes</strong></td><td>Open the separate Sepolia shielded-treasury and NEAR quote-preview pages; historical Tidepool discovery in Tidepool mode.</td><td>Varies</td></tr>
+                <tr><td><strong>Evidence</strong></td><td>Jump to recorded evidence and the protocol documents; disposable two-party walkthrough (writes to testnet).</td><td>Walkthrough only</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>Wallet and transaction states</h3>
+          <ul>
+            <li><strong>Disconnected:</strong> reading works; writing asks you to connect on chain 97.</li>
+            <li><strong>Wrong network:</strong> the workspace asks your wallet to switch to BNB Smart Chain Testnet (chain 97) and offers to add it if unknown.</li>
+            <li><strong>Insufficient test gas:</strong> after connecting, a low native balance is flagged before you start a write.</li>
+            <li><strong>Awaiting signature:</strong> the action is simulated and your wallet is open for approval; rejecting it sends nothing.</li>
+            <li><strong>Submitted / pending:</strong> a transaction hash exists; wait for the receipt and do not resubmit.</li>
+            <li><strong>Confirmed / failed:</strong> the receipt status on chain 97 is shown with its block number. Only a confirmed receipt is reported as success.</li>
+            <li><strong>Recoverable error:</strong> the message explains whether to retry, refresh parameters or check the RPC and wallet.</li>
+          </ul>
+          <p>Encryption preparation downloads the public key and CRS, verifies their SHA-256 digests against the signed manifest and checks the key against Sepolia’s KMS generation. Cold preparation can take over a minute on slow connections; later preparation is cached and faster. A failure can be retried without reloading. Nothing is downloaded until you choose <em>Prepare encryption</em> or an action needs an encrypted input.</p>
+        </section>
+
+        <section id="reproduce" style="display:grid;gap:14px">
+          <p class="eyebrow eyebrow--plain">03 · Reproduce locally</p>
+          <h2>From a fresh checkout</h2>
+          <p>Use Node 24.15 or later, npm 11 and PowerShell 7 (or any shell that runs the same commands). The commands below spend nothing; no keys or credentials are needed.</p>
+          <pre class="code-block" aria-label="Install, compile, test and build"><span class="c"># install the lockfile and the treasury workspace</span>
+npm ci
+npm ci --prefix treasury --ignore-scripts
+
+<span class="c"># compile contracts and run the test suites</span>
+npm run compile
+npm test                 <span class="c"># 16 Hardhat contract tests</span>
+npm run test:reference   <span class="c"># 25 reference checks</span>
+
+<span class="c"># build the static site and run browser checks</span>
+npm run build
+node scripts/product-check.mjs
+node scripts/product-boundaries.mjs
+node scripts/redesign-check.mjs</pre>
+          <p>The build emits the static site into <code>public-demo/</code> with a <code>release.json</code> manifest of file hashes. Serve that folder with any static server to preview it locally. Browser checks use Chrome through <code>playwright-core</code> and route all requests to the local build — no network is required for the homepage and evidence checks.</p>
+          <p>Optional, read-only network checks for the treasury and sponsor evidence are listed in the repository release manifest. They query public RPC endpoints and may fail if a provider is unavailable; that is a provider failure, not a passing check.</p>
+        </section>
+
+        <section id="interface" style="display:grid;gap:14px">
+          <p class="eyebrow eyebrow--plain">04 · Contract interface</p>
+          <h2>GuardedClearing · what each call does</h2>
+          <div class="table-scroll">
+            <table class="ledger">
+              <thead><tr><th scope="col">Function</th><th scope="col">Caller</th><th scope="col">Effect</th></tr></thead>
+              <tbody>
+                <tr><td><code>open(id, members[])</code></td><td>Any named member</td><td>Creates a round for 2–5 members with a one-day deadline.</td></tr>
+                <tr><td><code>propose(id, to, invoice, h, proof)</code></td><td>Debtor member</td><td>Adds an encrypted uint32 obligation with a salted commitment.</td></tr>
+                <tr><td><code>approve(id, index)</code></td><td>Creditor</td><td>Approves the obligation after inspecting its amount.</td></tr>
+                <tr><td><code>freeze(id)</code></td><td>Round owner</td><td>Closes the obligation set when all are approved.</td></tr>
+                <tr><td><code>aggregate(id, count)</code></td><td>Any address</td><td>Adds encrypted obligations into member incoming/outgoing totals.</td></tr>
+                <tr><td><code>net(id, member)</code></td><td>Any address</td><td>Derives the member’s encrypted payable and receivable residuals.</td></tr>
+                <tr><td><code>deposit(h, proof)</code> / <code>withdraw(h, proof)</code></td><td>Any participant</td><td>Confidential vault deposit; withdrawal limited to free balance.</td></tr>
+                <tr><td><code>reserve(id, h, proof)</code></td><td>Netted member</td><td>Locks min(requested, free) for the round.</td></tr>
+                <tr><td><code>check(id)</code></td><td>Round owner</td><td>Computes feasibility across all members and publishes the encrypted bit for decryption.</td></tr>
+                <tr><td><code>finish(id, ok, proof)</code></td><td>Any address (relay)</td><td>Verifies the signed result; settles or moves to Short.</td></tr>
+                <tr><td><code>cancel(id)</code></td><td>Any address</td><td>After the deadline, returns held funds to free balances.</td></tr>
+                <tr><td><code>reconcile</code> (via SDK)</td><td>Participant</td><td>Signed permit to decrypt own position handles; no contract call.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Invoices are limited to unsigned 32-bit raw units with six decimals; balances and totals use 64-bit values. A round accepts at most 20 obligations. See <a href="/protocol#workflow">the workflow table</a> for every guard and stage condition.</p>
+        </section>
+
+        <section id="architecture" style="display:grid;gap:14px">
+          <p class="eyebrow eyebrow--plain">05 · Architecture</p>
+          <h2>What runs where</h2>
+          <div class="rail" style="margin-top:0">
+            <div><b>Browser</b>Encrypts inputs locally, verifies public key/CRS, generates input proofs, requests decryption only with the participant’s signed permit.</div>
+            <div><b>BNB Smart Chain testnet</b>GuardedClearing records obligations, approvals, reserves, stage and the feasibility bit; the confidential vault holds balances.</div>
+            <div class="is-external"><b>Zama services</b>FHE host, coprocessors, gateway, KMS and relayer evaluate encrypted operations and transport proofs and decryption results.</div>
+            <div><b>Read-only clients</b>Public RPC reads make the round state and recorded receipts inspectable by anyone, without a wallet.</div>
+          </div>
+          <p>Wallet access is separate from encryption preparation. The browser defers SDK loading until live intent, caches only verified public parameters, and never sends invoice plaintext to the RPC, relayer or host. The wallet signs every state change; no operator key can move a participant’s funds.</p>
+        </section>
+
+        <section id="repository" style="display:grid;gap:14px">
+          <p class="eyebrow eyebrow--plain">06 · Repository documents</p>
+          <h2>Go deeper</h2>
+          <div class="two-col">
+            <dl class="kv">
+              <dt>Architecture</dt><dd><a href="https://github.com/nooboway/clearzero/blob/release/zama-presentation/ARCHITECTURE.md" target="_blank" rel="noopener">ARCHITECTURE.md ↗</a></dd>
+              <dt>Financial model</dt><dd><a href="https://github.com/nooboway/clearzero/blob/release/zama-presentation/FINANCIAL-MODEL.md" target="_blank" rel="noopener">FINANCIAL-MODEL.md ↗</a></dd>
+              <dt>Privacy model</dt><dd><a href="https://github.com/nooboway/clearzero/blob/release/zama-presentation/PRIVACY-MODEL.md" target="_blank" rel="noopener">PRIVACY-MODEL.md ↗</a></dd>
+              <dt>Verification</dt><dd><a href="https://github.com/nooboway/clearzero/blob/release/zama-presentation/VERIFICATION.md" target="_blank" rel="noopener">VERIFICATION.md ↗</a></dd>
+              <dt>Sponsor matrix</dt><dd><a href="https://github.com/nooboway/clearzero/blob/release/zama-presentation/SPONSORS.md" target="_blank" rel="noopener">SPONSORS.md ↗</a></dd>
+            </dl>
+            <dl class="kv">
+              <dt>Acceptance</dt><dd><a href="https://github.com/nooboway/clearzero/blob/release/zama-presentation/FINAL-DESIGN-ACCEPTANCE.md" target="_blank" rel="noopener">FINAL-DESIGN-ACCEPTANCE.md ↗</a></dd>
+              <dt>FHE delivery</dt><dd><a href="https://github.com/nooboway/clearzero/blob/release/zama-presentation/FHE-DELIVERY-ARCHITECTURE.md" target="_blank" rel="noopener">FHE-DELIVERY-ARCHITECTURE.md ↗</a></dd>
+              <dt>Limitations</dt><dd><a href="https://github.com/nooboway/clearzero/blob/release/zama-presentation/docs/limitations.md" target="_blank" rel="noopener">docs/limitations.md ↗</a></dd>
+              <dt>Release notes</dt><dd><a href="https://github.com/nooboway/clearzero/blob/release/zama-presentation/RELEASE-MANIFEST.md" target="_blank" rel="noopener">RELEASE-MANIFEST.md ↗</a></dd>
+              <dt>Source</dt><dd><a href="https://github.com/nooboway/clearzero" target="_blank" rel="noopener">github.com/nooboway/clearzero ↗</a></dd>
+            </dl>
+          </div>
+          <p>These links point to the last published release branch. The redesign release candidate is developed on <code>redesign/product-experience</code> and adds the documents listed in the release manifest.</p>
+        </section>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="site-footer__grid">
+      <div>
+        <a class="brand" href="/" aria-label="ClearZero home">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11.5" fill="none" stroke="currentColor" stroke-width="3.2"/><path d="M4.5 16h23" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg>
+          ClearZero
+        </a>
+        <p>Confidential multilateral clearing infrastructure. Settle interconnected obligations by funding only the net difference.</p>
+      </div>
+      <div>
+        <h3 class="foot-h">Product</h3>
+        <ul><li><a href="/app">Clearing workspace</a></li><li><a href="/#demo">Interactive demo</a></li><li><a href="/protocol">Protocol &amp; mechanism</a></li><li><a href="/protocol#privacy">Privacy model</a></li></ul>
+      </div>
+      <div>
+        <h3 class="foot-h">Proof</h3>
+        <ul><li><a href="/evidence">Verified evidence</a></li><li><a href="/evidence#shortfall">Shortfall recovery</a></li><li><a href="/docs">Documentation</a></li><li><a href="https://github.com/nooboway/clearzero" target="_blank" rel="noopener">Source repository ↗</a></li></ul>
+      </div>
+      <div>
+        <h3 class="foot-h">Research</h3>
+        <ul><li><a href="/treasury.html">Shielded treasury (Sepolia)</a></li><li><a href="/funding.html">Treasury funding preview</a></li><li><a href="/about">About &amp; limitations</a></li><li><a href="/about#status">Integration status</a></li></ul>
+      </div>
+    </div>
+    <div class="site-footer__legal">
+      <p><strong style="color:#d7e2dc">Prototype disclosure.</strong> ClearZero is a testnet research prototype on BNB Smart Chain testnet 97. It is unaudited and not approved for real funds. All amounts shown are synthetic test fixtures. Live clearing encrypts amounts; participants, obligation direction, funding and feasibility remain public. Privacy Pools and NEAR work is separate testnet research and does not connect to the clearing vault.</p>
+      <p>© 2026 ClearZero · Newsreader &amp; Public Sans under the SIL Open Font License</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

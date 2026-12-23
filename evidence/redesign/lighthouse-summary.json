@@ -1,0 +1,149 @@
+{
+  "measuredAt": "2026-12-23",
+  "tool": "Lighthouse 12.2.1 (npx), system Google Chrome headless, local static preview on http://localhost:4173",
+  "conditions": "Static preview server with no compression and no cache headers; Lighthouse default mobile emulation / throttling and desktop preset. Production static hosting adds response compression and cache headers, so transfer-related opportunities (uses-text-compression, uses-long-cache-ttl) are preview-server artifacts.",
+  "runs": [
+    {
+      "page": "home",
+      "form": "mobile",
+      "scores": {
+        "performance": 98,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "fcp": "1.5 s",
+        "lcp": "1.8 s",
+        "tbt": "130 ms",
+        "cls": "0",
+        "speedIndex": "1.5 s"
+      },
+      "remainingFindings": [
+        "first-contentful-paint",
+        "largest-contentful-paint",
+        "total-blocking-time",
+        "max-potential-fid",
+        "mainthread-work-breakdown",
+        "uses-long-cache-ttl",
+        "unused-css-rules",
+        "uses-text-compression"
+      ]
+    },
+    {
+      "page": "home",
+      "form": "desktop",
+      "scores": {
+        "performance": 94,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "fcp": "1.8 s",
+        "lcp": "1.9 s",
+        "tbt": "220 ms",
+        "cls": "0",
+        "speedIndex": "1.8 s"
+      },
+      "remainingFindings": [
+        "first-contentful-paint",
+        "largest-contentful-paint",
+        "total-blocking-time",
+        "max-potential-fid",
+        "interactive",
+        "mainthread-work-breakdown",
+        "uses-long-cache-ttl",
+        "unused-css-rules",
+        "uses-text-compression"
+      ]
+    },
+    {
+      "page": "app",
+      "form": "mobile",
+      "scores": {
+        "performance": 76,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "fcp": "2.6 s",
+        "lcp": "4.1 s",
+        "tbt": "310 ms",
+        "cls": "0.003",
+        "speedIndex": "2.6 s"
+      },
+      "remainingFindings": [
+        "first-contentful-paint",
+        "largest-contentful-paint",
+        "speed-index",
+        "total-blocking-time",
+        "max-potential-fid",
+        "interactive",
+        "mainthread-work-breakdown",
+        "uses-long-cache-ttl",
+        "unused-css-rules",
+        "unused-javascript",
+        "uses-text-compression"
+      ]
+    },
+    {
+      "page": "app",
+      "form": "desktop",
+      "scores": {
+        "performance": 81,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "fcp": "2.7 s",
+        "lcp": "4.2 s",
+        "tbt": "130 ms",
+        "cls": "0.019",
+        "speedIndex": "2.7 s"
+      },
+      "remainingFindings": [
+        "first-contentful-paint",
+        "largest-contentful-paint",
+        "speed-index",
+        "total-blocking-time",
+        "max-potential-fid",
+        "interactive",
+        "uses-long-cache-ttl",
+        "unused-css-rules",
+        "unused-javascript",
+        "uses-text-compression"
+      ]
+    },
+    {
+      "page": "evidence",
+      "form": "mobile",
+      "scores": {
+        "performance": 83,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "fcp": "3.2 s",
+        "lcp": "3.7 s",
+        "tbt": "0 ms",
+        "cls": "0.017",
+        "speedIndex": "3.2 s"
+      },
+      "remainingFindings": [
+        "first-contentful-paint",
+        "largest-contentful-paint",
+        "speed-index",
+        "interactive",
+        "mainthread-work-breakdown",
+        "uses-long-cache-ttl",
+        "unused-css-rules",
+        "unused-javascript",
+        "uses-text-compression"
+      ]
+    }
+  ]
+}
