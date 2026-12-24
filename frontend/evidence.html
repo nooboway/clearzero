@@ -32,7 +32,6 @@
 <main id="main" tabindex="-1">
   <section class="page-hero">
     <div class="wrap">
-      <p class="eyebrow">Evidence</p>
       <h1>Every claim has a receipt.</h1>
       <p class="lede">This page organizes ClearZero’s evidence by claim. Each item links to a verified contract, a testnet transaction, a source file or a command you can run. Nothing here requires a wallet.</p>
       <div class="page-meta">
@@ -48,7 +47,6 @@
     <div class="wrap">
       <div class="section-title section-title--row">
         <div>
-          <p class="eyebrow">Evidence by claim</p>
           <h2 id="claims-title">What was shown, and where to check it</h2>
         </div>
       </div>
@@ -57,7 +55,7 @@
           <caption>Verified items are testnet executions or locally reproducible checks. They are not mainnet operations, revenue or a security audit.</caption>
           <thead><tr><th scope="col">Claim</th><th scope="col">What is recorded</th><th scope="col">Check it</th></tr></thead>
           <tbody>
-            <tr><td data-label="Claim">Netting reduces 270 gross to 20 required</td><td data-label="What is recorded">Synthetic three-party fixture: A owes B 100, B owes C 90, C owes A 80. Reference oracle and seeded test graphs agree with the contract logic.</td><td data-label="Check it"><a href="/protocol#netting">Formulas</a> · <a href="/#demo">Interactive demo</a></td></tr>
+            <tr><td data-label="Claim">Netting reduces 270 gross to 20 required</td><td data-label="What is recorded">Synthetic three-party fixture: A owes B 100, B owes C 90, C owes A 80. Reference oracle and seeded test graphs agree with the contract logic.</td><td data-label="Check it"><a href="/protocol#netting">Formulas</a> · <a href="/app">Clearing demonstration</a> · <a href="/live">Live testnet clearing</a></td></tr>
             <tr><td data-label="Claim">GuardedClearing is deployed and source-verified</td><td data-label="What is recorded">Chain 97, block 149,265,751. Sourcify reports an exact match for creation and runtime bytecode.</td><td data-label="Check it"><a href="#contracts">Deployment record</a></td></tr>
             <tr><td data-label="Claim">Two browser-signed rounds settled</td><td data-label="What is recorded">Staging round (32 receipts) and RC2 round (31 receipts), all signed by participants’ wallets in Chrome. Authorized reconciliation: final balances 0 / 10 / 10 after the top-up.</td><td data-label="Check it"><a href="#rounds">All 63 receipts</a></td></tr>
             <tr><td data-label="Claim">A shortfall is withheld, then released after +8</td><td data-label="What is recorded">Reserve 12 → feasibility false (funds stay held, obligations open) → reserve 8 more → feasibility true → settled.</td><td data-label="Check it"><a href="#shortfall">Four transactions</a></td></tr>
@@ -73,7 +71,6 @@
   <section class="section section--surface section--rule" id="rounds" aria-labelledby="rounds-title">
     <div class="wrap">
       <div class="section-title">
-        <p class="eyebrow">Recorded execution</p>
         <h2 id="rounds-title">Two signed rounds, 63 receipts</h2>
         <p>Both rounds used the same synthetic fixture on the official cUSDCMock deployment. Each receipt below is a real BSC testnet transaction. Expand a round to see every receipt; the live check reads the round’s current stage from chain 97.</p>
       </div>
@@ -85,7 +82,6 @@
   <section class="section" id="shortfall" aria-labelledby="shortfall-title">
     <div class="wrap resilience-grid">
       <div class="resilience-copy">
-        <p class="eyebrow">Shortfall &amp; recovery · RC2 round</p>
         <h2 id="shortfall-title">12 reserved. Withheld. +8. Settled.</h2>
         <p>These four transactions are the heart of the treasury-resilience claim. After the first reservation, the feasibility result was negative: settlement was not executed and the 12 cUSDCMock stayed reserved. The payer added 8 in the same round and a second signed result released settlement.</p>
         <dl class="kv">
@@ -113,7 +109,6 @@
   <section class="section section--rule" id="contracts" aria-labelledby="contracts-title">
     <div class="wrap two-col">
       <div>
-        <p class="eyebrow">Deployment record</p>
         <h2 id="contracts-title">Contracts and addresses</h2>
         <p style="margin-top:14px">The supported path uses the official cUSDCMock pair on BSC testnet. The wallet console binds the selected mode to these addresses and refuses any other vault or asset.</p>
         <dl class="kv" style="margin-top:20px">
@@ -152,7 +147,6 @@
   <section class="section section--surface section--rule" id="tests" aria-labelledby="tests-title">
     <div class="wrap">
       <div class="section-title">
-        <p class="eyebrow">Reproducible checks</p>
         <h2 id="tests-title">Test baseline at this release</h2>
         <p>Run from a fresh checkout with Node 24 and npm. These commands spend nothing and need no wallet or credentials.</p>
       </div>
@@ -191,7 +185,6 @@ node scripts/redesign-check.mjs</pre>
   <section class="section" aria-labelledby="other-title">
     <div class="wrap two-col">
       <div>
-        <p class="eyebrow">Separate evidence streams</p>
         <h2 id="other-title">What the other integrations did — and did not — demonstrate</h2>
         <p style="margin-top:14px">ClearZero records sponsor-related work separately so a testnet experiment is not mistaken for a working production route.</p>
         <ul style="margin-top:14px;padding-left:20px;display:grid;gap:8px;color:var(--ink-soft)">
@@ -253,7 +246,7 @@ node scripts/redesign-check.mjs</pre>
       </div>
       <div>
         <h3 class="foot-h">Product</h3>
-        <ul><li><a href="/app">Clearing workspace</a></li><li><a href="/#demo">Interactive demo</a></li><li><a href="/protocol">Protocol &amp; mechanism</a></li><li><a href="/protocol#privacy">Privacy model</a></li></ul>
+        <ul><li><a href="/app">Clearing workspace</a></li><li><a href="/app">Clearing demonstration</a></li><li><a href="/live">Live testnet clearing</a></li><li><a href="/protocol">Protocol &amp; mechanism</a></li><li><a href="/protocol#privacy">Privacy model</a></li></ul>
       </div>
       <div>
         <h3 class="foot-h">Proof</h3>

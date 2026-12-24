@@ -1,0 +1,212 @@
+{
+  "note": "All values are simulated USD cents converted to dollars for display. A partition splits companies into groups; obligations crossing groups are dropped (not eligible in either group), as would happen if groups cleared independently.",
+  "datasets": [
+    {
+      "file": "scenario-a",
+      "name": "Regional healthcare network",
+      "organizations": 10,
+      "obligations": 39,
+      "eligible": 39,
+      "gross": 825000,
+      "globalNetLiquidity": 432000,
+      "reductionPct": 47.64,
+      "splitTwoGroups": {
+        "groups": 2,
+        "withinGroupNetLiquidity": 321000,
+        "crossingObligations": 20,
+        "crossingGross": 341000,
+        "liquidityIfCrossingPrefundedGross": 662000,
+        "extraLiquidityVsGlobal": 230000
+      },
+      "splitThreeGroups": {
+        "groups": 3,
+        "withinGroupNetLiquidity": 244000,
+        "crossingObligations": 26,
+        "crossingGross": 468000,
+        "liquidityIfCrossingPrefundedGross": 712000,
+        "extraLiquidityVsGlobal": 280000
+      }
+    },
+    {
+      "file": "scenario-b",
+      "name": "Complex regional network",
+      "organizations": 27,
+      "obligations": 167,
+      "eligible": 102,
+      "gross": 6643500,
+      "globalNetLiquidity": 3382000,
+      "reductionPct": 49.09,
+      "splitTwoGroups": {
+        "groups": 2,
+        "withinGroupNetLiquidity": 2080500,
+        "crossingObligations": 90,
+        "crossingGross": 5709500,
+        "liquidityIfCrossingPrefundedGross": 7790000,
+        "extraLiquidityVsGlobal": 4408000
+      },
+      "splitThreeGroups": {
+        "groups": 3,
+        "withinGroupNetLiquidity": 1016000,
+        "crossingObligations": 118,
+        "crossingGross": 7632500,
+        "liquidityIfCrossingPrefundedGross": 8648500,
+        "extraLiquidityVsGlobal": 5266500
+      }
+    },
+    {
+      "file": "scenario-c",
+      "name": "Treasury shortfall",
+      "organizations": 12,
+      "obligations": 52,
+      "eligible": 34,
+      "gross": 1724500,
+      "globalNetLiquidity": 888500,
+      "reductionPct": 48.48,
+      "splitTwoGroups": {
+        "groups": 2,
+        "withinGroupNetLiquidity": 285500,
+        "crossingObligations": 28,
+        "crossingGross": 1560500,
+        "liquidityIfCrossingPrefundedGross": 1846000,
+        "extraLiquidityVsGlobal": 957500
+      },
+      "splitThreeGroups": {
+        "groups": 3,
+        "withinGroupNetLiquidity": 273500,
+        "crossingObligations": 33,
+        "crossingGross": 1660000,
+        "liquidityIfCrossingPrefundedGross": 1933500,
+        "extraLiquidityVsGlobal": 1045000
+      }
+    },
+    {
+      "file": "scenario-d",
+      "name": "Partial eligibility",
+      "organizations": 10,
+      "obligations": 47,
+      "eligible": 29,
+      "gross": 1745500,
+      "globalNetLiquidity": 831000,
+      "reductionPct": 52.39,
+      "splitTwoGroups": {
+        "groups": 2,
+        "withinGroupNetLiquidity": 679000,
+        "crossingObligations": 26,
+        "crossingGross": 1634500,
+        "liquidityIfCrossingPrefundedGross": 2313500,
+        "extraLiquidityVsGlobal": 1482500
+      },
+      "splitThreeGroups": {
+        "groups": 3,
+        "withinGroupNetLiquidity": 357500,
+        "crossingObligations": 37,
+        "crossingGross": 2185000,
+        "liquidityIfCrossingPrefundedGross": 2542500,
+        "extraLiquidityVsGlobal": 1711500
+      }
+    },
+    {
+      "file": "custom",
+      "name": "Custom network",
+      "organizations": 6,
+      "obligations": 16,
+      "eligible": 13,
+      "gross": 814000,
+      "globalNetLiquidity": 323000,
+      "reductionPct": 60.32,
+      "splitTwoGroups": {
+        "groups": 2,
+        "withinGroupNetLiquidity": 255500,
+        "crossingObligations": 7,
+        "crossingGross": 326000,
+        "liquidityIfCrossingPrefundedGross": 581500,
+        "extraLiquidityVsGlobal": 258500
+      },
+      "splitThreeGroups": {
+        "groups": 3,
+        "withinGroupNetLiquidity": 95000,
+        "crossingObligations": 11,
+        "crossingGross": 623500,
+        "liquidityIfCrossingPrefundedGross": 718500,
+        "extraLiquidityVsGlobal": 395500
+      }
+    },
+    {
+      "file": "stress",
+      "name": "Stress network",
+      "organizations": 100,
+      "obligations": 1022,
+      "eligible": 691,
+      "gross": 42650000,
+      "globalNetLiquidity": 17333500,
+      "reductionPct": 59.36,
+      "splitTwoGroups": {
+        "groups": 2,
+        "withinGroupNetLiquidity": 10747000,
+        "crossingObligations": 493,
+        "crossingGross": 30174000,
+        "liquidityIfCrossingPrefundedGross": 40921000,
+        "extraLiquidityVsGlobal": 23587500
+      },
+      "splitThreeGroups": {
+        "groups": 3,
+        "withinGroupNetLiquidity": 8614500,
+        "crossingObligations": 650,
+        "crossingGross": 39629000,
+        "liquidityIfCrossingPrefundedGross": 48243500,
+        "extraLiquidityVsGlobal": 30910000
+      }
+    }
+  ],
+  "benchmarks": [
+    {
+      "scenario": "01-circular",
+      "transactions": 14,
+      "gas": 4548524,
+      "hcu": 4590576,
+      "ms": 20451,
+      "ok": true
+    },
+    {
+      "scenario": "02-residual",
+      "transactions": 15,
+      "gas": 4953999,
+      "hcu": 5133480,
+      "ms": 3517,
+      "ok": true
+    },
+    {
+      "scenario": "03-insufficient-funding",
+      "transactions": 15,
+      "gas": 4497292,
+      "hcu": 3675416,
+      "ms": 3140,
+      "ok": false
+    },
+    {
+      "scenario": "04-funding-recovery",
+      "transactions": 3,
+      "gas": 1589164,
+      "hcu": 2532160,
+      "ms": 2974,
+      "ok": true
+    },
+    {
+      "scenario": "05-multi-participant",
+      "transactions": 21,
+      "gas": 7483369,
+      "hcu": 8193864,
+      "ms": 5369,
+      "ok": true
+    }
+  ],
+  "contractLimits": {
+    "source": "contracts/GuardedClearing.sol",
+    "membersMin": 2,
+    "membersMax": 5,
+    "maxObligationsPerRound": 20,
+    "invoiceType": "uint32 (six-decimal raw units, max 4,294.967295 tokens)",
+    "balanceType": "uint64",
+    "deadlineSeconds": 86400
+  }
+}

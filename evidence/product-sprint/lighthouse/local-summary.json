@@ -1,0 +1,209 @@
+{
+  "label": "local",
+  "base": "http://localhost:4175",
+  "runsPerRoute": 3,
+  "measuredAt": "2026-12-24T16:33:52.501Z",
+  "tool": "Lighthouse 12.2.1",
+  "routes": {
+    "home": {
+      "performance": 98,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "fcp": 1.7,
+      "lcp": 2.3,
+      "tbt": 0,
+      "cls": 0,
+      "speedIndex": 1.7,
+      "transferKB": 233,
+      "runs": [
+        {
+          "performance": 98,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100,
+          "fcp": 1.7,
+          "lcp": 2.3,
+          "tbt": 0,
+          "cls": 0,
+          "speedIndex": 1.7,
+          "transferKB": 233
+        },
+        {
+          "performance": 98,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100,
+          "fcp": 1.7,
+          "lcp": 2.3,
+          "tbt": 0,
+          "cls": 0,
+          "speedIndex": 1.7,
+          "transferKB": 233
+        },
+        {
+          "performance": 98,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100,
+          "fcp": 1.7,
+          "lcp": 2.3,
+          "tbt": 0,
+          "cls": 0,
+          "speedIndex": 1.7,
+          "transferKB": 233
+        }
+      ]
+    },
+    "app": {
+      "performance": 93,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "fcp": 2.1,
+      "lcp": 2.6,
+      "tbt": 140,
+      "cls": 0.053,
+      "speedIndex": 2.1,
+      "transferKB": 275,
+      "runs": [
+        {
+          "performance": 94,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100,
+          "fcp": 2.1,
+          "lcp": 2.6,
+          "tbt": 0,
+          "cls": 0.053,
+          "speedIndex": 2.1,
+          "transferKB": 275
+        },
+        {
+          "performance": 93,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100,
+          "fcp": 2.1,
+          "lcp": 2.6,
+          "tbt": 150,
+          "cls": 0,
+          "speedIndex": 2.1,
+          "transferKB": 275
+        },
+        {
+          "performance": 81,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100,
+          "fcp": 2.2,
+          "lcp": 2.6,
+          "tbt": 140,
+          "cls": 0.242,
+          "speedIndex": 2.2,
+          "transferKB": 275
+        }
+      ]
+    },
+    "live": {
+      "performance": 96,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "fcp": 2,
+      "lcp": 2.4,
+      "tbt": 0,
+      "cls": 0.015,
+      "speedIndex": 2,
+      "transferKB": 211,
+      "runs": [
+        {
+          "performance": 96,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100,
+          "fcp": 2,
+          "lcp": 2.4,
+          "tbt": 0,
+          "cls": 0.036,
+          "speedIndex": 2,
+          "transferKB": 211
+        },
+        {
+          "performance": 96,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100,
+          "fcp": 2,
+          "lcp": 2.4,
+          "tbt": 0,
+          "cls": 0.015,
+          "speedIndex": 2,
+          "transferKB": 211
+        },
+        {
+          "performance": 96,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100,
+          "fcp": 2,
+          "lcp": 2.4,
+          "tbt": 80,
+          "cls": 0.015,
+          "speedIndex": 2,
+          "transferKB": 211
+        }
+      ]
+    },
+    "evidence": {
+      "performance": 98,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "fcp": 1.6,
+      "lcp": 2.1,
+      "tbt": 20,
+      "cls": 0.018,
+      "speedIndex": 1.6,
+      "transferKB": 194,
+      "runs": [
+        {
+          "performance": 98,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100,
+          "fcp": 1.6,
+          "lcp": 2.1,
+          "tbt": 20,
+          "cls": 0.018,
+          "speedIndex": 1.6,
+          "transferKB": 194
+        },
+        {
+          "performance": 98,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100,
+          "fcp": 1.6,
+          "lcp": 2.1,
+          "tbt": 10,
+          "cls": 0.018,
+          "speedIndex": 1.6,
+          "transferKB": 194
+        },
+        {
+          "performance": 97,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100,
+          "fcp": 1.6,
+          "lcp": 2.1,
+          "tbt": 130,
+          "cls": 0.018,
+          "speedIndex": 1.6,
+          "transferKB": 194
+        }
+      ]
+    }
+  }
+}

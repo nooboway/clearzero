@@ -32,7 +32,6 @@
 <main id="main" tabindex="-1">
   <section class="page-hero">
     <div class="wrap">
-      <p class="eyebrow">About ClearZero</p>
       <h1>A working prototype, described honestly.</h1>
       <p class="lede">ClearZero exists to show one focused idea: interconnected financial obligations can be settled with far less liquidity when they are netted multilaterally, and the amounts involved can stay confidential while the rules and outcome remain verifiable.</p>
       <div class="page-meta"><span class="tag tag--ok"><span class="status-dot"></span>Live on BSC testnet 97</span><span class="tag">Unaudited</span><span class="tag">Synthetic test assets</span></div>
@@ -51,7 +50,6 @@
       </nav>
       <div class="prose">
         <section id="scope" style="display:grid;gap:14px">
-          <p class="eyebrow eyebrow--plain">01 · Scope</p>
           <h2>What ClearZero is — and what it is not</h2>
           <div class="two-col">
             <div class="card card--mint">
@@ -79,7 +77,6 @@
         </section>
 
         <section id="status" style="display:grid;gap:14px">
-          <p class="eyebrow eyebrow--plain">02 · Integration status</p>
           <h2>What each integration has actually demonstrated</h2>
           <div class="table-scroll">
             <table class="ledger">
@@ -99,7 +96,6 @@
         </section>
 
         <section id="limitations" style="display:grid;gap:14px">
-          <p class="eyebrow eyebrow--plain">03 · Limitations</p>
           <h2>What the prototype does not do</h2>
           <ul>
             <li><strong>No security audit.</strong> The contracts and frontend are unaudited. The legacy Phase I contracts remain on chain 97 with a reproduced duplicate-input flaw; the supported GuardedClearing deployment blocks duplicate inputs and duplicate invoice commitments, but a fresh encryption of the same economic obligation remains undetectable on-chain.</li>
@@ -115,14 +111,12 @@
         </section>
 
         <section id="operations" style="display:grid;gap:14px">
-          <p class="eyebrow eyebrow--plain">04 · Operations</p>
           <h2>Sustainability and availability</h2>
           <p>The public site is a static build with no database, no paid infrastructure and no background jobs. It performs no chain writes on load. Evidence files and release manifests live in Git so a hosting outage does not destroy the record.</p>
           <p>Availability still depends on free-tier static hosting, public RPC providers and Zama’s testnet services. The repository documents a zero-cost operational check, rollback procedure and residual risks; no continuous monitoring or uptime guarantee is claimed. See the release candidate operations section in the repository.</p>
         </section>
 
         <section id="credits" style="display:grid;gap:14px">
-          <p class="eyebrow eyebrow--plain">05 · Credits</p>
           <h2>Built with</h2>
           <p>Contracts in Solidity 0.8.27 using <code>@fhevm/solidity</code> 0.14.9. Frontend bundled with esbuild, wallet and chain reads through viem, browser verification through Playwright. Typefaces: Newsreader and Public Sans, both under the SIL Open Font License (licence texts are bundled with the fonts).</p>
           <p>Source code and release documentation: <a href="https://github.com/nooboway/clearzero" target="_blank" rel="noopener">github.com/nooboway/clearzero ↗</a>. ClearZero is an independent prototype and is not affiliated with or endorsed by any of the technology providers named on this site.</p>
@@ -144,7 +138,7 @@
       </div>
       <div>
         <h3 class="foot-h">Product</h3>
-        <ul><li><a href="/app">Clearing workspace</a></li><li><a href="/#demo">Interactive demo</a></li><li><a href="/protocol">Protocol &amp; mechanism</a></li><li><a href="/protocol#privacy">Privacy model</a></li></ul>
+        <ul><li><a href="/app">Clearing workspace</a></li><li><a href="/app">Clearing demonstration</a></li><li><a href="/live">Live testnet clearing</a></li><li><a href="/protocol">Protocol &amp; mechanism</a></li><li><a href="/protocol#privacy">Privacy model</a></li></ul>
       </div>
       <div>
         <h3 class="foot-h">Proof</h3>

@@ -49,7 +49,9 @@
     "fhe:artifacts:prepare": "node scripts/fhe-retrieve.mjs && node scripts/fhe-verify.mjs --record",
     "fhe:artifacts:verify": "node scripts/fhe-verify.mjs",
     "verify:suite": "node scripts/verify-suite.mjs",
-    "health": "node scripts/health-check.mjs"
+    "health": "node scripts/health-check.mjs",
+    "sim:datasets": "node scripts/sim-datasets.mjs",
+    "test:product-app": "node scripts/product-app-check.mjs"
   },
   "dependencies": {
     "@fhevm/solidity": "^0.14.9",

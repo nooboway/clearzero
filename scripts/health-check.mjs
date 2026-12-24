@@ -30,6 +30,7 @@ async function fetchWith(path, ms = 20000) {
 const pages = [
   ['/', 'Settle the'],
   ['/app', 'Clearing workspace'],
+  ['/live', 'Live testnet clearing'],
   ['/evidence', 'Every claim has a receipt'],
   ['/protocol', 'Clearing, stated precisely'],
   ['/docs', 'Understand it. Read it. Run it.'],
@@ -48,10 +49,10 @@ for (const [path, marker] of pages) {
 
 // ---- Core: compatibility routes and invalid-route handling -------------------------------------------------
 try {
-  const { res, body } = await fetchWith('/app?asset=tidepool');
-  const ok = res.status === 200 && body.includes('data-tidepool') && body.includes('Clearing workspace');
-  add('core', 'compatibility /app?asset=tidepool', ok, 'status ' + res.status + ' · tidepool mode markup ' + (body.includes('data-tidepool') ? 'present' : 'MISSING'));
-} catch (e) { add('core', 'compatibility /app?asset=tidepool', false, e.message); }
+  const { res, body } = await fetchWith('/live?asset=tidepool');
+  const ok = res.status === 200 && body.includes('data-tidepool') && body.includes('Live testnet clearing');
+  add('core', 'compatibility /live?asset=tidepool', ok, 'status ' + res.status + ' · tidepool mode markup ' + (body.includes('data-tidepool') ? 'present' : 'MISSING'));
+} catch (e) { add('core', 'compatibility /live?asset=tidepool', false, e.message); }
 try {
   const res = await fetch(base + '/this-route-does-not-exist-' + Date.now(), { signal: timeout(15000), redirect: 'follow' });
   const body = await res.text();
@@ -67,7 +68,7 @@ try {
   manifest = JSON.parse(body);
   if (!manifest.files || !manifest.commit) throw Error('manifest missing files/commit');
   add('core', 'release manifest', true, 'commit ' + manifest.commit.slice(0, 7) + ' · ' + Object.keys(manifest.files).length + ' files');
-  for (const file of ['index.html', 'home.js', 'site.css', 'app.html', 'app.js', 'evidence.js', 'fhe-manifest.json', 'protocol.html', 'evidence.html', 'docs.html', 'about.html']) {
+  for (const file of ['index.html', 'home.js', 'site.css', 'app.html', 'app.js', 'app.css', 'live.html', 'live.js', 'evidence.js', 'fhe-manifest.json', 'protocol.html', 'evidence.html', 'docs.html', 'about.html']) {
     const payload = Buffer.from(await (await fetch(base + '/' + file, { signal: timeout(30000), cache: 'no-store' })).arrayBuffer());
     const hash = createHash('sha256').update(payload).digest('hex');
     add('core', 'hash ' + file, manifest.files[file] === hash, manifest.files[file] === hash ? hash.slice(0, 12) : 'served ' + hash.slice(0, 12) + ' ≠ manifest ' + String(manifest.files[file]).slice(0, 12));

@@ -3,15 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Clearing workspace — ClearZero</title>
-<meta name="description" content="ClearZero clearing workspace: read a clearing round, prepare encrypted operations, fund the required liquidity and reconcile your position on BNB Smart Chain testnet.">
+<title>Clearing demonstration — ClearZero</title>
+<meta name="description" content="Explore a simulated commercial clearing network: select a company, inspect its counterparties and obligations, calculate net positions, resolve a funding shortfall, settle and reconcile. No wallet required.">
 <meta name="theme-color" content="#f6f3ea">
 <link rel="preload" href="/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/app.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11.5' fill='none' stroke='%230d4a38' stroke-width='3.4'/%3E%3Cpath d='M4.5 16h23' stroke='%230d4a38' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E">
 </head>
 <body>
-<a class="skip" href="#main">Skip to workspace</a>
+<a class="skip" href="#main">Skip to content</a>
 
 <header class="site-header">
   <div class="wrap site-header__inner">
@@ -29,273 +30,89 @@
   </div>
 </header>
 
+<div class="mode-bar" role="note">
+  <div class="wrap">
+    <strong>Demonstration mode</strong>
+    <span>Simulated commercial network — no wallet, no blockchain, no real money.</span>
+    <a href="/live">Live testnet clearing →</a>
+  </div>
+</div>
+
 <main id="main" tabindex="-1">
-  <section class="ws-head">
-    <div class="wrap">
-      <p class="eyebrow">Clearing workspace · BSC Testnet 97</p>
-      <h1>Clearing workspace</h1>
-      <p class="lede" style="margin-top:12px">Read the selected round, see which stage it has reached, and take the next financial action. Reading is wallet-free. Writing requires a BSC Testnet wallet and a signature for every transaction.</p>
-      <div class="ws-head__row">
-        <div class="round-readout">
-          <span class="round-status" id="roundStage" data-stage="pending">Reading selected round…</span>
-          <span class="tag">Synthetic test assets only</span>
-          <span class="tag">Unaudited prototype</span>
-        </div>
-        <div class="wallet-bar">
-          <button type="button" class="btn btn--sm" id="connect">Connect wallet</button>
-          <p id="walletState" role="status" aria-live="polite" data-state="idle">Wallet disconnected · read-only</p>
-        </div>
+  <section class="wrap app-intro">
+    <h1>Clearing workspace</h1>
+    <p class="app-lede" id="appLede">You are viewing <strong id="ledeCompany">Corvus Distribution</strong> in a fictional network of <strong id="ledeOrgs">10</strong> businesses. ClearZero works out how eligible obligations can offset one another, so each company funds only its net position.</p>
+    <details class="how-band">
+      <summary>What am I looking at?</summary>
+      <div class="how-grid">
+        <p><strong>The network.</strong> Each circle is a business. Each arrow runs from a debtor to a creditor, and every arrow is built from real invoice records in this simulation. The selected company is highlighted; its neighbours stay visible so you can see it sits inside a wider web of obligations.</p>
+        <p><strong>The clearing window.</strong> Only obligations that are approved, undisputed, due by the cut-off date and not ring-fenced can be offset. Everything else stays outstanding and is shown with a dashed arrow and a reason.</p>
+        <p><strong>What ClearZero calculates.</strong> For each company, payables are offset against receivables. Net payers fund a central clearing treasury; net receivers are credited from it. The liquidity calculation compares what the network would settle gross with what it needs to settle net.</p>
+        <p><strong>The controls.</strong> Change scenario or company at the top, switch the visibility lens to see what different parties can observe, and step through eligibility, positions, treasury, settlement and reconciliation below. Nothing here touches a blockchain — the live testnet version is a separate mode.</p>
       </div>
+    </details>
+  </section>
+
+  <section class="wrap app-toolbar" aria-label="Scenario and perspective">
+    <label for="scenarioSelect">Scenario
+      <select id="scenarioSelect">
+        <option value="network-a">Regional healthcare network — 10 companies</option>
+        <option value="network-b">Complex regional network — 27 companies</option>
+        <option value="network-c">Treasury shortfall — 12 companies</option>
+        <option value="network-d">Partial eligibility — 10 companies</option>
+        <option value="custom">Custom network — reshape it yourself</option>
+        <option value="stress">Stress network — 100 companies</option>
+      </select>
+    </label>
+    <label for="companySelect">Viewing as
+      <select id="companySelect"></select>
+    </label>
+    <label for="lensSelect">Visibility lens
+      <select id="lensSelect">
+        <option value="educator">Educator — all simulated data</option>
+        <option value="company">Selected company</option>
+        <option value="public">Public observer</option>
+      </select>
+    </label>
+    <div class="toolbar-meta">
+      <span id="windowMeta"></span>
+      <button type="button" class="btn btn--ghost btn--sm" id="resetBtn">Reset demonstration</button>
     </div>
   </section>
 
-  <div class="wrap ws-shell">
-    <nav class="ws-nav" aria-label="Workspace areas">
-      <h2>Workspace</h2>
-      <a href="#overview" class="is-current">Overview</a>
-      <a href="#rounds">Clearing rounds</a>
-      <a href="#obligations">Obligations</a>
-      <a href="#treasury">Treasury</a>
-      <a href="#settlement">Settlement</a>
-      <a href="#reconciliation">Reconciliation</a>
-      <a href="#funding">Funding routes</a>
-      <a href="#evidence-area">Evidence</a>
-    </nav>
+  <nav class="wrap step-rail" id="stepRail" aria-label="Clearing steps and views"></nav>
 
-    <div class="ws-main">
-      <!-- Overview -->
-      <section class="ws-section" id="overview" aria-labelledby="overview-title">
-        <div class="ws-section__head">
-          <div>
-            <span class="ws-kicker">Overview</span>
-            <h2 id="overview-title">Active clearing round</h2>
-            <p>Select a round to see its stage, approvals and deadline. Nothing on this page is written to the chain until you sign a transaction in the action panel.</p>
-          </div>
-          <a class="link-arrow" href="/evidence">Recorded evidence</a>
-        </div>
-
-        <div class="round-card">
-          <div class="round-id-row">
-            <label class="field" for="roundId">Selected round identifier (32-byte hex)
-              <input id="roundId" size="68" spellcheck="false" autocomplete="off" aria-describedby="roundHelp">
-            </label>
-            <button type="button" class="btn btn--ghost btn--sm" id="refreshFunding" style="min-height:44px">Read round</button>
-          </div>
-          <small id="roundHelp">Pre-filled with the recorded RC2 settlement round. Paste any round identifier created by this clearing contract.</small>
-          <p id="next" aria-live="polite"></p>
-          <p id="fundingStatus" role="status" aria-live="polite">Waiting for chain 97 RPC…</p>
-          <div class="round-meta" aria-label="Selected round summary">
-            <div><span>Stage</span><b id="roundStageValue" class="small">—</b></div>
-            <div><span>Approvals</span><b id="roundApprovals" class="small">—</b></div>
-            <div><span>Deadline</span><b id="roundDeadline" class="small">—</b></div>
-            <div><span>Version</span><b id="roundVersion" class="small">—</b></div>
-          </div>
-          <div>
-            <h3 id="selected" style="margin-top:6px">Loading deployment…</h3>
-            <p id="addresses"></p>
-            <p style="font-size:.84rem;color:var(--faint)"><a id="source" target="_blank" rel="noopener">Verified contract source ↗</a> · 2–5 members · 20 obligations maximum · settlement asset cUSDCMock (6 decimals)</p>
-          </div>
-        </div>
-
-        <div class="note-box">
-          <strong>What stays public in a round:</strong> member addresses, who owes whom, approvals, stage changes, timing, funding transactions and the feasibility result. <strong>What is encrypted:</strong> invoice amounts, net positions and vault balances; a participant can decrypt only their own via a signed permit. <a href="/protocol#privacy">Privacy model →</a>
-        </div>
-      </section>
-
-      <!-- Encrypted operations engine -->
-      <section class="ws-section" id="engine" aria-labelledby="engine-title">
-        <div class="ws-section__head">
-          <div>
-            <span class="ws-kicker">Encryption preparation</span>
-            <h2 id="engine-title">Prepare encrypted operations</h2>
-            <p>Your browser downloads and verifies the public encryption key and CRS against the Zama manifest before any encrypted input is created. The first download can take several minutes on slow connections, and cold preparation can exceed one minute. You can explore every other area while it runs.</p>
-          </div>
-        </div>
-        <div class="engine">
-          <p id="parameters" role="status" aria-live="polite">Choose Prepare encryption to begin. Nothing is downloaded until you do.</p>
-          <small id="elapsed"></small>
-          <div class="engine__bar">
-            <button type="button" class="btn btn--sm" id="prime">Prepare encryption</button>
-            <button type="button" class="btn btn--ghost btn--sm" id="stop" hidden>Cancel and reload</button>
-          </div>
-          <p style="font-size:.84rem;color:var(--faint);margin:0">Preparation is optional until you propose, deposit, reserve or decrypt. Wallet connection is separate: preparing encryption requires no wallet and signs nothing.</p>
-        </div>
-      </section>
-
-      <!-- Clearing rounds -->
-      <section class="ws-section" id="rounds" aria-labelledby="rounds-title">
-        <div class="ws-section__head">
-          <div>
-            <span class="ws-kicker">Clearing rounds</span>
-            <h2 id="rounds-title">Open, freeze and compute the round</h2>
-            <p>A round moves from Open to Frozen, then through encrypted aggregation and per-member netting. Every transition is a signed transaction; computation steps can be relayed by any participant.</p>
-          </div>
-        </div>
-        <ol class="steps-mini">
-          <li><span><b>Open a round</b> — any member opens it with 2–5 distinct addresses including their own; the opener becomes owner and a one-day deadline is set.</span></li>
-          <li><span><b>Freeze</b> — closes the obligation set once every proposed invoice has its creditor’s approval.</span></li>
-          <li><span><b>Aggregate</b> — processes approved encrypted obligations in batches into each member’s totals.</span></li>
-          <li><span><b>Net each member</b> — derives each participant’s encrypted payable or receivable residual. Repeat for every member.</span></li>
-        </ol>
-        <div class="ws-action-list">
-          <button type="button" class="ws-action" data-op="open"><b>Open a round</b><span>Opening member · round ID, then 2–5 member addresses</span></button>
-          <button type="button" class="ws-action" data-op="freeze"><b>Freeze approved obligations</b><span>Owner · requires all approvals</span></button>
-          <button type="button" class="ws-action" data-op="aggregate"><b>Aggregate encrypted obligations</b><span>Relay · choose how many edges to process</span></button>
-          <button type="button" class="ws-action" data-op="net"><b>Compute a member’s net position</b><span>Relay · once per participant</span></button>
-        </div>
-      </section>
-
-      <!-- Obligations -->
-      <section class="ws-section" id="obligations" aria-labelledby="obligations-title">
-        <div class="ws-section__head">
-          <div>
-            <span class="ws-kicker">Obligations</span>
-            <h2 id="obligations-title">Propose, inspect and approve invoices</h2>
-            <p>Debtors propose an obligation with a creditor, a salted 32-byte invoice commitment and an encrypted amount. Creditors inspect the encrypted amount before approving. Approval records agreement with that specific obligation index — it does not prove the amount matches an off-chain invoice, so agree the commitment with your counterparty first.</p>
-          </div>
-        </div>
-        <div class="ws-action-list">
-          <button type="button" class="ws-action" data-op="propose"><b>Propose an obligation</b><span>Debtor · creditor address, agreed commitment and amount</span></button>
-          <button type="button" class="ws-action" data-op="inspect"><b>Inspect an obligation</b><span>Creditor · decrypt the amount before approving</span></button>
-          <button type="button" class="ws-action" data-op="approve"><b>Approve an obligation</b><span>Creditor · confirms the inspected amount and commitment</span></button>
-        </div>
-        <p class="note-box">Never enter invoice text or confidential references into a public field. Amounts use six decimals (for example <code>100</code> means 100.000000 cUSDCMock).</p>
-      </section>
-
-      <!-- Treasury -->
-      <section class="ws-section" id="treasury" aria-labelledby="treasury-title">
-        <div class="ws-section__head">
-          <div>
-            <span class="ws-kicker">Treasury</span>
-            <h2 id="treasury-title">Fund, reserve and move confidential balances</h2>
-            <p>Your vault has a free balance and a balance reserved against each active round. Deposits wrap the settlement asset into the confidential token. Reserving moves the lesser of your request and your free balance into the round; held funds cannot be withdrawn until settlement or cancellation.</p>
-          </div>
-        </div>
-        <div class="ws-action-list">
-          <button type="button" class="ws-action" data-op="balance"><b>Decrypt my available balance</b><span>Signed one-day permit · your balance only</span></button>
-          <button type="button" class="ws-action" data-op="operator"><b>Authorize the vault</b><span>One-hour operator approval for confidential transfers</span></button>
-          <button type="button" class="ws-action" data-op="deposit"><b>Deposit into the vault</b><span>Wrap and credit your free balance</span></button>
-          <button type="button" class="ws-action" data-op="reserve"><b>Reserve for the selected round</b><span>Lock liquidity against your net payable position</span></button>
-          <button type="button" class="ws-action" data-op="withdraw"><b>Withdraw free balance</b><span>Returns funds to your wallet; held funds are excluded</span></button>
-          <button type="button" class="ws-action" data-op="wrap" hidden data-tidepool><b>Wrap test USDC</b><span>Historical Tidepool route · wrap approved underlying</span></button>
-          <button type="button" class="ws-action" data-op="allowWrap" hidden data-tidepool><b>Approve test USDC</b><span>Historical Tidepool route · exact public allowance</span></button>
-        </div>
-        <p class="note-box"><strong>Order of operations:</strong> deposit credits your free balance; reserving alone does not settle. After funding, run the feasibility check in the Settlement area. Deposits and withdrawals are public transfers and reveal amounts and addresses.</p>
-      </section>
-
-      <!-- Settlement -->
-      <section class="ws-section" id="settlement" aria-labelledby="settlement-title">
-        <div class="ws-section__head">
-          <div>
-            <span class="ws-kicker">Settlement</span>
-            <h2 id="settlement-title">Check feasibility, then release settlement</h2>
-            <p>The contract computes an encrypted feasibility bit and makes only that bit publicly decryptable. If every payer’s reserved balance covers its payable position, the signed result settles the round and discharges all obligations internally. If not, obligations stay open and reservations stay locked so payers can add funds and check again.</p>
-          </div>
-        </div>
-        <div class="ws-action-list">
-          <button type="button" class="ws-action" data-op="check"><b>Check funding feasibility</b><span>Relay · publishes the public feasibility bit for the round</span></button>
-          <button type="button" class="ws-action" data-op="finish"><b>Submit signed result</b><span>Settles if feasible; withholds if short</span></button>
-          <button type="button" class="ws-action" data-op="cancel"><b>Cancel an expired round</b><span>Available after the one-day deadline · releases held funds</span></button>
-        </div>
-        <p class="note-box"><strong>After a shortfall:</strong> the funds remain reserved in the round. Top up with another reserve, then choose <em>Check funding feasibility</em> again and submit the fresh signed result. A settled or cancelled round cannot be reinstated.</p>
-      </section>
-
-      <!-- Reconciliation -->
-      <section class="ws-section" id="reconciliation" aria-labelledby="recon-title">
-        <div class="ws-section__head">
-          <div>
-            <span class="ws-kicker">Reconciliation</span>
-            <h2 id="recon-title">Confirm your own position privately</h2>
-            <p>Reconciliation decrypts your own incoming total, outgoing total, payable and receivable amounts for the selected round. It requires a wallet signature for a time-limited permit and returns values only to this browser session. Counterparties’ values are never disclosed.</p>
-          </div>
-        </div>
-        <div class="ws-action-list">
-          <button type="button" class="ws-action" data-op="reconcile"><b>Reconcile my position</b><span>Signed permit · incoming, outgoing, payable, receivable</span></button>
-        </div>
-        <p class="note-box">Compare the decrypted figures with your private records and the invoice commitments you agreed. Published receipts prove execution; they do not reveal private balances.</p>
-      </section>
-
-      <!-- Funding routes -->
-      <section class="ws-section" id="funding" aria-labelledby="funding-title">
-        <div class="ws-section__head">
-          <div>
-            <span class="ws-kicker">Funding routes</span>
-            <h2 id="funding-title">Where treasury liquidity can come from</h2>
-            <p>Funding the clearing vault is separate from clearing. The supported path is a direct cUSDCMock deposit into the vault. Other routes are recorded research and are not connected to this vault.</p>
-          </div>
-        </div>
-        <div class="funding-links">
-          <a href="/treasury.html"><b>Shielded treasury →</b><span>Privacy Pools v2 on Ethereum Sepolia · test ETH only · cannot fund the BSC vault directly</span></a>
-          <a href="/funding.html"><b>BNB treasury preview →</b><span>NEAR 1Click dry quotes · read-only · no wallet connection or transfer</span></a>
-        </div>
-        <div class="ws-action-list" data-tidepool hidden>
-          <button type="button" class="ws-action" data-op="routes"><b>Query the Tidepool catalog</b><span>Historical Tidepool mode · discovery only, no payment initiated</span></button>
-        </div>
-        <p class="note-box">When the workspace is opened in historical Tidepool mode (<code>?asset=tidepool</code>), the settlement asset is the experimental ctUSDC wrapper. No Privacy Pools funding route exists for this vault, and no continuous NEAR route to the supported vault has been executed. <a href="/about#status">Integration status →</a></p>
-      </section>
-
-      <!-- Evidence -->
-      <section class="ws-section" id="evidence-area" aria-labelledby="evidence-area-title">
-        <div class="ws-section__head">
-          <div>
-            <span class="ws-kicker">Evidence</span>
-            <h2 id="evidence-area-title">Check the record and the code</h2>
-            <p>Every recorded settlement, the verified source and the test baseline are available without connecting a wallet.</p>
-          </div>
-        </div>
-        <div class="funding-links">
-          <a href="/evidence"><b>Verified evidence →</b><span>63 receipts · shortfall recovery · live chain check</span></a>
-          <a href="/protocol"><b>Protocol &amp; mechanism →</b><span>Netting formulas · privacy model · settlement rules</span></a>
-        </div>
-
-        <details id="trial" style="margin-top:16px;border-top:1px solid var(--rule);padding-top:12px">
-          <summary style="font-weight:650;min-height:44px;display:flex;align-items:center;cursor:pointer">Disposable two-party walkthrough (writes to testnet)</summary>
-          <p style="margin-top:8px">Generate two disposable wallets in this tab. Never send real assets. Closing or refreshing destroys the keys and access to test funds. Only use test gas on chain 97.</p>
-          <p>The wallets sign a fixed sequence for a 20 cUSDCMock obligation. First mint and reserve 12, verify withholding, then mint another 8 and settle the same round. Authorized results and public receipts appear below. This walkthrough is the only area that generates keys in your browser and it requires freshly funded disposable wallets.</p>
-          <div class="actions-row" style="margin:12px 0">
-            <button type="button" class="btn btn--sm" id="prepare">Prepare test wallets</button>
-            <button type="button" class="btn btn--ghost btn--sm" id="run" disabled>Sign and run test</button>
-          </div>
-          <pre id="trace" aria-live="polite"></pre>
-        </details>
-      </section>
-    </div>
-
-    <!-- Wallet & action -->
-    <aside class="action-card" id="action-panel" aria-labelledby="action-title">
-      <div>
-        <span class="ws-kicker">Action panel</span>
-        <h2 id="action-title">Wallet &amp; transaction</h2>
-      </div>
-      <div class="action-card__status">
-        <button type="button" class="btn btn--sm" id="connectWallet">Connect wallet</button>
-        <p id="walletSummary" role="status" aria-live="polite">Disconnected · reading does not need a wallet</p>
-      </div>
-      <form id="action-form" novalidate>
-        <label for="action">Financial operation
-          <select id="action" aria-label="Wallet operation"></select>
-        </label>
-        <label for="extra" id="extraLabel">Round and parameters
-          <input id="extra" aria-label="Action parameters" placeholder="Follow the guidance below" autocomplete="off" spellcheck="false">
-        </label>
-        <label for="amount" id="amountLabel">Amount (cUSDCMock, up to 6 decimals)
-          <input id="amount" inputmode="decimal" aria-label="Amount" placeholder="0.00" size="11" autocomplete="off">
-        </label>
-        <button type="submit" id="submit">Continue</button>
-      </form>
-      <small id="help"></small>
-      <div id="out" role="status" aria-live="polite" data-state="idle"></div>
-      <details>
-        <summary>What each state means</summary>
-        <small style="display:block;margin-top:4px">Awaiting signature → submitted → pending confirmation → confirmed or failed. A transaction is never reported as successful before its receipt confirms on chain 97. If the wallet or RPC rejects an action, the message says so and you can retry. You can reject any request in your wallet without signing.</small>
-      </details>
-      <details>
-        <summary>Using a relay or a different wallet</summary>
-        <small style="display:block;margin-top:4px">Aggregation, netting, feasibility submission and cancellation can be sent by any address; the selected round must match the round identifier above. Every write simulates first and re-checks the deadline before asking for a signature.</small>
-      </details>
-    </aside>
+  <div class="wrap app-body">
+    <p id="status" class="app-status" role="status" aria-live="polite"></p>
+    <section id="view" class="app-view" aria-label="Workspace view"></section>
   </div>
 </main>
+
+<dialog id="obDialog" class="ob-dialog" aria-labelledby="obDialogTitle">
+  <form id="obForm" novalidate>
+    <div class="ob-dialog__head">
+      <h2 id="obDialogTitle">Add obligation</h2>
+      <button type="button" class="plain-x" id="obClose" aria-label="Close dialog">Close</button>
+    </div>
+    <p id="obLede" class="ob-dialog__lede"></p>
+    <div id="obErrors" class="form-errors" role="alert"></div>
+    <div class="ob-form-grid">
+      <label for="obId">Reference id<input id="obId" name="id" autocomplete="off" spellcheck="false" placeholder="INV-9001" required></label>
+      <label for="obAmount">Amount (USD)<input id="obAmount" name="amount" inputmode="decimal" autocomplete="off" placeholder="125000.00" required></label>
+      <label for="obDebtor">Debtor<select id="obDebtor" name="debtor"></select></label>
+      <label for="obCreditor">Creditor<select id="obCreditor" name="creditor"></select></label>
+      <label for="obIssue">Issue date<input id="obIssue" name="issueDate" type="date" required></label>
+      <label for="obDue">Due date<input id="obDue" name="dueDate" type="date" required></label>
+      <label for="obApproval">Approval<select id="obApproval" name="approval"><option value="approved">Approved</option><option value="pending">Pending approval</option><option value="disputed">Disputed</option></select></label>
+      <label class="ob-check" for="obExcluded"><input id="obExcluded" name="excluded" type="checkbox"> Ring-fenced — exclude from clearing</label>
+      <label class="ob-wide" for="obDescription">Commercial description<input id="obDescription" name="description" autocomplete="off" placeholder="What the obligation is for" required></label>
+    </div>
+    <div class="ob-dialog__actions">
+      <button type="submit" class="btn btn--sm" id="obSave">Add obligation</button>
+      <button type="button" class="btn btn--ghost btn--sm" id="obCancel">Cancel</button>
+    </div>
+  </form>
+</dialog>
 
 <footer class="site-footer">
   <div class="wrap">
@@ -308,20 +125,20 @@
         <p>Confidential multilateral clearing infrastructure. Settle interconnected obligations by funding only the net difference.</p>
       </div>
       <div>
-        <h3 class="foot-h">Product</h3>
-        <ul><li><a href="/app">Clearing workspace</a></li><li><a href="/#demo">Interactive demo</a></li><li><a href="/protocol">Protocol &amp; mechanism</a></li><li><a href="/protocol#privacy">Privacy model</a></li></ul>
+        <h4>Product</h4>
+        <ul><li><a href="/app">Clearing demonstration</a></li><li><a href="/live">Live testnet clearing</a></li><li><a href="/protocol">Protocol &amp; mechanism</a></li><li><a href="/protocol#privacy">Privacy model</a></li></ul>
       </div>
       <div>
-        <h3 class="foot-h">Proof</h3>
+        <h4>Proof</h4>
         <ul><li><a href="/evidence">Verified evidence</a></li><li><a href="/evidence#shortfall">Shortfall recovery</a></li><li><a href="/docs">Documentation</a></li><li><a href="https://github.com/nooboway/clearzero" target="_blank" rel="noopener">Source repository ↗</a></li></ul>
       </div>
       <div>
-        <h3 class="foot-h">Research</h3>
+        <h4>Research</h4>
         <ul><li><a href="/treasury.html">Shielded treasury (Sepolia)</a></li><li><a href="/funding.html">Treasury funding preview</a></li><li><a href="/about">About &amp; limitations</a></li><li><a href="/about#status">Integration status</a></li></ul>
       </div>
     </div>
     <div class="site-footer__legal">
-      <p><strong style="color:#d7e2dc">Prototype disclosure.</strong> ClearZero is a testnet research prototype on BNB Smart Chain testnet 97. It is unaudited and not approved for real funds. All amounts shown are synthetic test fixtures. Live clearing encrypts amounts; participants, obligation direction, funding and feasibility remain public. Privacy Pools and NEAR work is separate testnet research and does not connect to the clearing vault.</p>
+      <p><strong style="color:#d7e2dc">Prototype disclosure.</strong> ClearZero is a testnet research prototype on BNB Smart Chain testnet 97. It is unaudited and not approved for real funds. The demonstration on this page is a fictional simulation and is not on-chain execution. Live clearing encrypts amounts; participants, obligation direction, funding and feasibility remain public.</p>
       <p>© 2026 ClearZero · Newsreader &amp; Public Sans under the SIL Open Font License</p>
     </div>
   </div>

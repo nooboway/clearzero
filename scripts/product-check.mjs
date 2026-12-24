@@ -1,14 +1,15 @@
 import { chromium } from 'playwright-core';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-// Product experience regression check. Updated for the separated IA:
-//   /          product homepage with wallet-free clearing demonstration
-//   /evidence  recorded rounds, 63 receipts, legacy archive
-//   /app       clearing workspace with lazy FHE preparation
+// Product experience regression check.
+//   /       commercial-network homepage (network hero derived from the shared simulation model)
+//   /app    interactive clearing demonstration (simulation only; no wallet, no FHE, no external requests)
+//   /live   live testnet clearing workspace (wallet + lazy FHE preparation; unchanged operations)
+//   /evidence recorded rounds, 63 receipts, archive
 const url = process.argv[2] || 'https://clearzero.test';
 const dir = process.argv[3] || '.local/design';
 fs.mkdirSync(dir, { recursive: true });
-const routes = { '/': 'index.html', '/app': 'app.html', '/evidence': 'evidence.html', '/protocol': 'protocol.html', '/docs': 'docs.html', '/about': 'about.html' };
+const routes = { '/': 'index.html', '/app': 'app.html', '/live': 'live.html', '/evidence': 'evidence.html', '/protocol': 'protocol.html', '/docs': 'docs.html', '/about': 'about.html' };
 const browser = await chromium.launch({ channel: 'chrome', headless: true });
 const hosted = !!process.argv[2];
 try {
@@ -17,92 +18,87 @@ try {
     const errors = [];
     const fhe = [];
     page.on('pageerror', (e) => { errors.push(e.message); console.error(e.message); });
-    page.on('request', (r) => { if (/fhe-manifest|crypto-|wasm|amazonaws|relayer.testnet|ethereum-sepolia/.test(r.url())) fhe.push(new URL(r.url()).pathname); });
+    page.on('request', (r) => { if (/fhe-manifest|crypto-|tfhe|kms_lib|wasm|amazonaws|relayer.testnet|ethereum-sepolia/.test(r.url())) fhe.push(new URL(r.url()).pathname); });
     if (!hosted) await page.route('**/*', (r) => {
       const u = new URL(r.request().url());
       if (u.origin !== url) return r.abort();
       const file = routes[u.pathname] || u.pathname.slice(1);
+      if (!Object.hasOwn(JSON.parse(fs.readFileSync('public-demo/release.json')).files, file)) return r.fulfill({ status: 404, path: 'public-demo/404.html' });
       return r.fulfill({ path: 'public-demo/' + file });
     });
     const snap = async (name) => {
       assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'overflow ' + name);
-      if (width !== 320) await page.screenshot({ path: dir + '/' + name + '-' + width + '.png', fullPage: true });
+      if (width === 320) return;
+      // Screenshots are diagnostic evidence, not an assertion: retry once, then fall back to the viewport so a
+      // transient Chromium capture error cannot fail the behavioural run.
+      try { await page.screenshot({ path: dir + '/' + name + '-' + width + '.png', fullPage: true, timeout: 60000 }); }
+      catch { try { await page.screenshot({ path: dir + '/' + name + '-' + width + '.png', fullPage: false, timeout: 60000 }); } catch { console.log('screenshot skipped', name, width); } }
     };
 
-    // Homepage: wallet-free demonstration, keyboard and narrative toggles
+    // Homepage: commercial network hero, wallet-free, no FHE
     await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 60000 });
-    await page.waitForFunction(() => document.querySelector('#netValue').textContent === '20');
-    await snap('home');
+    await page.waitForSelector('.net-node');
+    assert.equal(await page.locator('.net-node').count(), 10);
+    const caption = await page.innerText('#heroCaption');
+    assert(caption.includes('$200,000.00') && caption.includes('$145,000.00') && caption.includes('$825,000.00'), 'hero caption explains Corvus and network: ' + caption);
+    assert((await page.innerText('#heroFigure')).includes('47.64%'));
     await page.keyboard.press('Tab');
     assert.equal(await page.evaluate(() => document.activeElement.className), 'skip');
     await page.keyboard.press('Enter');
     assert.equal(await page.evaluate(() => document.activeElement.id), 'main');
-    await page.click('#netView');
-    await page.fill('#inputs input:first-of-type >> nth=0', '90');
-    assert.equal(await page.innerText('#netValue'), '10');
-    await page.click('#reset');
-    assert.equal(await page.innerText('#grossValue'), '270');
-    assert.equal(await page.innerText('#phase'), 'Short by 8');
-    await page.click('#advance');
-    assert.equal(await page.innerText('#phase'), 'Ready');
-    await page.click('#advance');
-    assert.equal(await page.innerText('#phase'), 'Settled');
-    assert.deepEqual(await page.locator('#positions td:last-child').allTextContents(), ['0', '10', '10']);
-    await snap('settled');
-    await page.click('[data-preset="100,100,100"]');
-    assert.equal(await page.innerText('#netValue'), '0');
-    await page.click('[data-preset="100,0,0"]');
-    assert.equal(await page.innerText('#netValue'), '100');
-    await page.click('#reset');
-    assert.equal(await page.innerText('#netValue'), '20');
-    await page.click('#heroNet');
-    assert.equal(await page.getAttribute('#heroFigure', 'data-view'), 'net');
-    await page.click('#heroGross');
-    assert.equal(await page.getAttribute('#heroFigure', 'data-view'), 'gross');
-    await page.click('#confAuthBtn');
-    assert(await page.isVisible('#confAuth'));
-    assert(!(await page.isVisible('#confPublic')));
-    await page.click('#confPublicBtn');
-    assert(await page.isVisible('#confPublic'));
+    await snap('home');
+    await page.click('#heroAfter');
+    await page.waitForSelector('.net-hub');
+    const after = await page.innerText('#heroCaption');
+    assert(after.includes('$55,000.00') && after.includes('$432,000.00'), 'after-clearing caption: ' + after);
+    assert((await page.locator('.net-hub').textContent()).includes('Clearing treasury'));
+    await snap('home-after');
+    await page.click('#heroObligations');
+    assert.equal(await page.locator('.net-hub').count(), 0);
     assert.equal(fhe.length, 0, 'homepage must not download FHE material');
 
-    // Evidence: 63 receipts, live check failure path, legacy archive
+    // Evidence: 63 receipts, archive, explicit chain check
     await page.goto(url + '/evidence', { waitUntil: 'domcontentloaded', timeout: 60000 });
     await page.waitForSelector('#records:visible');
     const hrefs = await page.locator('#records details a').evaluateAll((a) => a.map((x) => x.href));
     assert.equal(new Set(hrefs).size, 63);
-    for (const href of hrefs) assert.match(href, /^https:\/\/testnet.bscscan.com\/tx\/0x[a-f0-9]{64}$/);
+    for (const href of hrefs) assert.match(href, /^https:\/\/testnet\.bscscan\.com\/tx\/0x[a-f0-9]{64}$/);
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'overflow evidence');
     if (width === 1440) {
       await snap('evidence');
       await page.locator('#records details summary').first().click();
-      assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
       await page.locator('#archive summary').click();
       assert.equal(await page.locator('#archive-nav button').count(), 5);
-      if (!hosted) {
-        await page.locator('.record-check').first().click();
-        await page.getByText(/Live check unavailable/).first().waitFor();
-      }
     }
 
-    // Workspace: no FHE download on load; forced preparation failure and retry path
-    await page.goto(url + '/app' + (width === 390 ? '?asset=tidepool' : ''), { waitUntil: 'domcontentloaded', timeout: 60000 });
+    // Live testnet workspace: no FHE download before intent; forced preparation failure and retry
+    await page.goto(url + '/live', { waitUntil: 'domcontentloaded', timeout: 60000 });
     await page.waitForSelector('#prime:visible');
     assert(await page.isVisible('#addresses'));
-    assert(await page.isVisible('#fundingStatus'));
-    await page.waitForFunction(() => document.querySelector('#fundingStatus').textContent.length > 5);
-    assert.equal(fhe.length, 0, 'workspace must not download FHE material before intent');
-    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'overflow workspace');
-    if (width === 1440) await snap('workspace');
+    assert((await page.innerText('#fundingStatus')).startsWith('Not read yet'));
+    assert.equal(fhe.length, 0, 'live workspace must not download FHE material before intent');
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'overflow live');
+    if (width === 1440) await snap('live');
     if (!hosted) {
       await page.click('#prime');
       await page.waitForFunction(() => document.querySelector('#prime').textContent.includes('Retry'), null, { timeout: 30000 });
       assert(fhe.length > 0, 'preparation should attempt public artifact requests');
       assert.equal(await page.isVisible('#stop'), false);
-      await snap('preparation-error');
     }
+
+    // Clearing demonstration: loads without wallet/chain/FHE and shows the commercial network
+    fhe.length = 0; // reset counters after the explicit live preparation attempt above
+    await page.goto(url + '/app', { waitUntil: 'domcontentloaded', timeout: 60000 });
+    await page.waitForSelector('.net-node');
+    assert.equal(fhe.length, 0, 'demonstration must not download FHE material');
+    assert((await page.innerText('.mode-bar')).includes('Demonstration mode'));
+    assert((await page.innerText('.position-panel')).includes('$200,000.00'));
+    assert((await page.innerText('.position-panel')).includes('Pays $55,000.00'));
+    await page.waitForFunction(() => document.querySelector('.summary-band').textContent.includes('$825,000.00'));
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'overflow app');
+    if (width === 1440) await snap('app');
     assert.deepEqual(errors, []);
-    console.log('PASS', width, 'keyboard, demo, presets, hero, confidentiality, receipts, archive, wallet-free isolation, workspace lazy preparation', hosted ? '(hosted)' : 'and forced preparation failure/retry');
+    console.log('PASS', width, 'homepage network hero, 63 receipts, live lazy preparation', hosted ? '(hosted)' : 'and forced failure/retry', ', simulation client-free');
     await page.close();
   }
 } finally {

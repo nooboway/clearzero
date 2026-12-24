@@ -32,7 +32,6 @@
 <main id="main" tabindex="-1">
   <section class="page-hero">
     <div class="wrap">
-      <p class="eyebrow">Protocol &amp; mechanism</p>
       <h1>Clearing, stated precisely.</h1>
       <p class="lede">How obligations become net positions, how encrypted computation keeps invoice amounts private, and the exact conditions under which funds move. No blockchain background required.</p>
       <div class="page-meta"><span class="tag tag--ok"><span class="status-dot"></span>GuardedClearing · BSC testnet 97</span><span class="tag">Zama FHEVM 0.14.9</span><span class="tag">Unaudited prototype</span></div>
@@ -52,7 +51,6 @@
       </nav>
       <div class="prose">
         <section id="overview" style="display:grid;gap:16px">
-          <p class="eyebrow eyebrow--plain">01 · Overview</p>
           <h2>What ClearZero does</h2>
           <p>ClearZero is a confidential multilateral clearing system. A group of 2–5 institutions establishes their mutual obligations in a <strong>clearing round</strong>. The system computes each participant’s net payable or receivable position, checks whether every net payer has reserved enough liquidity, and settles all obligations together inside a confidential vault — or withholds settlement if the money is not there.</p>
           <p>Two properties matter, and they are separate from “using a blockchain”:</p>
@@ -69,7 +67,6 @@
         </section>
 
         <section id="netting" style="display:grid;gap:16px">
-          <p class="eyebrow eyebrow--plain">02 · Netting arithmetic</p>
           <h2>Settle the difference, not the debt</h2>
           <p>For each approved obligation from debtor <em>i</em> to creditor <em>j</em>, let <em>x<sub>ij</sub></em> be its amount. Invoices are added independently even when two amounts are equal. For each member:</p>
           <div class="formula" role="group" aria-label="Netting formulas">
@@ -93,11 +90,10 @@
             </table>
           </div>
           <p><strong>Liquidity reduction:</strong> G = 270, L = 20, so 100 × (270 − 20) / 270 = <strong>92.59%</strong>. This is arithmetic for the disclosed fixture. A one-directional network without offsets can require all of its gross liquidity; a balanced cycle can require zero. Gas, timing and other financing costs are excluded, and a zero gross amount makes the percentage undefined.</p>
-          <p>The <a href="/#demo">demo on the homepage</a> lets you change the three amounts and recomputes positions with the same model. The live contract performs these operations on encrypted values: aggregate adds each edge into its debtor’s outgoing and creditor’s incoming handles; net computes <code>matched = min(incoming, outgoing)</code> with homomorphic operations.</p>
+          <p>The <a href="/app">clearing demonstration</a> lets you explore a ten-company network, edit obligations and recompute positions with the same model. The live contract performs these operations on encrypted values: aggregate adds each edge into its debtor’s outgoing and creditor’s incoming handles; net computes <code>matched = min(incoming, outgoing)</code> with homomorphic operations.</p>
         </section>
 
         <section id="workflow" style="display:grid;gap:16px">
-          <p class="eyebrow eyebrow--plain">03 · Clearing workflow</p>
           <h2>From proposal to discharge</h2>
           <div class="table-scroll">
             <table class="ledger">
@@ -122,7 +118,6 @@
         </section>
 
         <section id="settlement" style="display:grid;gap:16px">
-          <p class="eyebrow eyebrow--plain">04 · Settlement invariants</p>
           <h2>How the money is held and released</h2>
           <ul>
             <li><strong>Deposit</strong> credits the free balance with the actual result of the confidential transfer, not the requested amount.</li>
@@ -138,7 +133,6 @@
         </section>
 
         <section id="privacy" style="display:grid;gap:16px">
-          <p class="eyebrow eyebrow--plain">05 · Privacy model</p>
           <h2>Who learns what</h2>
           <div class="table-scroll">
             <table class="ledger">
@@ -157,7 +151,6 @@
         </section>
 
         <section id="contract" style="display:grid;gap:16px">
-          <p class="eyebrow eyebrow--plain">06 · Contract &amp; limits</p>
           <h2>What is deployed</h2>
           <dl class="kv">
             <dt>Contract</dt><dd><code>GuardedClearing</code> · BNB Smart Chain testnet 97</dd>
@@ -188,7 +181,7 @@
       </div>
       <div>
         <h3 class="foot-h">Product</h3>
-        <ul><li><a href="/app">Clearing workspace</a></li><li><a href="/#demo">Interactive demo</a></li><li><a href="/protocol">Protocol &amp; mechanism</a></li><li><a href="/protocol#privacy">Privacy model</a></li></ul>
+        <ul><li><a href="/app">Clearing workspace</a></li><li><a href="/app">Clearing demonstration</a></li><li><a href="/live">Live testnet clearing</a></li><li><a href="/protocol">Protocol &amp; mechanism</a></li><li><a href="/protocol#privacy">Privacy model</a></li></ul>
       </div>
       <div>
         <h3 class="foot-h">Proof</h3>

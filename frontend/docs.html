@@ -32,7 +32,6 @@
 <main id="main" tabindex="-1">
   <section class="page-hero">
     <div class="wrap">
-      <p class="eyebrow">Documentation</p>
       <h1>Understand it. Read it. Run it.</h1>
       <p class="lede">Guidance for visitors, operators and reviewers: what the workspace does, how to reproduce every claim locally, and where the deeper technical documents live.</p>
       <div class="page-meta"><span class="tag">Node 24 · npm 11</span><span class="tag">No wallet required to explore</span><span class="tag">Testnet only</span></div>
@@ -52,20 +51,19 @@
       </nav>
       <div class="prose">
         <section id="start" style="display:grid;gap:14px">
-          <p class="eyebrow eyebrow--plain">01 · Start here</p>
           <h2>Three ways in, none requiring a wallet</h2>
-          <p><strong>If you want to understand the product:</strong> start on the <a href="/">homepage</a>, change the invoice amounts in the interactive demonstration, then read the <a href="/protocol">protocol explanation</a> for the formulas and privacy model.</p>
+          <p><strong>If you want to understand the product:</strong> start on the <a href="/">homepage</a> to see a ten-company commercial network, then open the <a href="/app">clearing demonstration</a> and read the <a href="/protocol">protocol explanation</a> for the formulas and privacy model.</p>
           <p><strong>If you want to verify the claims:</strong> go to <a href="/evidence">Evidence</a>. It lists the verified contract, all 63 receipts from two signed testnet rounds, the shortfall recovery transactions and the reproducible test commands.</p>
-          <p><strong>If you want to operate a round:</strong> open the <a href="/app">clearing workspace</a>. Reading a round and preparing encryption are wallet-free. Creating, approving, funding and settling require a BSC Testnet wallet with test gas and synthetic cUSDCMock.</p>
+          <p><strong>If you want to understand the workflow:</strong> open the <a href="/app">clearing demonstration</a>. It uses a fictional ten-company network — select a company, inspect its obligations, calculate net positions, resolve a shortfall, settle and reconcile without a wallet. <strong>If you want to operate a real testnet round:</strong> open <a href="/live">live testnet clearing</a>. Reading a round and preparing encryption are wallet-free; creating, approving, funding and settling require a BSC Testnet wallet with test gas.</p>
           <div class="callout callout--warn"><strong>Before you connect a wallet.</strong> Use only a disposable testnet wallet. ClearZero is unaudited, operates on BNB Smart Chain testnet 97 with synthetic test assets, and must not be used with real funds. Never paste a private key or seed phrase anywhere.</div>
         </section>
 
         <section id="workspace" style="display:grid;gap:14px">
-          <p class="eyebrow eyebrow--plain">02 · Using the workspace</p>
-          <h2>What each area does</h2>
+          <h2>What each area does in the live workspace</h2>
+          <p>The clearing demonstration at <a href="/app">/app</a> is organised around the same financial sequence for a fictional network: <strong>Review network</strong> (interactive many-to-many obligations, company perspective, after-clearing treasury view, relationship inspector), <strong>Check eligibility</strong>, <strong>Calculate positions</strong>, <strong>Fund treasury</strong> (simulated shortfall and funding), <strong>Settle</strong>, <strong>Reconcile</strong>, plus <strong>Obligations</strong> (filter, search, add, edit, remove), <strong>Counterparties</strong>, <strong>Confidentiality</strong> (visibility lens) and <strong>Evidence</strong>. Nothing in the demonstration needs a wallet or touches a chain.</p>
           <div class="table-scroll">
             <table class="ledger">
-              <caption>Every write is preceded by simulation and requires a wallet signature. Success is reported only after the transaction receipt confirms.</caption>
+              <caption>Live testnet clearing: every write is preceded by simulation and requires a wallet signature. Success is reported only after the transaction receipt confirms.</caption>
               <thead><tr><th scope="col">Area</th><th scope="col">What you can do</th><th scope="col">Wallet</th></tr></thead>
               <tbody>
                 <tr><td><strong>Overview</strong></td><td>Read the selected round’s stage, approvals, deadline and version; prepare the encryption runtime.</td><td>No</td></tr>
@@ -93,7 +91,6 @@
         </section>
 
         <section id="reproduce" style="display:grid;gap:14px">
-          <p class="eyebrow eyebrow--plain">03 · Reproduce locally</p>
           <h2>From a fresh checkout</h2>
           <p>Use Node 24.15 or later, npm 11 and PowerShell 7 (or any shell that runs the same commands). The commands below spend nothing; no keys or credentials are needed.</p>
           <pre class="code-block" aria-label="Install, compile, test and build"><span class="c"># install the lockfile and the treasury workspace</span>
@@ -115,7 +112,6 @@ node scripts/redesign-check.mjs</pre>
         </section>
 
         <section id="interface" style="display:grid;gap:14px">
-          <p class="eyebrow eyebrow--plain">04 · Contract interface</p>
           <h2>GuardedClearing · what each call does</h2>
           <div class="table-scroll">
             <table class="ledger">
@@ -140,7 +136,6 @@ node scripts/redesign-check.mjs</pre>
         </section>
 
         <section id="architecture" style="display:grid;gap:14px">
-          <p class="eyebrow eyebrow--plain">05 · Architecture</p>
           <h2>What runs where</h2>
           <div class="rail" style="margin-top:0">
             <div><b>Browser</b>Encrypts inputs locally, verifies public key/CRS, generates input proofs, requests decryption only with the participant’s signed permit.</div>
@@ -152,7 +147,6 @@ node scripts/redesign-check.mjs</pre>
         </section>
 
         <section id="repository" style="display:grid;gap:14px">
-          <p class="eyebrow eyebrow--plain">06 · Repository documents</p>
           <h2>Go deeper</h2>
           <div class="two-col">
             <dl class="kv">
@@ -189,7 +183,7 @@ node scripts/redesign-check.mjs</pre>
       </div>
       <div>
         <h3 class="foot-h">Product</h3>
-        <ul><li><a href="/app">Clearing workspace</a></li><li><a href="/#demo">Interactive demo</a></li><li><a href="/protocol">Protocol &amp; mechanism</a></li><li><a href="/protocol#privacy">Privacy model</a></li></ul>
+        <ul><li><a href="/app">Clearing workspace</a></li><li><a href="/app">Clearing demonstration</a></li><li><a href="/live">Live testnet clearing</a></li><li><a href="/protocol">Protocol &amp; mechanism</a></li><li><a href="/protocol#privacy">Privacy model</a></li></ul>
       </div>
       <div>
         <h3 class="foot-h">Proof</h3>

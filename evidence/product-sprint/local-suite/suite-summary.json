@@ -1,0 +1,63 @@
+{
+  "finishedAt": "2026-12-24T16:37:45.321Z",
+  "node": "v24.15.0",
+  "platform": "win32",
+  "steps": [
+    {
+      "step": "compile",
+      "exitCode": 0,
+      "ms": 1899
+    },
+    {
+      "step": "contract-tests",
+      "exitCode": 0,
+      "ms": 34181
+    },
+    {
+      "step": "reference-tests",
+      "exitCode": 0,
+      "ms": 6877
+    },
+    {
+      "step": "build",
+      "exitCode": 0,
+      "ms": 6696
+    },
+    {
+      "step": "release-integrity",
+      "exitCode": 0,
+      "ms": 913
+    },
+    {
+      "step": "product-check",
+      "exitCode": 0,
+      "ms": 26829
+    },
+    {
+      "step": "product-boundaries",
+      "exitCode": 0,
+      "ms": 22914
+    },
+    {
+      "step": "redesign-check",
+      "exitCode": 0,
+      "ms": 40020
+    },
+    {
+      "step": "product-app-check",
+      "exitCode": 0,
+      "ms": 44313
+    },
+    {
+      "step": "accept-browser",
+      "exitCode": 0,
+      "ms": 21368
+    },
+    {
+      "step": "degradation-check",
+      "exitCode": 0,
+      "ms": 14916
+    }
+  ],
+  "failedStep": null
+}

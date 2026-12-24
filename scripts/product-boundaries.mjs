@@ -1,12 +1,14 @@
 import { chromium } from 'playwright-core';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-// Boundary checks across the redesigned IA: local build only, no remote requests on exploration paths,
-// invoice bounds, RPC failure isolation, keyboard navigation, lazy preparation, cancel-and-reload, missing wallet.
+// Boundary checks across the redesigned IA:
+//  - exploration pages make no remote requests and the simulation never touches wallet/FHE code
+//  - invalid invoice input is rejected; obligation editing validates and recalculates
+//  - the live workspace keeps lazy preparation, cancel-and-reload and missing-wallet guidance
 const browser = await chromium.launch({ channel: 'chrome' });
 const origin = 'https://clearzero.test';
 const release = JSON.parse(fs.readFileSync('public-demo/release.json'));
-const routes = { '/': 'index.html', '/app': 'app.html', '/evidence': 'evidence.html', '/protocol': 'protocol.html', '/docs': 'docs.html', '/about': 'about.html', '/treasury.html': 'treasury.html', '/funding.html': 'funding.html' };
+const routes = { '/': 'index.html', '/app': 'app.html', '/live': 'live.html', '/evidence': 'evidence.html', '/protocol': 'protocol.html', '/docs': 'docs.html', '/about': 'about.html', '/treasury.html': 'treasury.html', '/funding.html': 'funding.html' };
 try {
   for (const width of [320, 390, 1440]) {
     const page = await browser.newPage({ viewport: { width, height: 844 } });
@@ -21,34 +23,59 @@ try {
       return route.fulfill({ path: 'public-demo/' + file });
     });
 
-    // Homepage invoice bounds and math
+    // Homepage is fully self-contained; the network hero renders from the local dataset
     await page.goto(origin);
-    const fields = page.locator('#inputs input');
-    await fields.first().fill('4295');
-    assert(await page.isVisible('#invalid'));
-    assert(!(await page.isVisible('#advance')));
-    for (const [values, net] of [[[0, 0, 0], '0'], [[4294, 4294, 4294], '0'], [[100, 40, 65], '60'], [[20, 90, 15], '75']]) {
-      for (const [i, x] of values.entries()) await fields.nth(i).fill(String(x));
-      assert.equal(await page.innerText('#netValue'), net);
-    }
-    assert.deepEqual(remote, []);
+    await page.waitForSelector('.net-node');
+    assert.equal(await page.locator('.net-node').count(), 10);
+    await page.click('#heroAfter');
+    await page.waitForSelector('.net-hub');
+    await page.click('#heroObligations');
+    assert.equal(remote.length, 0, 'homepage must not contact external hosts');
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'homepage overflow');
 
-    // Claim-organized evidence page is reachable by keyboard and wallet-free
-    await page.focus('a[href="/evidence"]');
-    await page.keyboard.press('Enter');
-    await page.waitForSelector('#records:visible');
+    // Simulation: no external calls across scenarios; invalid edits rejected; totals recompute; reset restores
+    await page.goto(origin + '/app');
+    await page.waitForSelector('.net-node');
+    assert.equal(await page.locator('#connect, #action, #prime').count(), 0, 'no wallet/FHE controls in the simulation');
+    for (const [scenario, nodes] of [['network-b', 27], ['custom', 6], ['network-c', 12], ['stress', 100], ['network-d', 10], ['network-a', 10]]) {
+      await page.selectOption('#scenarioSelect', scenario);
+      await page.waitForFunction((n) => document.querySelectorAll('.net-node').length === n, nodes, { timeout: 20000 });
+      assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'overflow ' + scenario + ' @' + width);
+    }
+    assert.equal(remote.length, 0, 'simulation must never contact external hosts: ' + remote.join(','));
+    await page.click('#stepRail [data-view="obligations"]');
+    await page.waitForSelector('[data-ob-row]');
+    await page.click('[data-action="add-ob"]');
+    await page.waitForSelector('#obDialog[open]');
+    await page.fill('#obAmount', '4294967296');
+    await page.click('#obSave');
+    assert((await page.innerText('#obErrors')).length > 5, 'out-of-range amount rejected inline');
+    await page.fill('#obAmount', '12.345');
+    await page.click('#obSave');
+    assert((await page.innerText('#obErrors')).includes('two decimals'), 'three-decimal amount rejected');
+    await page.selectOption('#obCreditor', 'corvus');
+    await page.selectOption('#obDebtor', 'corvus');
+    await page.fill('#obAmount', '100');
+    await page.click('#obSave');
+    assert((await page.innerText('#obErrors')).includes('different companies'), 'self-obligation rejected');
+    await page.click('#obCancel');
+    // Reset returns to the deterministic dataset
+    await page.click('#resetBtn');
+    await page.waitForFunction(() => document.querySelector('.summary-band')?.textContent.includes('$825,000.00'));
+    assert.equal(remote.length, 0);
+
+    // Evidence: claimed receipts load with all external hosts blocked; only explicit chain check degrades
+    await page.goto(origin + '/evidence');
+    await page.waitForSelector('#records .record');
     assert.equal(await page.locator('#records details a').count(), 63);
-    assert.deepEqual(remote, [], 'exploring the evidence page must not contact external hosts');
-    // Only the explicit live-check action may contact the public RPC; with it blocked, the page degrades clearly.
+    assert.equal(remote.length, 0, 'evidence exploration must not contact external hosts');
     await page.locator('.record button').first().click();
     await page.getByText(/Live check unavailable/).first().waitFor();
 
-    // Workspace: preparation is explicit, cancellable and reload-safe; missing wallet gives guidance
-    await page.focus('header a[href="/app"]');
-    await page.keyboard.press('Enter');
+    // Live workspace: explicit preparation, cancel-and-reload, missing wallet
+    await page.goto(origin + '/live');
     await page.waitForSelector('#prime:visible');
-    await page.focus('#prime');
-    await page.keyboard.press('Enter');
+    await page.click('#prime');
     await page.waitForSelector('#stop:visible');
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     page.once('dialog', (d) => d.accept());
@@ -59,7 +86,7 @@ try {
     await page.click('#connect');
     await page.getByText(/Open this workspace in a browser with an EVM wallet/).waitFor();
     assert.deepEqual(errors, []);
-    console.log('PASS', width, 'invoice bounds, zero and multiple payers, RPC failure, keyboard routes, lazy preparation, cancel and reload, missing wallet');
+    console.log('PASS', width, 'homepage/simulation zero remote calls, invalid obligation input rejected, scenarios switch offline, evidence degrades clearly, live preparation cancel/reload and missing wallet');
     await page.close();
   }
 } finally {

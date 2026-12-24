@@ -3,15 +3,16 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { guarded } from '../frontend/guard.mjs';
 import { createHash } from 'node:crypto';
-// Browser acceptance across the public pages and the workspace, plus (when hosted) release manifest hash matching.
+// Browser acceptance across the public pages, the commercial clearing demonstration (/app) and the live
+// testnet workspace (/live), plus (when hosted) release manifest hash matching.
 const base = process.argv[2] || 'https://clearzero.test';
 const browser = await chromium.launch({ channel: 'chrome', headless: true });
 const release = JSON.parse(fs.readFileSync('public-demo/release.json'));
-const routes = { '/': 'index.html', '/app': 'app.html', '/evidence': 'evidence.html', '/protocol': 'protocol.html', '/docs': 'docs.html', '/about': 'about.html' };
+const routes = { '/': 'index.html', '/app': 'app.html', '/live': 'live.html', '/evidence': 'evidence.html', '/protocol': 'protocol.html', '/docs': 'docs.html', '/about': 'about.html' };
 console.log(new Date().toISOString(), base, release.commit);
 try {
   for (const width of [1440, 390]) {
-    await Promise.allSettled(['/', '/protocol', '/evidence', '/docs', '/about', '/app', '/app?asset=tidepool', '/treasury.html', '/funding.html'].map(async (path) => {
+    await Promise.allSettled(['/', '/protocol', '/evidence', '/docs', '/about', '/app', '/live', '/live?asset=tidepool', '/treasury.html', '/funding.html'].map(async (path) => {
       const page = await browser.newPage({ viewport: { width, height: 850 } });
       const errors = [];
       const assets = [];
@@ -39,8 +40,8 @@ try {
         } else if (path.includes('funding')) {
           await page.click('#quote');
           await page.waitForFunction(() => document.querySelector('#status').textContent.includes('Full exit'));
-        } else if (path === '/app' || path.startsWith('/app?')) {
-          const conf = guarded[path === '/app' ? 'official' : 'tidepool'];
+        } else if (path === '/live' || path.startsWith('/live?')) {
+          const conf = guarded[path === '/live' ? 'official' : 'tidepool'];
           await page.waitForFunction(() => document.querySelector('#addresses').textContent.includes('Vault'), null, { timeout: 15000 });
           const addresses = (await page.innerText('#addresses')).toLowerCase();
           assert(addresses.includes(conf.vault) && addresses.includes(conf.asset));
@@ -50,11 +51,17 @@ try {
           await page.waitForFunction(() => document.querySelector('#fundingStatus').textContent.startsWith('Block'), null, { timeout: 30000 });
           console.log(await page.innerText('#fundingStatus'));
           assert(!(await page.isVisible('#metrics')));
+        } else if (path === '/app') {
+          await page.waitForSelector('.net-node', { timeout: 15000 });
+          assert.equal(await page.locator('.net-node').count(), 10);
+          await page.waitForFunction(() => document.querySelector('.summary-band').textContent.includes('$825,000.00'));
+          assert((await page.innerText('.mode-bar')).includes('Demonstration mode'));
         } else if (path === '/evidence') {
           await page.waitForSelector('#records:visible');
           assert.equal(await page.locator('#records details a').count(), 63);
         } else if (path === '/') {
-          await page.waitForFunction(() => document.querySelector('#netValue').textContent === '20');
+          await page.waitForSelector('.net-node', { timeout: 15000 });
+          await page.waitForFunction(() => document.querySelector('#heroCaption').textContent.includes('$200,000.00'));
         }
         await page.evaluate(() => document.fonts.ready);
         // Layout can settle one frame after webfonts swap; retry briefly before declaring overflow.

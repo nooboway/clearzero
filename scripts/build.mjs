@@ -40,18 +40,21 @@ fs.writeFileSync(
   '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/site.css"><title>Page unavailable | ClearZero</title><body class="aux"><main><header><a href="/">← ClearZero</a><small>PAGE UNAVAILABLE</small></header><h1>Page unavailable</h1><p>This address does not exist on the ClearZero site. Return to the <a href="/">homepage</a> or open the <a href="/app">clearing workspace</a>.</p></main></body></html>',
 );
 
-// Static pages
-for (const page of ['index.html', 'app.html', 'protocol.html', 'evidence.html', 'docs.html', 'about.html', 'treasury.html', 'funding.html']) {
+// Static pages and stylesheets
+for (const page of ['index.html', 'app.html', 'live.html', 'protocol.html', 'evidence.html', 'docs.html', 'about.html', 'treasury.html', 'funding.html']) {
   generated.add(page);
   fs.copyFileSync('frontend/' + page, dir + page);
 }
+generated.add('app.css');
+fs.copyFileSync('frontend/app.css', dir + 'app.css');
 
 // One split build for every public entry:
 //   home.js     — reference netting model + local demonstration only (no viem, no network, no FHE)
 //   evidence.js — recorded receipts/archive only; viem + ABI live in an on-demand chunk for the chain check
-//   app.js      — workspace shell and guards; viem + ABI and the FHE SDK are on-demand chunks
+//   app.js      — commercial clearing demonstration (pure simulation; no wallet, viem, ABI or FHE imports)
+//   live.js     — live testnet workspace shell and guards; viem + ABI and the FHE SDK are on-demand chunks
 const site = await build({
-  entryPoints: { home: 'frontend/home.js', evidence: 'frontend/evidence.js', app: 'frontend/workspace.js' },
+  entryPoints: { home: 'frontend/home.js', evidence: 'frontend/evidence.js', app: 'frontend/sim/app.js', live: 'frontend/workspace.js' },
   outdir: dir,
   splitting: true,
   bundle: true,
@@ -67,8 +70,8 @@ const pinned = Object.entries(site.metafile.outputs)
   .filter(([name, out]) => name.includes('.wasm.base64-') && Object.keys(out.inputs).some((key) => /v(1\.6\.2|0\.14\.3)\//.test(key)))
   .map(([name]) => '/' + name.split('/').pop());
 if (pinned.length !== 2) throw Error('Review pinned SDK modules ' + JSON.stringify(pinned));
-// Insert the pinned module list only on the workspace page.
-fs.writeFileSync(dir + 'app.html', fs.readFileSync(dir + 'app.html', 'utf8').replace('</head>', '<meta name="fhe-modules" content="' + pinned.join(',') + '"></head>'));
+// Insert the pinned module list only on the live workspace page (the demonstration never loads FHE code).
+fs.writeFileSync(dir + 'live.html', fs.readFileSync(dir + 'live.html', 'utf8').replace('</head>', '<meta name="fhe-modules" content="' + pinned.join(',') + '"></head>'));
 for (const name of Object.keys(site.metafile.outputs)) generated.add(name.split('/').pop());
 
 // Treasury / funding research tools (unchanged browser bundles)

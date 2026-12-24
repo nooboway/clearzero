@@ -23,6 +23,7 @@ const steps = [
   ['product-check', [node, ['scripts/product-check.mjs']]],
   ['product-boundaries', [node, ['scripts/product-boundaries.mjs']]],
   ['redesign-check', [node, ['scripts/redesign-check.mjs']]],
+  ['product-app-check', [node, ['scripts/product-app-check.mjs']]],
   ['accept-browser', [node, ['scripts/accept-browser.mjs']]],
   ['degradation-check', [node, ['scripts/degradation-check.mjs']]],
 ];

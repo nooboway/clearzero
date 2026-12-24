@@ -5,8 +5,8 @@ import { guarded } from '../reference/model.mjs';
 // Redesign acceptance checks: IA, internal links, accessibility basics, contrast, responsive widths,
 // reduced motion, demonstration math (independent reference model), evidence and workspace behaviour.
 const origin = 'https://clearzero.test';
-const routes = { '/': 'index.html', '/app': 'app.html', '/evidence': 'evidence.html', '/protocol': 'protocol.html', '/docs': 'docs.html', '/about': 'about.html', '/treasury.html': 'treasury.html', '/funding.html': 'funding.html' };
-const pages = ['/', '/protocol', '/evidence', '/docs', '/about', '/app'];
+const routes = { '/': 'index.html', '/app': 'app.html', '/live': 'live.html', '/evidence': 'evidence.html', '/protocol': 'protocol.html', '/docs': 'docs.html', '/about': 'about.html', '/treasury.html': 'treasury.html', '/funding.html': 'funding.html' };
+const pages = ['/', '/protocol', '/evidence', '/docs', '/about', '/app', '/live'];
 const results = [];
 const pass = (name, extra = '') => { results.push('PASS ' + name + (extra ? ' · ' + extra : '')); console.log('PASS', name, extra); };
 const browser = await chromium.launch({ channel: 'chrome', headless: true });
@@ -135,45 +135,51 @@ try {
   {
     const { context: ctx, page: p } = await makePage(1440, 990, { reducedMotion: 'reduce' });
     await p.goto(origin + '/', { waitUntil: 'domcontentloaded' });
+    await p.waitForSelector('.net-node');
     await p.waitForTimeout(200);
-    assert.equal(await p.getAttribute('#heroFigure', 'data-view'), 'net', 'reduced motion should present the netted state immediately');
-    await p.click('#heroGross');
-    assert.equal(await p.getAttribute('#heroFigure', 'data-view'), 'gross');
-    await p.click('#heroNet');
-    assert.equal(await p.getAttribute('#heroFigure', 'data-view'), 'net');
+    assert.equal(await p.getAttribute('#heroFigure', 'data-view'), 'obligations');
+    await p.click('#heroAfter');
+    await p.waitForSelector('.net-hub');
+    assert.equal(await p.getAttribute('#heroFigure', 'data-view'), 'after');
+    await p.click('#heroObligations');
+    assert.equal(await p.getAttribute('#heroFigure', 'data-view'), 'obligations');
+    assert.equal(await p.locator('.net-hub').count(), 0);
     await ctx.close();
-    pass('reduced-motion alternative and hero gross/net toggle');
+    pass('reduced-motion layout and homepage obligations/after-clearing toggle');
   }
 
-  // ---------- E. demonstration math against the deterministic reference model
+  // ---------- E. homepage + workspace figures against the shared simulation model
   {
+    const { computePositions, formatMoney, formatBps } = await import('../frontend/sim/model.mjs');
+    const scenarioA = JSON.parse(fs.readFileSync('frontend/sim/data/scenario-a.json', 'utf8'));
+    const ref = computePositions(scenarioA);
+    const corvus = ref.rows.find((r) => r.id === 'corvus');
+    assert.equal(corvus.payable, 200_000_00); assert.equal(corvus.receivable, 145_000_00); assert.equal(corvus.netPayable, 55_000_00);
+    assert.equal(ref.gross, 825_000_00); assert.equal(ref.netLiquidity, 432_000_00); assert.equal(formatBps(ref.reductionBps), '47.64%');
     const { context: ctx, page: p } = await makePage(1440, 990);
     await p.goto(origin + '/', { waitUntil: 'domcontentloaded' });
-    await p.waitForFunction(() => document.querySelector('#netValue').textContent === '20');
-    const cases = [[100, 90, 80], [100, 100, 100], [100, 0, 0], [60, 120, 45], [4294, 4294, 4294], [0, 0, 0], [1, 2, 3], [250, 10, 0], [5, 5, 5], [400, 300, 200]];
-    for (const amounts of cases) {
-      for (const [i, v] of amounts.entries()) await p.locator('#inputs input').nth(i).fill(String(v));
-      const edges = amounts.map((v, i) => ['e' + i, i, (i + 1) % 3, BigInt(v)]);
-      const ref = guarded([0n, 0n, 0n], edges, [0n, 0n, 0n]);
-      assert.equal(await p.innerText('#netValue'), Number(ref.net).toLocaleString('en-US'), 'net mismatch ' + amounts);
-      assert.equal(await p.innerText('#grossValue'), Number(ref.gross).toLocaleString('en-US'), 'gross mismatch ' + amounts);
-      const expected = ref.gross ? (100 * (1 - Number(ref.net) / Number(ref.gross))).toFixed(2) + '%' : 'No invoices';
-      assert((await p.innerText('#saving')).includes(expected), 'saving mismatch ' + amounts);
-    }
-    await p.click('#reset');
-    assert.equal(await p.innerText('#phase'), 'Short by 8');
-    assert.deepEqual(await p.locator('#positions tbody td:last-child').allTextContents(), ['12', '0', '0']);
-    await p.click('#advance');
-    assert.equal(await p.innerText('#phase'), 'Ready');
-    assert.equal(await p.innerText('#explainFund'), '20 of 20 cUSDCMock reserved. All positions are covered.');
-    await p.click('#advance');
-    assert.equal(await p.innerText('#phase'), 'Settled');
-    assert.deepEqual(await p.locator('#positions tbody td:last-child').allTextContents(), ['0', '10', '10']);
-    await p.fill('#inputs input >> nth=0', '5000');
-    assert(await p.isVisible('#invalid'));
-    assert.equal(await p.locator('#invalid').innerText(), 'Enter whole amounts from 0 to 4,294 cUSDCMock.');
+    await p.waitForSelector('.net-node');
+    const cap = await p.innerText('#heroCaption');
+    for (const m of ['$200,000.00', '$145,000.00', '$825,000.00']) assert(cap.includes(m), 'hero caption missing ' + m);
+    const foot = await p.innerText('.figure-foot');
+    for (const m of ['$825,000', '$432,000', '47.64%']) assert(foot.includes(m), 'hero figures missing ' + m);
+    await p.click('#heroAfter');
+    await p.waitForSelector('.net-hub');
+    const after = await p.innerText('#heroCaption');
+    assert(after.includes('$55,000.00') && after.includes('$432,000.00') && after.includes('$825,000.00'));
+    await p.goto(origin + '/app', { waitUntil: 'domcontentloaded' });
+    await p.waitForSelector('.net-node');
+    const panel = await p.innerText('.position-panel');
+    for (const m of ['$200,000.00', '$145,000.00', 'Pays $55,000.00']) assert(panel.includes(m), 'position panel missing ' + m);
+    const band = await p.innerText('.summary-band');
+    for (const m of ['$825,000.00', '$432,000.00', '47.64%', '39 obligations']) assert(band.includes(m), 'summary band missing ' + m);
+    await p.click('#stepRail [data-view="eligibility"]');
+    await p.click('#view [data-action="calculate"]');
+    await p.waitForFunction(() => document.querySelector('#view h2').textContent.includes('Clearing statement'));
+    const table = await p.innerText('.data-table--positions');
+    assert(table.includes('Corvus Distribution') && table.includes('Pays $55,000.00'));
     await ctx.close();
-    pass('clearing demonstration math matches reference model', cases.length + ' input sets + shortfall → ready → settled path + validation');
+    pass('homepage and workspace financial figures match the reference simulation model', 'Corvus $200k / $145k / $55k · network $825k → $432k (47.64%)');
   }
 
   // ---------- F. evidence: receipts, shortfall transactions, live chain read, archive
@@ -206,7 +212,8 @@ try {
   // ---------- G. workspace: areas, operations, states, tidepool mode
   {
     const { context: ctx, page: p, errors } = await makePage(1440, 990);
-    await p.goto(origin + '/app', { waitUntil: 'domcontentloaded' });
+    // Live testnet workspace keeps its client-free initial state and all 17 operations.
+    await p.goto(origin + '/live', { waitUntil: 'domcontentloaded' });
     await settle(p);
     // Initial workspace view is client-free: no RPC read until the visitor asks for one.
     assert((await p.innerText('#fundingStatus')).startsWith('Not read yet'), 'workspace initial state should not auto-query');
@@ -246,14 +253,27 @@ try {
     await ctx.close();
 
     const tide = await makePage(1440, 990);
-    await tide.page.goto(origin + '/app?asset=tidepool', { waitUntil: 'domcontentloaded' });
+    await tide.page.goto(origin + '/live?asset=tidepool', { waitUntil: 'domcontentloaded' });
     await tide.page.waitForFunction(() => document.querySelector('#addresses').textContent.includes('Vault'), null, { timeout: 15000 });
     const tideAddr = (await tide.page.innerText('#addresses')).toLowerCase();
     assert(tideAddr.includes('0x291a1dcb5f9cf3fd9748504d92e863c76ca12abd') && tideAddr.includes('0x1f636cbc430f5aae9f223fdc57575494d628da5e'));
     assert((await tide.page.locator('[data-tidepool]:visible').count()) >= 3, 'tidepool actions available in tidepool mode');
     assert((await tide.page.locator('#action option[value="allowWrap"]').count()) === 1);
     await tide.context.close();
-    pass('workspace areas, 17 operations, tidepool mode, invalid-round handling, missing-wallet and selected-round states');
+
+    // Commercial clearing demonstration: scenario switching and the workspace shell are client-free.
+    const sim = await makePage(1440, 990);
+    await sim.page.goto(origin + '/app', { waitUntil: 'domcontentloaded' });
+    await sim.page.waitForSelector('.net-node');
+    assert.equal(await sim.page.locator('#connect, #action, #prime').count(), 0, 'demo exposes no wallet/FHE controls');
+    await sim.page.selectOption('#scenarioSelect', 'network-b');
+    await sim.page.waitForFunction(() => document.querySelectorAll('.net-node').length === 27, null, { timeout: 15000 });
+    await sim.page.selectOption('#companySelect', 'org-001');
+    assert((await sim.page.innerText('#view h2')).length > 3);
+    await sim.page.click('#stepRail [data-view="confidentiality"]');
+    assert((await sim.page.innerText('#view')).includes('Who can see what'));
+    await sim.context.close();
+    pass('live workspace areas, 17 operations, tidepool mode, invalid-round handling, missing-wallet and selected-round states; simulation scenario switching and shell');
   }
 
   // ---------- H. 404 and legacy redirects
@@ -265,10 +285,11 @@ try {
     await p.goto(origin + '/#case', { waitUntil: 'domcontentloaded' });
     await p.waitForFunction(() => location.pathname === '/evidence' && document.querySelectorAll('#records .record').length === 2, null, { timeout: 15000 });
     await p.goto(origin + '/#live', { waitUntil: 'domcontentloaded' });
-    await p.waitForFunction(() => location.pathname === '/app' && !!document.querySelector('#prime'), null, { timeout: 15000 });
+    await p.waitForFunction(() => location.pathname === '/live' && !!document.querySelector('#prime'), null, { timeout: 15000 });
     await ctx.close();
-    pass('404 page and legacy #case / #live anchor compatibility');
+    pass('404 page and legacy #case → /evidence, #live → /live anchor compatibility');
   }
+
 
   fs.writeFileSync('.local/redesign-check.txt', results.join('\n') + '\n');
   console.log('\n' + results.length + ' redesign checks passed.');
