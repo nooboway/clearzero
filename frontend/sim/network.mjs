@@ -176,7 +176,8 @@ function beforeSvg({ dataset, positions, selected, lens, focus, edges, layoutEdg
     const isRelation = highlightRelation && e.from === highlightRelation.from && e.to === highlightRelation.to;
     const dim = (focus === 'company' && !connected && !isRelation) || (highlightRelation && !isRelation);
     const strong = isRelation || (focus === 'company' && connected) || connected;
-    const width = 1.1 + 3.4 * Math.sqrt(e.amount / maxAmount);
+    // In the public-observer lens all arrows share one width so relative amounts cannot be inferred from stroke size.
+    const width = lens === 'public' ? 2 : 1.1 + 3.4 * Math.sqrt(e.amount / maxAmount);
     const { d, label } = curve(a, b, reciprocal.has(e.to + '>' + e.from), e.from, e.to);
     const cls = ['net-edge', e.eligibleCount === 0 ? 'net-edge--excluded' : e.eligibleCount && e.excludedCount ? 'net-edge--mixed' : '', dim ? 'net-edge--dim' : '', strong ? 'net-edge--strong' : ''].join(' ');
     const title = `${orgMap.get(e.from).name} → ${orgMap.get(e.to).name}. ${e.count} obligation${e.count > 1 ? 's' : ''}${e.eligibleAmount ? ', eligible ' + formatMoney(e.eligibleAmount) : ''}${e.excludedAmount ? ', excluded ' + formatMoney(e.excludedAmount) : ''}. Select to inspect the relationship.`;
@@ -284,7 +285,7 @@ function afterSvg({ dataset, positions, selected, lens, orgMap, rowMap, compact,
     const dx = hub.x - p.x; const dy = hub.y - p.y; const len = Math.hypot(dx, dy) || 1;
     const sx = p.x + (dx / len) * (stress ? 12 : 20); const sy = p.y + (dy / len) * (stress ? 12 : 20);
     const ex = hub.x - (dx / len) * 46; const ey = hub.y - (dy / len) * 22;
-    const w = 1.4 + 4 * Math.sqrt(r.netPayable / maxFlow);
+    const w = lens === 'public' ? 2 : 1.4 + 4 * Math.sqrt(r.netPayable / maxFlow);
     flows.push(`<path class="net-flow${isSel ? ' net-flow--selected' : ''}${dim ? ' net-flow--dim' : ''}" d="M${sx.toFixed(1)} ${sy.toFixed(1)} L${ex.toFixed(1)} ${ey.toFixed(1)}" stroke-width="${w.toFixed(2)}" marker-end="url(#net-flow-arrow)"><title>${esc(orgMap.get(r.id).name + ' pays ' + formatMoney(r.netPayable) + ' into the clearing treasury')}</title></path>`);
     if ((!stress && orgs.length <= 12) || (isSel && lens !== 'public')) flows.push(pill((sx + ex) / 2, (sy + ey) / 2, lens === 'public' && !isSel ? 'Confidential' : formatCompact(r.netPayable), 'net-pill--flow'));
   }
@@ -296,7 +297,7 @@ function afterSvg({ dataset, positions, selected, lens, orgMap, rowMap, compact,
     const dx = p.x - hub.x; const dy = p.y - hub.y; const len = Math.hypot(dx, dy) || 1;
     const sx = hub.x + (dx / len) * 50; const sy = hub.y + (dy / len) * 24;
     const ex = p.x - (dx / len) * (stress ? 12 : 20); const ey = p.y - (dy / len) * (stress ? 12 : 20);
-    const w = 1.4 + 4 * Math.sqrt(r.netReceivable / maxFlow);
+    const w = lens === 'public' ? 2 : 1.4 + 4 * Math.sqrt(r.netReceivable / maxFlow);
     flows.push(`<path class="net-flow net-flow--receive${isSel ? ' net-flow--selected' : ''}${dim ? ' net-flow--dim' : ''}" d="M${sx.toFixed(1)} ${sy.toFixed(1)} L${ex.toFixed(1)} ${ey.toFixed(1)}" stroke-width="${w.toFixed(2)}" marker-end="url(#net-flow-arrow)"><title>${esc('Clearing treasury credits ' + orgMap.get(r.id).name + ' ' + formatMoney(r.netReceivable))}</title></path>`);
     if ((!stress && orgs.length <= 12) || (isSel && lens !== 'public')) flows.push(pill((sx + ex) / 2, (sy + ey) / 2, lens === 'public' && !isSel ? 'Confidential' : formatCompact(r.netReceivable), 'net-pill--flow net-pill--receive'));
   }

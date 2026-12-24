@@ -158,17 +158,18 @@ function renderRail(vp) {
     settlement: vp.settled,
     reconciliation: vp.settled,
   };
+  // State labels describe the condition of each step (derived from the dataset), not pages the visitor has opened.
   const flags = vp.settled
     ? { network: 'done', eligibility: 'done', positions: 'done', treasury: 'done', settlement: 'done', reconciliation: 'done' }
     : {
-        network: 'current',
-        eligibility: state.calculated ? 'done' : 'todo',
-        positions: state.calculated ? 'done' : 'todo',
+        network: state.calculated ? 'done' : 'current',
+        eligibility: state.calculated ? 'done' : state.view === 'eligibility' ? 'current' : 'todo',
+        positions: state.calculated ? 'done' : state.view === 'positions' ? 'current' : 'todo',
         treasury: state.calculated ? (ready ? 'done' : 'attention') : 'todo',
         settlement: state.calculated ? (ready ? 'todo' : 'attention') : 'todo',
         reconciliation: 'todo',
       };
-  const label = (f) => f === 'done' ? 'Done' : f === 'attention' ? 'Needs funding' : f === 'current' ? 'Start here' : 'To do';
+  const label = (f) => f === 'done' ? 'Complete' : f === 'attention' ? 'Needs funding' : f === 'current' ? 'Start here' : 'Pending';
   const steps = STEPS.map((s, i) => `<button type="button" class="step-btn" data-view="${s.id}" ${state.view === s.id ? 'aria-current="step"' : ''} data-state="${flags[s.id]}"><span class="step-btn__num" aria-hidden="true">${i + 1}</span><span class="step-btn__label">${esc(s.label)}</span><span class="step-btn__state">${label(flags[s.id])}</span></button>`).join('');
   const tools = TOOLS.map((s) => `<button type="button" class="step-btn step-btn--tool" data-view="${s.id}" ${state.view === s.id ? 'aria-current="page"' : ''}>${esc(s.label)}</button>`).join('');
   $('#stepRail').innerHTML = `<div class="step-rail__group" role="group" aria-label="Clearing steps"><span class="step-rail__caption">Clearing steps</span><div class="step-rail__items">${steps}</div></div><div class="step-rail__group" role="group" aria-label="Ledger and context"><span class="step-rail__caption">Ledger and context</span><div class="step-rail__items">${tools}</div></div>`;
@@ -210,7 +211,7 @@ function viewNetwork() {
       <p class="view-sub">${esc(co.sector)} · ${row.counterparties.length} counterparties · ${(row.outCount || 0) + (row.inCount || 0)} eligible obligations in this window${vp.settled ? ' · settled' : ''}</p>
     </div>
     <div class="seg" role="group" aria-label="Network view">
-      <button type="button" data-action="net-mode" data-value="obligations" aria-pressed="${state.netMode === 'obligations'}">Obligations</button>
+      <button type="button" data-action="net-mode" data-value="obligations" aria-pressed="${state.netMode === 'obligations'}">Gross obligations</button>
       <button type="button" data-action="net-mode" data-value="after" aria-pressed="${state.netMode === 'after'}">After clearing</button>
     </div>
   </div>
@@ -267,13 +268,16 @@ function viewNetwork() {
   <div class="summary-band" aria-label="Network clearing summary">
     <div><span>Gross eligible obligations</span><strong>${money(p.gross)}</strong><small>${p.counts.included} obligations included</small></div>
     <div><span>Net liquidity required</span><strong>${money(p.netLiquidity)}</strong><small>Sum of every net payer's position</small></div>
-    <div><span>Liquidity reduction</span><strong>${namePct(p.reductionBps)}</strong><small>${money(p.reduction)} less than settling gross${p.counts.excluded ? ` · ${p.counts.excluded} obligations excluded` : ''}</small></div>
+    <div><span>Liquidity reduction</span><strong>${aggregatePct(p.reductionBps)}</strong><small>${state.lens === 'educator' ? money(p.reduction) + ' less than settling gross' : 'Aggregate figures are hidden in this lens'}${p.counts.excluded ? ` · ${p.counts.excluded} obligations excluded` : ''}</small></div>
   </div>
   ${cpRows.length ? `<div class="mini-table"><h3>Largest relationships for ${esc(co.name)}</h3><div class="table-scroll"><table class="data-table"><thead><tr><th scope="col">Counterparty</th><th scope="col">Relationship</th><th scope="col">You owe</th><th scope="col">Owed to you</th><th scope="col">Net</th></tr></thead><tbody>${cpRows.map((c) => `<tr><td>${esc(c.name)}</td><td>${esc(c.relation)}</td><td class="num">${money(c.owe, co.id)}</td><td class="num">${money(c.owed, co.id)}</td><td class="num">${c.net > 0 ? 'You are owed ' + money(c.net, co.id) : c.net < 0 ? 'You owe ' + money(-c.net, co.id) : 'Square'}</td></tr>`).join('')}</tbody></table></div><p class="view-foot"><button type="button" class="link-btn" data-go="counterparties">All counterparties</button> · <button type="button" class="link-btn" data-go="obligations">Open the obligations ledger</button></p></div>` : ''}
   `;
 }
 
 function namePct(bps) { return M.formatBps(bps); }
+// Aggregate liquidity figures (network gross, net requirement, reduction %) are not visible to a single
+// participant or to a public observer in this demonstration — only the educator lens shows the whole dataset.
+function aggregatePct(bps) { return state.lens === 'educator' ? M.formatBps(bps) : 'Confidential'; }
 function recordMove(record, id) { return record ? record.movements.find((m) => m.id === id) || { paid: 0, received: 0, before: 0, after: 0 } : null; }
 function excludedForCompany(vp, id) {
   if (vp.settled) return vp.record.excludedCount;
@@ -376,21 +380,21 @@ function viewPositionsView() {
   <div class="summary-band">
     <div><span>Gross eligible obligations</span><strong>${money(p.gross)}</strong><small>What the network would settle if every invoice were paid in full</small></div>
     <div><span>Net liquidity required</span><strong>${money(p.netLiquidity)}</strong><small>Sum of the net payers' positions</small></div>
-    <div><span>Liquidity reduction</span><strong>${namePct(p.reductionBps)}</strong><small>${money(p.reduction)} less cash required for this window</small></div>
+    <div><span>Liquidity reduction</span><strong>${aggregatePct(p.reductionBps)}</strong><small>${state.lens === 'educator' ? money(p.reduction) + ' less cash required for this window' : 'Aggregate figures are hidden in this lens'}</small></div>
     <div><span>Your company, ${esc(co.short || co.name)}</span><strong>${netText(row)}</strong><small>${row.netPayable > 0 ? `Offsets ${money(ownReduction, co.id)} of ${money(row.payable, co.id)} gross payables` : row.netReceivable > 0 ? 'No funding needed — you are a net receiver' : 'Payables and receivables match exactly'}</small></div>
   </div>
   <div class="card view-card">
     <h3>Gross obligations against required liquidity</h3>
-    <div class="compare-bars" role="img" aria-label="Gross eligible obligations ${money2(p.gross)} compared with net liquidity required ${money2(p.netLiquidity)}">
+    ${state.lens === 'educator' ? `<div class="compare-bars" role="img" aria-label="Gross eligible obligations ${money2(p.gross)} compared with net liquidity required ${money2(p.netLiquidity)}">
       <div class="cbar"><span class="cbar__label">Gross eligible</span><div class="cbar__track"><div class="cbar__fill cbar__fill--gross" style="width:100%"></div></div><span class="cbar__value">${money(p.gross)}</span></div>
       <div class="cbar"><span class="cbar__label">After netting</span><div class="cbar__track"><div class="cbar__fill cbar__fill--net" style="width:${p.gross ? Math.max(1.5, (100 * p.netLiquidity) / p.gross).toFixed(2) : 0}%"></div></div><span class="cbar__value">${money(p.netLiquidity)}</span></div>
-    </div>
+    </div>` : '<p class="view-note">Network-wide liquidity figures are hidden in the selected-company and public-observer lenses. Your own position above is what a participant sees. Switch to the Educator lens to compare gross obligations with the network’s required liquidity.</p>'}
     <p class="view-note">Netting reduces the liquidity that must be available at settlement; it does not forgive debt. Included obligations are discharged in full through the clearing treasury, and every net position is derived from obligations approved for this window.</p>
   </div>
   <div class="card card--flush view-card">
     <div class="card__pad"><h3>Participant positions</h3><p class="view-sub">Sorted by net payable. Select a company to view its side of the network.</p></div>
     <div class="table-scroll"><table class="data-table data-table--positions"><thead><tr><th scope="col">Company</th><th scope="col">Payables</th><th scope="col">Receivables</th><th scope="col">Net position</th><th scope="col">Share of gross</th><th scope="col"><span class="sr-only">Action</span></th></tr></thead><tbody>
-      ${sorted.map((r) => `<tr class="${r.id === state.company ? 'is-selected-row' : ''}"><td><strong>${esc(r.name)}</strong>${r.id === state.company ? ' <span class="you-tag">viewing</span>' : ''}</td><td class="num">${money(r.payable, r.id)}</td><td class="num">${money(r.receivable, r.id)}</td><td class="num net-cell net-cell--${netKind(r)}">${netText(r)}</td><td class="bar-cell"><span class="mini-bar" aria-hidden="true"><span style="width:${Math.max(1, Math.round((100 * r.payable) / maxPay))}%"></span></span></td><td><button type="button" class="link-btn" data-action="select-company" data-company="${r.id}">View</button></td></tr>`).join('')}
+      ${sorted.map((r) => `<tr class="${r.id === state.company ? 'is-selected-row' : ''}"><td><strong>${esc(r.name)}</strong>${r.id === state.company ? ' <span class="you-tag">viewing</span>' : ''}</td><td class="num">${money(r.payable, r.id)}</td><td class="num">${money(r.receivable, r.id)}</td><td class="num net-cell net-cell--${netKind(r)}">${netText(r)}</td><td class="bar-cell">${state.lens === 'educator' ? `<span class="mini-bar" aria-hidden="true"><span style="width:${Math.max(1, Math.round((100 * r.payable) / maxPay))}%"></span></span><span class="pct-text">${p.gross ? ((100 * r.payable) / p.gross).toFixed(1) : '0.0'}% of gross</span>` : '—'}</td><td><button type="button" class="link-btn" data-action="select-company" data-company="${r.id}">View</button></td></tr>`).join('')}
     </tbody></table></div>
   </div>
   <div class="cta-row">
@@ -425,6 +429,7 @@ function viewTreasury() {
     <div><span>Held by net payers</span><strong>${money(tr.payers.reduce((a, r) => a + r.available, 0))}</strong><small>Simulated available balance of the payers</small></div>
     <div><span>${tr.ready ? 'Funding status' : 'Shortfall'}</span><strong>${tr.ready ? 'Fully funded' : money(tr.totalShortfall)}</strong><small>${tr.ready ? 'Every net payer can cover its position' : tr.payers.filter((r) => r.shortfall > 0).length + ' net payer' + (tr.payers.filter((r) => r.shortfall > 0).length > 1 ? 's are' : ' is') + ' short — settlement stays blocked'}</small></div>
   </div>
+  ${!tr.ready ? `<p class="short-callout" role="note"><strong>Shortfall to resolve:</strong> ${tr.payers.filter((r) => r.shortfall > 0).map((r) => `${esc(r.name)} (${money(r.shortfall, r.id)})`).join(' and ')}. Add simulated funding in the highlighted rows below; settlement stays blocked until every one is covered.</p>` : ''}
   <div class="card card--flush view-card">
     <div class="card__pad"><h3>Participant funding requirements</h3><p class="view-sub">Companies with a net payable position must hold at least that amount. Net receivers need no funding and are credited at settlement. ClearZero does not lend, finance or advance funds to participants.</p></div>
     <div class="table-scroll"><table class="data-table"><thead><tr><th scope="col">Company</th><th scope="col">Net payable</th><th scope="col">Available simulated funds</th><th scope="col">Shortfall</th><th scope="col">Simulated funding</th></tr></thead><tbody>
@@ -644,24 +649,26 @@ function viewConfidentiality() {
   const co = company();
   const lensLabel = state.lens === 'educator' ? 'Educator — all simulated data' : state.lens === 'company' ? `Selected company (${co.name})` : 'Public observer';
   const cells = (v) => `<td>${esc(v)}</td>`;
+  // Columns 2–4 describe the live protocol. Column 5 describes what this demonstration's educator lens shows.
   const rows = [
-    ['Participant names and sectors', 'Visible', 'Visible', 'Visible', 'Visible'],
-    ['Who owes whom (obligation direction)', 'Visible', 'Visible', 'Visible', 'Visible'],
-    ['Invoice reference, dates and description', 'Visible in this simulation; not all of this is public on-chain', 'Hidden', 'Visible for own obligations', 'Visible in this simulation'],
-    ['Invoice amounts', 'Encrypted — only authorised parties', 'Hidden', 'Visible for own obligations', 'Visible in this simulation'],
-    ['Your company’s totals and net position', 'Encrypted — only authorised parties', 'Hidden', 'Visible', 'Visible'],
-    ['Another company’s position', 'Encrypted — only authorised parties', 'Hidden', 'Hidden', 'Visible in this simulation'],
-    ['Funding deposits and withdrawals', 'Public transfer visible; vault balances encrypted', 'Visible', 'Visible for own company', 'Visible in this simulation'],
+    ['Participant names and sectors', 'Public', 'Public', 'Visible', 'Visible'],
+    ['Who owes whom (obligation direction)', 'Public', 'Public', 'Visible', 'Visible'],
+    ['Invoice reference, dates and commercial description', 'Not public — only an invoice commitment is stored', 'Hidden', 'Visible for own obligations', 'Visible'],
+    ['Invoice amounts', 'Encrypted', 'Hidden', 'Visible for own obligations', 'Visible'],
+    ['Your company’s totals and net position', 'Encrypted', 'Hidden', 'Visible with a signed permit', 'Visible'],
+    ['Another company’s position', 'Encrypted', 'Hidden', 'Hidden', 'Visible'],
+    ['Funding deposits and withdrawals', 'Public transfers; vault balances encrypted', 'Public transfers; balances hidden', 'Own transfers and balance', 'Visible'],
     ['Settlement feasibility (one bit: funded or not)', 'Public', 'Public', 'Public', 'Public'],
-    ['Which organisations are in the clearing network', 'Visible', 'Visible', 'Visible', 'Visible'],
+    ['Which organisations are in the clearing network', 'Public', 'Public', 'Public', 'Visible'],
   ];
   return `
   <div class="view-head"><div><h2 tabindex="-1">Who can see what?</h2>
     <p class="view-sub">Confidential clearing lets a company join a network without exposing its whole book. The visibility lens at the top masks this display to show the commercial principle; masking on screen is educational and is not evidence of cryptographic privacy. The live protocol's privacy comes from encrypted computation, access control and signed decryption permits on-chain.</p></div></div>
   <div class="card card--flush view-card">
-    <div class="table-scroll"><table class="data-table conf-table"><thead><tr><th scope="col">Information</th><th scope="col">Public observer</th><th scope="col">Another participant</th><th scope="col">Your company</th><th scope="col">Live protocol (implemented)</th></tr></thead><tbody>
+    <div class="table-scroll"><table class="data-table conf-table"><thead><tr><th scope="col">Information</th><th scope="col">Live · public observer</th><th scope="col">Live · another participant</th><th scope="col">Live · your company</th><th scope="col">This simulation · educator view</th></tr></thead><tbody>
       ${rows.map((r) => `<tr><td><strong>${esc(r[0])}</strong></td>${r.slice(1).map((c) => cells(c)).join('')}</tr>`).join('')}
     </tbody></table></div>
+    <p class="card__pad view-note">The first three data columns describe the live on-chain protocol. The last column is what this fictional demonstration shows in its Educator lens; the visibility selector at the top masks the screen for the company and public-observer perspectives, but those columns are not claims about the live protocol.</p>
   </div>
   <div class="two-panel">
     <div class="card view-card"><h3>Why a distributor cares</h3><p>${esc(co.name)} can take part in a clearing network without every other company learning which suppliers it uses, what it pays each of them, or which customers owe it money. Its counterparties learn only what concerns their own relationship; netting tells each participant its own position and the single fact of whether the round is funded.</p><p class="view-note">The visibility lens currently set is: <strong>${esc(lensLabel)}</strong>. Switch it above to see the same network as a participant or as a public observer.</p></div>

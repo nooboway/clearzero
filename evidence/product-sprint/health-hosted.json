@@ -1,0 +1,193 @@
+{
+  "base": "https://clearzero-network-rc.vercel.app",
+  "checkedAt": "2026-12-24T17:06:49.026Z",
+  "commit": "954966ddcfc08aa56a4a4eff5bf622a6a13edac8",
+  "results": [
+    {
+      "group": "core",
+      "name": "page /",
+      "ok": true,
+      "detail": "status 200 · 31007 bytes · marker present"
+    },
+    {
+      "group": "core",
+      "name": "page /app",
+      "ok": true,
+      "detail": "status 200 · 9272 bytes · marker present"
+    },
+    {
+      "group": "core",
+      "name": "page /live",
+      "ok": true,
+      "detail": "status 200 · 23582 bytes · marker present"
+    },
+    {
+      "group": "core",
+      "name": "page /evidence",
+      "ok": true,
+      "detail": "status 200 · 20005 bytes · marker present"
+    },
+    {
+      "group": "core",
+      "name": "page /protocol",
+      "ok": true,
+      "detail": "status 200 · 19387 bytes · marker present"
+    },
+    {
+      "group": "core",
+      "name": "page /docs",
+      "ok": true,
+      "detail": "status 200 · 18479 bytes · marker present"
+    },
+    {
+      "group": "core",
+      "name": "page /about",
+      "ok": true,
+      "detail": "status 200 · 13909 bytes · marker present"
+    },
+    {
+      "group": "core",
+      "name": "page /treasury.html",
+      "ok": true,
+      "detail": "status 200 · 3012 bytes · marker present"
+    },
+    {
+      "group": "core",
+      "name": "page /funding.html",
+      "ok": true,
+      "detail": "status 200 · 2556 bytes · marker present"
+    },
+    {
+      "group": "core",
+      "name": "compatibility /live?asset=tidepool",
+      "ok": true,
+      "detail": "status 200 · tidepool mode markup present"
+    },
+    {
+      "group": "core",
+      "name": "invalid route returns branded 404",
+      "ok": true,
+      "detail": "status 404"
+    },
+    {
+      "group": "core",
+      "name": "release manifest",
+      "ok": true,
+      "detail": "commit 954966d · 61 files"
+    },
+    {
+      "group": "core",
+      "name": "hash index.html",
+      "ok": true,
+      "detail": "e99af0107acf"
+    },
+    {
+      "group": "core",
+      "name": "hash home.js",
+      "ok": true,
+      "detail": "2142cd772eee"
+    },
+    {
+      "group": "core",
+      "name": "hash site.css",
+      "ok": true,
+      "detail": "0594e5946d48"
+    },
+    {
+      "group": "core",
+      "name": "hash app.html",
+      "ok": true,
+      "detail": "672bd0048554"
+    },
+    {
+      "group": "core",
+      "name": "hash app.js",
+      "ok": true,
+      "detail": "30782a21bc8e"
+    },
+    {
+      "group": "core",
+      "name": "hash app.css",
+      "ok": true,
+      "detail": "e0107f2dfee3"
+    },
+    {
+      "group": "core",
+      "name": "hash live.html",
+      "ok": true,
+      "detail": "5f7e1fc34b24"
+    },
+    {
+      "group": "core",
+      "name": "hash live.js",
+      "ok": true,
+      "detail": "f847ca56a56a"
+    },
+    {
+      "group": "core",
+      "name": "hash evidence.js",
+      "ok": true,
+      "detail": "cde21ba47bd0"
+    },
+    {
+      "group": "core",
+      "name": "hash fhe-manifest.json",
+      "ok": true,
+      "detail": "6040fe936cfd"
+    },
+    {
+      "group": "core",
+      "name": "hash protocol.html",
+      "ok": true,
+      "detail": "6fbed8f1aabf"
+    },
+    {
+      "group": "core",
+      "name": "hash evidence.html",
+      "ok": true,
+      "detail": "bf429f580980"
+    },
+    {
+      "group": "core",
+      "name": "hash docs.html",
+      "ok": true,
+      "detail": "de5282559f3d"
+    },
+    {
+      "group": "core",
+      "name": "hash about.html",
+      "ok": true,
+      "detail": "693d886c91d3"
+    },
+    {
+      "group": "core",
+      "name": "FHE manifest metadata",
+      "ok": true,
+      "detail": "sdk 0.14.9 · host 97 · key 0x04000000…"
+    },
+    {
+      "group": "optional",
+      "name": "BSC testnet RPC (round reads)",
+      "ok": false,
+      "detail": "fetch failed"
+    },
+    {
+      "group": "optional",
+      "name": "Sepolia RPC (FHE key verification)",
+      "ok": true,
+      "detail": "ethereum-sepolia-rpc.publicnode.com · chainId 0xaa36a7"
+    },
+    {
+      "group": "optional",
+      "name": "Zama relayer reachability",
+      "ok": true,
+      "detail": "HTTP 404"
+    },
+    {
+      "group": "optional",
+      "name": "Tidepool discovery API (historical workspace)",
+      "ok": false,
+      "detail": "fetch failed"
+    }
+  ]
+}

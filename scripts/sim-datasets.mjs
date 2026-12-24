@@ -9,7 +9,7 @@ fs.mkdirSync('frontend/sim/data', { recursive: true });
 fs.mkdirSync('evidence/product-sprint/datasets', { recursive: true });
 
 const CUTOFF = '2026-12-31';
-const window = { id: 'W-2026-12', label: 'December clearing window', cutoffDate: CUTOFF, settlementDate: '2027-01-02', status: 'open' };
+const window = { id: 'W-' + CUTOFF, label: 'December clearing window', cutoffDate: CUTOFF, settlementDate: '2027-01-02', status: 'open' };
 
 // ------------------------------------------------------------------ Scenario A — hand-authored 10-company network
 const orgsA = [

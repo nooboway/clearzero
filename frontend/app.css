@@ -234,6 +234,9 @@
 .bar-cell{width:120px}
 .mini-bar{display:block;height:7px;background:var(--mint-soft);border:1px solid var(--mint-line);min-width:80px}
 .mini-bar span{display:block;height:100%;background:var(--forest)}
+.pct-text{display:block;margin-top:3px;font-size:.72rem;color:var(--muted);white-space:nowrap}
+.short-callout{border:1px solid #e2d2a4;background:var(--gold-soft);padding:10px 14px;border-radius:var(--r);font-size:.88rem;line-height:1.45;color:var(--ink-soft);margin:12px 0 0;max-width:none}
+.short-callout strong{color:var(--ink)}
 
 /* treasury funding inputs */
 .fund-inline{display:flex;gap:6px;flex-wrap:wrap;align-items:center}

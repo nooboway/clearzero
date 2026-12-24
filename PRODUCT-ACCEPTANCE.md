@@ -69,7 +69,26 @@ Remaining friction observed in self-review: at 390 px the network figure require
 
 ### 3.1 Independent reviewer pass
 
-See §10 (recorded after the hosted preview is deployed; an agent with no implementation context receives only the preview URL and the task of understanding and using the application).
+A general-purpose agent with **no implementation context** was given only the hosted preview URL (build of `954966d`) and asked to understand and use the product without reading any documentation. Full report: `evidence/product-sprint/independent-review.md`.
+
+What it independently established:
+- From the first screen: a B2B clearing/netting network for businesses that owe one another; identified the finance/treasury audience and the simulation/testnet labels.
+- On `/app` without help: Corvus Distribution, 7 counterparties, $200,000.00 owed, $145,000.00 due, pays $55,000.00, treasury $95,000; network $825,000.00 gross → $432,000.00 net (47.64%, $393,000.00 less).
+- Completed the default lifecycle itself: 39 included → calculated → 4 net payers, $432,000 required, $547,000 held, fully funded → settled 39 obligations / $825,000, record `SET-…` → reconciled $0 outstanding, Corvus paid $55,000, treasury $95,000 → $40,000.
+- Found and resolved the shortfall scenario: $33,000 across Kilnsey Packaging ($25,000 short of $228,000, with $203,000 available) and Hollin Pharmacies ($8,000 short of $199,000, with $191,000 available); confirmed settlement was blocked and the button disabled before funding; after both fundings settled 34 obligations / $1,724,500 and reconciled 18 outstanding / $1,091,500.
+- Distinguished simulation from live without prompting; on `/live` read the recorded official round (Settled, 3/3 approvals, version 2, block 150381525, vault `0xf6de…58CD`), saw the missing-wallet message, and understood the 2–5 member / 20 obligation limit.
+- Explained the confidentiality split correctly from the Confidentiality view and `/protocol`.
+
+Issues the reviewer found — all fixed after `954966d`, each covered by a new automated assertion in `scripts/product-app-check.mjs` (details in `independent-review.md`):
+1. The confidentiality table mislabelled its live-protocol column and said amounts were “Visible in this simulation” under “Live protocol (implemented)” → columns are now `Live · public observer`, `Live · another participant`, `Live · your company`, `This simulation · educator view`, with corrected live values and a note.
+2. The public-observer lens still showed the 47.64% reduction and $393,000, and arrow thickness still encoded relative amounts → aggregate percentage/reduction hidden outside the educator lens, bar chart replaced by a note, all arrows one width in the public lens.
+3. Step labels read as visited pages (“Done”; “Start here” persisted after settlement) → condition labels “Complete / Needs funding / Start here / Pending”; all six read “Complete” after settlement.
+4. “Obligations” meant both the network mode and the ledger → the network toggle is now “Gross obligations”; the ledger stays “Obligations ledger”.
+5. Default and shortfall settlement ids differed (`SET-W-2026-12` vs `SET-W-2026-12-31`) → all datasets use window id `W-2026-12-31`.
+6. “Share of gross” bars had no numbers → percentage shown beside each bar (educator lens only; masked otherwise).
+7. Shortfall funding controls were buried in rows → a “Shortfall to resolve” callout names each short payer and amount above the table.
+
+Remaining friction the reviewer reported and that was **not** changed: the homepage is long; three navigation layers (clearing steps, ledger/context row, network toggle) compete; `/live` stays thin after reading a round (no public member list or obligation view). These are recorded in §9 as known limitations rather than silently dropped. This was one independent reviewer on the pre-fix build, not a usability study with a representative sample; the fixes were verified by automated checks on the subsequent build, not by a second independent session.
 
 ## 4. Visual and accessibility acceptance
 

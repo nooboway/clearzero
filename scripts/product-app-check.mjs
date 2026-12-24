@@ -144,8 +144,12 @@ try {
   await page.click('#stepRail [data-view="network"]');
   await waitH2(page, 'Corvus Distribution');
   assert((await txt(page, '.position-panel')).includes('Payables Confidential'), 'public lens hides amounts');
-  assert((await txt(page, '.summary-band')).includes('Confidential'), 'public lens hides network totals');
+  const pubBand = await txt(page, '.summary-band');
+  assert(pubBand.includes('Confidential'), 'public lens hides network totals');
+  assert(!pubBand.includes('47.64%') && !pubBand.includes('$825,000') && !pubBand.includes('$393,000'), 'public lens must not leak reduction or aggregate totals: ' + pubBand);
   assert(await page.locator('.net-pill').count() === 0, 'public lens renders no amount labels');
+  const widths = await page.locator('.net-edge').evaluateAll((els) => [...new Set(els.map((e) => e.getAttribute('stroke-width')))]);
+  assert.equal(widths.length, 1, 'public lens uses a single edge width so relative amounts cannot be inferred');
   await shot(page, '05-app-public-lens-desktop', false);
   await page.selectOption('#lensSelect', 'company');
   assert((await txt(page, '.position-panel')).includes('Payables $200,000.00'), 'company lens shows own amounts');
@@ -155,7 +159,13 @@ try {
   await waitH2(page, 'Clearing statement');
   await shot(page, '06-app-positions-company-lens-desktop', false);
   assert((await txt(page, '.data-table--positions')).includes('Confidential'), 'other companies masked in company lens');
+  assert.equal(await page.locator('.compare-bars').count(), 0, 'aggregate bar chart hidden outside educator lens');
   await page.selectOption('#lensSelect', 'educator');
+  await page.click('#stepRail [data-view="confidentiality"]');
+  const confText = await txt(page, '#view');
+  for (const h of ['Live · public observer', 'Live · another participant', 'Live · your company', 'This simulation · educator view']) assert(confText.includes(h), 'confidentiality column heading: ' + h);
+  assert(!confText.includes('Visible in this simulation'), 'old mislabelled live-protocol cells removed');
+  assert(confText.includes('first three data columns describe the live on-chain protocol'), 'confidentiality table note present');
 
   // reset to a clean state, then run the lifecycle with the primary buttons
   await page.click('#resetBtn');
@@ -181,6 +191,8 @@ try {
   await waitH2(page, 'Reconciliation');
   const recSum = await txt(page, '.summary-band');
   assert(recSum.includes('Settled in this window $825,000.00') && recSum.includes('39 obligations') && recSum.includes('Outstanding $0.00'), 'reconciliation totals: ' + recSum);
+  assert((await txt(page, '#view')).includes('SET-W-2026-12-31'), 'settlement record id uses the consistent window id');
+  assert.deepEqual(await page.locator('.step-rail__group').first().locator('.step-btn__state').allTextContents(), ['Complete', 'Complete', 'Complete', 'Complete', 'Complete', 'Complete'], 'after settlement all steps report a completed condition');
   await shot(page, '10-app-reconciliation-desktop', true);
   // obligations are locked after settlement
   await page.click('#stepRail [data-view="obligations"]');
@@ -216,6 +228,8 @@ try {
     await waitH2(page, 'Can every net payer');
     const before = await txt(page, '.summary-band');
     assert(before.includes('$33,000.00'), 'shortfall is $33,000: ' + before);
+    const callout = await txt(page, '.short-callout');
+    assert(callout.includes('Shortfall to resolve') && callout.includes('$25,000.00') && callout.includes('$8,000.00'), 'shortfall callout names the short payers and amounts: ' + callout);
     assert.equal(await page.locator('[data-action="fund"]').count(), 2, 'two short payers');
     await shot(page, '12-shortfall-treasury-desktop', true);
     // settlement is blocked while shortfall exists

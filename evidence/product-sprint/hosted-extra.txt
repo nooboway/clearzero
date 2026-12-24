@@ -1,0 +1,13 @@
+PASS header x-content-type-options · nosniff
+PASS header referrer-policy · strict-origin-when-cross-origin
+PASS header permissions-policy · camera=(), microphone=(), geolocation=()
+PASS header /fhe-manifest.json cache-control · no-store
+PASS legacy /#case → https://clearzero-network-rc.vercel.app/evidence
+PASS legacy /#live → https://clearzero-network-rc.vercel.app/live
+PASS deep link /evidence#shortfall
+PASS invalid route → HTTP 404 branded page
+PASS hosted /app: 10-company network, Corvus $200,000 / $145,000 / pays $55,000, no wallet controls
+PASS hosted homepage network hero and after-clearing toggle
+PASS hosted /live?asset=tidepool: historical Tidepool vault bound, no simulation content
+PASS previous preview (299bc72) and existing production still served unchanged
+PASS no uncaught page errors during hosted navigation
