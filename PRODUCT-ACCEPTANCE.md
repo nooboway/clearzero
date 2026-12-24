@@ -131,11 +131,11 @@ The two earlier phases' regression suites (contract, reference, final-sprint bro
 | Route | Performance median (runs) | Accessibility | Best practices | SEO | LCP | TBT | CLS | Transfer |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
 | `/` (commercial homepage) | **98** (98, 98, 98) | 100 | 100 | 100 | 2.3 s | 0 ms | 0 | 233 KB |
-| `/app` (simulation workspace) | **93** (94, 93, 81) | 100 | 100 | 100 | 2.6 s | 140 ms | 0.053 | 275 KB |
+| `/app` (simulation workspace) | **92** (94, 92, 82) | 100 | 100 | 100 | 2.6 s | 110 ms | 0.053 | 277 KB |
 | `/live` (live testnet workspace) | **96** (96, 96, 96) | 100 | 100 | 100 | 2.4 s | 0 ms | 0.015 | 211 KB |
 | `/evidence` | **98** (98, 98, 97) | 100 | 100 | 100 | 2.1 s | 20 ms | 0.018 | 194 KB |
 
-- Previous sprint local medians for comparison: `/` 95, `/evidence` 98, old combined workspace route 98. The new `/app` adds a 103 KB application bundle and 24 KB product stylesheet; its mobile performance median is 93 with one run at 81, and its LCP (2.6 s) is 0.1 s above the 2.5 s “where practical” target on the uncompressed preview server. Recorded honestly; not tuned further at the cost of the workspace.
+- Previous sprint local medians for comparison: `/` 95, `/evidence` 98, old combined workspace route 98. The new `/app` adds a 103 KB application bundle and 24 KB product stylesheet; its mobile performance median is 92 (runs 94, 92, 82), and its LCP (2.6 s) is 0.1 s above the 2.5 s “where practical” target on the uncompressed preview server. Recorded honestly; not tuned further at the cost of the workspace. These local medians were re-measured on the final code after the reviewer fixes (`/live` and `/evidence` are unchanged by those fixes and retain their earlier runs).
 - `/app` and `/` load **no** viem, ABI or FHE code; `/app` makes zero external requests; the FHE SDK and viem remain lazy on `/live`. Homepage `home.js` is ~26 KB (model + renderer + Scenario A); larger datasets are dynamic chunks.
 - Raw JSON: `evidence/product-sprint/lighthouse/local-*.json`, summary `local-summary.json`. Hosted numbers are in §10.
 
@@ -157,7 +157,30 @@ The two earlier phases' regression suites (contract, reference, final-sprint bro
 - Live protocol limits: 2–5 members, 20 obligations per round — the 10–100 company simulation is not live capacity (`PRODUCT-SCALABILITY.md`).
 - Funded wallet write path not freshly executed this sprint; manual screen-reader and colour-vision checks not run.
 - `/app` LCP 2.6 s on local mobile throttling (target ≤2.5 s); wide-network exploration on mobile relies on scroll-within-card plus the counterparties/obligations tables.
+- Independent-reviewer friction left unchanged: the homepage is long before the primary application action; three navigation layers (clearing steps, ledger/context row, network mode toggle) compete for attention; `/live` stays thin after reading a round (no public member list or obligation view). Recorded as P2, not silent omissions.
 
-## 10. Hosted preview acceptance and independent reviewer pass
+## 10. Hosted preview acceptance
 
-_Pending — recorded after deployment of this commit to an isolated preview._
+**Preview:** `https://clearzero-network-rc.vercel.app` — isolated Vercel project `clearzero-network-rc`, final deployment from clean clone of commit **`d868508272545d2190f25364d6d2aa316862baec`** (`clearzero-network-72s16jb4a-nooboway.vercel.app`); an earlier deployment of `954966d` was replaced within the same project after the review fixes. Previous preview `clearzero-final-rc.vercel.app` (`299bc72`) and existing production `clearzero-bsc-4e80713f.vercel.app` were verified untouched.
+
+| Hosted check (final commit `d868508`) | Result | Evidence |
+|---|---|---|
+| `accept-browser.mjs https://clearzero-network-rc.vercel.app` | **exit 0 · 20 PASS / 0 FAIL · 62/62 manifest entries hash-matched** (release.json + 61 artifacts) | `evidence/product-sprint/hosted-accept-browser.txt` |
+| Hosted `product-check.mjs` | PASS 1440 / 390 / 320 (network hero and after-clearing toggle, 63 receipts, live lazy preparation, simulation client-free) | `evidence/product-sprint/hosted-product-check.txt` |
+| Hosted redirects, headers, content | ALL PASS — security headers, `no-store` FHE manifest, `/#case` → `/evidence`, `/#live` → `/live`, deep link `/evidence#shortfall`, branded 404, `/app` 10-node network with Corvus $200,000 / $145,000 / pays $55,000 and no wallet controls, homepage toggle, `/live?asset=tidepool` historical vault, previous preview/production unchanged, no page errors | `evidence/product-sprint/hosted-extra.txt` |
+| Hosted `health-check.mjs` | exit 0 on retry · **core 27/27 passed** (all pages incl. `/live`, compatibility `/live?asset=tidepool`, 404, manifest, 14 file hashes, FHE manifest metadata) · optional 0/4 on the final network attempt (external RPC/relayer/Tidepool probes failed transiently from the sprint machine; reported separately and non-fatal) | `evidence/product-sprint/hosted-health.txt`, `health-hosted.json` |
+| Live reads on hosted preview | Official round read from chain 97 (Settled, 3/3 approvals, version 2, block 150381525), Tidepool round (ctUSDC, 1/1 approvals), Privacy Pools pool "Sepolia ETH enabled", NEAR quote comparison | `hosted-accept-browser.txt` |
+| Clean clone of final commit | `d868508` cloned, fresh installs, compile + build → 61 artifacts, `release.json` commit `d868508`, identical to hosted manifest | this section, deploy log |
+
+**Hosted Lighthouse** (3 valid runs per route, medians; invalid runs discarded and retried because the sprint machine's network to Vercel was intermittently stalling — one run hit `NO_FCP`; therefore hosted medians carry real network noise):
+
+| Route | Hosted performance (runs) | A11y / BP / SEO | Hosted LCP | Hosted TBT | Hosted CLS | Transfer |
+|---|---|---|---:|---:|---:|---:|
+| `/` | **91** (83, 91, 99) | 100 / 100 / 100 | 1.7 s | 310 ms | 0 | 125 KB |
+| `/app` | **93** (87, 97, 93) | 100 / 100 / 100 | 1.6 s | 220 ms | 0.07 | 138 KB |
+| `/live` | **89** (89, 99, 88) | 100 / 100 / 100 | 1.5 s | 390 ms | 0 | 121 KB |
+| `/evidence` | **94** (95, 91, 94) | 100 / 100 / 100 | 1.8 s | 270 ms | 0 | 118 KB |
+
+The hosted Lighthouse runs were taken on the `954966d` deployment, immediately before the reviewer-driven masking/label fixes (which changed `app.js`, `network.mjs`, `app.css` and a button label; no loading structure changed). The network instability described above prevented a clean hosted re-measurement after the final redeploy; local Lighthouse was re-measured on the final code (§7). Raw JSON: `evidence/product-sprint/lighthouse/hosted-*.json`, `hosted-summary.json`.
+
+**Independent reviewer:** report and resolution table in `evidence/product-sprint/independent-review.md` and §3.1 above. Residual friction not changed: homepage length, three navigation layers, `/live` thin after reading a round.

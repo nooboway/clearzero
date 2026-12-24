@@ -2,7 +2,7 @@
   "label": "local",
   "base": "http://localhost:4175",
   "runsPerRoute": 3,
-  "measuredAt": "2026-12-24T16:33:52.501Z",
+  "measuredAt": "2026-12-24T17:46:30.756Z",
   "tool": "Lighthouse 12.2.1",
   "routes": {
     "home": {
@@ -36,7 +36,7 @@
           "seo": 100,
           "fcp": 1.7,
           "lcp": 2.3,
-          "tbt": 0,
+          "tbt": 20,
           "cls": 0,
           "speedIndex": 1.7,
           "transferKB": 233
@@ -56,17 +56,29 @@
       ]
     },
     "app": {
-      "performance": 93,
+      "performance": 92,
       "accessibility": 100,
       "bestPractices": 100,
       "seo": 100,
       "fcp": 2.1,
       "lcp": 2.6,
-      "tbt": 140,
+      "tbt": 110,
       "cls": 0.053,
       "speedIndex": 2.1,
-      "transferKB": 275,
+      "transferKB": 277,
       "runs": [
+        {
+          "performance": 92,
+          "accessibility": 100,
+          "bestPractices": 100,
+          "seo": 100,
+          "fcp": 2.2,
+          "lcp": 2.6,
+          "tbt": 170,
+          "cls": 0,
+          "speedIndex": 2.2,
+          "transferKB": 277
+        },
         {
           "performance": 94,
           "accessibility": 100,
@@ -77,31 +89,19 @@
           "tbt": 0,
           "cls": 0.053,
           "speedIndex": 2.1,
-          "transferKB": 275
+          "transferKB": 277
         },
         {
-          "performance": 93,
+          "performance": 82,
           "accessibility": 100,
           "bestPractices": 100,
           "seo": 100,
           "fcp": 2.1,
           "lcp": 2.6,
-          "tbt": 150,
-          "cls": 0,
-          "speedIndex": 2.1,
-          "transferKB": 275
-        },
-        {
-          "performance": 81,
-          "accessibility": 100,
-          "bestPractices": 100,
-          "seo": 100,
-          "fcp": 2.2,
-          "lcp": 2.6,
-          "tbt": 140,
+          "tbt": 110,
           "cls": 0.242,
-          "speedIndex": 2.2,
-          "transferKB": 275
+          "speedIndex": 2.1,
+          "transferKB": 277
         }
       ]
     },

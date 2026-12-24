@@ -1,13 +1,13 @@
 {
   "base": "https://clearzero-network-rc.vercel.app",
-  "checkedAt": "2026-12-24T17:06:49.026Z",
-  "commit": "954966ddcfc08aa56a4a4eff5bf622a6a13edac8",
+  "checkedAt": "2026-12-24T17:44:25.145Z",
+  "commit": "d868508272545d2190f25364d6d2aa316862baec",
   "results": [
     {
       "group": "core",
       "name": "page /",
       "ok": true,
-      "detail": "status 200 · 31007 bytes · marker present"
+      "detail": "status 200 · 31013 bytes · marker present"
     },
     {
       "group": "core",
@@ -73,19 +73,19 @@
       "group": "core",
       "name": "release manifest",
       "ok": true,
-      "detail": "commit 954966d · 61 files"
+      "detail": "commit d868508 · 61 files"
     },
     {
       "group": "core",
       "name": "hash index.html",
       "ok": true,
-      "detail": "e99af0107acf"
+      "detail": "f4661aee8826"
     },
     {
       "group": "core",
       "name": "hash home.js",
       "ok": true,
-      "detail": "2142cd772eee"
+      "detail": "3c66be63dedc"
     },
     {
       "group": "core",
@@ -103,13 +103,13 @@
       "group": "core",
       "name": "hash app.js",
       "ok": true,
-      "detail": "30782a21bc8e"
+      "detail": "b14463d91f97"
     },
     {
       "group": "core",
       "name": "hash app.css",
       "ok": true,
-      "detail": "e0107f2dfee3"
+      "detail": "bb4537a304f0"
     },
     {
       "group": "core",
@@ -174,14 +174,14 @@
     {
       "group": "optional",
       "name": "Sepolia RPC (FHE key verification)",
-      "ok": true,
-      "detail": "ethereum-sepolia-rpc.publicnode.com · chainId 0xaa36a7"
+      "ok": false,
+      "detail": "fetch failed"
     },
     {
       "group": "optional",
       "name": "Zama relayer reachability",
-      "ok": true,
-      "detail": "HTTP 404"
+      "ok": false,
+      "detail": "fetch failed"
     },
     {
       "group": "optional",

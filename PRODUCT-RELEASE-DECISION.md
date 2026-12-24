@@ -23,15 +23,16 @@ Local acceptance and hosted-preview acceptance both pass; the independent first-
 | Branch | `product/commercial-network` |
 | Remote branch | https://github.com/nooboway/clearzero/tree/product/commercial-network |
 | Base | `70d8f11e54c202e00f2602593187e77bd5703fb0` (`redesign/product-experience`; functional contracts base `9bdcdb3`) |
-| Implementation commit (deployed and hash-verified) | **`954966ddcfc08aa56a4a4eff5bf622a6a13edac8`** |
+| Initial preview commit (independent review + hosted Lighthouse build) | `954966ddcfc08aa56a4a4eff5bf622a6a13edac8` — deployed first, reviewed independently, superseded by the review-fix commit in the same isolated project |
+| **Implementation commit (final, deployed and hash-verified)** | **`d868508272545d2190f25364d6d2aa316862baec`** |
 | Hosted preview URL | **https://clearzero-network-rc.vercel.app** |
-| Vercel project / deployment | new isolated project `nooboway/clearzero-network-rc`; deployment `dpl_tyJtXjWTnKio7RVCgBY9GRLn9tz5` (`clearzero-network-bp97cap8y-nooboway.vercel.app`); Vercel labels the first deployment of a new project "production" within that project only |
+| Vercel project / deployment | new isolated project `nooboway/clearzero-network-rc`; final deployment `clearzero-network-72s16jb4a-nooboway.vercel.app` (earlier `dpl_tyJtXjWTnKio7RVCgBY9GRLn9tz5` for `954966d`); Vercel labels the first deployment of a new project "production" within that project only |
 | Previous hosted preview (untouched) | `https://clearzero-final-rc.vercel.app` — still serves `299bc72` |
 | Existing production (untouched) | `https://clearzero-bsc-4e80713f.vercel.app` — HTTP 200, original page |
 | Rollback | Preview is isolated; deleting it or rolling back its alias leaves previous preview and production unaffected. Future promotion rolls back via Vercel instant rollback to the frozen production deployment; no contracts or data involved. |
 | Final record commit (HEAD) | The documentation-only commit that appends hosted performance, the independent review and this record (see §9); it changes no application code |
 
-**Clean clone:** the branch was cloned at `954966d` from the local repository after confirming `git ls-remote origin refs/heads/product/commercial-network` returned the same SHA (a direct GitHub shallow clone also completed at that SHA; GitHub was intermittently resetting connections). Fresh `npm ci`, treasury install, `npm run compile` and `npm run build` produced `public-demo/` with `release.json` commit `954966d` and **61 artifacts**, matching the hosted manifest.
+**Clean clone:** both `954966d` and the final code commit `d868508` were cloned into fresh directories, installed from lockfiles, compiled and built (`public-demo/` with `release.json` commit **`d868508`** and **61 artifacts**, identical to the hosted manifest). GitHub was intermittently resetting connections during the sprint (one direct clone attempt failed, a shallow retry completed with the same SHA, and the final build clone was taken from the local repository after `git ls-remote` confirmed the remote branch ref was `d868508`).
 
 ## 3. Demonstration datasets (calculated, not chosen)
 
@@ -58,7 +59,7 @@ Scenario D excludes four pending, two disputed, three not-yet-due and two ring-f
 
 Structured self-review: `PRODUCT-ACCEPTANCE.md` §3 answers all eleven required questions from the rendered interface; every one is answered on the first screen or after one interaction.
 
-**Independent reviewer pass (no implementation context, hosted preview only):** see §9 — recorded verbatim after the reviewer finished.
+**Independent reviewer pass (no implementation context, hosted preview only):** the reviewer correctly identified the product, company position, network totals and completed the full lifecycle and shortfall scenario unaided, and found seven concrete defects (confidentiality table columns, public-lens leak, progress labels, naming ambiguity, window-id inconsistency, unlabelled share bars, buried shortfall controls) — all fixed and covered by new assertions; full report in §9.2 and `evidence/product-sprint/independent-review.md`.
 
 Honest remaining friction from the self-review: mobile network exploration requires scrolling the canvas inside its card (the same facts are in the panel and tables); the homepage is long and the “What am I looking at?” panel is collapsed by default; understanding the step rail as navigation is immediate for some visitors and takes one click for others.
 
@@ -79,16 +80,42 @@ Lighthouse 12.2.1, mobile emulation, 3-run median. Local = static preview withou
 
 | Route | Local perf (runs) | Hosted perf (runs) | A11y / BP / SEO | Local LCP / TBT / CLS | Hosted LCP / TBT / CLS |
 |---|---|---|---:|---|---|
-| `/` | **98** (98, 98, 98) | see §9 | 100 / 100 / 100 | 2.3 s / 0 ms / 0 | see §9 |
-| `/app` | **93** (94, 93, 81) | see §9 | 100 / 100 / 100 | 2.6 s / 140 ms / 0.053 | see §9 |
-| `/live` | **96** (96, 96, 96) | see §9 | 100 / 100 / 100 | 2.4 s / 0 ms / 0.015 | see §9 |
-| `/evidence` | **98** (98, 98, 97) | see §9 | 100 / 100 / 100 | 2.1 s / 20 ms / 0.018 | see §9 |
+| `/` | **98** (98, 98, 98) | **91** (83, 91, 99) | 100 / 100 / 100 | 2.3 s / 0 ms / 0 | 1.7 s / 310 ms / 0 |
+| `/app` | **92** (94, 92, 82) | **93** (87, 97, 93) | 100 / 100 / 100 | 2.6 s / 110 ms / 0.053 | 1.6 s / 220 ms / 0.07 |
+| `/live` | **96** (96, 96, 96) | **89** (89, 99, 88) | 100 / 100 / 100 | 2.4 s / 0 ms / 0.015 | 1.5 s / 390 ms / 0 |
+| `/evidence` | **98** (98, 98, 97) | **94** (95, 91, 94) | 100 / 100 / 100 | 2.1 s / 20 ms / 0.018 | 1.8 s / 270 ms / 0 |
+
+Hosted Lighthouse was measured on the `954966d` deployment (the reviewer-fix commit `d868508` changed masking/labels only; network instability from the sprint machine prevented a clean hosted re-measurement — one run returned `NO_FCP` and was discarded). Local medians were re-measured on the final code for `/` and `/app`; `/live` and `/evidence` were unchanged by the fixes. Hosted TBT is noisy for the same network reason (90–550 ms across runs).
 
 Raw JSON: `evidence/product-sprint/lighthouse/`. `/` and `/app` load no wallet, viem, ABI or FHE code and make zero external requests; `/app` mobile LCP (2.6 s local) is marginally above the 2.5 s “where practical” target — reported, not hidden. Accessibility: Lighthouse 100 on all four routes; `redesign-check.mjs` contrast pass 0 failures on seven pages; keyboard, skip link, focus and reduced-motion verified. **Not run:** manual screen-reader walkthrough, colour-vision simulation. Unvibe audit fixes: `PRODUCT-RESEARCH.md` §4 (0 gradients, 0 eyebrow labels, 0 thick side borders, 0 `transition: all`; two Lighthouse-detected a11y defects fixed before the record run).
 
 ## 9. Hosted acceptance, hosted performance and independent reviewer record
 
-_Appended by the final record commit after the hosted Lighthouse run and reviewer finished; see the text below._
+### 9.1 Hosted preview on the final commit `d868508`
+
+| Check | Result | Evidence |
+|---|---|---|
+| `accept-browser.mjs https://clearzero-network-rc.vercel.app` | **exit 0 · 20 PASS / 0 FAIL · 62/62 manifest entries hash-matched** | `evidence/product-sprint/hosted-accept-browser.txt` |
+| Hosted `product-check.mjs` | PASS 1440 / 390 / 320 | `evidence/product-sprint/hosted-product-check.txt` |
+| Hosted redirects, headers, content, boundaries | ALL PASS — `/#case` → `/evidence`, `/#live` → `/live`, deep link, branded 404, headers, `no-store` FHE manifest, hosted `/app` figures ($200,000 / $145,000 / pays $55,000, 10 nodes, no wallet controls), homepage toggle, `/live?asset=tidepool` vault, previous preview (`299bc72`) and production unchanged, no page errors | `evidence/product-sprint/hosted-extra.txt` |
+| Hosted `health-check.mjs` | exit 0 on retry · **core 27/27** · optional probes failed transiently from the sprint machine (non-fatal, reported separately) | `evidence/product-sprint/hosted-health.txt`, `health-hosted.json` |
+| Hosted Lighthouse (on `954966d` deployment; 3 valid runs per route) | `/` 91, `/app` 93, `/live` 89, `/evidence` 94 performance; accessibility/best-practices/SEO **100** on all four; LCP 1.5–1.8 s; CLS 0–0.07; TBT noisy (90–550 ms) | `evidence/product-sprint/lighthouse/hosted-summary.json` |
+| Live reads observed on hosted preview | Official round Settled / 3/3 approvals / v2 (block 150381525); Tidepool ctUSDC Settled / 1/1 approvals; Privacy Pools pool “Sepolia ETH enabled”; NEAR quote comparison | `hosted-accept-browser.txt` |
+
+Sprint-machine network to Vercel/GitHub/public RPC was intermittently failing during the hosted run (Vercel deploy `fetch failed` on two attempts, one Lighthouse `NO_FCP`, one health attempt failing all core fetches then passing 27/27 on retry). Failures were retried and results are reported as observed; they are not site defects — the independent reviewer browsed the hosted preview successfully throughout.
+
+### 9.2 Independent reviewer record
+
+A general-purpose agent with no implementation context received only `https://clearzero-network-rc.vercel.app/` (build `954966d`) and the task of understanding and using it without docs. Full verbatim report and resolution table: `evidence/product-sprint/independent-review.md`.
+
+- **Correctly understood without help:** what ClearZero is and who uses it; Corvus Distribution's position ($200,000.00 owed, $145,000.00 due, pays $55,000.00, treasury $95,000.00); the network totals ($825,000.00 → $432,000.00, 47.64%); completed eligibility → calculate → fund → settle → reconcile with the correct figures (39 obligations, 4 payers, fully funded, record created, $0 outstanding, Corvus treasury $95,000 → $40,000); found and resolved the $33,000 shortfall (Kilnsey Packaging $25,000, Hollin Pharmacies $8,000), confirmed settlement was blocked before funding and that 18 obligations remained outstanding after settlement; distinguished simulation from live and read the official round on `/live` without a wallet; explained the confidentiality split correctly.
+- **Seven concrete issues found and fixed after `954966d`** (each with a new assertion in `product-app-check.mjs`): mislabelled confidentiality columns; public-lens leak of the reduction percentage/$393,000 and edge thickness encoding amounts; progress labels reading as visited pages; “Obligations” naming ambiguity; inconsistent settlement-record ids for the same window; unlabelled share-of-gross bars; buried shortfall funding controls.
+- **Friction left unchanged and recorded as P2:** long homepage before the main action; three competing navigation layers; `/live` thin after reading a round (no public member/obligation view).
+- **Caveat:** one independent reviewer on the pre-fix build, not a representative usability study; fixes are verified by automated checks and the final hosted build, not by a second independent session.
+
+### 9.3 Clean-room / local record on the final code
+
+The final sequential suite (`node scripts/verify-suite.mjs`) passed **11/11 stages** on the post-review code (`failedStep: null`; logs in `evidence/product-sprint/local-suite/`): compile 2 s, contract tests 34 s (16 passing), reference tests 7 s (**38 passing**), build 5 s (61 artifacts), release integrity, product-check 20 s, product-boundaries 23 s, redesign-check 42 s, product-app-check 46 s, accept-browser 22 s (20/20), degradation-check 13 s. A fresh clone of `d868508` installed from lockfiles, compiled and built the same 61 artifacts that the hosted manifest reports.
 
 ## 10. Remaining issues by severity
 
