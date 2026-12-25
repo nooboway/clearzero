@@ -116,7 +116,15 @@ Loaded and executed in audit + build mode; record extended in `PRODUCT-RESEARCH.
 
 ## 11. Independent design review
 
-To be completed from the reviewer's response on the hosted preview — see §13 for the record and fixes.
+An independent reviewer (general agent, no implementation context) was given only the hosted preview URL and a set of first-time tasks (desktop 1440 × 950 and mobile 390 × 844, homepage, workspace, live workspace, one proof page; click companies, both toggles, the clearing steps and the visibility lenses). It did not read the repository. Its full response is summarised and dispositioned in §13.
+
+Headline verdict: the product and its purpose were understood within ten seconds; the transformation and the simulation/live separation were the best-executed parts; confidentiality copy was judged precise and not overstated. The three highest-impact defects were all real and are fixed in the final build:
+
+1. **Mobile homepage networks were cropped** (720 px SVGs inside 350 px overflow-hidden parents because of a legacy `min-width` from the previous network implementation). Fixed with a mobile rule in `network.css`; all three networks now fit at 390 and 320 and render the tall 640 × 840 composition. Covered by a new `product-check` assertion and re-captured.
+2. **`/evidence` claims table was broken on phones** (caption crushed into a 65 px column, 460 px table clipping mid-sentence). Fixed in `site.css` mobile rules; re-captured.
+3. **Public-observer lens leaked net-payer status** through the company picker ("Corvus Distribution — net payer"), the lede and a "Pays Confidential" phrase. Fixed: payer/receiver tails appear only in the educator lens, the lede and inspector text adapt per lens, "Withheld in this lens" replaces "Pays Confidential", and the simulated-treasury fact is hidden when amounts are. Covered by new assertions in `product-app-check`.
+
+Also fixed from the review: the double arrow on "Open Tarnwell in the workspace", truncated scenario names in the context bar, treasury marked "Complete" before settlement (now "Ready to fund", asserted), label collisions near the treasury in the net view (amount suffix removed from net-view labels, labels inside the bay omitted in large networks), and the awkward `Confidential required` string. The reviewer's remaining points — the live workspace's dense bordered sections and long mobile column, and silent horizontal scrolling of tables on phones — are recorded below as accepted limitations for the next pass rather than silently dropped.
 
 ## 12. Acceptance results
 
@@ -134,11 +142,40 @@ To be completed from the reviewer's response on the hosted preview — see §13 
   Recorded honestly: the homepage LCP (3.02 s) is above the 2.5 s "where practical" target on this local server because the hero network is rendered from a 51 KB dataset after script load; accessibility, best practices and SEO stay at 100. The previous local medians were home 95 / app 94. Files: `lighthouse/`.
 - **Scalability:** stress scenario (100 companies, 1,022 obligations) renders and computes within the app-check time budget (~145 ms reported in the product-app log); 100-company SVG uses uniform small nodes, no letters, labels only for the selected company.
 - **Accessibility:** skip link, single h1, landmarks, visible focus, `aria-pressed` on toggles, `aria-live` captions, keyboard-operable network nodes, reduced-motion parity; scripted contrast 0 failures.
-- **Release identity:** code commit and hosted deployment recorded in `PRODUCT-RELEASE-DECISION.md` after deployment; docs/evidence commit follows.
+- **Release identity:** final code commit **`c3a041eda3d0f911bebea8ec46800cae2e251e4b`**; hosted deployment `clearzero-network-huln97yyv-nooboway.vercel.app`, aliased to `https://clearzero-network-rc.vercel.app`, 67 artifacts, hosted `release.json` commit matched. Hosted checks on this commit: `accept-browser` 20 PASS / 0 FAIL with 68/68 manifest entries matched; `product-check` hosted PASS at 1440, 390 and 320; `health-check` core 27/27 · optional 4/4. Details in `PRODUCT-RELEASE-DECISION.md`.
 
 ## 13. Independent design review record
 
-To be completed.
+**Reviewer:** independent general-purpose agent, given only `https://clearzero-network-rc.vercel.app` and representative tasks; instructed not to read repository files or source, and to judge only what was rendered. Reviewed the deployment of `3893d33` (before the reviewer fixes below).
+
+**What the reviewer said (abridged, verbatim points):**
+- *What it does:* "In 10 seconds: a B2B clearing network that lets interconnected companies settle only net differences — $6.64M gross becomes $3.38M needed, releasing 49.09% liquidity." After exploring, it correctly described eligibility → net positions → treasury → settlement → reconciliation and the separate 2–5 member, ≤20-obligation encrypted testnet prototype.
+- *Distinctive:* "reads as a specific clearing product, not a rebranded DeFi dashboard"; proof pages "unusually candid about limits and unaudited status"; "cream/dark-green editorial styling is deliberate and coherent."
+- *Network:* many-to-many readable when used, but "statically, the 27-company gross graph is a hairball"; net mode clearer; "the treasury box covers the Corvus node/label in /app's net view."
+- *Gross-to-net:* numbers immediate; correctly understood that obligations remain outstanding until settlement and are then discharged in full; on `/app` the explanation sits below a cluttered graph.
+- *Professional vs generic:* mostly professional; `/live` weakest ("ten near-identical bordered sections… generic dashboard"); Public observer repeated "Pays Confidential" and "feels mechanical".
+- *Broken/awkward:* mobile homepage networks cropped; mobile `/evidence` caption/table broken; public-observer picker/lede leak; double arrow; Treasury "Complete" immediately after calculation; scenario select truncation; silent horizontal scroll on the mobile relationships table.
+- *Simulation vs live:* "Very clear… Best-executed part of the site." *Primary action:* clear on the homepage and in `/app`; less clear on `/live` where "Connect wallet" appears twice and competes with "Read round".
+- *Confidentiality:* "precise and heavily qualified… not overstated", except the public-observer contradiction and "Pays Confidential".
+- *Top three fixes requested:* (1) responsive mobile homepage graphs + `/evidence` mobile claims layout; (2) isolate Public observer properly; (3) de-clutter the 27-node graph/label layout, double arrow, rail completion states.
+
+**Disposition (all in the final build):**
+
+| # | Finding | Disposition |
+|---|---|---|
+| 1 | Mobile homepage SVGs 720 px wide inside 350 px parents | **Fixed.** `network.css` mobile rule resets the legacy `min-width`; the tall 640 × 840 composition fits at 390 and 320. New `product-check` assertion at 390 asserts three SVGs with `viewBox="0 0 640 840"` each ≤ parent width. Re-captured in `after/12-home-mobile-390.png`. |
+| 2 | Mobile `/evidence` caption 65 px column; 460 px claims table | **Fixed** in `site.css` phone rules (caption full-width block; `.table-scroll > .claim-table` min-width 0; stacked cells left-aligned). Re-captured (`evidence/visual-sprint/hosted/m-evidence-claims.png`). |
+| 3 | Public-observer leak: picker "— net payer", lede names Corvus, "Pays Confidential" | **Fixed** in `renderChrome`, `netText`/`netHeadline` and the inspector. New `product-app-check` assertions: public picker has no payer/receiver/balanced tails; panel contains "Withheld in this lens" and no "Pays $", "Pays Confidential" or "Confidential required"; lede says "public observer". |
+| 4 | Treasury box covers Corvus label in `/app` net view | **Fixed.** Net-view labels no longer repeat the net amount; node labels within the extended clearing bay are omitted in large networks; non-selected labels are placed around the bay with a heavier obstacle penalty. `after/06d`, `after/06b`, `hosted/home-after-1440.png`. |
+| 5 | 27-node central label collisions (Tarnwell / Oakhaven Business) | **Fixed** as part of 4 (bay-exclusion for compact networks; obstacle penalty 55 → 140). |
+| 6 | "Open Tarnwell in the workspace → →" | **Fixed** (duplicate arrow span removed in `home.js` and `index.html`). |
+| 7 | Scenario select truncates | **Fixed** (shorter option labels in `app.html`, e.g. "Regional healthcare — 10 companies"). |
+| 8 | Rail marks Treasury "Complete" right after calculation | **Fixed.** Treasury state is now `ready` → "Ready to fund"; settlement/reconciliation remain "Pending". `product-app-check` asserts `['Complete','Complete','Complete','Ready to fund','Pending','Pending']` before settlement. |
+| 9 | `/live` dense dashboard, duplicate Connect wallet / competing buttons | **Not restructured in this sprint.** A continuity bridge was added under the live lede; the wallet/action layout and guards are unchanged by scope. Recorded as a next-pass item. |
+| 10 | Mobile relationships table scrolls silently | **Accepted limitation.** Tables remain horizontally scrollable inside a region; the network and inspector carry the primary information on phones. A visible "scroll" affordance is a next-pass item. |
+| 11 | Mobile `/live` very long column | **Accepted limitation** (same next-pass item as 9). |
+
+A brief second review was requested on the final corrected hosted build to confirm the top three fixes; its outcome is recorded in `evidence/visual-sprint/independent-review-2.md`.
 
 ## 14. Final acceptance questions
 

@@ -113,8 +113,15 @@ function fmtDate(iso) { return M.formatDate(iso); }
 function money2(minor) { return M.formatMoney(minor); }
 
 function netText(row) {
-  if (row.netPayable > 0) return 'Pays ' + money(row.netPayable, row.id);
-  if (row.netReceivable > 0) return 'Receives ' + money(row.netReceivable, row.id);
+  if (!canSeeAmounts(row.id)) return 'Net position withheld';
+  if (row.netPayable > 0) return 'Pays ' + M.formatMoney(row.netPayable);
+  if (row.netReceivable > 0) return 'Receives ' + M.formatMoney(row.netReceivable);
+  return 'Balanced';
+}
+function netHeadline(row) {
+  if (!canSeeAmounts(row.id)) return 'Withheld in this lens';
+  if (row.netPayable > 0) return 'Pays ' + M.formatMoney(row.netPayable);
+  if (row.netReceivable > 0) return 'Receives ' + M.formatMoney(row.netReceivable);
   return 'Balanced';
 }
 function netKind(row) { return row.netPayable > 0 ? 'pay' : row.netReceivable > 0 ? 'recv' : 'zero'; }
@@ -131,14 +138,19 @@ function renderChrome() {
   const ds = state.dataset;
   const vp = viewPositions();
   const co = company();
-  $('#ledeCompany').textContent = co.name;
-  $('#ledeOrgs').textContent = ds.organizations.length;
+  const lede = $('#appLede');
+  if (lede) {
+    if (state.lens === 'public') lede.innerHTML = 'You are viewing the network as a <strong>public observer</strong>. Amounts and net positions are withheld; company names, obligation direction, counts and status remain visible — as they do on a public chain.';
+    else if (state.lens === 'company') lede.innerHTML = `You are viewing <strong>${esc(co.name)}</strong>'s side of a fictional network of <strong>${ds.organizations.length}</strong> businesses. Only this company's amounts are shown.`;
+    else lede.innerHTML = `You are viewing <strong>${esc(co.name)}</strong> in a fictional network of <strong>${ds.organizations.length}</strong> businesses. ClearZero works out how eligible obligations can offset one another, so each company funds only its net position.`;
+  }
   $('#scenarioSelect').value = state.scenarioId;
   const sel = $('#companySelect');
   const rows = new Map(vp.positions.rows.map((r) => [r.id, r]));
+  // Payer/receiver status is an encrypted net position in live clearing: the public lens must not expose it through the picker.
   sel.innerHTML = ds.organizations.map((o) => {
     const r = rows.get(o.id);
-    const tail = r ? (r.netPayable > 0 ? ' — net payer' : r.netReceivable > 0 ? ' — net receiver' : ' — balanced') : '';
+    const tail = state.lens === 'educator' && r ? (r.netPayable > 0 ? ' — net payer' : r.netReceivable > 0 ? ' — net receiver' : ' — balanced') : '';
     return `<option value="${o.id}">${esc(o.name)}${tail}</option>`;
   }).join('');
   sel.value = state.company;
@@ -165,11 +177,11 @@ function renderRail(vp) {
         network: state.calculated ? 'done' : 'current',
         eligibility: state.calculated ? 'done' : state.view === 'eligibility' ? 'current' : 'todo',
         positions: state.calculated ? 'done' : state.view === 'positions' ? 'current' : 'todo',
-        treasury: state.calculated ? (ready ? 'done' : 'attention') : 'todo',
+        treasury: state.calculated ? (ready ? 'ready' : 'attention') : 'todo',
         settlement: state.calculated ? (ready ? 'todo' : 'attention') : 'todo',
         reconciliation: 'todo',
       };
-  const label = (f) => f === 'done' ? 'Complete' : f === 'attention' ? 'Needs funding' : f === 'current' ? 'Start here' : 'Pending';
+  const label = (f) => f === 'done' ? 'Complete' : f === 'ready' ? 'Ready to fund' : f === 'attention' ? 'Needs funding' : f === 'current' ? 'Start here' : 'Pending';
   const steps = STEPS.map((s, i) => `<button type="button" class="step-btn" data-view="${s.id}" ${state.view === s.id ? 'aria-current="step"' : ''} data-state="${flags[s.id]}"><span class="step-btn__num" aria-hidden="true">${i + 1}</span><span class="step-btn__label">${esc(s.label)}</span><span class="step-btn__state">${label(flags[s.id])}</span></button>`).join('');
   const tools = TOOLS.map((s) => `<button type="button" class="step-btn step-btn--tool" data-view="${s.id}" ${state.view === s.id ? 'aria-current="page"' : ''}>${esc(s.label)}</button>`).join('');
   $('#stepRail').innerHTML = `<div class="step-rail__group" role="group" aria-label="Clearing steps"><span class="step-rail__caption">Clearing steps</span><div class="step-rail__items">${steps}</div></div><div class="step-rail__group step-rail__group--tools" role="group" aria-label="Ledger and context"><span class="step-rail__caption">Ledger and context</span><div class="step-rail__items">${tools}</div></div>`;
@@ -258,20 +270,20 @@ function viewNetwork() {
         <div class="figure"><span>Payables</span><strong>${money(row.payable, co.id)}</strong><small>${row.outCount || 0} outgoing obligations</small></div>
         <div class="figure"><span>Receivables</span><strong>${money(row.receivable, co.id)}</strong><small>${row.inCount || 0} incoming obligations</small></div>
       </div>
-      <div class="net-position net-position--${netKind(row)}">
+      <div class="net-position net-position--${canSeeAmounts(co.id) ? netKind(row) : 'zero'}">
         <span>Net position</span>
-        <strong>${row.netPayable > 0 ? 'Pays ' + money(row.netPayable, co.id) : row.netReceivable > 0 ? 'Receives ' + money(row.netReceivable, co.id) : 'Balanced'}</strong>
-        <small>${row.netPayable > 0 ? 'Funds this amount into the clearing treasury' : row.netReceivable > 0 ? 'Credited this amount by the clearing treasury' : 'Payables equal receivables'}</small>
+        <strong>${netHeadline(row)}</strong>
+        <small>${!canSeeAmounts(co.id) ? 'Amounts and net positions are hidden in this lens' : row.netPayable > 0 ? 'Funds this amount into the clearing treasury' : row.netReceivable > 0 ? 'Credited this amount by the clearing treasury' : 'Payables equal receivables'}</small>
       </div>
       <dl class="position-facts">
         <div><dt>Eligible obligations</dt><dd>${(row.outCount || 0) + (row.inCount || 0)} of ${(row.outAll !== undefined ? row.outCount : 0) + (row.inCount || 0) + excludedForCompany(vp, co.id)} for this company</dd></div>
         <div><dt>Counterparties</dt><dd>${row.counterparties.length}</dd></div>
-        <div><dt>Window requirement</dt><dd>${vp.settled ? 'Settled' : row.netPayable > 0 ? money(row.netPayable, co.id) + ' required' : 'No funding required'}</dd></div>
-        ${tre && row.netPayable > 0 ? `<div><dt>Simulated treasury</dt><dd>${money(tre.available, co.id)} available${tre.shortfall > 0 ? ' · shortfall ' + money(tre.shortfall, co.id) : ''}</dd></div>` : ''}
+        <div><dt>Window requirement</dt><dd>${!canSeeAmounts(co.id) ? 'Withheld in this lens' : vp.settled ? 'Settled' : row.netPayable > 0 ? money(row.netPayable, co.id) + ' required' : 'No funding required'}</dd></div>
+        ${tre && row.netPayable > 0 && canSeeAmounts(co.id) ? `<div><dt>Simulated treasury</dt><dd>${money(tre.available, co.id)} available${tre.shortfall > 0 ? ' · shortfall ' + money(tre.shortfall, co.id) : ''}</dd></div>` : ''}
         ${vp.settled ? `<div><dt>Outcome</dt><dd>Paid ${money(recordMove(vp.record, co.id)?.paid, co.id)} · received ${money(recordMove(vp.record, co.id)?.received, co.id)}</dd></div>` : ''}
       </dl>
       ${next}
-      <p class="position-hint">You are viewing this company's side of the network. Switch “Viewing as” above to see another participant's position.</p>
+      <p class="position-hint">${state.lens === 'public' ? 'Public-observer lens: counts, direction and status are visible; amounts and net positions are withheld.' : state.lens === 'company' ? `Company lens: only ${esc(co.name)}'s amounts are shown. Other companies' amounts and positions are withheld.` : 'You are viewing this company\'s side of the network. Switch “Viewing as” above to see another participant\'s position.'}</p>
     </aside>
   </div>
   ${relation}

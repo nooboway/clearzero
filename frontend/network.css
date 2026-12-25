@@ -79,3 +79,8 @@
   .net-svg--after .net-flow,.net-svg--after .net-hub{animation:none}
   .net-edge,.net-node__body{transition:none}
 }
+
+/* Below 760px the network is composed for the phone (tall viewBox) and fits the stage; app.css's legacy 720px min-width must not crop it. */
+@media (max-width:760px){
+  .net-svg{min-width:0;width:100%;max-height:none}
+}

@@ -42,6 +42,10 @@ try {
     const caption = await page.innerText('#heroCaption');
     assert(caption.includes('$6,643,500.00') && caption.includes('27 companies'), 'hero caption explains the 27-company network: ' + caption);
     assert((await page.innerText('main')).includes('49.09%') && (await page.innerText('main')).includes('$3,382,000'));
+    if (width === 390) {
+      const svgs = await page.evaluate(() => [...document.querySelectorAll('.net-svg')].map((s) => ({ w: Math.round(s.getBoundingClientRect().width), p: Math.round(s.parentElement.getBoundingClientRect().width), vb: s.getAttribute('viewBox') })));
+      assert(svgs.length === 3 && svgs.every((x) => x.w <= x.p + 1 && x.vb === '0 0 640 840'), 'homepage mobile networks fit their stage as tall compositions: ' + JSON.stringify(svgs));
+    }
     await page.keyboard.press('Tab');
     assert.equal(await page.evaluate(() => document.activeElement.className), 'skip');
     await page.keyboard.press('Enter');

@@ -775,3 +775,11 @@ body.aux{background:var(--paper)}
   body{background:#fff}
   .section{padding:24px 0}
 }
+
+/* evidence claims table on phones: the caption wraps in the column, and the table breaks like the other claim lists instead of forcing a 460px scroll width. */
+@media (max-width:760px){
+  .table-scroll:has(> .claim-table){overflow-x:visible}
+  .table-scroll > .claim-table{min-width:0}
+  .claim-table caption{display:block;width:100%;max-width:none;text-align:left;white-space:normal;padding:0 0 10px}
+  .claim-table td{text-align:left!important;padding-left:0!important;padding-right:0!important}
+}

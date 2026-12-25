@@ -73,7 +73,7 @@ function renderNote() {
     <div class="h-net-note__net ${pays ? 'is-pay' : ''}"><span>Net position</span><b>${net}</b><small>${row.counterparties.length} counterparties in the network</small></div>
     <p>${esc(explanation)}</p>
     <div class="h-net-pick"><label for="homeCompany">View another company</label><select id="homeCompany">${ds.organizations.map((o) => `<option value="${o.id}"${o.id === org.id ? ' selected' : ''}>${esc(o.name)}</option>`).join('')}</select></div>
-    <a class="link-arrow" style="color:var(--forest)" href="/app?scenario=network-b&company=${encodeURIComponent(org.id)}">Open ${esc(org.short || org.name)} in the workspace <span class="arr" aria-hidden="true">→</span></a>`;
+    <a class="link-arrow" style="color:var(--forest)" href="/app?scenario=network-b&company=${encodeURIComponent(org.id)}">Open ${esc(org.short || org.name)} in the workspace</a>`;
 }
 function drawHomeNetwork() {
   if (!netHost) return;

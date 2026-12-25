@@ -148,6 +148,14 @@ try {
   assert(pubBand.includes('Confidential'), 'public lens hides network totals');
   assert(!pubBand.includes('47.64%') && !pubBand.includes('$825,000') && !pubBand.includes('$393,000'), 'public lens must not leak reduction or aggregate totals: ' + pubBand);
   assert(await page.locator('.net-pill').count() === 0, 'public lens renders no amount labels');
+  // The public-observer lens must not leak net-payer status or read as placeholder copy.
+  const pubPanel = await txt(page, '.position-panel');
+  assert(!/net payer|net receiver|Pays \$|Receives \$|Pays Confidential|Receives Confidential|Confidential required/.test(pubPanel), 'public lens does not reveal payer status or awkward Confidential strings: ' + pubPanel);
+  assert(pubPanel.includes('Withheld in this lens'), 'public lens states the net position is withheld');
+  assert(pubPanel.includes('Amounts and net positions are hidden in this lens'), 'public lens explains withheld values');
+  const pubOptions = await page.locator('#companySelect option').allTextContents();
+  assert(pubOptions.every((t) => !/net payer|net receiver|balanced/.test(t)), 'public lens picker hides payer/receiver status');
+  assert((await txt(page, '#appLede')).includes('public observer'), 'lede explains the public-observer view');
   const widths = await page.locator('.net-edge').evaluateAll((els) => [...new Set(els.map((e) => e.getAttribute('stroke-width')))]);
   assert.equal(widths.length, 1, 'public lens uses a single edge width so relative amounts cannot be inferred');
   await shot(page, '05-app-public-lens-desktop', false);
@@ -186,6 +194,8 @@ try {
   await page.click('#view [data-go="settlement"]');
   await waitH2(page, 'Settle the clearing round');
   assert(await page.locator('[data-action="settle"]').isEnabled(), 'settle enabled when calculated and funded');
+  const railReady = await page.locator('.step-rail__group').first().locator('.step-btn__state').allTextContents();
+  assert.deepEqual(railReady, ['Complete', 'Complete', 'Complete', 'Ready to fund', 'Pending', 'Pending'], 'rail shows treasury ready but settlement and reconciliation pending before settlement: ' + railReady.join(', '));
   await shot(page, '09-app-settlement-ready-desktop', false);
   await page.click('[data-action="settle"]');
   await waitH2(page, 'Reconciliation');

@@ -1,7 +1,7 @@
 {
   "base": "https://clearzero-network-rc.vercel.app",
-  "checkedAt": "2026-12-25T22:23:17.395Z",
-  "commit": "3893d33c1cf97ee5d0a6f2ed63a7c059451c0bb5",
+  "checkedAt": "2026-12-25T22:32:29.300Z",
+  "commit": "c3a041eda3d0f911bebea8ec46800cae2e251e4b",
   "results": [
     {
       "group": "core",
@@ -73,7 +73,7 @@
       "group": "core",
       "name": "release manifest",
       "ok": true,
-      "detail": "commit 3893d33 · 67 files"
+      "detail": "commit c3a041e · 67 files"
     },
     {
       "group": "core",
@@ -85,7 +85,7 @@
       "group": "core",
       "name": "hash home.js",
       "ok": true,
-      "detail": "07148feb28f5"
+      "detail": "9c1f06360abc"
     },
     {
       "group": "core",
@@ -103,7 +103,7 @@
       "group": "core",
       "name": "hash app.js",
       "ok": true,
-      "detail": "9f73cf3b5650"
+      "detail": "7406a6147538"
     },
     {
       "group": "core",

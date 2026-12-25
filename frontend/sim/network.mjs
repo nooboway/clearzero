@@ -321,7 +321,7 @@ function placeLabels(nodes, pos, sizes, { width, height, stress, compact, widthO
       const bx1 = anchor === 'middle' ? x - w / 2 : anchor === 'start' ? x : x - w;
       const bx2 = bx1 + w; const by1 = y - h + 2; const by2 = y + 2;
       if (bx1 < 4 || bx2 > width - 4 || by1 < 2 || by2 > height - 2) score += 60;
-      if (obstacle && bx2 > obstacle.x1 && bx1 < obstacle.x2 && by2 > obstacle.y1 && by1 < obstacle.y2) score += 55;
+      if (obstacle && bx2 > obstacle.x1 && bx1 < obstacle.x2 && by2 > obstacle.y1 && by1 < obstacle.y2) score += 140;
       // overlap with node circles
       for (const [id, q] of pos) {
         const rr = (sizes.get(id) || 12) + 3;
@@ -561,7 +561,6 @@ function afterSvg(ctx) {
     const labelVisible = isSel || (showAllLabels && !nearBay);
     if (labelVisible) {
       let text = org.short || org.name;
-      if (visible && row && isSel) text += payer ? '  ·  pays ' + formatCompact(row.netPayable) : receiver ? '  ·  receives ' + formatCompact(row.netReceivable) : '  ·  balanced';
       labelNodes.push({ id: org.id, text, isSelected: isSel });
     }
   }

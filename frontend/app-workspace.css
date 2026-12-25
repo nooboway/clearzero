@@ -156,3 +156,6 @@
   .stage-panel .net-canvas{overflow-x:hidden}
   .stage-panel .net-canvas .net-svg{min-width:0;width:100%;max-height:none}
 }
+
+#stepRail .step-btn[data-state="ready"] .step-btn__state{position:static;width:auto;height:auto;clip-path:none;color:var(--forest);font-size:.68rem;font-weight:650}
+#stepRail .step-btn[aria-current][data-state="ready"] .step-btn__state{color:var(--mint)}
