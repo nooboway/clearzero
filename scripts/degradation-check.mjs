@@ -23,10 +23,11 @@ try {
 
     // 1. Homepage: the commercial-network hero and its toggle are fully self-contained
     await page.goto(origin + '/', { waitUntil: 'domcontentloaded' });
-    await page.waitForSelector('.net-node');
-    assert((await page.innerText('#heroCaption')).includes('$200,000.00'));
+    await page.waitForSelector('#heroNetwork .net-node');
+    assert((await page.innerText('#heroCaption')).includes('$6,643,500.00'));
     await page.click('#heroAfter');
-    await page.waitForSelector('.net-hub');
+    await page.waitForSelector('#heroNetwork .net-hub');
+    assert((await page.innerText('#heroCaption')).includes('$3,382,000.00'));
     assert.equal(blocked.size, 0, 'homepage must not contact external infrastructure');
 
     // 2. Protocol/docs/about remain readable

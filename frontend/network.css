@@ -1,0 +1,81 @@
+/* ClearZero network figure — shared by the homepage and the clearing workspace.
+   Light field by default; place inside .on-night for the dark clearing atlas. */
+.net-svg{display:block;width:100%;height:auto;font-family:var(--sans);overflow:visible}
+.net-edge{stroke:#0d4a38;stroke-opacity:.2;fill:none;transition:stroke-opacity .2s ease}
+.net-edge--strong{stroke-opacity:.64}
+.net-edge--mixed{stroke-dasharray:5 3.5;stroke-opacity:.34}
+.net-edge--excluded{stroke:#5d6b65;stroke-opacity:.28;stroke-dasharray:2 4}
+.net-edge--dim{stroke-opacity:.06}
+.net-arrow-head{fill:#0d4a38}.net-arrow-head--strong{fill:#083528}.net-arrow-head--dim{fill:#a3afa7}.net-arrow-head--flow{fill:#0d4a38}.net-arrow-head--ghost{fill:#b9c2bb}
+.net-edge-hit{fill:none;stroke:transparent;stroke-width:16;pointer-events:stroke;cursor:pointer}
+.net-edge-hit:hover{stroke:transparent}
+.net-node{cursor:pointer;outline:none}
+.net-node__body{fill:#15251f;stroke:#f6f3ea;stroke-width:2.4;transition:stroke-width .15s}
+.net-node__ring{fill:none;stroke:#7d5d17;stroke-width:2}
+.net-node__letter{fill:#f6f3ea;font-family:var(--sans);font-weight:650;letter-spacing:.02em;pointer-events:none;user-select:none}
+.net-node--receiver .net-node__body{fill:#fffdf7;stroke:#0d4a38;stroke-width:2.2}
+.net-node--receiver .net-node__letter{fill:#0d4a38}
+.net-node--payer .net-node__body{fill:#0d4a38}
+.net-node--balanced .net-node__body{fill:#a3afa7;stroke:#f6f3ea}
+.net-node--selected .net-node__body{fill:#083528;stroke:#7d5d17;stroke-width:3}
+.net-node--selected .net-node__letter{fill:#fff}
+.net-node--dim{opacity:.2}
+.net-node:hover .net-node__body{stroke-width:3.2}
+.net-node:focus-visible .net-node__ring{stroke:#1b4fd6;stroke-width:3}
+.net-node__label{fill:#2b3c35;font-family:var(--sans);font-weight:500;paint-order:stroke;stroke:#f6f3ea;stroke-width:4px;stroke-linejoin:round;pointer-events:none;user-select:none}
+.net-node__label.is-selected{fill:#0b1f18;font-weight:700}
+.net-pill rect{fill:#fffdf7;stroke:#a3afa7;stroke-width:.8}
+.net-pill text{fill:#15251f;font-family:var(--sans);font-size:11px;font-weight:600;font-variant-numeric:tabular-nums}
+.net-pill--dim{opacity:.35}
+.net-ghost{stroke:#0d4a38;stroke-opacity:.07;fill:none}
+.net-flow{stroke:#0d4a38;stroke-opacity:.8;fill:none;stroke-linecap:round;marker-end:none}
+.net-flow--receive{stroke:#7d5d17}
+.net-flow--dim{stroke-opacity:.14}
+.net-flow--selected{stroke-opacity:.95}
+.net-hub rect{fill:#083528}
+.net-hub__title{fill:#fff;font-family:var(--display);font-size:15px;font-weight:600}
+.net-hub__sub{fill:#cfe6dc;font-family:var(--sans);font-size:11px;font-weight:500}
+.net-empty{font-family:var(--sans);font-size:14px;fill:var(--muted)}
+.net-svg--stress .net-node__letter{display:none}
+
+/* Dark clearing atlas */
+.on-night .net-edge{stroke:#a9d2c2;stroke-opacity:.17}
+.on-night .net-edge--strong{stroke:#e6f0ea;stroke-opacity:.72}
+.on-night .net-edge--mixed{stroke-opacity:.26}
+.on-night .net-edge--excluded{stroke:#8aa79b;stroke-opacity:.22}
+.on-night .net-edge--dim{stroke-opacity:.045}
+.on-night .net-arrow-head{fill:#a9d2c2}.on-night .net-arrow-head--strong{fill:#eef4f0}.on-night .net-arrow-head--dim{fill:#2c5a49}.on-night .net-arrow-head--ghost{fill:#2c5a49}.on-night .net-arrow-head--flow{fill:#e9d7a8}
+.on-night .net-node__body{fill:#eef4f0;stroke:#0b1f18;stroke-width:2.8}
+.on-night .net-node__letter{fill:#0b1f18}
+.on-night .net-node--receiver .net-node__body{fill:#0b1f18;stroke:#eef4f0;stroke-width:2.2}
+.on-night .net-node--receiver .net-node__letter{fill:#eef4f0}
+.on-night .net-node--payer .net-node__body{fill:#cfe6dc;stroke:#0b1f18}
+.on-night .net-node--payer .net-node__letter{fill:#0b1f18}
+.on-night .net-node--selected .net-node__body{fill:#e9d7a8;stroke:#e9d7a8}
+.on-night .net-node--selected .net-node__letter{fill:#0b1f18}
+.on-night .net-node__ring{stroke:#e9d7a8}
+.on-night .net-node__label{fill:#d4e4dc;stroke:#0b1f18;font-weight:450}
+.on-night .net-node__label.is-selected{fill:#ffffff}
+.on-night .net-node--dim{opacity:.24}
+.on-night .net-node:focus-visible .net-node__ring{stroke:#8fb8ff;stroke-width:3}
+.on-night .net-pill rect{fill:#0b1f18;stroke:#5d7a6d}
+.on-night .net-pill text{fill:#fff}
+.on-night .net-ghost{stroke:#cfe6dc;stroke-opacity:.075}
+.on-night .net-flow{stroke:#e9d7a8;stroke-opacity:.92}
+.on-night .net-flow--receive{stroke:#9fe0c4}
+.on-night .net-flow--dim{stroke-opacity:.14}
+.on-night .net-hub rect{fill:#e9d7a8}
+.on-night .net-hub__title{fill:#0b1f18}
+.on-night .net-hub__sub{fill:#3d4a3a}
+
+/* The clearing transformation draws net funding flows in; nothing moves otherwise. */
+.net-svg--after .net-flow{stroke-dasharray:1;stroke-dashoffset:0;animation:net-draw .7s cubic-bezier(.2,.7,.2,1) both}
+.net-svg--after .net-flow:nth-child(n+7){animation-delay:.12s}
+.net-svg--after .net-flow:nth-child(n+13){animation-delay:.2s}
+.net-svg--after .net-hub{animation:net-rise .35s ease-out both}
+@keyframes net-draw{from{stroke-dashoffset:1;stroke-opacity:0}to{stroke-dashoffset:0}}
+@keyframes net-rise{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){
+  .net-svg--after .net-flow,.net-svg--after .net-hub{animation:none}
+  .net-edge,.net-node__body{transition:none}
+}

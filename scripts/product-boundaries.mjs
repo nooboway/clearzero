@@ -25,11 +25,16 @@ try {
 
     // Homepage is fully self-contained; the network hero renders from the local dataset
     await page.goto(origin);
-    await page.waitForSelector('.net-node');
-    assert.equal(await page.locator('.net-node').count(), 10);
+    await page.waitForSelector('#heroNetwork .net-node');
+    assert.equal(await page.locator('#heroNetwork .net-node').count(), 27);
+    assert.equal(await page.locator('#homeNetwork .net-node').count(), 27);
+    assert.equal(await page.locator('#transformNetwork .net-node').count(), 27);
     await page.click('#heroAfter');
-    await page.waitForSelector('.net-hub');
+    await page.waitForSelector('#heroNetwork .net-hub');
+    await page.click('#transAfter');
+    await page.waitForSelector('#transformNetwork .net-hub');
     await page.click('#heroObligations');
+    await page.click('#transGross');
     assert.equal(remote.length, 0, 'homepage must not contact external hosts');
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'homepage overflow');
 

@@ -1,0 +1,50 @@
+
+> fhevm-hardhat-template@0.0.0 test:reference
+> node --test reference/*.test.mjs reference/historical/*.test.mjs
+
+✔ wallet already (2.7634ms)
+✔ wallet known (0.4525ms)
+✔ wallet unknown (2.0497ms)
+✔ wallet wrong (1.1721ms)
+✔ wallet rejected (1.6085ms)
+✔ only the designated guarded pair per mode (0.8152ms)
+✔ review binds creditor, invoice and displays authorized value (1.3854ms)
+✔ exclusive progression deadline and inclusive release (0.9652ms)
+✔ release manifest rejects wrong networks, origins, schema, key IDs, digests and capacity (3.2969ms)
+✔ truncation and same-size bit errors are rejected (32.0455ms)
+✔ reuses a complete pair offline and replaces corrupted data from real-format ranges (65.2209ms)
+✔ interrupted download never commits partial bytes (1776.1986ms)
+✔ rotated KMS failure blocks use even with matching local checksum (3.107ms)
+✔ runtime deduplicates concurrent calls and retries failures with a bound (11.8681ms)
+✔ same-tab retry resumes only matching ranges and clears them on a bad digest (3541.5326ms)
+✔ guarded edge, membership, conservation and reservation bounds (5.3036ms)
+✔ independent 2000-graph oracle stress: conservation, bounds and failure rollback (141.6934ms)
+✔ HISTORICAL DEFECT: zero-value obligation is rejected by oracle while contract documentation permits it (1.4265ms)
+✔ independent 2000-graph oracle stress: conservation, bounds and failure rollback (143.6716ms)
+✔ A-D (5.1966ms)
+✔ bounds and duplicates (3.6513ms)
+✔ 1000 seeded graphs (89.4125ms)
+✔ six shared slots, exact tail and fourth attempt retain assembled ranges (1846.7703ms)
+✔ four failures exhaust a range and cancel remaining work (1773.3838ms)
+✔ enclosing deadline cancels backoff before a retry starts (30.7032ms)
+✔ Scenario A: Corvus Distribution pays $200,000, receives $145,000, net payable $55,000 (3.3718ms)
+✔ all deterministic datasets satisfy accounting invariants and match the independent oracle (7.1626ms)
+✔ randomised networks match the independent oracle (250 seeded graphs) (131.8086ms)
+✔ scenario C: treasury shortfall blocks settlement until funding is added, then settles and reconciles (6.0281ms)
+✔ scenario A settles without shortfall; treasury totals are conserved; reconciled obligations all settled (1.1872ms)
+✔ scenario D: excluded obligations remain outstanding and re-enter eligibility in the next window (1.6755ms)
+✔ generator is deterministic and datasets are reproducible from their seeds (48.7429ms)
+✔ amount parsing, formatting and integer precision (1.0656ms)
+✔ zero-obligation / zero-gross case is handled explicitly (1.3613ms)
+✔ obligation editing: validation, duplicate prevention, eligibility changes, settled rows locked (6.3199ms)
+✔ reset restores the original deterministic state and multiple windows progress predictably (3.8771ms)
+✔ disconnected components, repeated obligations and zero-net participants (0.7339ms)
+✔ duplicate obligation ids are rejected by the model (0.6375ms)
+ℹ tests 38
+ℹ suites 0
+ℹ pass 38
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5632.0386

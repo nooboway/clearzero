@@ -60,8 +60,8 @@ try {
           await page.waitForSelector('#records:visible');
           assert.equal(await page.locator('#records details a').count(), 63);
         } else if (path === '/') {
-          await page.waitForSelector('.net-node', { timeout: 15000 });
-          await page.waitForFunction(() => document.querySelector('#heroCaption').textContent.includes('$200,000.00'));
+          await page.waitForSelector('#heroNetwork .net-node', { timeout: 15000 });
+          await page.waitForFunction(() => document.querySelectorAll('#heroNetwork .net-node').length === 27 && document.querySelector('#heroCaption').textContent.includes('$6,643,500.00'));
         }
         await page.evaluate(() => document.fonts.ready);
         // Layout can settle one frame after webfonts swap; retry briefly before declaring overflow.

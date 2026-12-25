@@ -37,11 +37,11 @@ try {
 
     // Homepage: commercial network hero, wallet-free, no FHE
     await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 60000 });
-    await page.waitForSelector('.net-node');
-    assert.equal(await page.locator('.net-node').count(), 10);
+    await page.waitForSelector('#heroNetwork .net-node');
+    assert.equal(await page.locator('#heroNetwork .net-node').count(), 27);
     const caption = await page.innerText('#heroCaption');
-    assert(caption.includes('$200,000.00') && caption.includes('$145,000.00') && caption.includes('$825,000.00'), 'hero caption explains Corvus and network: ' + caption);
-    assert((await page.innerText('#heroFigure')).includes('47.64%'));
+    assert(caption.includes('$6,643,500.00') && caption.includes('27 companies'), 'hero caption explains the 27-company network: ' + caption);
+    assert((await page.innerText('main')).includes('49.09%') && (await page.innerText('main')).includes('$3,382,000'));
     await page.keyboard.press('Tab');
     assert.equal(await page.evaluate(() => document.activeElement.className), 'skip');
     await page.keyboard.press('Enter');
@@ -50,11 +50,11 @@ try {
     await page.click('#heroAfter');
     await page.waitForSelector('.net-hub');
     const after = await page.innerText('#heroCaption');
-    assert(after.includes('$55,000.00') && after.includes('$432,000.00'), 'after-clearing caption: ' + after);
+    assert(after.includes('$3,382,000.00') && after.includes('49.09%') && after.includes('$6,643,500.00'), 'after-clearing caption: ' + after);
     assert((await page.locator('.net-hub').textContent()).includes('Clearing treasury'));
     await snap('home-after');
     await page.click('#heroObligations');
-    assert.equal(await page.locator('.net-hub').count(), 0);
+    assert.equal(await page.locator('#heroNetwork .net-hub').count(), 0);
     assert.equal(fhe.length, 0, 'homepage must not download FHE material');
 
     // Evidence: 63 receipts, archive, explicit chain check
@@ -98,7 +98,7 @@ try {
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'overflow app');
     if (width === 1440) await snap('app');
     assert.deepEqual(errors, []);
-    console.log('PASS', width, 'homepage network hero, 63 receipts, live lazy preparation', hosted ? '(hosted)' : 'and forced failure/retry', ', simulation client-free');
+    console.log('PASS', width, 'homepage 27-company network hero, 63 receipts, live lazy preparation', hosted ? '(hosted)' : 'and forced failure/retry', ', simulation client-free');
     await page.close();
   }
 } finally {

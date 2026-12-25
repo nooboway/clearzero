@@ -1,0 +1,9 @@
+PASS scenario A lifecycle, company perspective, network modes, relationship inspection, ledger add/edit/remove/validation, confidentiality lens, settle, lock, next window
+PASS scenario C shortfall blocks settlement, invalid funding rejected, two fundings unlock and settle
+PASS scenario D partial eligibility reasons, outstanding after settlement, next window re-eligibility
+PASS scenarios B (27 companies, 167 obligations, full settle) and stress (100 companies, 1,022 obligations; render+compute in 137 ms)
+PASS custom network generation (8 companies, seed 123) and editing controls
+PASS responsive layouts 320/390/768/1024/1920 with no page overflow; mobile network scrolls within its card
+PASS simulation/live boundary: /live keeps live workspace only, /app has no wallet or FHE controls
+
+All product-app checks passed. Screenshots: evidence/product-sprint/screenshots/app

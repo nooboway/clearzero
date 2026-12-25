@@ -1,0 +1,158 @@
+/* ClearZero clearing workspace — visual hierarchy refinement.
+   Layered after app.css + network.css: one context bar, one restrained clearing stepper,
+   a dark network stage with the selected company's position beside it. */
+
+/* Intro: the company is the headline, not the page title */
+.app-intro{padding:12px 0 0;gap:4px 22px;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between}
+.app-intro[open],.app-intro:has(details[open]){display:grid}
+.app-intro__row{display:flex;align-items:baseline;gap:2px 20px;flex-wrap:wrap;flex:1 1 640px;min-width:0}
+.app-intro h1{font-size:clamp(1.3rem,1.8vw,1.62rem);letter-spacing:-.025em;line-height:1.1;color:var(--ink)}
+.app-lede{font-size:.92rem;line-height:1.5;max-width:84ch;color:var(--muted);margin:0}
+.how-band{flex:none;margin:0}
+.how-band[open]{flex-basis:100%;margin-top:4px}
+.how-band summary{display:inline-flex;align-items:center;min-height:36px;font-size:.84rem;font-weight:600;color:var(--forest);cursor:pointer}
+.how-band[open]{background:var(--surface);border:1px solid var(--rule);padding:10px 14px}
+.how-band .how-grid p{font-size:.86rem;line-height:1.55}
+
+/* One context bar: who you are viewing as comes first */
+.app-context{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1.15fr) minmax(0,1fr) auto;gap:6px 14px;align-items:end;padding:9px 0 7px;border-top:1px solid var(--rule);margin-top:8px}
+.ctx-field{display:grid;gap:3px;font:600 .72rem/1.2 var(--sans);letter-spacing:.01em;color:var(--faint);min-width:0}
+.ctx-field select{width:100%;min-width:0;min-height:38px;border:1px solid var(--rule-strong);border-radius:var(--r);background:var(--surface);padding:0 10px;font:600 .88rem/1.2 var(--sans);color:var(--ink)}
+.ctx-field--company select{font-weight:650;border-color:var(--ink)}
+.ctx-field select:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.ctx-meta{display:flex;flex-direction:column;align-items:flex-end;gap:2px;font-size:.76rem;color:var(--faint);text-align:right;padding-bottom:2px;white-space:nowrap}
+.ctx-meta .link-btn{font-size:.78rem;min-height:28px}
+
+/* Restrained clearing stepper: numbers + labels; state words are read by assistive tech and shown only when attention is needed */
+.step-rail{display:flex;justify-content:space-between;align-items:center;gap:4px 16px;flex-wrap:wrap;padding:2px 0 6px;border-bottom:1px solid var(--rule)}
+#stepRail .step-rail__group{display:flex;align-items:center;gap:2px;flex-wrap:wrap;min-width:0}
+#stepRail .step-rail__caption{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#stepRail .step-rail__items{display:flex;gap:2px;flex-wrap:wrap;align-items:center}
+#stepRail .step-btn{appearance:none;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:4px 9px 4px 5px;background:transparent;border:1px solid transparent;border-radius:var(--r);font:600 .8rem/1.2 var(--sans);color:var(--muted);position:relative;white-space:nowrap}
+#stepRail .step-btn:hover{background:var(--surface);border-color:var(--rule);color:var(--ink)}
+#stepRail .step-btn__num{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--rule-strong);font:600 .68rem/1 var(--sans);color:var(--muted);flex:none}
+#stepRail .step-btn[data-state="done"] .step-btn__num{background:var(--forest);border-color:var(--forest);color:transparent;font-size:0}
+#stepRail .step-btn[data-state="done"] .step-btn__num::after{content:"✓";color:#fff;font-size:.7rem;line-height:1}
+#stepRail .step-btn[data-state="attention"] .step-btn__num{border-color:var(--gold);color:var(--gold);background:var(--gold-soft)}
+#stepRail .step-btn__state{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#stepRail .step-btn[data-state="attention"] .step-btn__state{position:static;width:auto;height:auto;clip-path:none;color:var(--gold);font-size:.68rem;font-weight:650}
+#stepRail .step-btn[aria-current]{background:var(--ink);border-color:var(--ink);color:#fff}
+#stepRail .step-btn[aria-current] .step-btn__num{background:transparent;border-color:rgba(255,255,255,.55);color:#fff}
+#stepRail .step-btn[aria-current][data-state="done"] .step-btn__num{color:#fff;font-size:.68rem;background:transparent}
+#stepRail .step-btn[aria-current] .step-btn__state{position:static;width:auto;height:auto;clip-path:none;color:var(--mint);font-size:.68rem}
+#stepRail .step-btn[aria-current]:hover{background:var(--ink);color:#fff}
+#stepRail .step-btn--tool{min-height:36px;padding:6px 10px;font-weight:550;color:var(--muted);border:1px solid transparent}
+#stepRail .step-btn--tool:hover{border-color:var(--rule);background:var(--surface)}
+#stepRail .step-btn--tool[aria-current="page"]{background:var(--forest);border-color:var(--forest);color:#fff}
+#stepRail .step-rail__group--tools{padding-left:10px;border-left:1px solid var(--rule)}
+.mode-bar{padding-top:7px;padding-bottom:7px}
+
+.app-body{padding-bottom:56px}
+.app-view{padding-top:10px}
+
+/* Network view: company headline + dark stage + light inspector */
+.stage-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px 22px;flex-wrap:wrap;margin-bottom:10px}
+.stage-head h2{font-family:var(--display);font-weight:600;font-size:clamp(1.9rem,2.8vw,2.55rem);line-height:1.02;letter-spacing:-.028em}
+.stage-head .view-sub{margin-top:4px}
+.seg--stage button{padding:10px 14px;font-size:.8rem}
+.workspace-grid{display:grid;grid-template-columns:minmax(0,1fr) 334px;gap:clamp(16px,2.2vw,28px);align-items:start}
+.stage-panel{background:#0b1f18;color:#d7e6de;border-radius:2px;padding:11px 14px 12px;min-width:0}
+.stage-panel__tools{display:flex;justify-content:space-between;align-items:center;gap:8px 14px;flex-wrap:wrap;padding:0 2px 4px}
+.stage-panel .seg{border-color:#2c5a49;background:transparent}
+.stage-panel .seg button{border:0;background:transparent;color:#a9c4b8;font:600 .78rem/1 var(--sans);padding:9px 12px;min-height:36px}
+.stage-panel .seg button+button{border-left:1px solid #2c5a49}
+.stage-panel .seg button[aria-pressed="true"]{background:#cfe6dc;color:#0b1f18}
+.stage-panel .seg button:hover:not([aria-pressed="true"]){background:#17382d;color:#fff}
+.stage-panel .net-filter{color:#9dbbb0}
+.stage-panel .net-filter select{background:#12352a;color:#eef4f0;border-color:#2c5a49}
+.stage-panel .net-canvas{background:transparent;border:0;border-radius:0;overflow:hidden}
+.stage-panel .net-svg{max-height:72vh}
+.stage-panel .net-note{color:#9dbbb0}
+.stage-panel .net-foot{padding-top:8px;border-top:1px solid #1f4336;margin-top:2px;display:grid;gap:6px}
+.stage-panel__state{margin:0;font-size:.82rem;line-height:1.5;color:#c6d8ce;max-width:88ch}
+.stage-panel .net-legend{color:#9dbbb0;font-size:.74rem;gap:4px 16px}
+.stage-panel .lg{border-top-color:#9dbbb0}
+.stage-panel .lg--thick{border-top-width:4px;border-top-color:#eef4f0}
+.stage-panel .lg--dash{border-top-color:#e9d7a8}
+.stage-panel .lg--sel{background:#e9d7a8}
+.stage-panel .lens-note{color:#9dbbb0;font-size:.78rem;line-height:1.5;margin:0;max-width:92ch}
+
+/* Inspector */
+.position-panel{background:var(--surface);border:1px solid var(--rule);border-top:2px solid var(--forest);border-radius:0;padding:16px 18px 16px;gap:11px;position:sticky;top:92px}
+.position-panel h3{font-family:var(--display);font-weight:600;font-size:1.55rem;line-height:1.06;letter-spacing:-.022em}
+.position-sector{margin:-5px 0 0;font-size:.8rem;color:var(--faint)}
+.position-panel .figures{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.position-panel .figure{padding:11px 0;gap:1px}
+.position-panel .figure span{font-weight:600;color:var(--faint);font-size:.74rem;letter-spacing:.01em}
+.position-panel .figure strong{font-family:var(--display);font-weight:600;font-size:1.42rem;line-height:1.05;letter-spacing:-.02em}
+.position-panel .figure small{font-size:.72rem;color:var(--faint)}
+.position-panel .net-position{padding:12px 14px 13px;border-radius:0;gap:2px}
+.position-panel .net-position span{font-size:.74rem;font-weight:600;color:var(--ink-soft)}
+.position-panel .net-position strong{font-family:var(--display);font-weight:600;font-size:1.72rem;line-height:1.03;letter-spacing:-.025em}
+.position-panel .net-position small{font-size:.76rem;color:var(--muted)}
+.position-panel .net-position--pay{background:var(--gold-soft);border-color:#e2d2a4}
+.position-panel .net-position--pay strong{color:var(--gold)}
+.position-panel .net-position--recv strong{color:var(--forest-deep)}
+.position-panel .position-facts div{padding:6px 0;font-size:.82rem}
+.position-panel .position-facts dt{color:var(--muted)}
+.position-panel .position-facts dd{font-weight:600}
+.position-panel .btn{min-height:46px}
+.position-panel .position-hint{font-size:.74rem;color:var(--faint)}
+
+/* Relation card sits under the grid, still inside the view */
+.app-view > .relation-card{margin-top:18px;background:var(--surface);border:1px solid var(--forest);border-left:0;border-right:0;padding:14px 2px 6px;border-radius:0}
+.relation-card .relation-head h3{font-family:var(--display);font-weight:600}
+.app-view[data-view="network"] .summary-band{margin-top:22px}
+.app-view .summary-band{margin-top:18px}
+.app-view .summary-band strong{font-family:var(--display);font-weight:600;letter-spacing:-.02em}
+.app-view .mini-table{margin-top:28px}
+.app-view .mini-table h3{font-family:var(--display);font-weight:600;font-size:1.2rem;letter-spacing:-.015em;margin-bottom:6px}
+
+/* Workflow views share the paper surface; tighten the head and give the next action a clear place */
+.app-view .view-head{margin-bottom:14px}
+.app-view .view-head h2{font-family:var(--display);font-weight:600;letter-spacing:-.026em}
+.app-view .view-sub{max-width:86ch}
+.app-view .cta-row{margin-top:22px}
+.app-view .card{border-radius:2px}
+.app-view .empty-state{border-radius:2px}
+.data-table th{font-weight:600;letter-spacing:.01em}
+.badge{font-weight:600}
+
+/* Responsive workspace */
+@media (max-width:1000px){
+  .app-context{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,.9fr);gap:8px 12px}
+  .ctx-meta{grid-column:1/-1;flex-direction:row;justify-content:space-between;align-items:center;text-align:left;white-space:normal;padding-top:2px}
+  .workspace-grid{grid-template-columns:minmax(0,1fr) 292px}
+}
+@media (max-width:820px){
+  .workspace-grid{grid-template-columns:minmax(0,1fr)}
+  .position-panel{position:static}
+  #stepRail .step-rail__group--tools{padding-left:0;border-left:0;width:100%;padding-top:2px}
+}
+@media (max-width:680px){
+  .app-intro{padding-top:12px}
+  .app-lede{font-size:.86rem}
+  .app-context{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .ctx-field--company{grid-column:1/-1}
+  .ctx-field--lens{grid-column:1/-1}
+  .step-rail{padding-bottom:6px}
+  #stepRail .step-btn{padding:5px 7px 5px 5px;font-size:.77rem;min-height:38px;gap:5px}
+  #stepRail .step-btn__num{width:20px;height:20px;font-size:.62rem}
+  #stepRail .step-btn--tool{min-height:34px;font-size:.76rem}
+  #stepRail .step-rail__group{width:100%}
+  .stage-head h2{font-size:1.7rem}
+  .seg--stage{width:100%}
+  .seg--stage button{flex:1 1 0;padding:10px 8px;font-size:.76rem;text-align:center}
+  .stage-panel{padding:8px 8px 10px}
+  .stage-panel__tools{gap:6px}
+  .stage-panel .net-svg{max-height:none}
+  .position-panel{padding:14px}
+  .app-view .cta-row .btn{width:100%;justify-content:center}
+  .app-view .card{padding:14px 12px}
+}
+
+/* Mobile: the network is rendered as a taller composition and fits the stage; it is not a shrunken desktop graph in a scroll box. */
+@media (max-width:760px){
+  .stage-panel .net-canvas{overflow-x:hidden}
+  .stage-panel .net-canvas .net-svg{min-width:0;width:100%;max-height:none}
+}

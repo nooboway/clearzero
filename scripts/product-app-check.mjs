@@ -396,8 +396,9 @@ try {
     assert(sw2 <= width, `overflow after-clearing at ${width}: ${sw2}`);
     if (width === 390) {
       // mobile: network canvas scrolls within its card, and tables are usable via counterparties view
-      const canvasScrolls = await page.evaluate(() => { const c = document.querySelector('.net-canvas'); return c.scrollWidth > c.clientWidth; });
-      assert(canvasScrolls, 'mobile network canvas scrolls horizontally inside its card');
+      const mobileNet = await page.evaluate(() => { const c = document.querySelector('.net-canvas'); const s = c.querySelector('.net-svg'); const r = s.getBoundingClientRect(); return { fits: c.scrollWidth <= c.clientWidth + 1, svgW: Math.round(r.width), canvasW: c.clientWidth, tall: r.height > r.width, nodes: c.querySelectorAll('.net-node').length }; });
+      assert(mobileNet.fits && mobileNet.svgW <= mobileNet.canvasW + 1, 'mobile network fits its stage without horizontal scrolling: ' + JSON.stringify(mobileNet));
+      assert(mobileNet.nodes === 10 && mobileNet.tall, 'mobile network is a complete, taller composition: ' + JSON.stringify(mobileNet));
       await page.click('#stepRail [data-view="counterparties"]');
       await waitH2(page, 'Counterparties');
       assert(await page.locator('.table-scroll').first().evaluate((el) => el.scrollWidth > el.clientWidth), 'counterparties table scrolls inside its region');

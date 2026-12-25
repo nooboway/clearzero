@@ -152,21 +152,48 @@ try {
   {
     const { computePositions, formatMoney, formatBps } = await import('../frontend/sim/model.mjs');
     const scenarioA = JSON.parse(fs.readFileSync('frontend/sim/data/scenario-a.json', 'utf8'));
-    const ref = computePositions(scenarioA);
-    const corvus = ref.rows.find((r) => r.id === 'corvus');
+    const scenarioB = JSON.parse(fs.readFileSync('frontend/sim/data/scenario-b.json', 'utf8'));
+    const refA = computePositions(scenarioA);
+    const corvus = refA.rows.find((r) => r.id === 'corvus');
     assert.equal(corvus.payable, 200_000_00); assert.equal(corvus.receivable, 145_000_00); assert.equal(corvus.netPayable, 55_000_00);
-    assert.equal(ref.gross, 825_000_00); assert.equal(ref.netLiquidity, 432_000_00); assert.equal(formatBps(ref.reductionBps), '47.64%');
+    assert.equal(refA.gross, 825_000_00); assert.equal(refA.netLiquidity, 432_000_00); assert.equal(formatBps(refA.reductionBps), '47.64%');
+    // Homepage hero and transformation use the 27-company complex scenario. Every figure must match the model.
+    const ref = computePositions(scenarioB);
+    assert.equal(scenarioB.organizations.length, 27); assert.equal(scenarioB.obligations.length, 167); assert.equal(ref.counts.included, 102);
+    assert.equal(ref.gross, 664_350_000); assert.equal(ref.netLiquidity, 338_200_000); assert.equal(formatBps(ref.reductionBps), '49.09%');
+    const tarn = ref.rows.find((r) => r.id === 'org-014');
+    assert.equal(tarn.payable, 34_750_000); assert.equal(tarn.receivable, 94_850_000); assert.equal(tarn.netReceivable, 60_100_000);
     const { context: ctx, page: p } = await makePage(1440, 990);
     await p.goto(origin + '/', { waitUntil: 'domcontentloaded' });
-    await p.waitForSelector('.net-node');
+    await p.waitForSelector('#heroNetwork .net-node');
+    assert.equal(await p.locator('#heroNetwork .net-node').count(), 27, 'homepage hero shows all 27 companies');
     const cap = await p.innerText('#heroCaption');
-    for (const m of ['$200,000.00', '$145,000.00', '$825,000.00']) assert(cap.includes(m), 'hero caption missing ' + m);
-    const foot = await p.innerText('.figure-foot');
-    for (const m of ['$825,000', '$432,000', '47.64%']) assert(foot.includes(m), 'hero figures missing ' + m);
+    for (const m of ['$6,643,500.00', '27 companies', '102 eligible invoices']) assert(cap.includes(m), 'hero caption missing ' + m);
+    const hero = await p.innerText('.h-hero');
+    for (const m of ['$6,643,500', '$3,382,000', '49.09%']) assert(hero.includes(m), 'hero figures missing ' + m);
     await p.click('#heroAfter');
-    await p.waitForSelector('.net-hub');
+    await p.waitForSelector('#heroNetwork .net-hub');
     const after = await p.innerText('#heroCaption');
-    assert(after.includes('$55,000.00') && after.includes('$432,000.00') && after.includes('$825,000.00'));
+    assert(after.includes('$3,382,000.00') && after.includes('49.09%') && after.includes('$6,643,500.00'));
+    assert((await p.locator('#heroNetwork .net-hub').textContent()).includes('Clearing treasury'));
+    // Network section: the selected company's figures come from the same dataset and respond to selection.
+    const note = await p.innerText('#homeNetNote');
+    for (const m of ['Tarnwell Logistics', '$347,500.00', '$948,500.00', 'Receives $601,000.00']) assert(note.includes(m), 'network note missing ' + m + ': ' + note);
+    assert.equal(await p.locator('#homeNetwork .net-node').count(), 27);
+    await p.selectOption('#homeCompany', 'org-019');
+    await p.waitForFunction(() => document.querySelector('#homeNetNote').textContent.includes('Dunmore Pharma'));
+    // Transformation section: gross -> net draws funding flows through the clearing treasury, then reverses.
+    await p.click('#transAfter');
+    await p.waitForSelector('#transformNetwork .net-hub');
+    assert.equal(await p.locator('#transformNetwork .net-flow').count(), 27, '17 payers + 10 receivers fund the treasury');
+    const tcap = await p.innerText('#transformCaption');
+    assert(tcap.includes('$3,382,000') && tcap.includes('outstanding') && tcap.includes('discharged in full'));
+    await p.click('#transGross');
+    await p.waitForFunction(() => !document.querySelector('#transformNetwork .net-hub'));
+    // Privacy copy is precise about what is and is not hidden.
+    const conf = await p.innerText('#confidentiality');
+    for (const m of ['Who is in the network is not', 'Public on-chain', 'Encrypted, authorised only', 'not an anonymity system']) assert(conf.includes(m), 'privacy section missing: ' + m);
+    assert(!/without every other company seeing which suppliers/i.test(conf), 'must not claim supplier relationships are concealed');
     await p.goto(origin + '/app', { waitUntil: 'domcontentloaded' });
     await p.waitForSelector('.net-node');
     const panel = await p.innerText('.position-panel');
@@ -179,7 +206,7 @@ try {
     const table = await p.innerText('.data-table--positions');
     assert(table.includes('Corvus Distribution') && table.includes('Pays $55,000.00'));
     await ctx.close();
-    pass('homepage and workspace financial figures match the reference simulation model', 'Corvus $200k / $145k / $55k · network $825k → $432k (47.64%)');
+    pass('homepage (27 companies: $6,643,500 → $3,382,000, 49.09%, Tarnwell $601,000) and workspace (Corvus $200k / $145k / $55k; $825k → $432k, 47.64%) figures match the reference simulation model');
   }
 
   // ---------- F. evidence: receipts, shortfall transactions, live chain read, archive

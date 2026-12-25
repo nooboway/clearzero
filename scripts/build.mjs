@@ -49,6 +49,10 @@ for (const page of ['index.html', 'app.html', 'live.html', 'protocol.html', 'evi
 }
 generated.add('app.css');
 fs.copyFileSync('frontend/app.css', dir + 'app.css');
+for (const extraCss of ['network.css', 'home.css', 'app-workspace.css']) {
+  generated.add(extraCss);
+  fs.writeFileSync(dir + extraCss, fs.readFileSync('frontend/' + extraCss, 'utf8').replaceAll('\r\n', '\n'));
+}
 
 // One split build for every public entry:
 //   home.js     — reference netting model + local demonstration only (no viem, no network, no FHE)

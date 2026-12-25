@@ -1,0 +1,14 @@
+shot 01-home-above-fold-1440
+shot 02-home-network-1440
+shot 02b-home-network-after-1440
+shot 12-home-mobile-390
+shot 03-app-entry-1440
+shot 04-app-company-focus-1440
+shot 05-app-relationship-1440
+shot 06-app-clearing-transformation-1440
+shot 06b-app-after-clearing-1440
+shot 08-app-settlement-1440
+shot 09-app-reconciliation-1440
+shot 07-app-treasury-shortfall-1440
+shot 10-live-workspace-1440
+shot 11-app-mobile-entry-390

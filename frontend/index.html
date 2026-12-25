@@ -4,19 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ClearZero — Settle the difference, not the debt.</title>
-<meta name="description" content="ClearZero is confidential multilateral clearing infrastructure. Businesses with interconnected obligations offset what they owe and are owed, then settle only the net difference through a clearing treasury. Explore a simulated 10-company network.">
-<meta name="theme-color" content="#f6f3ea">
+<meta name="description" content="Businesses owe each other money across interconnected commercial networks. ClearZero calculates each company's eligible net position, so the whole network settles with far less cash. Explore a simulated 27-company network.">
+<meta name="theme-color" content="#0b1f18">
 <link rel="preload" href="/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/site.css">
 <link rel="stylesheet" href="/app.css">
+<link rel="stylesheet" href="/network.css">
+<link rel="stylesheet" href="/home.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11.5' fill='none' stroke='%230d4a38' stroke-width='3.4'/%3E%3Cpath d='M4.5 16h23' stroke='%230d4a38' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E">
 </head>
-<body>
+<body class="home">
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="site-header">
-  <div class="wrap site-header__inner">
+<header class="site-header site-header--night">
+  <div class="wrap wrap--wide site-header__inner">
     <a class="brand" href="/" aria-label="ClearZero home">
       <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11.5" fill="none" stroke="currentColor" stroke-width="3.2"/><path d="M4.5 16h23" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg>
       ClearZero
@@ -27,337 +29,199 @@
       <a href="/docs">Docs</a>
       <a href="/about">About</a>
     </nav>
-    <a class="btn btn--sm" href="/app">Launch app <span class="arr" aria-hidden="true">→</span></a>
+    <a class="btn btn--sm" href="/app">Open the workspace <span class="arr" aria-hidden="true">→</span></a>
   </div>
 </header>
 
 <main id="main" tabindex="-1">
 
-  <section class="hero" aria-labelledby="hero-title">
-    <div class="wrap hero__grid">
-      <div class="hero__copy">
-        <h1 id="hero-title">Settle the <em>difference</em>, not the debt.</h1>
-        <p class="lede">Corvus Distribution owes its suppliers <strong>$200,000.00</strong> and is owed <strong>$145,000.00</strong> by its customers. Under an eligible multilateral clearing arrangement its net payable is <strong>$55,000.00</strong>. ClearZero coordinates the confidential calculation and settlement of eligible obligations across the whole network of ten businesses.</p>
-        <div class="actions-row hero__actions">
-          <a class="btn" href="/app">Explore the clearing network <span class="arr" aria-hidden="true">→</span></a>
-          <a class="btn btn--ghost" href="#workspace">See how the workspace works</a>
+  <!-- 1 · The financial proposition and the network -->
+  <section class="h-hero" aria-labelledby="hero-title">
+    <div class="wrap wrap--wide h-hero__grid">
+      <div class="h-hero__copy">
+        <h1 id="hero-title">Settle the difference, not the debt.</h1>
+        <p class="h-lede">Businesses owe each other money across an interconnected commercial network. ClearZero calculates each company’s eligible net position, so the whole network settles with far less cash.</p>
+        <dl class="h-figures" aria-label="The simulated network at a glance">
+          <div><dt>Gross obligations</dt><dd>$6,643,500</dd></div>
+          <div><dt>Needed to settle</dt><dd>$3,382,000</dd></div>
+          <div class="h-fig--hot"><dt>Liquidity released</dt><dd>49.09%</dd></div>
+        </dl>
+        <div class="h-hero__actions">
+          <a class="btn btn--mint" href="/app">Explore the clearing network <span class="arr" aria-hidden="true">→</span></a>
+          <a class="h-link-light" href="/live">Live testnet clearing</a>
         </div>
-        <p class="hero__disclosure"><span>Illustrative network: fictional companies, simulated settlement</span><span>Live mode: BNB Smart Chain testnet prototype, unaudited</span></p>
+        <p class="h-fine">Fictional 27-company network · simulated settlement · no wallet needed</p>
       </div>
 
-      <figure class="hero-figure" id="heroFigure" data-view="obligations" aria-labelledby="hero-fig-cap">
-        <div class="figure-bar">
-          <figcaption id="hero-fig-cap">Corvus Distribution in a 10-company network</figcaption>
-          <div class="seg" role="group" aria-label="Choose how the network is shown">
+      <figure class="h-hero__figure" id="heroFigure" data-view="obligations" aria-labelledby="hero-fig-cap">
+        <div class="h-hero__net on-night" id="heroNetwork"></div>
+        <div class="h-hero__bar">
+          <div class="seg seg--night" role="group" aria-label="How the network is shown">
             <button type="button" id="heroObligations" aria-pressed="true">Gross obligations</button>
-            <button type="button" id="heroAfter" aria-pressed="false">After clearing</button>
+            <button type="button" id="heroAfter" aria-pressed="false">Net settlement positions</button>
           </div>
+          <span class="h-fine" id="hero-fig-cap">167 invoices · every arrow is a real row in the dataset</span>
         </div>
-        <div class="hero-network" id="heroNetwork"></div>
-        <p class="hero-caption" id="heroCaption" aria-live="polite"></p>
-        <div class="figure-foot">
-          <div class="ff"><span>Gross obligations</span><b>$825,000</b><small>39 invoices</small></div>
-          <div class="ff"><span>Net liquidity required</span><b>$432,000</b><small>after netting</small></div>
-          <div class="ff ff--delta"><span>Less liquidity needed</span><b>47.64%</b><small>for this network</small></div>
-        </div>
-        <p class="figure-note">Simulated data for illustration. <a href="/app">Open this network and run the clearing yourself →</a></p>
+        <figcaption class="h-hero__caption" id="heroCaption" aria-live="polite"></figcaption>
       </figure>
     </div>
   </section>
 
-  <div class="strip" aria-label="The simulated network at a glance">
-    <div class="wrap strip__inner">
-      <div class="strip__item"><b>10 companies</b><span>Manufacturers, distributors, pharmacies, hospitals and their service providers</span></div>
-      <div class="strip__item"><b>39 obligations</b><span>Repeated counterparties, mixed maturities, every relation drawn from the dataset</span></div>
-      <div class="strip__item"><b>$825,000 → $432,000</b><span>Gross invoices compared with the liquidity needed after multilateral netting</span></div>
-      <div class="strip__item"><b>6 steps to settle</b><span>Review, check eligibility, calculate, fund, settle and reconcile in the workspace</span></div>
-    </div>
-  </div>
-
-  <!-- Commercial problem -->
-  <section class="section" id="problem" aria-labelledby="problem-title">
-    <div class="wrap">
-      <div class="section-title">
-        <h2 id="problem-title">Paying every invoice in full ties up cash that never needed to move.</h2>
-        <p>Businesses in the same commercial network owe one another in every direction. Corvus Distribution buys from manufacturers, a packaging supplier, a freight company and a wholesaler, while pharmacies and hospitals owe Corvus. Settling each invoice separately means finding the full amount of every invoice; offsetting the obligations against one another leaves only each company's net position to fund.</p>
+  <!-- 2 · Commercial interconnectedness: the whole network, selectable -->
+  <section class="h-sec" id="network" aria-labelledby="network-title">
+    <div class="wrap wrap--wide">
+      <div class="h-sec__head">
+        <h2 id="network-title">Every company is both a debtor and a creditor.</h2>
+        <p>The arrows run in every direction. A logistics company is owed by the manufacturers it serves and pays its own suppliers; pharmacies owe distributors and are owed by hospitals. Select any company to see where it sits. This is the 27-company complex scenario — fictional data, calculated in your browser.</p>
       </div>
-      <div class="problem-grid">
-        <div class="problem-copy">
-          <p>Corvus owes <strong>$200,000.00</strong> across six invoices to five suppliers and is owed <strong>$145,000.00</strong> across four invoices from three customers. Individually settled, Corvus would need $200,000.00 and its customers would need their own full amounts. Multilateral netting reduces Corvus to a single payment of <strong>$55,000.00</strong>.</p>
-          <p class="pullquote">Netting replaces gross obligations with each participant’s net position.</p>
-          <p>The same holds for the whole network: 39 invoices total <strong>$825,000.00</strong>, but once every company’s payables are offset against its receivables, the net payers together need <strong>$432,000.00</strong>. That is 47.64% less liquidity for this network.</p>
-          <p class="view-note">Figures are calculated from the simulation dataset, not chosen in advance. Netting reduces the liquidity required at settlement; it does not forgive debt or reduce what an obligation is worth, and the saving is specific to this network.</p>
-        </div>
-        <div class="sheet" aria-label="Corvus Distribution and network position">
-          <div class="sheet__head">
-            <h3>Clearing statement</h3>
-            <span class="tag">Simulated · USD</span>
+      <div class="h-net-grid">
+        <figure class="h-net-stage">
+          <div class="h-net-stage__tag"><span id="homeNetTag">Gross obligations between the 27 companies</span><span>Arrow = debtor to creditor · weight = amount · dashed = outside this window</span></div>
+          <div id="homeNetwork"></div>
+          <div class="h-net-facts" aria-label="The complex scenario at a glance">
+            <div><span>Companies</span><b>27</b><small>nine commercial sectors</small></div>
+            <div><span>Obligations</span><b>167</b><small>102 qualify for this window</small></div>
+            <div><span>Gross eligible obligations</span><b>$6,643,500</b><small>of $10,748,500 invoiced in total</small></div>
           </div>
-          <div class="compare">
-            <div>
-              <h4>If every invoice is paid in full</h4>
-              <div class="big">$825,000 <small>gross obligations across the network</small></div>
-            </div>
-            <div class="compare--after">
-              <h4>After multilateral netting</h4>
-              <div class="big">$432,000 <small>liquidity required from net payers</small></div>
-              <span class="saving-line">47.64% less liquidity for this network</span>
-            </div>
-          </div>
-          <div class="sheet__body" style="padding-top:4px">
-            <div class="table-scroll">
-              <table class="ledger">
-                <caption>Corvus Distribution's position in the simulated clearing window ending 31 December 2026.</caption>
-                <thead><tr><th scope="col">Corvus Distribution</th><th scope="col">Invoices</th><th scope="col">Amount</th></tr></thead>
-                <tbody>
-                  <tr><th scope="row">Owed to five suppliers</th><td>6</td><td>−$200,000.00</td></tr>
-                  <tr><th scope="row">Owed by three customers</th><td>4</td><td>+$145,000.00</td></tr>
-                </tbody>
-                <tfoot><tr><td>Net position</td><td>10</td><td>Pays $55,000.00</td></tr></tfoot>
-              </table>
-            </div>
-          </div>
-          <p class="sheet__foot">Every company, invoice and balance shown is fictional. The clearing mechanics mirror the live protocol; the scale goes beyond its current contract limits of 2–5 members and 20 obligations per round.</p>
-        </div>
+        </figure>
+        <aside class="h-net-note" id="homeNetNote" aria-live="polite" aria-label="Selected company"></aside>
       </div>
     </div>
   </section>
 
-  <!-- Product workflow -->
-  <section class="section section--surface section--rule" id="workspace" aria-labelledby="workspace-title">
-    <div class="wrap">
-      <div class="section-title">
-        <h2 id="workspace-title">One workspace, from a web of invoices to a settled position.</h2>
-        <p>The demonstration opens on Corvus’s side of the network with no wallet and nothing to install. Pick any company to see its side, or step through the clearing lifecycle. Every figure on every screen comes from the same invoice dataset.</p>
+  <!-- 3 · The clearing transformation -->
+  <section class="h-sec h-sec--night h-trans" id="transformation" aria-labelledby="trans-title">
+    <div class="wrap wrap--wide">
+      <div class="h-sec__head">
+        <h2 id="trans-title">From $6,643,500 owed to $3,382,000 needed.</h2>
+        <p>Clearing offsets what each company owes against what it is owed. Switch between the obligations as they stand and the net positions the round would settle.</p>
       </div>
-      <div class="steps">
-        <div class="step">
-          <div class="step__n">1</div>
-          <h3>Review the network</h3>
-          <p>See who owes whom. The selected company is highlighted, its suppliers and customers stay visible, and every arrow is built from underlying invoices you can open and edit.</p>
-          <span class="step__role">Select a company · inspect a relationship</span>
+      <div class="h-trans__stage on-night">
+        <div class="h-trans__top">
+          <p class="h-trans__state" id="transState" aria-live="polite"><b>Gross obligations.</b> Every eligible invoice, debtor to creditor, before any offset.</p>
+          <div class="seg seg--night" role="group" aria-label="Clearing transformation">
+            <button type="button" id="transGross" aria-pressed="true">Gross obligations</button>
+            <button type="button" id="transAfter" aria-pressed="false">Net settlement positions</button>
+          </div>
         </div>
-        <div class="step">
-          <div class="step__n">2</div>
-          <h3>Check eligibility</h3>
-          <p>Only approved, undisputed invoices due by the cut-off and not ring-fenced can be offset. Everything else stays outstanding and carries a plain reason.</p>
-          <span class="step__role">Included and excluded obligations</span>
+        <div class="h-trans__net" id="transformNetwork"></div>
+        <div class="h-trans__bars" role="img" aria-label="Gross eligible obligations $6,643,500 compared with $3,382,000 of net liquidity required — 49.09% less">
+          <div class="h-tbar-row"><span>Gross eligible obligations</span><div class="h-tbar h-tbar--gross">$6,643,500</div></div>
+          <div class="h-tbar-row"><span>Net liquidity required</span><div class="h-tbar h-tbar--net" id="transNetBar" style="width:50.9%">$3,382,000</div></div>
+          <p class="h-tbar-note"><b>49.09% less liquidity</b> — $3,261,500 stays with the companies instead of being prefunded invoice by invoice.</p>
         </div>
-        <div class="step">
-          <div class="step__n">3</div>
-          <h3>Calculate net positions</h3>
-          <p>Payables and receivables are offset for every company. Gross eligible obligations become each participant’s net payable or net receivable, and the required liquidity is their sum.</p>
-          <span class="step__role">Clearing statement · before and after</span>
-        </div>
-        <div class="step">
-          <div class="step__n">4</div>
-          <h3>Fund the treasury</h3>
-          <p>Each net payer’s requirement is checked against its simulated treasury balance. A shortfall blocks settlement and shows exactly who must add simulated funding and how much.</p>
-          <span class="step__role">Required, available and shortfall</span>
-        </div>
-        <div class="step">
-          <div class="step__n">5</div>
-          <h3>Settle the round</h3>
-          <p>Once positions are calculated and every net payer is funded, settlement moves each payer’s net position into the clearing treasury and credits net receivers. Included invoices become settled and cannot be settled twice.</p>
-          <span class="step__role">Readiness checks · settlement record</span>
-        </div>
-        <div class="step">
-          <div class="step__n">6</div>
-          <h3>Reconcile and continue</h3>
-          <p>Every obligation is accounted for: settled in this window, settled earlier or still outstanding. Open the next weekly window to re-test what remains.</p>
-          <span class="step__role">Outcomes · final positions · next window</span>
+        <p class="h-trans__caption" id="transformCaption" aria-live="polite"></p>
+        <div class="h-trans__meta">
+          <span><b>17</b> net payers fund the treasury</span>
+          <span><b>10</b> net receivers are credited</span>
+          <span><b>102</b> obligations discharged at settlement</span>
         </div>
       </div>
-      <div class="cta-row">
-        <a class="btn" href="/app">Open the clearing demonstration <span class="arr" aria-hidden="true">→</span></a>
-        <a class="btn btn--ghost" href="/live">Live testnet clearing</a>
-        <p class="view-note" style="margin:0;max-width:46ch">The demonstration is a simulation and needs no wallet. The live workspace is a separate mode that reads chain 97 without a wallet and signs real testnet transactions only on request.</p>
-      </div>
+      <p class="h-fine" style="margin-top:16px">Netting changes what must be funded at settlement; it does not cancel debt. The obligations stay outstanding until the round settles, then are discharged in full through the clearing treasury. <a class="h-link-light" href="/app">Run the clearing yourself →</a></p>
     </div>
   </section>
 
-  <!-- Confidentiality -->
-  <section class="section" id="confidentiality" aria-labelledby="conf-title">
-    <div class="wrap">
-      <div class="section-title">
-        <h2 id="conf-title">The amounts are private. The rules and the outcome are not.</h2>
-        <p>A distributor can join a clearing network without every other company seeing which suppliers it uses, what it pays each of them, or which customers owe it money. These are two views of the same illustrative round.</p>
-      </div>
-      <div class="conf">
-        <div class="conf__panels">
-          <div class="conf-panel" data-conf="public">
-            <div class="conf-panel__head"><h3>Public ledger view</h3><span class="tag">Anyone with the chain</span></div>
-            <ul class="conf-list">
-              <li><span class="k">Participating addresses</span><span class="v open">Public</span></li>
-              <li><span class="k">Who owes whom</span><span class="v open">Public</span></li>
-              <li><span class="k">Invoice amounts</span><span class="v enc">Encrypted in live</span></li>
-              <li><span class="k">Participant net positions</span><span class="v enc">Encrypted in live</span></li>
-              <li><span class="k">Creditor approvals</span><span class="v open">Public</span></li>
-              <li><span class="k">Round stage and timing</span><span class="v open">Public</span></li>
-              <li><span class="k">Settlement feasibility</span><span class="v open">Public bit</span></li>
-              <li><span class="k">Vault balances</span><span class="v enc">Encrypted in live</span></li>
-              <li><span class="k">Deposits and withdrawals</span><span class="v open">Public transfers</span></li>
+  <!-- 4 · Why confidentiality matters -->
+  <section class="h-sec" id="confidentiality" aria-labelledby="conf-title">
+    <div class="wrap wrap--wide">
+      <div class="h-conf">
+        <div class="h-conf__copy">
+          <h2 id="conf-title">The amounts are private. Who is in the network is not.</h2>
+          <p>A distributor joining a clearing network does not want its competitors to read what it pays each supplier, or how much its customers owe it. In live clearing, invoice amounts and every participant’s net position are encrypted on-chain, so only the company they concern can decrypt them.</p>
+          <p>Membership and obligation direction are not hidden. A competitor can see that the distributor is in the network and which counterparties it trades with; it cannot see the amounts. ClearZero is not an anonymity system, and the privacy lens in the workspace is an illustration of the principle rather than cryptography.</p>
+          <p class="h-conf__aside"><strong>What that means for a distributor:</strong> counterparties learn only about their own relationship with it. Every participant learns its own position and the single public fact of whether the round is funded. <a href="/protocol#privacy">Read the privacy model →</a></p>
+        </div>
+        <div class="h-conf__cols">
+          <div class="h-conf__col h-conf__col--pub">
+            <h3>Public on-chain</h3>
+            <p>In live clearing, visible to anyone</p>
+            <ul>
+              <li>Participating addresses<span>Who is in the round</span></li>
+              <li>Who owes whom<span>Counterparties and payment direction</span></li>
+              <li>Approvals and round timing<span>Stage changes and deadlines</span></li>
+              <li>Funding transfers<span>Deposits into the vault are public</span></li>
+              <li>Settlement feasibility<span>One bit: funded or not</span></li>
             </ul>
           </div>
-          <div class="conf-panel conf-panel--auth" data-conf="auth">
-            <div class="conf-panel__head conf-panel__head--auth"><h3>Corvus Distribution’s view</h3><span class="tag tag--night">Authorised participant</span></div>
-            <ul class="conf-list">
-              <li><span class="k">Own outgoing total</span><span class="v">$200,000.00</span></li>
-              <li><span class="k">Own incoming total</span><span class="v">$145,000.00</span></li>
-              <li><span class="k">Own net position</span><span class="v">Pays $55,000.00</span></li>
-              <li><span class="k">Obligations with its counterparties</span><span class="v">Visible to Corvus and each counterparty</span></li>
-              <li><span class="k">Other companies’ totals and positions</span><span class="v enc">Not disclosed</span></li>
-              <li><span class="k">Feasibility result</span><span class="v open">Public bit · true when funded</span></li>
+          <div class="h-conf__col h-conf__col--enc">
+            <h3>Encrypted, authorised only</h3>
+            <p>In live clearing, through a signed permit</p>
+            <ul>
+              <li>Invoice amounts<span>Encrypted integers on-chain</span></li>
+              <li>Your totals and net position<span>Visible to your company</span></li>
+              <li>Other companies’ positions<span>Not disclosed to you</span></li>
+              <li>Vault balances<span>Your own balance only</span></li>
             </ul>
           </div>
         </div>
-        <div class="conf-mech">
-          <div><b>Encrypted computation</b><p>In the live protocol, Zama FHEVM stores invoices as encrypted integers and balance handles as <code>euint32</code> and <code>euint64</code>. Coprocessors add, compare and net the handles without decrypting them.</p></div>
-          <div><b>Authorised access</b><p>The contract’s access-control list grants each encrypted value only to the contract and the participant it concerns. Decryption also needs that participant’s signed, time-limited permit.</p></div>
-          <div><b>What is not private</b><p>Membership, obligation direction, approvals, timing and funding flows are public on-chain. Small groups, repeated shortfalls and known invoices can still reveal bounds or exact amounts. ClearZero is not an anonymity system.</p></div>
-        </div>
-        <p class="conf-note">The visibility lens in the workspace demonstrates this commercial principle by masking the simulated dataset on screen; that masking is educational, not cryptographic privacy. Live confidentiality depends on the deployed FHE host, coprocessors, gateway, KMS and verifier configuration, and the prototype is unaudited. <a href="/protocol#privacy">Read the privacy model</a>.</p>
+        <p class="h-conf__warn" style="grid-column:1/-1"><strong>What is not promised:</strong> strong privacy against inference. Small groups, repeated shortfalls, known invoices and funding flows can still reveal amounts or tight bounds on them. The live protocol is a testnet prototype and is unaudited. <a href="/protocol#privacy">Privacy model</a></p>
       </div>
     </div>
   </section>
 
-  <!-- Historic verified evidence -->
-  <section class="evidence-band" id="evidence" aria-labelledby="evidence-title">
-    <div class="wrap band-grid">
-      <div class="band-copy">
-        <h2 id="evidence-title">Recorded testnet execution. Separate from the simulation above.</h2>
-        <p>The network on this page is a fictional scale model. The figures below are from two browser-signed clearing rounds on BNB Smart Chain testnet 97 against the verified GuardedClearing contract, using a three-party fixture.</p>
-        <div class="actions-row">
-          <a class="btn btn--light" href="/evidence">Inspect the 63 receipts <span class="arr" aria-hidden="true">→</span></a>
-          <a class="btn btn--outline-light" href="/live">Open live testnet clearing</a>
+  <!-- 5 · Verified execution -->
+  <section class="h-sec h-sec--night" id="execution" aria-labelledby="exec-title">
+    <div class="wrap wrap--wide">
+      <div class="h-exec__grid">
+        <div class="h-exec__copy">
+          <h2 id="exec-title">The network above is a simulation. The testnet record is separate and verifiable.</h2>
+          <p>Two browser-signed clearing rounds ran on BNB Smart Chain testnet 97 against the verified GuardedClearing contract, using a synthetic three-party fixture. Every step is recorded and linked to its transaction.</p>
+          <div class="actions-row">
+            <a class="btn btn--light" href="/evidence">Inspect the 63 receipts <span class="arr" aria-hidden="true">→</span></a>
+            <a class="btn btn--outline-light" href="/live">Open live testnet clearing</a>
+          </div>
         </div>
-      </div>
-      <div class="metric-wall">
-        <div class="metric">
-          <h3>Verified fixture liquidity</h3>
-          <div class="metric__value">270 <span class="to">→</span> 20 <small>cUSDCMock</small></div>
-          <p>A owes B 100, B owes C 90, C owes A 80. Gross prefunding compared with liquidity required after netting.</p>
+        <div class="h-exec__wall">
+          <div class="h-exec__item">
+            <h3>Verified fixture liquidity</h3>
+            <div class="h-metric">270 <i>→</i> 20 <small>cUSDCMock</small></div>
+            <p>A owes B 100, B owes C 90, C owes A 80. Gross prefunding compared with the 20 needed after netting.</p>
+          </div>
+          <div class="h-exec__item">
+            <h3>Reduction for that fixture</h3>
+            <div class="h-metric">92.59%</div>
+            <p>Arithmetic for this one disclosed fixture — not a platform metric or a promise.</p>
+          </div>
+          <div class="h-exec__item">
+            <h3>Shortfall handled</h3>
+            <div class="h-metric">12 <i>+</i> 8 <i>=</i> 20 <small>reserved</small></div>
+            <p>12 reserved, feasibility false and settlement withheld; 8 more, feasibility true, settled. Final balances 0 / 10 / 10.</p>
+          </div>
+          <div class="h-exec__item">
+            <h3>Recorded execution</h3>
+            <div class="h-metric">2 <small>rounds · 63 receipts</small></div>
+            <p>32 staging receipts and 31 RC2 receipts, each linked to its testnet transaction.</p>
+          </div>
+          <p class="h-exec__caveat" style="grid-column:1/-1"><strong>Scale boundary.</strong> The live contract accepts 2–5 members and up to 20 obligations per round. The 10–100 company networks on this page are simulations that show the financial model a larger deployment would need, not live capacity. Test assets only; no security audit.</p>
         </div>
-        <div class="metric">
-          <h3>Reduction for that fixture</h3>
-          <div class="metric__value">92.59%</div>
-          <p>Arithmetic for this one disclosed fixture, not a guarantee or a platform metric.</p>
-        </div>
-        <div class="metric">
-          <h3>Shortfall handled</h3>
-          <div class="metric__value">12 <span class="to">+</span> 8 <small>= 20 reserved</small></div>
-          <p>12 reserved, feasibility false and settlement withheld; 8 more, feasibility true, settled. Final balances 0 / 10 / 10.</p>
-        </div>
-        <div class="metric">
-          <h3>Recorded execution</h3>
-          <div class="metric__value">2 <small>rounds · 63 receipts</small></div>
-          <p>32 staging receipts and 31 RC2 receipts, each linked to its testnet transaction.</p>
-        </div>
-      </div>
-    </div>
-    <div class="wrap" style="position:relative;z-index:1;margin-top:28px">
-      <p class="band-caveat">Synthetic testnet scenario with test cUSDCMock on chain 97. Not platform volume, TVL or institutional adoption. Fees, gas and financing costs are excluded. The live contract accepts 2–5 members and up to 20 obligations per round; the 10–100 company networks in the demonstration are simulations that show the financial model a larger deployment would need.</p>
-    </div>
-  </section>
-
-  <!-- Technology and integrations -->
-  <section class="section" id="technology" aria-labelledby="tech-title">
-    <div class="wrap">
-      <div class="section-title">
-        <h2 id="tech-title">Each component has a job. Each status is stated plainly.</h2>
-        <p>ClearZero is not a sponsor-logo exercise. Below is what each technology contributes to the live protocol, what has actually been demonstrated, and where the prototype stops.</p>
-      </div>
-      <div class="table-scroll">
-        <table class="tech-table">
-          <thead><tr><th scope="col">Technology</th><th scope="col">Problem it addresses</th><th scope="col">How ClearZero uses it</th><th scope="col">Verified status</th></tr></thead>
-          <tbody>
-            <tr>
-              <td data-label="Technology"><span class="tech-name">Zama FHEVM<small>Core computation</small></span></td>
-              <td data-label="Problem it addresses"><p>Computing net positions without revealing invoice amounts to an operator or to the public chain.</p></td>
-              <td data-label="How ClearZero uses it"><p>Encrypted invoices (<code>euint32</code>) and balances (<code>euint64</code>). The browser encrypts inputs and obtains proofs; coprocessors aggregate and net each member; only the feasibility bit is made publicly decryptable.</p></td>
-              <td data-label="Verified status"><span class="tag tag--ok"><span class="status-dot"></span>Verified on testnet</span><p style="margin-top:8px">SDK 0.14.9, BSC testnet 97. Two browser-signed rounds and authorised decryption checks. Cold preparation can exceed one minute on slow connections.</p></td>
-            </tr>
-            <tr>
-              <td data-label="Technology"><span class="tech-name">BNB Smart Chain<small>Settlement &amp; registry</small></span></td>
-              <td data-label="Problem it addresses"><p>A shared, publicly verifiable record of approvals, reserves, stage changes and final settlement.</p></td>
-              <td data-label="How ClearZero uses it"><p><code>GuardedClearing</code> at <span class="mono">0xf6DE…58CD</span> on chain 97, with the cUSDCMock vault. Source verified as an exact match on Sourcify.</p></td>
-              <td data-label="Verified status"><span class="tag tag--ok"><span class="status-dot"></span>Testnet 97 · unaudited</span><p style="margin-top:8px">Limits: 2–5 members, 20 obligations per round. Test assets only; no security audit.</p></td>
-            </tr>
-            <tr>
-              <td data-label="Technology"><span class="tech-name">Privacy Pools<small>Shielded treasury research</small></span></td>
-              <td data-label="Problem it addresses"><p>Reducing the link between a treasury wallet and the funds used to settle.</p></td>
-              <td data-label="How ClearZero uses it"><p>A separate browser-signed shielded treasury built on the Privacy Pools v2 SDK for test ETH on Ethereum Sepolia, with chain-56 reads only. No screened pool was found on BNB chain 97.</p></td>
-              <td data-label="Verified status"><span class="tag tag--warn"><span class="status-dot"></span>Separate testnet · not connected</span><p style="margin-top:8px">Cannot fund the BSC clearing vault; a BNB Chain private flow was not executed.</p></td>
-            </tr>
-            <tr>
-              <td data-label="Technology"><span class="tech-name">NEAR Intents<small>Cross-chain funding research</small></span></td>
-              <td data-label="Problem it addresses"><p>Funding a BNB treasury from other chains without a manual bridge.</p></td>
-              <td data-label="How ClearZero uses it"><p>Read-only 1Click dry quotes from Base and Solana origins to a native BNB payout, plus one community Tidepool quote-seal observation.</p></td>
-              <td data-label="Verified status"><span class="tag tag--warn"><span class="status-dot"></span>Research only · no execution</span><p style="margin-top:8px">32 authenticated dry quotes recorded. No binding quote, private-shard swap or payout.</p></td>
-            </tr>
-            <tr>
-              <td data-label="Technology"><span class="tech-name">Tidepool<small>Historical community route</small></span></td>
-              <td data-label="Problem it addresses"><p>Testing a confidential-token wrapper and cross-chain delivery to BSC testnet.</p></td>
-              <td data-label="How ClearZero uses it"><p>An ERC-7984 wrapper and vault on chain 97 used for one historical test invoice that was delivered and settled.</p></td>
-              <td data-label="Verified status"><span class="tag tag--warn"><span class="status-dot"></span>Historical · experimental</span><p style="margin-top:8px">Unsupported dependency pairing; not sponsor-qualified and not on the supported path.</p></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="view-note">None of these integrations is a commercial partnership, endorsement or production certification. <a href="/about#status">Full integration status and remaining gaps →</a></p>
-    </div>
-  </section>
-
-  <!-- Verification -->
-  <section class="section section--surface section--rule" id="verify" aria-labelledby="verify-title">
-    <div class="wrap verify-grid">
-      <div class="section-title" style="margin-bottom:0">
-        <h2 id="verify-title">Check the strongest claims in five minutes.</h2>
-        <p>You do not need to trust this page. The simulation figures can be recomputed from the repository’s deterministic datasets; the live claims link to a contract address, a transaction or a reproducible command.</p>
-        <p><a href="/evidence">Open the evidence page</a> for the full claim-by-claim record.</p>
-      </div>
-      <ol class="verify-steps">
-        <li><div><h3>Reproduce the simulation numbers</h3><p>Every figure on this page comes from <code>frontend/sim/data/scenario-a.json</code> and <code>frontend/sim/model.mjs</code>, checked against an independent oracle in <code>reference/sim-model.test.mjs</code>.</p><span class="mono">node --test reference/sim-model.test.mjs</span></div></li>
-        <li><div><h3>Confirm the live contract source</h3><p>GuardedClearing on BSC testnet 97 is verified as an exact source match.</p><span class="mono">0xf6DE803c23E7fFc563dcA42Bf389CF573a6758CD</span><p style="margin-top:6px"><a href="https://repo.sourcify.dev/97/0xf6DE803c23E7fFc563dcA42Bf389CF573a6758CD" target="_blank" rel="noopener">Sourcify verification ↗</a></p></div></li>
-        <li><div><h3>Read a settled round from the chain</h3><p>Open the live workspace with the recorded round pre-selected and read its stage, approvals and deadline — no wallet needed.</p><p><a href="/live">Open live testnet clearing →</a></p></div></li>
-        <li><div><h3>Inspect the historical receipts</h3><p>Both browser-signed rounds are listed with all 32 and 31 receipts, including the 12 → withheld → +8 → settled sequence.</p><p><a href="/evidence">Inspect the evidence →</a></p></div></li>
-        <li><div><h3>Run the test suites</h3><p>From a fresh checkout, without spending anything:</p><span class="mono">npm ci &amp;&amp; npm run compile &amp;&amp; npm test</span><span class="mono">npm run test:reference &amp;&amp; npm run verify:suite</span></div></li>
-      </ol>
-      <div class="table-scroll" style="grid-column:1/-1">
-        <table class="ledger claim-table" style="margin-top:8px">
-          <caption>Each row distinguishes simulation, verified testnet execution and research.</caption>
-          <thead><tr><th scope="col">Claim</th><th scope="col">What it rests on</th><th scope="col">Open</th></tr></thead>
-          <tbody>
-            <tr><td data-label="Claim">Corvus Distribution: $200,000 owed, $145,000 due, $55,000 net (this page)</td><td data-label="What it rests on">Simulation dataset A and the shared clearing model, checked against an independent oracle</td><td data-label="Open"><a href="/app">Explore in the workspace →</a></td></tr>
-            <tr><td data-label="Claim">10-company network: $825,000 gross → $432,000 net (47.64% less)</td><td data-label="What it rests on">Calculated from 39 obligations; every network, ledger and settlement screen uses the same dataset</td><td data-label="Open"><a href="/app">Run the calculation →</a></td></tr>
-            <tr><td data-label="Claim">Verified testnet fixture: 270 → 20 cUSDCMock (92.59%)</td><td data-label="What it rests on">Two browser-signed rounds, 63 receipts; synthetic three-party fixture</td><td data-label="Open"><a href="/evidence#shortfall">Evidence · shortfall →</a></td></tr>
-            <tr><td data-label="Claim">Amounts encrypted, metadata public (live)</td><td data-label="What it rests on">Privacy model and contract access-control logic</td><td data-label="Open"><a href="/protocol#privacy">Protocol · privacy →</a></td></tr>
-            <tr><td data-label="Claim">Integration status is scoped</td><td data-label="What it rests on">Sponsor acceptance matrix and recorded evidence</td><td data-label="Open"><a href="/about#status">About · status →</a></td></tr>
-          </tbody>
-        </table>
       </div>
     </div>
   </section>
 
-  <section class="section closing" id="start" aria-labelledby="start-title">
-    <div class="wrap closing__grid">
-      <div style="display:grid;gap:20px;justify-items:start">
-        <h2 id="start-title">Move less money. <em>Settle more.</em></h2>
-        <p class="lede">Confidential multilateral clearing infrastructure for businesses that settle in networks, not in isolation.</p>
-        <a class="btn" href="/app">Explore the clearing network <span class="arr" aria-hidden="true">→</span></a>
+  <!-- Closing invitation -->
+  <section class="h-close" id="start" aria-labelledby="start-title">
+    <div class="wrap wrap--wide h-close__grid">
+      <div>
+        <h2 id="start-title">Move less money. Settle more.</h2>
+        <p>Open the clearing workspace, pick any company in the network, and take the round from eligibility to settlement without a wallet.</p>
+        <div class="h-close__cta">
+          <a class="btn" href="/app">Explore the clearing network <span class="arr" aria-hidden="true">→</span></a>
+          <a class="link-arrow" href="/live" style="color:var(--forest)">Live testnet clearing <span class="arr" aria-hidden="true">→</span></a>
+        </div>
       </div>
-      <div class="closing__links" aria-label="Explore ClearZero">
+      <div class="h-close__links" aria-label="Explore ClearZero">
         <a href="/app"><b>Clearing demonstration</b><span>Select a company, offset obligations, resolve a shortfall, settle and reconcile</span></a>
         <a href="/live"><b>Live testnet clearing</b><span>Read a real round on BSC testnet 97, or sign with a testnet wallet</span></a>
         <a href="/protocol"><b>Protocol and mechanism</b><span>Netting arithmetic, privacy model, contract limits</span></a>
         <a href="/evidence"><b>Verified evidence</b><span>63 receipts, shortfall recovery, reproducible checks</span></a>
+        <a href="/docs"><b>Documentation</b><span>Architecture, research record and release notes</span></a>
       </div>
     </div>
   </section>
 </main>
 
 <footer class="site-footer">
-  <div class="wrap">
+  <div class="wrap wrap--wide">
     <div class="site-footer__grid">
       <div>
         <a class="brand" href="/" aria-label="ClearZero home">
@@ -380,7 +244,7 @@
       </div>
     </div>
     <div class="site-footer__legal">
-      <p><strong style="color:#d7e2dc">Prototype disclosure.</strong> ClearZero is a testnet research prototype on BNB Smart Chain testnet 97. It is unaudited and not approved for real funds. The commercial network shown on this page is a fictional simulation and is not on-chain execution. In live clearing, amounts are encrypted; participants, obligation direction, funding and feasibility remain public. Privacy Pools and NEAR work is separate testnet research.</p>
+      <p><strong style="color:#d7e2dc">Prototype disclosure.</strong> ClearZero is a testnet research prototype on BNB Smart Chain testnet 97. It is unaudited and not approved for real funds. The commercial networks on this page are fictional simulations and are not on-chain execution. In live clearing, amounts are encrypted; participants, obligation direction, funding and feasibility remain public. Privacy Pools and NEAR work is separate testnet research.</p>
       <p>© 2026 ClearZero · Geist, Inter Tight &amp; Archivo typefaces under the SIL Open Font License</p>
     </div>
   </div>

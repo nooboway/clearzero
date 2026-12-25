@@ -21,10 +21,10 @@ const SCENARIO_LABELS = {
 };
 
 const STEPS = [
-  { id: 'network', label: 'Review network' },
-  { id: 'eligibility', label: 'Check eligibility' },
-  { id: 'positions', label: 'Calculate positions' },
-  { id: 'treasury', label: 'Fund treasury' },
+  { id: 'network', label: 'Network' },
+  { id: 'eligibility', label: 'Eligibility' },
+  { id: 'positions', label: 'Positions' },
+  { id: 'treasury', label: 'Treasury' },
   { id: 'settlement', label: 'Settle' },
   { id: 'reconciliation', label: 'Reconcile' },
 ];
@@ -172,10 +172,14 @@ function renderRail(vp) {
   const label = (f) => f === 'done' ? 'Complete' : f === 'attention' ? 'Needs funding' : f === 'current' ? 'Start here' : 'Pending';
   const steps = STEPS.map((s, i) => `<button type="button" class="step-btn" data-view="${s.id}" ${state.view === s.id ? 'aria-current="step"' : ''} data-state="${flags[s.id]}"><span class="step-btn__num" aria-hidden="true">${i + 1}</span><span class="step-btn__label">${esc(s.label)}</span><span class="step-btn__state">${label(flags[s.id])}</span></button>`).join('');
   const tools = TOOLS.map((s) => `<button type="button" class="step-btn step-btn--tool" data-view="${s.id}" ${state.view === s.id ? 'aria-current="page"' : ''}>${esc(s.label)}</button>`).join('');
-  $('#stepRail').innerHTML = `<div class="step-rail__group" role="group" aria-label="Clearing steps"><span class="step-rail__caption">Clearing steps</span><div class="step-rail__items">${steps}</div></div><div class="step-rail__group" role="group" aria-label="Ledger and context"><span class="step-rail__caption">Ledger and context</span><div class="step-rail__items">${tools}</div></div>`;
+  $('#stepRail').innerHTML = `<div class="step-rail__group" role="group" aria-label="Clearing steps"><span class="step-rail__caption">Clearing steps</span><div class="step-rail__items">${steps}</div></div><div class="step-rail__group step-rail__group--tools" role="group" aria-label="Ledger and context"><span class="step-rail__caption">Ledger and context</span><div class="step-rail__items">${tools}</div></div>`;
 }
 
 // ------------------------------------------------------------------ view: network
+function networkDims() {
+  return window.innerWidth < 760 ? { width: 640, height: 840 } : { width: 1120, height: 700 };
+}
+
 function viewNetwork() {
   const ds = state.dataset;
   const vp = viewPositions();
@@ -186,10 +190,12 @@ function viewNetwork() {
   const tre = tr ? tr.rows.find((r) => r.id === co.id) : null;
   const windowObjs = ds.obligations.filter((o) => (vp.record ? vp.record.obligationIds.includes(o.id) : (vp.calc.included.some((x) => x.id === o.id))) || (!o.settled && vp.calc.excluded.some((x) => x.id === o.id)));
   const filtered = state.edgeFilter === 'eligible' ? windowObjs.filter((o) => !vp.calc.excluded.some((x) => x.id === o.id) || vp.settled) : state.edgeFilter === 'excluded' ? windowObjs.filter((o) => vp.calc.excluded.some((x) => x.id === o.id) && !o.settled) : windowObjs;
+  const dims = networkDims();
   const svg = renderNetwork({
     dataset: { ...ds, obligations: filtered },
     positions: { ...p, included: state.edgeFilter === 'excluded' ? [] : p.included, excluded: state.edgeFilter === 'eligible' ? [] : (vp.settled ? [] : vp.calc.excluded) },
     mode: state.netMode, focus: state.focus, edgeFilter: 'all', selected: state.company, lens: state.lens, highlightRelation: state.relationship,
+    width: dims.width, height: dims.height,
   });
   // top counterparties for the selected company
   const cpRows = counterpartiesOf(vp).slice(0, 5);
@@ -202,23 +208,26 @@ function viewNetwork() {
         : `<button type="button" class="btn" data-go="settlement">Settle the clearing round <span class="arr" aria-hidden="true">→</span></button>`;
   const stress = ds.organizations.length > 40;
   const relation = state.relationship ? relationHtml(vp) : '';
-  const lensNote = state.lens === 'public' ? 'Public-observer lens: amounts are hidden. Counts, direction and status remain visible — as metadata does on a public chain.' : state.lens === 'company' ? `Company lens: you see ${esc(co.name)}'s amounts. Other companies' amounts are hidden.` : 'Educator lens: this demonstration shows the whole dataset. In live clearing, amounts would be encrypted and visible only to authorised participants.';
+  const lensNote = state.lens === 'public' ? 'Public-observer lens: amounts are hidden and line thickness is uniform. Counts, direction and status remain visible — as metadata does on a public chain.' : state.lens === 'company' ? `Company lens: you see ${esc(co.name)}'s amounts. Other companies' amounts, edge weights and payer/receiver status are hidden.` : 'Educator lens: this demonstration shows the whole dataset. In live clearing, amounts are encrypted and visible only to authorised participants.';
+  const stateLine = state.netMode === 'after'
+    ? 'Calculated net positions. The faint arrows are the gross obligations, still outstanding until the round settles; the bright arrows are funding flows through the clearing treasury.'
+    : 'Gross obligations in this clearing window. Thick arrows carry larger totals; dashed arrows are outside this window and stay outstanding.';
 
   return `
-  <div class="view-head">
+  <div class="stage-head">
     <div>
       <h2 tabindex="-1">${esc(co.name)}</h2>
       <p class="view-sub">${esc(co.sector)} · ${row.counterparties.length} counterparties · ${(row.outCount || 0) + (row.inCount || 0)} eligible obligations in this window${vp.settled ? ' · settled' : ''}</p>
     </div>
-    <div class="seg" role="group" aria-label="Network view">
+    <div class="seg seg--stage" role="group" aria-label="Network view">
       <button type="button" data-action="net-mode" data-value="obligations" aria-pressed="${state.netMode === 'obligations'}">Gross obligations</button>
-      <button type="button" data-action="net-mode" data-value="after" aria-pressed="${state.netMode === 'after'}">After clearing</button>
+      <button type="button" data-action="net-mode" data-value="after" aria-pressed="${state.netMode === 'after'}">Net settlement positions</button>
     </div>
   </div>
-  <div class="net-grid">
-    <div class="net-card">
-      <div class="net-controls">
-        <div class="seg" role="group" aria-label="Network focus">
+  <div class="workspace-grid">
+    <section class="stage-panel on-night" aria-label="Commercial network">
+      <div class="stage-panel__tools">
+        <div class="seg seg--night" role="group" aria-label="Network focus">
           <button type="button" data-action="focus" data-value="all" aria-pressed="${state.focus === 'all'}">Whole network</button>
           <button type="button" data-action="focus" data-value="company" aria-pressed="${state.focus === 'company'}">${esc(co.short || co.name)} and neighbours</button>
         </div>
@@ -232,16 +241,16 @@ function viewNetwork() {
       <div class="net-canvas">${svg}</div>
       ${stress ? `<p class="net-note">100 companies and ${ds.obligations.length.toLocaleString('en-US')} obligations. For legibility only the selected company is labelled; arrows are aggregated by counterparty pair. Focus the selected company, or use Counterparties and Obligations for exact figures.</p>` : ''}
       <div class="net-foot">
+        <p class="stage-panel__state">${esc(stateLine)}</p>
         <ul class="net-legend" aria-label="How to read the network">
-          <li><span class="lg lg--edge" aria-hidden="true"></span>Arrow runs from debtor to creditor</li>
-          <li><span class="lg lg--thick" aria-hidden="true"></span>Thicker arrow = larger total</li>
-          <li><span class="lg lg--dash" aria-hidden="true"></span>Dashed = not in this clearing window</li>
-          <li><span class="lg lg--sel" aria-hidden="true"></span>Filled = selected company</li>
+          <li><span class="lg lg--edge" aria-hidden="true"></span>Debtor → creditor</li>
+          <li><span class="lg lg--thick" aria-hidden="true"></span>Thicker = larger total</li>
+          <li><span class="lg lg--dash" aria-hidden="true"></span>Dashed = outside this window</li>
+          <li><span class="lg lg--sel" aria-hidden="true"></span>Gold ring = selected company</li>
         </ul>
         <p class="lens-note">${lensNote}</p>
       </div>
-      ${relation}
-    </div>
+    </section>
     <aside class="position-panel" aria-label="${esc(co.name)} position">
       <h3>${esc(co.name)}</h3>
       <p class="position-sector">${esc(co.sector)} · ${esc(ds.window.label)}</p>
@@ -265,6 +274,7 @@ function viewNetwork() {
       <p class="position-hint">You are viewing this company's side of the network. Switch “Viewing as” above to see another participant's position.</p>
     </aside>
   </div>
+  ${relation}
   <div class="summary-band" aria-label="Network clearing summary">
     <div><span>Gross eligible obligations</span><strong>${money(p.gross)}</strong><small>${p.counts.included} obligations included</small></div>
     <div><span>Net liquidity required</span><strong>${money(p.netLiquidity)}</strong><small>Sum of every net payer's position</small></div>
@@ -671,7 +681,7 @@ function viewConfidentiality() {
     <p class="card__pad view-note">The first three data columns describe the live on-chain protocol. The last column is what this fictional demonstration shows in its Educator lens; the visibility selector at the top masks the screen for the company and public-observer perspectives, but those columns are not claims about the live protocol.</p>
   </div>
   <div class="two-panel">
-    <div class="card view-card"><h3>Why a distributor cares</h3><p>${esc(co.name)} can take part in a clearing network without every other company learning which suppliers it uses, what it pays each of them, or which customers owe it money. Its counterparties learn only what concerns their own relationship; netting tells each participant its own position and the single fact of whether the round is funded.</p><p class="view-note">The visibility lens currently set is: <strong>${esc(lensLabel)}</strong>. Switch it above to see the same network as a participant or as a public observer.</p></div>
+    <div class="card view-card"><h3>Why a distributor cares</h3><p>${esc(co.name)} can take part in a clearing network without every other company reading its amounts: what it pays each supplier and what each customer owes it stay encrypted. Its counterparties learn only what concerns their own relationship. Every participant can see who owes whom, its own position and the single fact of whether the round is funded — the network graph is not hidden.</p><p class="view-note">The visibility lens currently set is: <strong>${esc(lensLabel)}</strong>. Switch it above to see the same network as a participant or as a public observer.</p></div>
     <div class="card view-card"><h3>What the live deployment actually does</h3><ul class="plain-list"><li><strong>Encrypted on-chain:</strong> invoice amounts, each participant's net position and confidential vault balances, using Zama FHE on BNB Smart Chain testnet 97.</li><li><strong>Public on-chain:</strong> participating addresses, who owes whom, approvals, timing, funding transactions, round stage and the feasibility result.</li><li><strong>Access control:</strong> the contract grants each encrypted value only to the contract and the participant concerned; decrypting your own values needs a signed, time-limited permit.</li><li><strong>Not promised:</strong> anonymity, or secrecy of the network graph. Small groups, repeated shortfalls, known invoices and funding flows can reveal amounts.</li></ul><p class="view-foot"><a href="/protocol#privacy">Privacy model</a> · <a href="/evidence">Verified evidence</a></p></div>
   </div>
   <p class="view-note">The omniscient network view on this page is an educational tool built from a fictional dataset. It is not what a participant or the public sees in the live protocol.</p>
@@ -1019,6 +1029,25 @@ function bindGlobal() {
 
 async function boot() {
   bindGlobal();
-  await loadScenario('network-a');
+  const q = new URLSearchParams(location.search);
+  const requested = q.get('scenario');
+  const scenarioId = requested && LOADERS[requested] ? requested : 'network-a';
+  await loadScenario(scenarioId);
+  const co = q.get('company');
+  if (co && state.dataset.organizations.some((o) => o.id === co)) {
+    state.company = co;
+    render(false);
+  }
 }
 boot();
+
+// The network uses a taller composition on narrow screens; re-render when crossing that breakpoint.
+let networkResizeTimer = null;
+let wasNarrow = window.innerWidth < 760;
+window.addEventListener('resize', () => {
+  const narrow = window.innerWidth < 760;
+  if (narrow === wasNarrow) return;
+  wasNarrow = narrow;
+  clearTimeout(networkResizeTimer);
+  networkResizeTimer = setTimeout(() => { if (state.view === 'network') renderView(false); }, 160);
+});

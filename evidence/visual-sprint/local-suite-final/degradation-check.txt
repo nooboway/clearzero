@@ -1,0 +1,2 @@
+PASS 1440 graceful degradation: homepage, protocol, simulation lifecycle, evidence, live workspace, funding preview, shielded treasury · blocked hosts reported: bsc-testnet-rpc.publicnode.com, bsc-rpc.publicnode.com, ethereum-sepolia-rpc.publicnode.com
+PASS 390 graceful degradation: homepage, protocol, simulation lifecycle, evidence, live workspace, funding preview, shielded treasury · blocked hosts reported: bsc-testnet-rpc.publicnode.com, bsc-rpc.publicnode.com, ethereum-sepolia-rpc.publicnode.com

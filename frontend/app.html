@@ -9,6 +9,8 @@
 <link rel="preload" href="/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/site.css">
 <link rel="stylesheet" href="/app.css">
+<link rel="stylesheet" href="/network.css">
+<link rel="stylesheet" href="/app-workspace.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11.5' fill='none' stroke='%230d4a38' stroke-width='3.4'/%3E%3Cpath d='M4.5 16h23' stroke='%230d4a38' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E">
 </head>
 <body>
@@ -26,7 +28,7 @@
       <a href="/docs">Docs</a>
       <a href="/about">About</a>
     </nav>
-    <a class="btn btn--sm" href="/app" aria-current="page">Launch app <span class="arr" aria-hidden="true">→</span></a>
+    <a class="btn btn--sm" href="/app" aria-current="page">Open the workspace <span class="arr" aria-hidden="true">→</span></a>
   </div>
 </header>
 
@@ -40,21 +42,26 @@
 
 <main id="main" tabindex="-1">
   <section class="wrap app-intro">
-    <h1>Clearing workspace</h1>
-    <p class="app-lede" id="appLede">You are viewing <strong id="ledeCompany">Corvus Distribution</strong> in a fictional network of <strong id="ledeOrgs">10</strong> businesses. ClearZero works out how eligible obligations can offset one another, so each company funds only its net position.</p>
+    <div class="app-intro__row">
+      <h1>Clearing workspace</h1>
+      <p class="app-lede" id="appLede">You are viewing <strong id="ledeCompany">Corvus Distribution</strong> in a fictional network of <strong id="ledeOrgs">10</strong> businesses. ClearZero works out how eligible obligations can offset one another, so each company funds only its net position.</p>
+    </div>
     <details class="how-band">
       <summary>What am I looking at?</summary>
       <div class="how-grid">
         <p><strong>The network.</strong> Each circle is a business. Each arrow runs from a debtor to a creditor, and every arrow is built from real invoice records in this simulation. The selected company is highlighted; its neighbours stay visible so you can see it sits inside a wider web of obligations.</p>
         <p><strong>The clearing window.</strong> Only obligations that are approved, undisputed, due by the cut-off date and not ring-fenced can be offset. Everything else stays outstanding and is shown with a dashed arrow and a reason.</p>
         <p><strong>What ClearZero calculates.</strong> For each company, payables are offset against receivables. Net payers fund a central clearing treasury; net receivers are credited from it. The liquidity calculation compares what the network would settle gross with what it needs to settle net.</p>
-        <p><strong>The controls.</strong> Change scenario or company at the top, switch the visibility lens to see what different parties can observe, and step through eligibility, positions, treasury, settlement and reconciliation below. Nothing here touches a blockchain — the live testnet version is a separate mode.</p>
+        <p><strong>The controls.</strong> Choose who you are viewing as and the scenario at the top. The clearing steps run left to right; Ledger and context holds the obligations, counterparties, confidentiality view and evidence. The visibility lens masks the display to show what different parties can observe in live clearing.</p>
       </div>
     </details>
   </section>
 
-  <section class="wrap app-toolbar" aria-label="Scenario and perspective">
-    <label for="scenarioSelect">Scenario
+  <section class="wrap app-context" aria-label="Scenario and perspective">
+    <label class="ctx-field ctx-field--company" for="companySelect">Viewing as
+      <select id="companySelect"></select>
+    </label>
+    <label class="ctx-field" for="scenarioSelect">Scenario
       <select id="scenarioSelect">
         <option value="network-a">Regional healthcare network — 10 companies</option>
         <option value="network-b">Complex regional network — 27 companies</option>
@@ -64,19 +71,16 @@
         <option value="stress">Stress network — 100 companies</option>
       </select>
     </label>
-    <label for="companySelect">Viewing as
-      <select id="companySelect"></select>
-    </label>
-    <label for="lensSelect">Visibility lens
+    <label class="ctx-field ctx-field--lens" for="lensSelect">Visibility lens
       <select id="lensSelect">
         <option value="educator">Educator — all simulated data</option>
         <option value="company">Selected company</option>
         <option value="public">Public observer</option>
       </select>
     </label>
-    <div class="toolbar-meta">
+    <div class="ctx-meta">
       <span id="windowMeta"></span>
-      <button type="button" class="btn btn--ghost btn--sm" id="resetBtn">Reset demonstration</button>
+      <button type="button" class="link-btn" id="resetBtn">Reset demonstration</button>
     </div>
   </section>
 
