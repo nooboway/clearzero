@@ -3,4 +3,4 @@
 > node scripts/build.mjs
 
 126 reference files. No active legacy browser or script targets permitted.
-Built 61 artifacts into public-demo/
+Built 63 artifacts into public-demo/

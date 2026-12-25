@@ -1,7 +1,9 @@
-/* ClearZero design system — Editorial institutional finance
-   Serif: Newsreader (local). Sans: Public Sans (local). */
-@font-face{font-family:"Newsreader";src:url(/newsreader.woff2) format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
-@font-face{font-family:"Public Sans";src:url(/public-sans.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+/* ClearZero design system — Institutional clearing workspace
+   Typefaces: Geist (display), Inter Tight (section headings), Archivo (body and controls) — all self-hosted
+   variable fonts under the SIL Open Font License. Same role split as the Brace Markets reference requested by the owner. */
+@font-face{font-family:"Geist";src:url(/geist.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Inter Tight";src:url(/inter-tight.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Archivo";src:url(/archivo.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
 
 :root{
   --paper:#f6f3ea;
@@ -25,8 +27,9 @@
   --danger:#8c2828;
   --danger-soft:#f6e4df;
   --focus:#1b4fd6;
-  --serif:"Newsreader",Georgia,"Times New Roman",serif;
-  --sans:"Public Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --serif:"Geist","Inter Tight","Archivo",ui-sans-serif,system-ui,sans-serif;
+  --heading:"Inter Tight","Geist","Archivo",ui-sans-serif,system-ui,sans-serif;
+  --sans:"Archivo","Inter Tight",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --mono:ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace;
   --wrap:1200px;
   --gutter:clamp(20px,4vw,48px);
@@ -53,10 +56,13 @@ label:has(> [hidden]){display:none!important}
 .wrap--wide{width:min(1320px,100% - 2*var(--gutter));margin-inline:auto}
 
 h1,h2,h3,h4,p,figure,blockquote,dl,dd{margin:0}
-h1,h2,h3,.display{font-family:var(--serif);font-weight:400;line-height:1.04;letter-spacing:-.032em;text-wrap:balance;color:var(--ink)}
-h1{font-size:clamp(2.65rem,5.6vw,5.4rem)}
-h2{font-size:clamp(2rem,3.5vw,3.35rem);line-height:1.06}
-h3{font-size:clamp(1.35rem,1.9vw,1.75rem);line-height:1.18;letter-spacing:-.02em}
+h1,h2,h3,.display{font-family:var(--serif);font-weight:600;line-height:1.04;letter-spacing:-.032em;text-wrap:balance;color:var(--ink)}
+h1{font-size:clamp(2.45rem,5vw,4.9rem);line-height:1.02;letter-spacing:-.035em}
+h2,h3{font-family:var(--heading)}
+h2{font-size:clamp(1.9rem,3.3vw,3.1rem);line-height:1.06;letter-spacing:-.028em}
+h3{font-size:clamp(1.3rem,1.8vw,1.65rem);line-height:1.16;letter-spacing:-.02em}
+.brand{font-weight:600}
+h1 em,h2 em,h3 em{font-style:normal}
 h4{font-family:var(--sans);font-size:1rem;font-weight:650;letter-spacing:0}
 p{color:var(--muted);max-width:66ch;text-wrap:pretty}
 strong,b{font-weight:650;color:var(--ink)}
@@ -156,7 +162,7 @@ button:disabled{cursor:not-allowed;opacity:.6}
 .hero__grid{position:relative;display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);gap:clamp(32px,5vw,72px);align-items:center}
 .hero__copy{display:grid;gap:24px;justify-items:start}
 .hero h1{font-size:clamp(2.9rem,5.5vw,5.3rem)}
-.hero h1 em{font-style:italic;color:var(--forest)}
+.hero h1 em{font-style:normal;color:var(--forest)}
 .hero .lede{max-width:52ch}
 .hero__disclosure{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.8rem;color:var(--faint);padding-top:6px}
 .hero__disclosure span{display:inline-flex;align-items:center;gap:7px}
@@ -416,7 +422,7 @@ button:disabled{cursor:not-allowed;opacity:.6}
 .closing{position:relative;overflow:hidden;background:var(--mint-soft);border-top:1px solid var(--mint-line)}
 .closing .wrap{position:relative}
 .closing h2{font-size:clamp(2.8rem,6vw,5.2rem);max-width:16ch}
-.closing h2 em{font-style:italic;color:var(--forest)}
+.closing h2 em{font-style:normal;color:var(--forest)}
 .closing__grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,5vw,80px);align-items:end}
 .closing__links{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--ink)}
 .closing__links a{display:grid;gap:4px;padding:18px 16px 18px 0;border-bottom:1px solid var(--rule);text-decoration:none;color:var(--ink);min-height:44px}
