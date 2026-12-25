@@ -10,13 +10,13 @@ Running Solidity tests
 Running node:test tests
 
 
-  ✔ INDEP-01: three-party unequal cycle settles once, conserves funds, and isolates decryption ACLs (1404ms)
+  ✔ INDEP-01: three-party unequal cycle settles once, conserves funds, and isolates decryption ACLs (1267ms)
 
-  ✔ INDEP-02: three-party shortfall holds reservation, recovers after top-up, and pending round cancels after deadline (862ms)
+  ✔ INDEP-02: three-party shortfall holds reservation, recovers after top-up, and pending round cancels after deadline (844ms)
 
-  ✔ INDEP-03: Phase I ClearZero accepts the same encrypted input across two independently settled rounds; GuardedClearing rejects it permanently (623ms)
+  ✔ INDEP-03: Phase I ClearZero accepts the same encrypted input across two independently settled rounds; GuardedClearing rejects it permanently (574ms)
 
-  ✔ INDEP-04: GuardedClearing allows the same invoice commitment only within the documented debtor-creditor pair scope (323ms)
+  ✔ INDEP-04: GuardedClearing allows the same invoice commitment only within the documented debtor-creditor pair scope (314ms)
 
 {
   tree: false,
@@ -27,29 +27,29 @@ Running node:test tests
 startTimestamp is set in the future
 { tree: true, globalHCU: 1134256, maxHCUDepth: 486032, gas: '1099004' }
 startTimestamp is set in the future
-  ✔ compares encrypted reduction depth and permit validity (269ms)
+  ✔ compares encrypted reduction depth and permit validity (268ms)
 
-  ✔ vault, approvals, isolated rounds, signed recovery and discharge (1376ms)
+  ✔ vault, approvals, isolated rounds, signed recovery and discharge (1195ms)
 
-  ✔ 20-edge dense graph, uint32 upper bound, edge cap and cancellation (1506ms)
+  ✔ 20-edge dense graph, uint32 upper bound, edge cap and cancellation (1082ms)
 
   FHECounter
     ✔ has an uninitialized encrypted count after deployment
-    ✔ increments the counter by one (84ms)
-    ✔ decrements the counter back to zero (116ms)
+    ✔ increments the counter by one
+    ✔ decrements the counter back to zero (84ms)
 
 
-  ✔ locks pending reserves, rejects foreign ACL, stale and forged proofs, permits valid third-party relay only once (1249ms)
+  ✔ locks pending reserves, rejects foreign ACL, stale and forged proofs, permits valid third-party relay only once (972ms)
 
-  ✔ documents repeated input as two separately approved edges before freeze (273ms)
+  ✔ documents repeated input as two separately approved edges before freeze (268ms)
 
-  ✔ candidate rejects duplicate handles and pair-scoped invoice commitments across rounds (325ms)
+  ✔ candidate rejects duplicate handles and pair-scoped invoice commitments across rounds (336ms)
 
-  ✔ Phase II counts equal invoices with independent IDs and proofs exactly once (302ms)
+  ✔ Phase II counts equal invoices with independent IDs and proofs exactly once (318ms)
 
-  ✔ compares encrypted local positions with 12 seeded oracle graphs (6232ms)
+  ✔ compares encrypted local positions with 12 seeded oracle graphs (6189ms)
 
-  ✔ INDEP-05: GuardedClearing accepts and settles a zero-valued encrypted edge (contradicted the historical reference oracle) (240ms)
+  ✔ INDEP-05: GuardedClearing accepts and settles a zero-valued encrypted edge (contradicted the historical reference oracle) (238ms)
 
 
 16 passing (16 nodejs)

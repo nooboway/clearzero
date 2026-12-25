@@ -4,7 +4,7 @@ PASS internal links and fragments resolve 175 links
 PASS responsive layouts without horizontal overflow 360, 390, 768, 1024, 1440, 1920 px · 6 pages
 PASS reduced-motion layout and homepage obligations/after-clearing toggle 
 PASS homepage (27 companies: $6,643,500 → $3,382,000, 49.09%, Tarnwell $601,000) and workspace (Corvus $200k / $145k / $55k; $825k → $432k, 47.64%) figures match the reference simulation model 
-   evidence live check: Live RPC / block 150617002 / Settled · fresh read, 22:45:12 UTC
+   evidence live check: Live RPC / block 150619880 / Settled · fresh read, 23:06:49 UTC
 PASS evidence page receipts, shortfall transactions, archive and live chain check 
 PASS live workspace areas, 17 operations, tidepool mode, invalid-round handling, missing-wallet and selected-round states; simulation scenario switching and shell 
 PASS 404 page and legacy #case → /evidence, #live → /live anchor compatibility 

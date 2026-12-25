@@ -220,9 +220,10 @@ function edgePath(from, to, rFrom, rTo, bend, reverse) {
   return { d: `M${sx.toFixed(1)} ${sy.toFixed(1)} Q${mx.toFixed(1)} ${my.toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)}`, label: { x: lx, y: ly } };
 }
 
-function pill(x, y, text, cls = '') {
-  const w = Math.max(40, text.length * 6.3 + 14);
-  return `<g class="net-pill ${cls}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><rect x="${(-w / 2).toFixed(1)}" y="-9.5" width="${w.toFixed(1)}" height="19" rx="2"/><text y="3.6" text-anchor="middle">${esc(text)}</text></g>`;
+function pill(x, y, text, cls = '', k = 1) {
+  const w = Math.max(40 * k, text.length * 6.3 * k + 14 * k);
+  const h = 19 * k;
+  return `<g class="net-pill ${cls}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><rect x="${(-w / 2).toFixed(1)}" y="${(-h / 2).toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="2"/><text y="${(3.6 * k).toFixed(1)}" text-anchor="middle" style="font-size:${(11 * k).toFixed(1)}px">${esc(text)}</text></g>`;
 }
 
 /** Which obligations belong to the current window picture for layout stability. */
@@ -286,7 +287,14 @@ export function renderNetwork(opts) {
   const hubW = stress ? 150 : width < 700 ? 168 : compact ? 196 : 188; const hubH = stress ? 44 : width < 700 ? 52 : compact ? 58 : 54;
   const hole = { x: width / 2, y: height / 2, hw: hubW / 2 + (stress ? 10 : 24), hh: hubH / 2 + (stress ? 8 : 18) };
   const pos = layoutNetwork(dataset.organizations.map((o) => o.id), layoutEdges, { width, height, sizes, hole, stress });
-  const ctx = { dataset, positions, selected, lens, focus, edges, pos, sizes, windowObjs, stress, compact, highlightRelation, width, height, uid };
+  // On phone canvases there is room for names around the outside of the network, not the dense middle; the selected company is always named.
+  let mobileLabelIds = null;
+  if (width < 700 && dataset.organizations.length > 14) {
+    const mx = width / 2; const my = height / 2;
+    const far = (id) => { const q = pos.get(id); return Math.hypot(q.x - mx, (q.y - my) * 0.78); };
+    mobileLabelIds = new Set([...dataset.organizations].sort((x, y) => far(y.id) - far(x.id)).slice(0, 11).map((o) => o.id));
+  }
+  const ctx = { dataset, positions, selected, lens, focus, edges, pos, sizes, windowObjs, stress, compact, highlightRelation, width, height, uid, mobileLabelIds };
   return mode === 'after' ? afterSvg(ctx) : beforeSvg(ctx);
 }
 
@@ -366,7 +374,8 @@ function buildNode(ctx, org, { isSelected, r, dim, role, title, label, tone, lab
 }
 
 function beforeSvg(ctx) {
-  const { dataset, positions, selected, lens, focus, edges, pos, sizes, stress, compact, highlightRelation, width, height, uid } = ctx;
+  const { dataset, positions, selected, lens, focus, edges, pos, sizes, stress, compact, highlightRelation, width, height, uid, mobileLabelIds } = ctx;
+  const pk = width < 700 ? 1.6 : 1;
   const orgs = dataset.organizations;
   const orgMap = new Map(orgs.map((o) => [o.id, o]));
   const rowMap = new Map(positions.rows.map((r) => [r.id, r]));
@@ -380,7 +389,7 @@ function beforeSvg(ctx) {
   const edgeParts = []; const hitParts = []; const pillParts = [];
   const pillBoxes = [];
   const placePill = (label, text, a, b, cls) => {
-    const w = Math.max(40, text.length * 6.3 + 14); const h = 19;
+    const w = Math.max(40 * pk, text.length * 6.3 * pk + 14 * pk); const h = 19 * pk;
     const dx = b.x - a.x; const dy = b.y - a.y; const len = Math.hypot(dx, dy) || 1; const nx = -dy / len; const ny = dx / len;
     const cands = [[0, 0], [0, -18], [0, 18], [nx * 16, ny * 16], [-nx * 16, -ny * 16], [0, -34], [0, 34], [nx * 30, ny * 30], [-nx * 30, -ny * 30]];
     let pick = null;
@@ -394,7 +403,7 @@ function beforeSvg(ctx) {
     }
     if (!pick) { pick = { x: label.x, y: label.y, box: { x1: label.x - w / 2, x2: label.x + w / 2, y1: label.y - h / 2, y2: label.y + h / 2 } }; }
     pillBoxes.push(pick.box);
-    pillParts.push(pill(pick.x, pick.y, text, cls));
+    pillParts.push(pill(pick.x, pick.y, text, cls, pk));
   };
   // Draw non-focused edges first so the selected company's obligations sit on top.
   const ordered = [...edges].sort((a, b) => {
@@ -429,7 +438,7 @@ function beforeSvg(ctx) {
   }
   const nodeParts = [];
   const labelNodes = [];
-  const showAllLabels = !stress && width >= 700;
+  const showAllLabels = !stress;
   for (const org of orgs) {
     const p = pos.get(org.id);
     if (!p) continue;
@@ -444,7 +453,7 @@ function beforeSvg(ctx) {
     const title = `${org.short || org.name}, ${org.sector}. ${ownVisible ? (row ? `Pays ${formatMoney(row.payable)}, receives ${formatMoney(row.receivable)}, net ${netPayable > 0 ? 'pays ' + formatMoney(netPayable) : netReceivable > 0 ? 'receives ' + formatMoney(netReceivable) : 'balanced'}` : '') : 'Amounts hidden in this lens'}.`;
     const node = buildNode(ctx, org, { isSelected: isSel, r, dim, title, tone: isSel ? 'selected' : payer ? 'payer' : receiver ? 'receiver' : '' });
     nodeParts.push(node.html);
-    const labelVisible = isSel || showAllLabels || (focus === 'company' && isNeighbour && !stress);
+    const labelVisible = isSel || (showAllLabels && (!mobileLabelIds || mobileLabelIds.has(org.id))) || (focus === 'company' && isNeighbour && !stress);
     if (labelVisible) {
       const row2 = rowMap.get(org.id);
       let text = org.short || org.name;
@@ -477,7 +486,8 @@ function beforeSvg(ctx) {
 }
 
 function afterSvg(ctx) {
-  const { dataset, positions, selected, lens, edges, pos, sizes, stress, compact, highlightRelation, width, height, uid } = ctx;
+  const { dataset, positions, selected, lens, edges, pos, sizes, stress, compact, highlightRelation, width, height, uid, mobileLabelIds } = ctx;
+  const pk = width < 700 ? 1.6 : 1;
   const orgs = dataset.organizations;
   const orgMap = new Map(orgs.map((o) => [o.id, o]));
   const rowMap = new Map(positions.rows.map((r) => [r.id, r]));
@@ -517,7 +527,24 @@ function afterSvg(ctx) {
     }
     const mx = (sx + ex) / 2 + (-(dy / len)) * (inward ? -10 : 10);
     const my = (sy + ey) / 2 + ((dx / len)) * (inward ? -10 : 10);
-    return { d: `M${sx.toFixed(1)} ${sy.toFixed(1)} Q${mx.toFixed(1)} ${my.toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)}`, lx: (sx + ex) / 2, ly: (sy + ey) / 2 };
+    return { d: `M${sx.toFixed(1)} ${sy.toFixed(1)} Q${mx.toFixed(1)} ${my.toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)}`, p0: { x: sx, y: sy }, c: { x: mx, y: my }, p1: { x: ex, y: ey } };
+  };
+  const flowPill = (flow, text, cls) => {
+    const halfW = Math.max(40 * pk, text.length * 6.3 * pk + 14 * pk) / 2 + 6; const halfH = (19 * pk) / 2 + 6;
+    const hx1 = hub.x - hubW / 2 - 4; const hx2 = hub.x + hubW / 2 + 4; const hy1 = hub.y - hubH / 2 - 4; const hy2 = hub.y + hubH / 2 + 4;
+    for (const t of [0.5, 0.4, 0.62, 0.3, 0.7, 0.24, 0.78]) {
+      const x = (1 - t) * (1 - t) * flow.p0.x + 2 * (1 - t) * t * flow.c.x + t * t * flow.p1.x;
+      const y = (1 - t) * (1 - t) * flow.p0.y + 2 * (1 - t) * t * flow.c.y + t * t * flow.p1.y;
+      if (x + halfW > hx1 && x - halfW < hx2 && y + halfH > hy1 && y - halfH < hy2) continue;
+      let blocked = false;
+      for (const [id, q] of pos) {
+        const r = sizes.get(id) || 12;
+        // keep clear of the node body and of the strip below it where its label sits
+        if (Math.abs(q.x - x) < r + halfW + 10 && y + halfH > q.y - r - 2 && y - halfH < q.y + r + 34) { blocked = true; break; }
+      }
+      if (!blocked) { flowPills.push(pill(x, y, text, cls, pk)); return; }
+    }
+    // no clean position: the amount stays available in the inspector and the flow tooltip
   };
   for (const r of payers) {
     const p = pos.get(r.id); if (!p) continue;
@@ -525,10 +552,10 @@ function afterSvg(ctx) {
     const dim = !!selected && !isSel && !(r.counterparties || []).includes(selected);
     const visible = visibility(r.id);
     const w = visible ? 1.3 + 4.4 * Math.sqrt(r.netPayable / maxFlow) : (stress ? 0.8 : 1.5);
-    const { d, lx, ly } = flowPath(p, sizes.get(r.id) || 12, true);
+    const flow = flowPath(p, sizes.get(r.id) || 12, true); const d = flow.d;
     const cls = ['net-flow', 'net-flow--pay', isSel ? 'net-flow--selected' : '', dim ? 'net-flow--dim' : ''].filter(Boolean).join(' ');
     flows.push(`<path class="${cls}" d="${d}" fill="none" stroke-width="${w.toFixed(2)}" marker-end="url(#${uid}-arrow-flow)" pathLength="1"><title>${esc(orgMap.get(r.id).name + (visible ? ' pays ' + formatMoney(r.netPayable) + ' into the clearing treasury' : ' funds its net position into the clearing treasury (amount hidden in this lens)'))}</title></path>`);
-    if (!stress && width >= 700 && visible && (orgs.length <= 14 || isSel)) flowPills.push(pill(lx, ly, formatCompact(r.netPayable), 'net-pill--flow'));
+    if (!stress && visible && (orgs.length <= 14 || isSel)) flowPill(flow, formatCompact(r.netPayable), 'net-pill--flow');
   }
   for (const r of receivers) {
     const p = pos.get(r.id); if (!p) continue;
@@ -536,15 +563,15 @@ function afterSvg(ctx) {
     const dim = !!selected && !isSel && !(r.counterparties || []).includes(selected);
     const visible = visibility(r.id);
     const w = visible ? 1.3 + 4.4 * Math.sqrt(r.netReceivable / maxFlow) : (stress ? 0.8 : 1.5);
-    const { d, lx, ly } = flowPath(p, sizes.get(r.id) || 12, false);
+    const flow = flowPath(p, sizes.get(r.id) || 12, false); const d = flow.d;
     const cls = ['net-flow', 'net-flow--receive', isSel ? 'net-flow--selected' : '', dim ? 'net-flow--dim' : ''].filter(Boolean).join(' ');
     flows.push(`<path class="${cls}" d="${d}" fill="none" stroke-width="${w.toFixed(2)}" marker-end="url(#${uid}-arrow-flow)" pathLength="1"><title>${esc('Clearing treasury credits ' + orgMap.get(r.id).name + (visible ? ' ' + formatMoney(r.netReceivable) : ' (amount hidden in this lens)'))}</title></path>`);
-    if (!stress && width >= 700 && visible && (orgs.length <= 14 || isSel)) flowPills.push(pill(lx, ly, formatCompact(r.netReceivable), 'net-pill--flow net-pill--receive'));
+    if (!stress && visible && (orgs.length <= 14 || isSel)) flowPill(flow, formatCompact(r.netReceivable), 'net-pill--flow net-pill--receive');
   }
 
   const nodeParts = [];
   const labelNodes = [];
-  const showAllLabels = !stress && width >= 700;
+  const showAllLabels = !stress;
   for (const org of orgs) {
     const p = pos.get(org.id); if (!p) continue;
     const row = rowMap.get(org.id);
@@ -558,7 +585,7 @@ function afterSvg(ctx) {
     // In a large network's net view, names within the clearing bay are omitted so the treasury label and
     // its immediate neighbours never collide; the nodes stay hoverable, focusable and selectable.
     const nearBay = compact && Math.abs(p.x - hub.x) < hubW / 2 + 58 && Math.abs(p.y - hub.y) < hubH / 2 + 84;
-    const labelVisible = isSel || (showAllLabels && !nearBay);
+    const labelVisible = isSel || (showAllLabels && !nearBay && (!mobileLabelIds || mobileLabelIds.has(org.id)));
     if (labelVisible) {
       let text = org.short || org.name;
       labelNodes.push({ id: org.id, text, isSelected: isSel });

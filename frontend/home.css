@@ -216,3 +216,11 @@ body.home{background:var(--paper)}
 
 .h-hero__net,.h-hero__figure,.h-trans__net,.h-net-stage,#homeNetwork,#heroNetwork,#transformNetwork{min-width:0;max-width:100%}
 .h-hero__net,.h-trans__net,#homeNetwork,#heroNetwork,#transformNetwork{overflow:hidden}
+
+/* Narrow phones: segmented controls wrap their labels instead of clipping them. */
+@media (max-width:560px){
+  .h-hero__bar .seg--night{width:100%}
+  .h-hero__bar .seg--night button{flex:1 1 0;white-space:normal;line-height:1.15;text-align:center;font-size:.78rem;padding:9px 8px}
+  .h-trans__stage .seg--night{width:100%}
+  .h-trans__stage .seg--night button{flex:1 1 0;white-space:normal;line-height:1.15;text-align:center;font-size:.78rem;padding:9px 8px}
+}

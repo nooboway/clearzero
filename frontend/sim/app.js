@@ -292,7 +292,8 @@ function viewNetwork() {
     <div><span>Net liquidity required</span><strong>${money(p.netLiquidity)}</strong><small>Sum of every net payer's position</small></div>
     <div><span>Liquidity reduction</span><strong>${aggregatePct(p.reductionBps)}</strong><small>${state.lens === 'educator' ? money(p.reduction) + ' less than settling gross' : 'Aggregate figures are hidden in this lens'}${p.counts.excluded ? ` · ${p.counts.excluded} obligations excluded` : ''}</small></div>
   </div>
-  ${cpRows.length ? `<div class="mini-table"><h3>Largest relationships for ${esc(co.name)}</h3><div class="table-scroll"><table class="data-table"><thead><tr><th scope="col">Counterparty</th><th scope="col">Relationship</th><th scope="col">You owe</th><th scope="col">Owed to you</th><th scope="col">Net</th></tr></thead><tbody>${cpRows.map((c) => `<tr><td>${esc(c.name)}</td><td>${esc(c.relation)}</td><td class="num">${money(c.owe, co.id)}</td><td class="num">${money(c.owed, co.id)}</td><td class="num">${c.net > 0 ? 'You are owed ' + money(c.net, co.id) : c.net < 0 ? 'You owe ' + money(-c.net, co.id) : 'Square'}</td></tr>`).join('')}</tbody></table></div><p class="view-foot"><button type="button" class="link-btn" data-go="counterparties">All counterparties</button> · <button type="button" class="link-btn" data-go="obligations">Open the obligations ledger</button></p></div>` : ''}
+  ${state.lens === 'public' && cpRows.length ? `<p class="view-note" style="margin-top:22px">Largest relationships for ${esc(co.name)} are withheld in the public-observer lens. Switch the visibility lens to see amounts and net positions.</p>` : ''}
+  ${cpRows.length && state.lens !== 'public' ? `<div class="mini-table"><h3>Largest relationships for ${esc(co.name)}</h3><div class="table-scroll"><table class="data-table"><thead><tr><th scope="col">Counterparty</th><th scope="col">Relationship</th><th scope="col">You owe</th><th scope="col">Owed to you</th><th scope="col">Net</th></tr></thead><tbody>${cpRows.map((c) => `<tr><td>${esc(c.name)}</td><td>${esc(c.relation)}</td><td class="num">${money(c.owe, co.id)}</td><td class="num">${money(c.owed, co.id)}</td><td class="num">${c.net > 0 ? 'You are owed ' + money(c.net, co.id) : c.net < 0 ? 'You owe ' + money(-c.net, co.id) : 'Square'}</td></tr>`).join('')}</tbody></table></div><p class="view-foot"><button type="button" class="link-btn" data-go="counterparties">All counterparties</button> · <button type="button" class="link-btn" data-go="obligations">Open the obligations ledger</button></p></div>` : ''}
   `;
 }
 
@@ -393,7 +394,7 @@ function viewPositionsView() {
     <div class="empty-state"><h3>Positions not calculated yet</h3><p>Review which obligations qualify, then calculate each company's net position. For ${esc(co.name)}, ${money(row.payable, co.id)} of eligible payables and ${money(row.receivable, co.id)} of eligible receivables are waiting to be offset.</p><div class="cta-row"><button type="button" class="btn" data-action="calculate">Calculate net positions <span class="arr" aria-hidden="true">→</span></button><button type="button" class="link-btn" data-go="eligibility">Review eligibility first</button></div></div>`;
   }
   const maxPay = Math.max(1, ...p.rows.map((r) => r.payable));
-  const sorted = [...p.rows].sort((a, b) => b.netPayable - a.netPayable || b.netReceivable - a.netReceivable);
+  const sorted = state.lens === 'educator' ? [...p.rows].sort((a, b) => b.netPayable - a.netPayable || b.netReceivable - a.netReceivable) : [...p.rows].sort((a, b) => a.name.localeCompare(b.name));
   const grossOfCompany = row.payable;
   const ownReduction = row.netPayable > 0 ? grossOfCompany - row.netPayable : 0;
   return `
@@ -414,9 +415,9 @@ function viewPositionsView() {
     <p class="view-note">Netting reduces the liquidity that must be available at settlement; it does not forgive debt. Included obligations are discharged in full through the clearing treasury, and every net position is derived from obligations approved for this window.</p>
   </div>
   <div class="card card--flush view-card">
-    <div class="card__pad"><h3>Participant positions</h3><p class="view-sub">Sorted by net payable. Select a company to view its side of the network.</p></div>
-    <div class="table-scroll"><table class="data-table data-table--positions"><thead><tr><th scope="col">Company</th><th scope="col">Payables</th><th scope="col">Receivables</th><th scope="col">Net position</th><th scope="col">Share of gross</th><th scope="col"><span class="sr-only">Action</span></th></tr></thead><tbody>
-      ${sorted.map((r) => `<tr class="${r.id === state.company ? 'is-selected-row' : ''}"><td><strong>${esc(r.name)}</strong>${r.id === state.company ? ' <span class="you-tag">viewing</span>' : ''}</td><td class="num">${money(r.payable, r.id)}</td><td class="num">${money(r.receivable, r.id)}</td><td class="num net-cell net-cell--${netKind(r)}">${netText(r)}</td><td class="bar-cell">${state.lens === 'educator' ? `<span class="mini-bar" aria-hidden="true"><span style="width:${Math.max(1, Math.round((100 * r.payable) / maxPay))}%"></span></span><span class="pct-text">${p.gross ? ((100 * r.payable) / p.gross).toFixed(1) : '0.0'}% of gross</span>` : '—'}</td><td><button type="button" class="link-btn" data-action="select-company" data-company="${r.id}">View</button></td></tr>`).join('')}
+    <div class="card__pad"><h3>Participant positions</h3><p class="view-sub">${state.lens === 'educator' ? 'Sorted by net payable. Select a company to view its side of the network.' : 'Listed alphabetically; net amounts and positions are withheld in this lens. Select a company to view its side of the network.'}</p></div>
+    <div class="table-scroll"><table class="data-table data-table--positions"><thead><tr><th scope="col">Company</th><th scope="col">Payables</th><th scope="col">Receivables</th><th scope="col">Net position</th>${state.lens === 'educator' ? '<th scope="col">Share of gross</th>' : ''}<th scope="col"><span class="sr-only">Action</span></th></tr></thead><tbody>
+      ${sorted.map((r) => `<tr class="${r.id === state.company ? 'is-selected-row' : ''}"><td><strong>${esc(r.name)}</strong>${r.id === state.company ? ' <span class="you-tag">viewing</span>' : ''}</td><td class="num">${money(r.payable, r.id)}</td><td class="num">${money(r.receivable, r.id)}</td><td class="num net-cell net-cell--${netKind(r)}">${netText(r)}</td>${state.lens === 'educator' ? `<td class="bar-cell"><span class="mini-bar" aria-hidden="true"><span style="width:${Math.max(1, Math.round((100 * r.payable) / maxPay))}%"></span></span><span class="pct-text">${p.gross ? ((100 * r.payable) / p.gross).toFixed(1) : '0.0'}% of gross</span></td>` : ''}<td><button type="button" class="link-btn" data-action="select-company" data-company="${r.id}">View</button></td></tr>`).join('')}
     </tbody></table></div>
   </div>
   <div class="cta-row">
@@ -816,7 +817,9 @@ function calculate() {
   const p = M.computePositions(state.dataset);
   state.calculated = true;
   state.view = 'positions';
-  setStatus(`Positions calculated from ${p.counts.included} included obligations: ${M.formatMoney(p.gross)} gross becomes ${M.formatMoney(p.netLiquidity)} of required liquidity (${M.formatBps(p.reductionBps)} less).`, 'ok');
+  if (state.lens === 'educator') setStatus(`Positions calculated from ${p.counts.included} included obligations: ${M.formatMoney(p.gross)} gross becomes ${M.formatMoney(p.netLiquidity)} of required liquidity (${M.formatBps(p.reductionBps)} less).`, 'ok');
+  else if (state.lens === 'public') setStatus('Positions calculated for this window. Aggregate figures are withheld in the public-observer lens.', 'ok');
+  else setStatus('Positions calculated for this window. Your company’s position is shown in the clearing statement; other companies’ figures remain withheld.', 'ok');
   render(true);
 }
 

@@ -1,27 +1,27 @@
-2026-12-25T22:45:58.621Z https://clearzero.test c3a041eda3d0f911bebea8ec46800cae2e251e4b
-PASS 1440 /about 328 929 /about /geist.woff2 /site.css
-PASS 1440 /protocol 202 938 /protocol /geist.woff2 /site.css
-PASS 1440 /docs 314 937 /docs /site.css
-PASS 1440 / 1124 1261 / /geist.woff2 /network.css /app.css /home.js /archivo.woff2 /site.css /home.css /chunk-SM67RETV.js /chunk-476ZUILE.js /chunk-WUFJ4QWB.js /inter-tight.woff2
-PASS 1440 /funding.html 798 1418 /funding.html /site.css /funding.js /geist.woff2 /archivo.woff2 /inter-tight.woff2
-PASS 1440 /app 1115 1473 /app /geist.woff2 /network.css /app.css /site.css /app-workspace.css /app.js /chunk-476ZUILE.js /chunk-SM67RETV.js /archivo.woff2 /inter-tight.woff2
-PASS 1440 /evidence 1335 1587 /evidence /geist.woff2 /site.css /evidence.js /archivo.woff2 /inter-tight.woff2 /chunk-476ZUILE.js /chunk-M3TWTPEM.js
+2026-12-25T23:07:37.272Z https://clearzero.test abae92415619a1bbe3211a9a86f7c1773c781b24
+PASS 1440 /docs 464 1417 /docs /geist.woff2 /site.css
+PASS 1440 /about 527 1991 /about /geist.woff2 /site.css /archivo.woff2 /inter-tight.woff2
+PASS 1440 /protocol 459 2060 /protocol /geist.woff2 /site.css /archivo.woff2 /inter-tight.woff2
+PASS 1440 /evidence 1807 2275 /evidence /geist.woff2 /site.css /evidence.js /chunk-476ZUILE.js /chunk-M3TWTPEM.js /archivo.woff2 /inter-tight.woff2
+PASS 1440 /app 1775 2302 /app /network.css /app-workspace.css /app.css /site.css /app.js /geist.woff2 /chunk-476ZUILE.js /chunk-P3U6LLUB.js /archivo.woff2 /inter-tight.woff2
+PASS 1440 / 1978 2379 / /geist.woff2 /site.css /app.css /network.css /home.css /archivo.woff2 /home.js /inter-tight.woff2 /chunk-P3U6LLUB.js /chunk-WUFJ4QWB.js /chunk-476ZUILE.js
+PASS 1440 /funding.html 1295 2359 /funding.html /site.css /funding.js /geist.woff2 /archivo.woff2 /inter-tight.woff2
 Sepolia ETH enabled · minimum 1 wei · screening fee 0 bps
-PASS 1440 /treasury.html 806 2481 /treasury.html /site.css /shield.js /archivo.woff2 /geist.woff2 /inter-tight.woff2
-Block 150617113 / ctUSDC / Settled / 1/1 approvals / version 2 / deadline Sun, 20 Dec 2026 04:04:24 GMT
-Block 150617113 / cUSDCMock / Settled / 3/3 approvals / version 2 / deadline Mon, 21 Dec 2026 07:02:19 GMT
-PASS 1440 /live?asset=tidepool 1292 2762 /live /geist.woff2 /site.css /app.css /live.js /chunk-M3TWTPEM.js /archivo.woff2 /inter-tight.woff2 /chunk-476ZUILE.js /chain-HJFRNK43.js /chunk-XSUKDWOR.js /chunk-CYLST46G.js /chunk-RFR6PB2U.js /chunk-E3HA5K63.js /chunk-RM77TWTZ.js
-PASS 1440 /live 975 2792 /live /geist.woff2 /app.css /site.css /live.js /chunk-M3TWTPEM.js /chunk-476ZUILE.js /archivo.woff2 /inter-tight.woff2 /chain-HJFRNK43.js /chunk-XSUKDWOR.js /chunk-RFR6PB2U.js /chunk-CYLST46G.js /chunk-E3HA5K63.js /chunk-RM77TWTZ.js
-PASS 390 /about 319 879 /about /geist.woff2 /site.css
-PASS 390 /docs 318 986 /docs /geist.woff2 /site.css
-PASS 390 /protocol 234 1050 /protocol /geist.woff2 /site.css /archivo.woff2 /inter-tight.woff2
-PASS 390 /evidence 1071 1315 /evidence /geist.woff2 /site.css /evidence.js /archivo.woff2 /inter-tight.woff2 /chunk-M3TWTPEM.js /chunk-476ZUILE.js
-PASS 390 /app 982 1305 /app /geist.woff2 /app.css /site.css /app-workspace.css /network.css /app.js /archivo.woff2 /chunk-SM67RETV.js /chunk-476ZUILE.js /inter-tight.woff2
-PASS 390 / 1049 1332 / /geist.woff2 /site.css /network.css /archivo.woff2 /app.css /home.css /home.js /chunk-SM67RETV.js /inter-tight.woff2 /chunk-WUFJ4QWB.js /chunk-476ZUILE.js
-PASS 390 /funding.html 733 1412 /funding.html /site.css /funding.js /geist.woff2 /inter-tight.woff2 /archivo.woff2
+PASS 1440 /treasury.html 1304 3276 /treasury.html /site.css /shield.js /geist.woff2 /archivo.woff2 /inter-tight.woff2
+Block 150619997 / cUSDCMock / Settled / 3/3 approvals / version 2 / deadline Mon, 21 Dec 2026 07:02:19 GMT
+PASS 1440 /live 1771 3530 /live /app.css /site.css /live.js /geist.woff2 /chunk-M3TWTPEM.js /chunk-476ZUILE.js /archivo.woff2 /inter-tight.woff2 /chain-HJFRNK43.js /chunk-XSUKDWOR.js /chunk-CYLST46G.js /chunk-RFR6PB2U.js /chunk-E3HA5K63.js /chunk-RM77TWTZ.js
+Block 150619998 / ctUSDC / Settled / 1/1 approvals / version 2 / deadline Sun, 20 Dec 2026 04:04:24 GMT
+PASS 1440 /live?asset=tidepool 1907 3668 /live /geist.woff2 /app.css /site.css /live.js /archivo.woff2 /inter-tight.woff2 /chunk-476ZUILE.js /chunk-M3TWTPEM.js /chain-HJFRNK43.js /chunk-XSUKDWOR.js /chunk-CYLST46G.js /chunk-RFR6PB2U.js /chunk-E3HA5K63.js /chunk-RM77TWTZ.js
+PASS 390 /docs 403 890 /docs /geist.woff2
+PASS 390 /about 433 1376 /about /geist.woff2 /site.css
+PASS 390 /protocol 405 1501 /protocol /geist.woff2 /site.css
+PASS 390 / 1425 1973 / /geist.woff2 /site.css /network.css /app.css /home.js /archivo.woff2 /home.css /chunk-P3U6LLUB.js /chunk-WUFJ4QWB.js /chunk-476ZUILE.js /inter-tight.woff2
+PASS 390 /evidence 1658 2074 /evidence /geist.woff2 /site.css /evidence.js /chunk-M3TWTPEM.js /chunk-476ZUILE.js /archivo.woff2 /inter-tight.woff2
+PASS 390 /funding.html 1382 2067 /funding.html /site.css /funding.js /archivo.woff2 /inter-tight.woff2 /geist.woff2
+PASS 390 /app 1667 2300 /app /geist.woff2 /site.css /app.css /network.css /app-workspace.css /app.js /chunk-P3U6LLUB.js /chunk-476ZUILE.js /archivo.woff2 /inter-tight.woff2
 Sepolia ETH enabled · minimum 1 wei · screening fee 0 bps
-PASS 390 /treasury.html 683 2467 /treasury.html /site.css /shield.js /geist.woff2 /archivo.woff2 /inter-tight.woff2
-Block 150617121 / cUSDCMock / Settled / 3/3 approvals / version 2 / deadline Mon, 21 Dec 2026 07:02:19 GMT
-Block 150617121 / ctUSDC / Settled / 1/1 approvals / version 2 / deadline Sun, 20 Dec 2026 04:04:24 GMT
-PASS 390 /live?asset=tidepool 1083 2654 /live /geist.woff2 /site.css /app.css /live.js /archivo.woff2 /inter-tight.woff2 /chunk-M3TWTPEM.js /chunk-476ZUILE.js /chain-HJFRNK43.js /chunk-XSUKDWOR.js /chunk-CYLST46G.js /chunk-RFR6PB2U.js /chunk-E3HA5K63.js /chunk-RM77TWTZ.js
-PASS 390 /live 1075 2654 /live /geist.woff2 /site.css /app.css /live.js /chunk-M3TWTPEM.js /chunk-476ZUILE.js /inter-tight.woff2 /archivo.woff2 /chain-HJFRNK43.js /chunk-XSUKDWOR.js /chunk-CYLST46G.js /chunk-RFR6PB2U.js /chunk-E3HA5K63.js /chunk-RM77TWTZ.js
+PASS 390 /treasury.html 1364 3067 /treasury.html /site.css /shield.js /geist.woff2 /archivo.woff2 /inter-tight.woff2
+Block 150620008 / cUSDCMock / Settled / 3/3 approvals / version 2 / deadline Mon, 21 Dec 2026 07:02:19 GMT
+Block 150620008 / ctUSDC / Settled / 1/1 approvals / version 2 / deadline Sun, 20 Dec 2026 04:04:24 GMT
+PASS 390 /live?asset=tidepool 1631 3518 /live /geist.woff2 /site.css /app.css /live.js /chunk-M3TWTPEM.js /chunk-476ZUILE.js /inter-tight.woff2 /archivo.woff2 /chain-HJFRNK43.js /chunk-XSUKDWOR.js /chunk-RFR6PB2U.js /chunk-CYLST46G.js /chunk-RM77TWTZ.js /chunk-E3HA5K63.js
+PASS 390 /live 1833 3524 /live /geist.woff2 /site.css /app.css /live.js /chunk-M3TWTPEM.js /archivo.woff2 /inter-tight.woff2 /chunk-476ZUILE.js /chain-HJFRNK43.js /chunk-XSUKDWOR.js /chunk-CYLST46G.js /chunk-E3HA5K63.js /chunk-RM77TWTZ.js /chunk-RFR6PB2U.js

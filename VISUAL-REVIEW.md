@@ -142,11 +142,11 @@ Also fixed from the review: the double arrow on "Open Tarnwell in the workspace"
   Recorded honestly: the homepage LCP (3.02 s) is above the 2.5 s "where practical" target on this local server because the hero network is rendered from a 51 KB dataset after script load; accessibility, best practices and SEO stay at 100. The previous local medians were home 95 / app 94. Files: `lighthouse/`.
 - **Scalability:** stress scenario (100 companies, 1,022 obligations) renders and computes within the app-check time budget (~145 ms reported in the product-app log); 100-company SVG uses uniform small nodes, no letters, labels only for the selected company.
 - **Accessibility:** skip link, single h1, landmarks, visible focus, `aria-pressed` on toggles, `aria-live` captions, keyboard-operable network nodes, reduced-motion parity; scripted contrast 0 failures.
-- **Release identity:** final code commit **`c3a041eda3d0f911bebea8ec46800cae2e251e4b`**; hosted deployment `clearzero-network-huln97yyv-nooboway.vercel.app`, aliased to `https://clearzero-network-rc.vercel.app`, 67 artifacts, hosted `release.json` commit matched. Hosted checks on this commit: `accept-browser` 20 PASS / 0 FAIL with 68/68 manifest entries matched; `product-check` hosted PASS at 1440, 390 and 320; `health-check` core 27/27 · optional 4/4. Details in `PRODUCT-RELEASE-DECISION.md`.
+- **Release identity:** final code commit **`abae92415619a1bbe3211a9a86f7c1773c781b24`**; hosted deployment `clearzero-network-cq5h9jabx-nooboway.vercel.app`, aliased to `https://clearzero-network-rc.vercel.app`, 67 artifacts, hosted `release.json` commit matched. Hosted checks on this commit: `accept-browser` 20 PASS / 0 FAIL with 68/68 manifest entries matched; `product-check` hosted PASS at 1440, 390 and 320; `health-check` core 27/27 · optional 4/4. Details in `PRODUCT-RELEASE-DECISION.md`.
 
 ## 13. Independent design review record
 
-**Reviewer:** independent general-purpose agent, given only `https://clearzero-network-rc.vercel.app` and representative tasks; instructed not to read repository files or source, and to judge only what was rendered. Reviewed the deployment of `3893d33` (before the reviewer fixes below).
+**Reviewer:** independent general-purpose agent, given only `https://clearzero-network-rc.vercel.app` and representative tasks; instructed not to read repository files or source, and to judge only what was rendered. Reviewed the deployment of `3893d33` (before the reviewer fixes below); the fixes shipped in `abae924`.
 
 **What the reviewer said (abridged, verbatim points):**
 - *What it does:* "In 10 seconds: a B2B clearing network that lets interconnected companies settle only net differences — $6.64M gross becomes $3.38M needed, releasing 49.09% liquidity." After exploring, it correctly described eligibility → net positions → treasury → settlement → reconciliation and the separate 2–5 member, ≤20-obligation encrypted testnet prototype.
@@ -175,7 +175,14 @@ Also fixed from the review: the double arrow on "Open Tarnwell in the workspace"
 | 10 | Mobile relationships table scrolls silently | **Accepted limitation.** Tables remain horizontally scrollable inside a region; the network and inspector carry the primary information on phones. A visible "scroll" affordance is a next-pass item. |
 | 11 | Mobile `/live` very long column | **Accepted limitation** (same next-pass item as 9). |
 
-A brief second review was requested on the final corrected hosted build to confirm the top three fixes; its outcome is recorded in `evidence/visual-sprint/independent-review-2.md`.
+**Second review (corrected build of `abae924`, full record in `evidence/visual-sprint/independent-review-2.md`):** `/evidence` mobile layout **resolved**; mobile homepage graphs **partially resolved** (all 27 nodes visible at 390 and 320, but names dropped except the selected one and amounts only ~6 px high); public observer **partially resolved** (picker, lede and inspector clean on entry, but the calculate status banner and the net-position ordering still leaked aggregates/rank, and the relationships table still said "You owe Confidential"); treasury placement **partially resolved** (no longer covers the node, but two flow pills collided with the selected label / sat under the treasury); small items partially resolved (scenario select truncated at 390), and the 320 px segmented controls clipped their labels. Overall: "still professionally designed at 1440×950."
+
+**Second-round fixes (final build):**
+- Phone networks: labels now mark the 11 companies around the outside of the network plus the selected company in large type; amount pills scale up 1.6× on phone canvases; all nodes remain readable by initials and every company is reachable in the workspace.
+- Public lens: the calculate status message is lens-aware (no aggregate figures outside the educator lens); positions are listed alphabetically outside the educator lens with the share-of-gross column removed; the largest-relationships money table is replaced by a withheld note in the public lens. Covered by new `product-app-check` assertions.
+- Net view: flow pills are placed along the flow curve at the first position clear of the treasury, node bodies and the label strip below each node (omitted if none exists — the amount remains in the inspector and tooltip).
+- Mobile: context-bar fields are full width; homepage segmented controls wrap their labels at ≤ 560 px and no longer overflow at 320.
+- Remaining accepted items (not silently dropped): `/live`'s dense sections, duplicate connect affordances and long mobile column; silent horizontal scrolling of data tables on phones.
 
 ## 14. Final acceptance questions
 

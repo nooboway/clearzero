@@ -1,19 +1,19 @@
 {
   "base": "https://clearzero-network-rc.vercel.app",
-  "checkedAt": "2026-12-25T22:32:29.300Z",
-  "commit": "c3a041eda3d0f911bebea8ec46800cae2e251e4b",
+  "checkedAt": "2026-12-25T22:50:52.043Z",
+  "commit": "abae92415619a1bbe3211a9a86f7c1773c781b24",
   "results": [
     {
       "group": "core",
       "name": "page /",
       "ok": true,
-      "detail": "status 200 · 16829 bytes · marker present"
+      "detail": "status 200 · 16783 bytes · marker present"
     },
     {
       "group": "core",
       "name": "page /app",
       "ok": true,
-      "detail": "status 200 · 9513 bytes · marker present"
+      "detail": "status 200 · 9487 bytes · marker present"
     },
     {
       "group": "core",
@@ -73,37 +73,37 @@
       "group": "core",
       "name": "release manifest",
       "ok": true,
-      "detail": "commit c3a041e · 67 files"
+      "detail": "commit abae924 · 67 files"
     },
     {
       "group": "core",
       "name": "hash index.html",
       "ok": true,
-      "detail": "cafb70d408e4"
+      "detail": "42e9b52e1095"
     },
     {
       "group": "core",
       "name": "hash home.js",
       "ok": true,
-      "detail": "9c1f06360abc"
+      "detail": "f6a9e2ec7a5a"
     },
     {
       "group": "core",
       "name": "hash site.css",
       "ok": true,
-      "detail": "05870ab66961"
+      "detail": "4efa46e2c382"
     },
     {
       "group": "core",
       "name": "hash app.html",
       "ok": true,
-      "detail": "ef0f944e940c"
+      "detail": "46869802ce2a"
     },
     {
       "group": "core",
       "name": "hash app.js",
       "ok": true,
-      "detail": "7406a6147538"
+      "detail": "6cbe8a13228b"
     },
     {
       "group": "core",
