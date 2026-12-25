@@ -156,14 +156,14 @@ This supersedes the "final" identity in the tables above for the design layer on
 | Item | Value |
 |---|---|
 | Branch | `product/commercial-network` |
-| Final code commit (deployed, hash-verified) | **`abae92415619a1bbe3211a9a86f7c1773c781b24`** |
-| Vercel project / deployment | isolated project `nooboway/clearzero-network-rc`; deployment `clearzero-network-cq5h9jabx-nooboway.vercel.app`, aliased `https://clearzero-network-rc.vercel.app`; 67 artifacts, hosted `release.json` commit matched |
+| Final code commit (deployed, hash-verified) | **`3929f1f09a77ae910ff373f8419fc734efe18c3e`** |
+| Vercel project / deployment | isolated project `nooboway/clearzero-network-rc`; deployment `clearzero-network-giv240dpf-nooboway.vercel.app`, aliased `https://clearzero-network-rc.vercel.app`; 67 artifacts, hosted `release.json` commit matched |
 | Hosted `accept-browser.mjs` | exit 0 · **20 PASS / 0 FAIL** · manifest hashes matched |
 | Hosted `product-check.mjs` | exit 0 at 1440, 390, 320 (hosted) |
 | Hosted `health-check.mjs` | exit 0 · **core 27/27 · optional 4/4** |
 | Local `verify-suite.mjs` | **11/11** stages passed; logs `evidence/visual-sprint/local-suite-final/` |
 | Local Lighthouse (median) | `/` 91 (LCP 3.02 s), `/app` 92 (LCP 2.63 s), `/live` 94, `/evidence` 97; a11y/BP/SEO 100 |
-| Docs/evidence commit | the commit after `abae924` — documents, visual review record and evidence only; changes no deployed artifact (hosted acceptance re-run on `abae924`) |
+| Docs/evidence commit | the commit after `3929f1f` — documents, visual review record and evidence only; changes no deployed artifact (hosted acceptance re-run on `3929f1f`) |
 | Previous preview / production | `clearzero-final-rc.vercel.app` and `clearzero-bsc-4e80713f.vercel.app` untouched |
 | Production promotion | **NOT executed** — still requires owner approval; funded-write decision and monitoring workflow activation are unchanged open items |
-| Clean clone | `abae924` cloned fresh, `npm ci` + `treasury` install, compile and build produced the same 67 artifacts served by the hosted manifest |
+| Clean clone | `3929f1f` cloned fresh, `npm ci` + `treasury` install, compile and build produced the same 67 artifacts served by the hosted manifest |
