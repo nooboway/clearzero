@@ -24,15 +24,17 @@ Local acceptance and hosted-preview acceptance both pass; the independent first-
 | Remote branch | https://github.com/nooboway/clearzero/tree/product/commercial-network |
 | Base | `70d8f11e54c202e00f2602593187e77bd5703fb0` (`redesign/product-experience`; functional contracts base `9bdcdb3`) |
 | Initial preview commit (independent review + hosted Lighthouse build) | `954966ddcfc08aa56a4a4eff5bf622a6a13edac8` — deployed first, reviewed independently, superseded by the review-fix commit in the same isolated project |
-| **Implementation commit (final, deployed and hash-verified)** | **`d868508272545d2190f25364d6d2aa316862baec`** |
+| Review-fix commit | `d868508272545d2190f25364d6d2aa316862baec` |
+| Typography update (owner request, Brace Markets typefaces) | `77b658be8b7fe17880ec9211e43087db01f9b70c` — Geist / Inter Tight / Archivo self-hosted; build line-ending fix in `e02fbf5` |
+| **Implementation commit (final, deployed and hash-verified)** | **`e02fbf5f7ca40616b786f6efd5735ba9cccbb3bb`** |
 | Hosted preview URL | **https://clearzero-network-rc.vercel.app** |
-| Vercel project / deployment | new isolated project `nooboway/clearzero-network-rc`; final deployment `clearzero-network-72s16jb4a-nooboway.vercel.app` (earlier `dpl_tyJtXjWTnKio7RVCgBY9GRLn9tz5` for `954966d`); Vercel labels the first deployment of a new project "production" within that project only |
+| Vercel project / deployment | new isolated project `nooboway/clearzero-network-rc`; final deployment `clearzero-network-9cwrf4kiz-nooboway.vercel.app` (earlier `72s16jb4a` for `d868508`, `dpl_tyJtXjWTnKio7RVCgBY9GRLn9tz5` for `954966d`); Vercel labels the first deployment of a new project "production" within that project only |
 | Previous hosted preview (untouched) | `https://clearzero-final-rc.vercel.app` — still serves `299bc72` |
 | Existing production (untouched) | `https://clearzero-bsc-4e80713f.vercel.app` — HTTP 200, original page |
 | Rollback | Preview is isolated; deleting it or rolling back its alias leaves previous preview and production unaffected. Future promotion rolls back via Vercel instant rollback to the frozen production deployment; no contracts or data involved. |
 | Final record commit (HEAD) | The documentation-only commit that appends hosted performance, the independent review and this record (see §9); it changes no application code |
 
-**Clean clone:** both `954966d` and the final code commit `d868508` were cloned into fresh directories, installed from lockfiles, compiled and built (`public-demo/` with `release.json` commit **`d868508`** and **61 artifacts**, identical to the hosted manifest). GitHub was intermittently resetting connections during the sprint (one direct clone attempt failed, a shallow retry completed with the same SHA, and the final build clone was taken from the local repository after `git ls-remote` confirmed the remote branch ref was `d868508`).
+**Clean clone:** `954966d`, `d868508`, `77b658b` and the final code commit `e02fbf5` were each cloned into fresh directories, installed from lockfiles, compiled and built (`public-demo/` with `release.json` commit **`e02fbf5`** and **63 artifacts**, identical to the hosted manifest). GitHub was intermittently resetting connections during the earlier sprint (one direct clone attempt failed, a shallow retry completed with the same SHA); later clean clones were taken from the local repository after `git ls-remote` confirmed the remote branch ref matched. A build reproducibility issue found during the typography redeploy — font licence text hashes depended on checkout line endings — was fixed in `e02fbf5` by normalising `.txt` font files to LF like HTML/CSS.
 
 ## 3. Demonstration datasets (calculated, not chosen)
 
@@ -95,10 +97,11 @@ Raw JSON: `evidence/product-sprint/lighthouse/`. `/` and `/app` load no wallet, 
 
 | Check | Result | Evidence |
 |---|---|---|
-| `accept-browser.mjs https://clearzero-network-rc.vercel.app` | **exit 0 · 20 PASS / 0 FAIL · 62/62 manifest entries hash-matched** | `evidence/product-sprint/hosted-accept-browser.txt` |
+| `accept-browser.mjs https://clearzero-network-rc.vercel.app` | **exit 0 · 20 PASS / 0 FAIL · 64/64 manifest entries hash-matched** (final commit `e02fbf5`, 63 artifacts) | `evidence/product-sprint/hosted-accept-browser.txt` |
 | Hosted `product-check.mjs` | PASS 1440 / 390 / 320 | `evidence/product-sprint/hosted-product-check.txt` |
 | Hosted redirects, headers, content, boundaries | ALL PASS — `/#case` → `/evidence`, `/#live` → `/live`, deep link, branded 404, headers, `no-store` FHE manifest, hosted `/app` figures ($200,000 / $145,000 / pays $55,000, 10 nodes, no wallet controls), homepage toggle, `/live?asset=tidepool` vault, previous preview (`299bc72`) and production unchanged, no page errors | `evidence/product-sprint/hosted-extra.txt` |
-| Hosted `health-check.mjs` | exit 0 on retry · **core 27/27** · optional probes failed transiently from the sprint machine (non-fatal, reported separately) | `evidence/product-sprint/hosted-health.txt`, `health-hosted.json` |
+| Hosted `health-check.mjs` (final commit) | exit 0 · **core 27/27 · optional 4/4** | `evidence/product-sprint/hosted-health.txt`, `health-hosted.json` |
+| Hosted typography check (final commit) | `/`, `/app`, `/live`, `/protocol`: loaded **Geist** (h1 600), **Inter Tight** (section h2), **Archivo** (body); only `/geist.woff2`, `/inter-tight.woff2`, `/archivo.woff2` requested | `evidence/product-sprint/hosted-typography.txt` |
 | Hosted Lighthouse (on `954966d` deployment; 3 valid runs per route) | `/` 91, `/app` 93, `/live` 89, `/evidence` 94 performance; accessibility/best-practices/SEO **100** on all four; LCP 1.5–1.8 s; CLS 0–0.07; TBT noisy (90–550 ms) | `evidence/product-sprint/lighthouse/hosted-summary.json` |
 | Live reads observed on hosted preview | Official round Settled / 3/3 approvals / v2 (block 150381525); Tidepool ctUSDC Settled / 1/1 approvals; Privacy Pools pool “Sepolia ETH enabled”; NEAR quote comparison | `hosted-accept-browser.txt` |
 
@@ -115,7 +118,7 @@ A general-purpose agent with no implementation context received only `https://cl
 
 ### 9.3 Clean-room / local record on the final code
 
-The final sequential suite (`node scripts/verify-suite.mjs`) passed **11/11 stages** on the post-review code (`failedStep: null`; logs in `evidence/product-sprint/local-suite/`): compile 2 s, contract tests 34 s (16 passing), reference tests 7 s (**38 passing**), build 5 s (61 artifacts), release integrity, product-check 20 s, product-boundaries 23 s, redesign-check 42 s, product-app-check 46 s, accept-browser 22 s (20/20), degradation-check 13 s. A fresh clone of `d868508` installed from lockfiles, compiled and built the same 61 artifacts that the hosted manifest reports.
+The final sequential suite (`node scripts/verify-suite.mjs`) passed **11/11 stages** on the final code including the typography change (`failedStep: null`; logs in `evidence/product-sprint/local-suite/`): compile 2 s, contract tests 21 s (16 passing), reference tests 6 s (**38 passing**), build 3 s (63 artifacts), release integrity, product-check 15 s, product-boundaries 18 s, redesign-check 28 s (contrast 0 failures on 7 pages), product-app-check 38 s, accept-browser 10 s (20/20), degradation-check 11 s. A fresh clone of `e02fbf5` installed from lockfiles, compiled and built the same 63 artifacts that the hosted manifest reports. After the owner-requested typography change (Brace Markets typefaces: Geist display, Inter Tight section headings, Archivo body — self-hosted variable woff2 + OFL licences, replacing Newsreader/Public Sans), local Lighthouse medians are `/` 95 (runs 95/95/95, LCP 2.6 s, TBT 0), `/app` 94 (94/94/94, LCP 2.6 s, TBT 0–60 ms), `/live` 96, `/evidence` 98 — accessibility/best-practices/SEO 100 on all four; the earlier hosted Lighthouse medians (§8) remain the only hosted Lighthouse record.
 
 ## 10. Remaining issues by severity
 

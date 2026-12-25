@@ -1,0 +1,4 @@
+/ · loaded [Geist, Inter Tight, Archivo] · h1 Geist 600 · h2 "Inter Tight" 600 · body Archivo · font files requested: /geist.woff2, /archivo.woff2, /inter-tight.woff2
+/app · loaded [Geist, Inter Tight, Archivo] · h1 Geist 600 · h2 "Inter Tight" 600 · body Archivo · font files requested: /geist.woff2, /archivo.woff2, /inter-tight.woff2
+/live · loaded [Geist, Inter Tight, Archivo] · h1 Geist 600 · h2 Archivo 650 · body Archivo · font files requested: /geist.woff2, /archivo.woff2, /inter-tight.woff2
+/protocol · loaded [Geist, Inter Tight, Archivo] · h1 Geist 600 · h2 Archivo 650 · body Archivo · font files requested: /geist.woff2, /archivo.woff2, /inter-tight.woff2
