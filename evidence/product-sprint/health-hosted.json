@@ -1,49 +1,49 @@
 {
   "base": "https://clearzero-network-rc.vercel.app",
-  "checkedAt": "2026-12-24T17:44:25.145Z",
-  "commit": "d868508272545d2190f25364d6d2aa316862baec",
+  "checkedAt": "2026-12-25T21:27:47.471Z",
+  "commit": "77b658be8b7fe17880ec9211e43087db01f9b70c",
   "results": [
     {
       "group": "core",
       "name": "page /",
       "ok": true,
-      "detail": "status 200 · 31013 bytes · marker present"
+      "detail": "status 200 · 31018 bytes · marker present"
     },
     {
       "group": "core",
       "name": "page /app",
       "ok": true,
-      "detail": "status 200 · 9272 bytes · marker present"
+      "detail": "status 200 · 9281 bytes · marker present"
     },
     {
       "group": "core",
       "name": "page /live",
       "ok": true,
-      "detail": "status 200 · 23582 bytes · marker present"
+      "detail": "status 200 · 23591 bytes · marker present"
     },
     {
       "group": "core",
       "name": "page /evidence",
       "ok": true,
-      "detail": "status 200 · 20005 bytes · marker present"
+      "detail": "status 200 · 20014 bytes · marker present"
     },
     {
       "group": "core",
       "name": "page /protocol",
       "ok": true,
-      "detail": "status 200 · 19387 bytes · marker present"
+      "detail": "status 200 · 19396 bytes · marker present"
     },
     {
       "group": "core",
       "name": "page /docs",
       "ok": true,
-      "detail": "status 200 · 18479 bytes · marker present"
+      "detail": "status 200 · 18488 bytes · marker present"
     },
     {
       "group": "core",
       "name": "page /about",
       "ok": true,
-      "detail": "status 200 · 13909 bytes · marker present"
+      "detail": "status 200 · 13921 bytes · marker present"
     },
     {
       "group": "core",
@@ -73,13 +73,13 @@
       "group": "core",
       "name": "release manifest",
       "ok": true,
-      "detail": "commit d868508 · 61 files"
+      "detail": "commit 77b658b · 63 files"
     },
     {
       "group": "core",
       "name": "hash index.html",
       "ok": true,
-      "detail": "f4661aee8826"
+      "detail": "3ee6501d18cc"
     },
     {
       "group": "core",
@@ -91,13 +91,13 @@
       "group": "core",
       "name": "hash site.css",
       "ok": true,
-      "detail": "0594e5946d48"
+      "detail": "05870ab66961"
     },
     {
       "group": "core",
       "name": "hash app.html",
       "ok": true,
-      "detail": "672bd0048554"
+      "detail": "8ca564317996"
     },
     {
       "group": "core",
@@ -115,7 +115,7 @@
       "group": "core",
       "name": "hash live.html",
       "ok": true,
-      "detail": "5f7e1fc34b24"
+      "detail": "5aa1693e148f"
     },
     {
       "group": "core",
@@ -139,25 +139,25 @@
       "group": "core",
       "name": "hash protocol.html",
       "ok": true,
-      "detail": "6fbed8f1aabf"
+      "detail": "690670d4cb4d"
     },
     {
       "group": "core",
       "name": "hash evidence.html",
       "ok": true,
-      "detail": "bf429f580980"
+      "detail": "e72b508e7c0a"
     },
     {
       "group": "core",
       "name": "hash docs.html",
       "ok": true,
-      "detail": "de5282559f3d"
+      "detail": "5e5ad8763335"
     },
     {
       "group": "core",
       "name": "hash about.html",
       "ok": true,
-      "detail": "693d886c91d3"
+      "detail": "c568eb288008"
     },
     {
       "group": "core",
@@ -168,26 +168,26 @@
     {
       "group": "optional",
       "name": "BSC testnet RPC (round reads)",
-      "ok": false,
-      "detail": "fetch failed"
+      "ok": true,
+      "detail": "bsc-testnet-rpc.publicnode.com · chainId 0x61"
     },
     {
       "group": "optional",
       "name": "Sepolia RPC (FHE key verification)",
-      "ok": false,
-      "detail": "fetch failed"
+      "ok": true,
+      "detail": "ethereum-sepolia-rpc.publicnode.com · chainId 0xaa36a7"
     },
     {
       "group": "optional",
       "name": "Zama relayer reachability",
-      "ok": false,
-      "detail": "fetch failed"
+      "ok": true,
+      "detail": "HTTP 404"
     },
     {
       "group": "optional",
       "name": "Tidepool discovery API (historical workspace)",
-      "ok": false,
-      "detail": "fetch failed"
+      "ok": true,
+      "detail": "HTTP 200 · enabled true"
     }
   ]
 }

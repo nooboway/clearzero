@@ -12,7 +12,9 @@ const generated = new Set();
 // Static assets
 for (const f of fs.readdirSync('frontend/fonts')) {
   generated.add(f);
-  fs.copyFileSync('frontend/fonts/' + f, dir + f);
+  // Licence texts are normalised to LF (like HTML/CSS) so font licence hashes do not depend on checkout line endings.
+  if (f.endsWith('.txt')) fs.writeFileSync(dir + f, fs.readFileSync('frontend/fonts/' + f, 'utf8').replaceAll('\r\n', '\n'));
+  else fs.copyFileSync('frontend/fonts/' + f, dir + f);
 }
 generated.add('site.css');
 // Normalise text assets to LF so artifact hashes are identical regardless of the checkout's line endings.
