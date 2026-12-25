@@ -58,7 +58,7 @@ Each was built with the real 27-company dataset and model at 1440 × 950 and 390
 4. **Confidentiality** — *The amounts are private. Who is in the network is not.* Concrete distributor situation, two precise lists (public on-chain vs encrypted/authorised), inference limits stated.
 5. **Verified execution** — simulation vs testnet separated; 270 → 20 cUSDCMock (92.59% for that fixture), 12 + 8 = 20 reserved, 2 rounds · 63 receipts, 2–5 member / 20 obligation limit; CTAs to `/evidence` and `/live`. Closing invitation.
 
-All homepage figures are computed at runtime from `scenario-b.json` via `computePositions`; tests recompute the same numbers with the model and assert the rendered text.
+Captions, the selectable company note and all network renders are computed at runtime from `scenario-b.json` via `computePositions`. The headline figures are static text in the markup and were recalculated from the dataset before being written; `redesign-check.mjs` recomputes the same numbers with the model and asserts every rendered figure, so a dataset change cannot silently drift from the page.
 
 ## 6. Workspace (one environment)
 
@@ -120,7 +120,7 @@ To be completed from the reviewer's response on the hosted preview — see §13 
 
 ## 12. Acceptance results
 
-- **Local suite:** `node scripts/verify-suite.mjs` → **11/11 stages passed** on the final code (`evidence/visual-sprint/local-suite-final/suite-summary.json`): compile, contract tests (16), reference/model tests (38), build (70 artifacts), release integrity, product-check, product-boundaries, redesign-check (9 checks incl. contrast 0 failures, links 175, widths 360–1920), product-app-check (all scenarios incl. 100-company stress), accept-browser, degradation-check.
+- **Local suite:** `node scripts/verify-suite.mjs` → **11/11 stages passed** on the final code (`evidence/visual-sprint/local-suite-final/suite-summary.json`): compile, contract tests (16), reference/model tests (38), build (67 artifacts), release integrity, product-check, product-boundaries, redesign-check (9 checks incl. contrast 0 failures, links 175, widths 360–1920), product-app-check (all scenarios incl. 100-company stress), accept-browser, degradation-check.
 - **Financial correctness:** homepage and workspace figures are recomputed from the datasets in `redesign-check.mjs` (27 orgs / 167 obligations / 102 eligible / $6,643,500 → $3,382,000 / 49.09% / Tarnwell $347,500 / $948,500 / $601,000; and the 10-company scenario $825,000 → $432,000 / 47.64% / Corvus $200,000 / $145,000 / $55,000). The independent reference model tests are untouched and pass. One test was deliberately replaced: the old assertion that the mobile network scrolls horizontally inside its card now asserts the taller composition fits the stage (the brief forbids a shrunken desktop graph in a scroll box).
 - **Performance (local preview, uncompressed, Lighthouse 12.2.1, 3-run medians where noted):**
 

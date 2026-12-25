@@ -85,3 +85,16 @@ The `unvibe` skill was loaded before design decisions. Its order of authority is
 - The network graph is inherently visual; keyboard and screen-reader users get the same facts through the company selector, position panel, counterparties table and obligations ledger (all tested).
 
 Screenshots used for the audit: `evidence/product-sprint/screenshots/app/` and `evidence/product-sprint/screenshots/widths/`.
+
+
+## 5. Visual direction sprint (December 2026)
+
+A second design pass followed the typography update. The full record is [VISUAL-REVIEW.md](VISUAL-REVIEW.md); evidence is in `evidence/visual-sprint/`.
+
+- **Quality definition:** "Reads like a clearing desk's working atlas: a dense network of commercial obligations the visitor can read at a glance and turn into a settled position, with the figures doing the talking."
+- **Research:** reference board in `evidence/visual-sprint/research/reference-board.md` (screenshots + raw log). Gephi, Sigma.js, Observable/D3, Kumu, Reuters Graphics index, Information is Beautiful, Stripe, Linear, Graphistry and Cytoscape.js were loaded and inspected in Chrome. Financial Times and Bloomberg Graphics returned bot-verification 403 pages and the NYT visual team was unreachable; those were **not** treated as inspected.
+- **Three rendered directions** (A Financial Atlas, B Clearing Intelligence, C Financial Transformation) were built from the real 27-company dataset and captured at desktop and mobile; evaluation in `evidence/visual-sprint/directions/evaluation.md`. Selected: **B**, with A's paper sections and C's transformation toggle and proportional bars.
+- **Network renderer rebuilt** (`frontend/sim/network.mjs`): deterministic weighted force layout with a reserved clearing bay, volume-sized nodes, amount-weighted directed curved edges, collision-free amount pills and labels, ghost gross obligations in the net state, funding flows to and from the clearing treasury. Any colour amount, width, node size or payer/receiver tint that would leak another party's figures is neutralised in the public-observer and selected-company lenses; tests assert zero amount pills in the public lens.
+- **Homepage:** five sections (proposition + 27-company ecosystem, interconnectedness, transformation, confidentiality, verified execution). Captions, company notes and every network render are computed at runtime from `scenario-b.json`; the headline figures are static markup recalculated from the dataset and asserted against the model by `redesign-check.mjs`. Privacy wording corrected: who owes whom is public; amounts and positions are encrypted and permit-gated.
+- **Workspace:** one context bar (Viewing as first), one restrained stepper, company as page headline, dark network stage with the position inspector beside it; mobile renders a tall fitted composition (no horizontal graph scrolling).
+- **Unvibe execution:** new CSS/HTML scanned for gradients, uppercase eyebrows, middot pills, `transition: all`, infinite animations, shadows on rest; none present; `prefers-reduced-motion` blocks in `network.css` and `home.css`; scripted contrast pass 0 failures on 7 pages.

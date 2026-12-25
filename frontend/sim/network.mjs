@@ -555,7 +555,9 @@ function afterSvg(ctx) {
     const dim = highlightRelation ? (org.id !== highlightRelation.from && org.id !== highlightRelation.to) : false;
     const title = org.name + ': ' + (visible ? (payer ? 'net payer ' + formatMoney(row.netPayable) : receiver ? 'net receiver ' + formatMoney(row.netReceivable) : 'balanced') : 'net position hidden in this lens');
     nodeParts.push(buildNode(ctx, org, { isSelected: isSel, r, dim, title, tone: payer ? 'payer' : receiver ? 'receiver' : 'balanced' }).html);
-    const nearBay = compact && Math.abs(p.x - hub.x) < hubW / 2 + 30 && Math.abs(p.y - hub.y) < hubH / 2 + 34;
+    // In a large network's net view, names within the clearing bay are omitted so the treasury label and
+    // its immediate neighbours never collide; the nodes stay hoverable, focusable and selectable.
+    const nearBay = compact && Math.abs(p.x - hub.x) < hubW / 2 + 58 && Math.abs(p.y - hub.y) < hubH / 2 + 84;
     const labelVisible = isSel || (showAllLabels && !nearBay);
     if (labelVisible) {
       let text = org.short || org.name;

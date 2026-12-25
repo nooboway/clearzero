@@ -147,3 +147,23 @@ The final sequential suite (`node scripts/verify-suite.mjs`) passed **11/11 stag
 ## 12. Final recommendation
 
 **Share and present `https://clearzero-network-rc.vercel.app`.** It opens directly into the new product experience, needs no wallet, and keeps the live testnet workspace one click away at `/live`. On owner approval, promote this candidate to the existing production alias and retain the frozen production deployment as the rollback and historical reference. ClearZero remains an unaudited testnet prototype on synthetic assets; the simulation does not change the live contract's limits or readiness.
+
+
+## Visual direction sprint — release identity (December 2026)
+
+This supersedes the "final" identity in the tables above for the design layer only. Contracts, deployments, live operations and historical evidence are unchanged.
+
+| Item | Value |
+|---|---|
+| Branch | `product/commercial-network` |
+| Final code commit (deployed, hash-verified) | **`3893d33c1cf97ee5d0a6f2ed63a7c059451c0bb5`** |
+| Vercel project / deployment | isolated project `nooboway/clearzero-network-rc`; deployment `clearzero-network-7otx4qex1-nooboway.vercel.app`, aliased `https://clearzero-network-rc.vercel.app`; 67 artifacts, hosted `release.json` commit matched |
+| Hosted `accept-browser.mjs` | exit 0 · **20 PASS / 0 FAIL** · manifest hashes matched |
+| Hosted `product-check.mjs` | exit 0 at 1440, 390, 320 (hosted) |
+| Hosted `health-check.mjs` | exit 0 · **core 27/27 · optional 4/4** |
+| Local `verify-suite.mjs` | **11/11** stages passed; logs `evidence/visual-sprint/local-suite-final/` |
+| Local Lighthouse (median) | `/` 91 (LCP 3.02 s), `/app` 92 (LCP 2.63 s), `/live` 94, `/evidence` 97; a11y/BP/SEO 100 |
+| Docs/evidence commit | see `git log` after `3893d33` — docs, review record and evidence only; changes no deployed artifact |
+| Previous preview / production | `clearzero-final-rc.vercel.app` and `clearzero-bsc-4e80713f.vercel.app` untouched |
+| Production promotion | **NOT executed** — still requires owner approval; funded-write decision and monitoring workflow activation are unchanged open items |
+| Clean clone | `3893d33` cloned fresh, `npm ci` + `treasury` install, compile and build produced the same 67 artifacts served by the hosted manifest |
