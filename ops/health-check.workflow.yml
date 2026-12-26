@@ -5,7 +5,7 @@
 #   New-Item -ItemType Directory -Force .github/workflows | Out-Null
 #   Copy-Item ops/health-check.workflow.yml .github/workflows/health-check.yml
 #   git add .github/workflows/health-check.yml; git commit -m 'Activate ClearZero health check workflow'; git push
-# Then set repository variable CLEARZERO_URL to the promoted URL (default is the frozen production URL),
+# Then set repository variable CLEARZERO_URL to the promoted URL and pin the revision and manifest hash,
 # optionally add secret HEALTH_WEBHOOK_URL, and run the workflow manually once (Actions > ClearZero health check > Run workflow).
 name: ClearZero health check
 
@@ -31,8 +31,12 @@ jobs:
       - name: Probe hosted pages, release manifest, FHE manifest and chain 97 RPC
         env:
           # Set repository variable CLEARZERO_URL to the promoted preview/production URL.
-          CLEARZERO_URL: ${{ vars.CLEARZERO_URL || 'https://clearzero-bsc-4e80713f.vercel.app' }}
+          CLEARZERO_URL: ${{ vars.CLEARZERO_URL }}
+          CLEARZERO_EXPECTED_COMMIT: ${{ vars.CLEARZERO_EXPECTED_COMMIT }}
+          CLEARZERO_MANIFEST_SHA256: ${{ vars.CLEARZERO_MANIFEST_SHA256 }}
           # Optional: repository secret pointing at a chat/webhook endpoint for owner notification.
           HEALTH_WEBHOOK_URL: ${{ secrets.HEALTH_WEBHOOK_URL }}
-        run: node scripts/health-check.mjs "$CLEARZERO_URL"
+        run: |
+          test -n "$CLEARZERO_URL" && test -n "$CLEARZERO_EXPECTED_COMMIT" && test -n "$CLEARZERO_MANIFEST_SHA256" || exit 1
+          node scripts/health-check.mjs "$CLEARZERO_URL"
 

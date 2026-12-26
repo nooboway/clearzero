@@ -196,6 +196,43 @@ function networkDims() {
   return window.innerWidth < 760 ? { width: 640, height: 840 } : { width: 1120, height: 700 };
 }
 
+// Use the filtered, directed edges already drawn. No weight, amount or rank
+// affects the choices, including when the public observer lens is active.
+function bindRelationshipPicker(view) {
+  const picker = view.querySelector('.relationship-picker');
+  if (!picker) return;
+  picker.addEventListener('toggle', () => {
+    if (!picker.open || $('#edgeFrom', picker).options.length) return;
+    const companies = [...state.dataset.organizations].sort((a,b) => a.name.localeCompare(b.name));
+    const pairs = new Map();
+    for (const {dataset: {edgeFrom, edgeTo}} of view.querySelectorAll('.net-edge-hit')) {
+      if (!pairs.has(edgeFrom)) pairs.set(edgeFrom, new Set());
+      pairs.get(edgeFrom).add(edgeTo);
+    }
+    const from = $('#edgeFrom', picker);
+    const to = $('#edgeTo', picker);
+    const options = ids => companies.filter(o => ids.has(o.id)).map(o => new Option(o.name, o.id));
+    from.replaceChildren(...options(pairs));
+    if (pairs.has(state.company)) from.value = state.company;
+    const update = () => to.replaceChildren(...options(pairs.get(from.value)));
+    from.onchange = update;
+    update();
+  });
+}
+
+function inspectPair(from, to) {
+  state.relationship = { from, to };
+  state.netMode = 'obligations';
+  state.focus = 'all';
+  if (state.view !== 'network') {
+    state.view = 'network';
+    state.edgeFilter = 'all';
+    state.status = '';
+  }
+  render();
+  $('.relation-head h3')?.focus();
+}
+
 function viewNetwork() {
   const ds = state.dataset;
   const vp = viewPositions();
@@ -255,6 +292,15 @@ function viewNetwork() {
             <option value="excluded"${state.edgeFilter === 'excluded' ? ' selected' : ''}>Excluded only</option>
           </select></label>` : ''}
       </div>
+      ${state.netMode === 'obligations' && filtered.length ? `<details class="relationship-picker">
+        <summary>Inspect a relationship by name</summary>
+        <div>
+          <label>Debtor<select id="edgeFrom"></select></label>
+          <label>Creditor<select id="edgeTo"></select></label>
+          <button type="button" class="btn" data-action="inspect-pair">Inspect invoices</button>
+        </div>
+      </details>` : ''}
+      <button type="button" class="skip" data-action="skip-graph">Skip graph to company position</button>
       <div class="net-canvas">${svg}</div>
       ${relation}
       ${stress ? `<p class="net-note">100 companies and ${ds.obligations.length.toLocaleString('en-US')} obligations. For legibility only the selected company is labelled; arrows are aggregated by counterparty pair. Focus the selected company, or use Counterparties and Obligations for exact figures.</p>` : ''}
@@ -270,7 +316,7 @@ function viewNetwork() {
       </div>
     </section>
     <aside class="position-panel" aria-label="${esc(co.name)} position">
-      <h3>${esc(co.name)}</h3>
+      <h3 tabindex="-1">${esc(co.name)}</h3>
       <p class="position-sector">${esc(co.sector)} · ${esc(ds.window.label)}</p>
       <div class="figures">
         <div class="figure"><span>Payables</span><strong>${money(row.payable, co.id)}</strong><small>${row.outCount || 0} outgoing obligations</small></div>
@@ -341,7 +387,7 @@ function relationHtml(vp) {
   const total = list.reduce((a, o) => a + o.amount, 0);
   const owner = from === state.company || to === state.company ? state.company : null;
   return `<div class="relation-card" role="region" aria-label="Relationship detail">
-    <div class="relation-head"><h3>${esc(orgs.get(from)?.name)} → ${esc(orgs.get(to)?.name)}</h3><button type="button" class="link-btn" data-action="close-relation">Close</button></div>
+    <div class="relation-head"><h3 tabindex="-1">${esc(orgs.get(from)?.name)} → ${esc(orgs.get(to)?.name)}</h3><button type="button" class="link-btn" data-action="close-relation">Close</button></div>
     <p class="relation-sub">${list.length} obligation${list.length === 1 ? '' : 's'} · total ${money(total, owner)}. ${list.some((o) => !vp.calc.included.some((x) => x.id === o.id) && !o.settled) ? 'Some of these are outside this window (shown dashed in the network).' : ''}</p>
     <div class="table-scroll"><table class="data-table"><thead><tr><th scope="col">Reference</th><th scope="col">Description</th><th scope="col">Due</th><th scope="col">Amount</th><th scope="col">Status</th></tr></thead><tbody>
       ${list.map((o) => { const a = vp.calc.obligations.find((x) => x.id === o.id) || o; return `<tr><td class="mono-cell">${invoiceVisible(o) ? esc(o.id) : 'Withheld'}</td><td>${invoiceVisible(o) ? esc(o.description) : 'Withheld'}</td><td>${invoiceVisible(o) ? fmtDate(o.dueDate) : 'Withheld'}</td><td class="num">${money(o.amount, owner)}</td><td>${eligibilityBadge(a)}</td></tr>`; }).join('')}
@@ -756,12 +802,13 @@ function renderView(focusHeading = false) {
   const view = $('#view');
   view.dataset.view = state.view;
   view.innerHTML = html;
+  bindRelationshipPicker(view);
   if (state.lens !== 'educator') {
     view.querySelectorAll('label[for="obSort"],[data-action="edit-ob"],[data-action="add-ob"]').forEach(el => el.remove());
     const search = view.querySelector('#obSearch');
     if (search) search.placeholder = 'Reference, company or description';
   }
-  if (window.innerWidth <= 760) for (const table of view.querySelectorAll('.table-scroll')) {
+  for (const table of view.querySelectorAll('.table-scroll')) {
     if (table.scrollWidth <= table.clientWidth + 1) continue;
     table.tabIndex = 0;
     const hint = document.createElement('p');
@@ -1008,7 +1055,7 @@ function bindGlobal() {
     const node = e.target.closest('.net-node[data-org]');
     if (node) { setCompany(node.dataset.org); return; }
     const edge = e.target.closest('[data-edge-from]');
-    if (edge) { state.relationship = { from: edge.dataset.edgeFrom, to: edge.dataset.edgeTo }; state.netMode = 'obligations'; state.focus = 'all'; render(); return; }
+    if (edge) { inspectPair(edge.dataset.edgeFrom,edge.dataset.edgeTo); return; }
     const el = e.target.closest('[data-action],[data-go]');
     if (!el) return;
     if (el.dataset.go) { go(el.dataset.go); return; }
@@ -1016,7 +1063,9 @@ function bindGlobal() {
     if (action === 'net-mode') { state.netMode = el.dataset.value; state.relationship = null; render(); return; }
     if (action === 'net-mode-jump') { state.netMode = 'after'; go('network'); return; }
     if (action === 'focus') { state.focus = el.dataset.value; state.relationship = null; render(); return; }
-    if (action === 'close-relation') { state.relationship = null; render(); return; }
+    if (action === 'inspect-pair') { inspectPair($('#edgeFrom').value,$('#edgeTo').value); return; }
+    if (action === 'skip-graph') { $('.position-panel h3')?.focus(); return; }
+    if (action === 'close-relation') { state.relationship = null; render(); $('.relationship-picker summary')?.focus(); return; }
     if (action === 'relation') { state.relationship = { from: el.dataset.from, to: el.dataset.to }; state.netMode = 'obligations'; go('network'); return; }
     if (action === 'focus-org') { state.company = el.dataset.org; state.relationship = null; state.focus = 'company'; go('network'); return; }
     if (action === 'select-company') { setCompany(el.dataset.company); return; }
@@ -1064,7 +1113,9 @@ function bindGlobal() {
   view.addEventListener('keydown', (e) => {
     if ((e.key === 'Enter' || e.key === ' ') && e.target.closest('.net-node[data-org]')) {
       e.preventDefault();
-      setCompany(e.target.closest('.net-node[data-org]').dataset.org);
+      const org = e.target.closest('.net-node[data-org]').dataset.org;
+      setCompany(org);
+      view.querySelector('.net-node[data-org="' + CSS.escape(org) + '"]')?.focus();
     }
   });
 

@@ -1,0 +1,74 @@
+body [hidden]{display:none!important}
+body{--heading:var(--sans);--night:#0b1f18;--pale:#cfe6dc;--line:#c5cec6}
+#main{padding-block:32px 64px;overflow-wrap:anywhere}
+#main :is(h1,h2,h3,p,dl,dd){margin:0}
+#main h1{font:600 clamp(2.1rem,4vw,3.5rem)/1.08 var(--sans);letter-spacing:-.04em}
+#main h2{font:600 1.65rem/1.17 var(--sans);letter-spacing:-.025em}
+#main p{margin-block:8px;line-height:1.45}
+#main :is(button,summary,input,select,a){min-height:44px;font-size:1rem}
+#main a{display:inline-flex;align-items:center}
+#main summary{cursor:pointer;padding-block:11px;font-weight:600}
+#main button{cursor:pointer}
+#main button:disabled{opacity:.65;cursor:wait}
+#main :focus-visible{outline:3px solid #176850;outline-offset:3px}
+#main :is(section,aside){scroll-margin:20px;min-width:0}
+.live-heading,.atlas-heading,.ws-nav,#lookup div,.actions-row{display:flex;align-items:center;gap:12px;justify-content:space-between}
+#wallet{max-width:32%;text-align:right}
+#main #walletState{font-size:.9rem}
+.ws-nav{margin:18px 0 24px;border-block:1px solid var(--line);flex-wrap:wrap;gap:0 16px}
+.ws-nav a{text-decoration:none;color:#395448;font-weight:600;padding-block:4px}
+.ws-nav :is(a:hover,.is-current){text-decoration:underline;text-underline-offset:6px}
+#overview,.work{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,32%);gap:26px;align-items:start}
+.atlas,.statement,#action-panel{padding:clamp(18px,2.1vw,34px);border-radius:12px}
+.atlas{background:var(--night);color:white;min-width:0;align-self:stretch}
+#main .atlas :is(h2,strong,b){color:white}
+#main .atlas :is(p,label,#roundStage){color:var(--pale)}
+#main .atlas :focus-visible{outline-color:#ffda83}
+#main :is(input,select){width:100%;min-width:0;background:white;border:1px solid #788b81;border-radius:5px;padding:10px;color:var(--night);font-family:inherit}
+#main label{display:block;font-weight:600;margin:16px 0 5px}
+#lookup button,#submit{background:#104b39;color:white;font:600 1rem var(--sans);padding:10px 17px;white-space:nowrap;border:0;border-radius:6px}
+#lookup button{background:var(--pale);color:var(--night)}
+#main #roundId{font-family:monospace;background:#162f26;color:white;font-size:1rem}
+#main :is(#roundHelp,#fundingStatus){font-size:.93rem}
+#capacity{display:grid;grid-template-columns:1fr 1fr;margin:26px 0 14px;gap:16px;border-block:1px solid #456359;padding:18px 0;color:var(--pale)}
+#capacity b{display:block;font:500 2.8rem/1.1 var(--sans)}
+#roundData{margin-block:20px}
+#roundData details{border-top:1px solid #456359}
+#roundData summary{font-variant-numeric:tabular-nums}
+.statement,#action-panel{background:#fffdf7;border:1px solid var(--line)}
+#main dl{margin-block:14px}
+.statement dl div,.ws-action{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding-block:10px}
+.statement dd{text-align:right;font-weight:600}
+.work{margin-top:32px}
+.intent,#engine{border-top:1px solid var(--line);padding:24px 0}
+.tasks{min-width:0}
+#main .intent p{max-width:65ch;color:#42584d;margin-bottom:16px}
+#main .ws-action{width:100%;background:transparent;color:#103f30;border:0;border-bottom:1px solid var(--line);align-items:center;text-align:left;font-family:inherit;padding:13px 4px}
+#main .ws-action:hover{background:#e0eae3}
+.ws-action span{text-align:right}
+#action-form :is(select,input){margin-top:6px}
+#submit{width:100%;margin:14px 0;white-space:normal}
+#out,#trace{white-space:pre-wrap;overflow-wrap:anywhere;margin-bottom:10px}
+#main [data-state=err]{color:#922911}
+#engine{margin-top:14px;padding-bottom:0}
+.actions-row{flex-wrap:wrap;justify-content:start}
+@media(min-width:960px) and (min-height:820px){#action-panel{position:sticky;top:16px;max-height:calc(100dvh - 32px);overflow:auto}}
+@media(max-width:850px){
+ #overview,.work{grid-template-columns:100%;gap:16px}
+ .live-heading{align-items:start;flex-direction:column}
+ #wallet{max-width:none;text-align:left}
+ .ws-nav{display:grid;grid-template-columns:repeat(4,1fr);gap:0 6px}
+}
+@media(max-width:520px){
+ .ws-nav{grid-template-columns:repeat(3,1fr)}
+ #main .ws-nav a{font-size:.93rem}
+ .atlas-heading,#lookup div{align-items:stretch;flex-direction:column;gap:6px}
+ #main{padding-top:20px}
+ #main .ws-action span{min-width:5em}
+}
+#main .ws-action{display:flex;border-radius:0}
+.ws-action b::after{content:none}
+#next{border:0}
+#main #restore{background:transparent;border:0;text-decoration:underline;color:white;padding:0}
+#main .ws-nav a{padding-inline:0}
+@media(max-width:370px){.ws-nav{grid-template-columns:repeat(2,1fr)}}

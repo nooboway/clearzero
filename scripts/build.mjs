@@ -49,7 +49,7 @@ for (const page of ['index.html', 'app.html', 'live.html', 'protocol.html', 'evi
 }
 generated.add('app.css');
 fs.copyFileSync('frontend/app.css', dir + 'app.css');
-for (const extraCss of ['network.css', 'home.css', 'app-workspace.css']) {
+for (const extraCss of ['live.css', 'network.css', 'home.css', 'app-workspace.css']) {
   generated.add(extraCss);
   fs.writeFileSync(dir + extraCss, fs.readFileSync('frontend/' + extraCss, 'utf8').replaceAll('\r\n', '\n'));
 }

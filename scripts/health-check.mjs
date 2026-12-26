@@ -66,9 +66,16 @@ try {
   const { res, body } = await fetchWith('/release.json');
   if (res.status !== 200) throw Error('status ' + res.status);
   manifest = JSON.parse(body);
+  const expected = process.env.CLEARZERO_EXPECTED_COMMIT;
+  const digest = process.env.CLEARZERO_MANIFEST_SHA256;
+  if (expected) add('core', 'pinned revision', manifest.commit === expected, manifest.commit);
+  if (digest) {
+    const actual = createHash('sha256').update(body).digest('hex');
+    add('core', 'pinned manifest', actual === digest, actual);
+  }
   if (!manifest.files || !manifest.commit) throw Error('manifest missing files/commit');
   add('core', 'release manifest', true, 'commit ' + manifest.commit.slice(0, 7) + ' · ' + Object.keys(manifest.files).length + ' files');
-  for (const file of ['index.html', 'home.js', 'site.css', 'app.html', 'app.js', 'app.css', 'live.html', 'live.js', 'evidence.js', 'fhe-manifest.json', 'protocol.html', 'evidence.html', 'docs.html', 'about.html']) {
+  for (const file of ['index.html', 'home.js', 'site.css', 'app.html', 'app.js', 'app.css', 'live.html', 'live.js', 'live.css', 'network.css', 'app-workspace.css', 'source.woff2', 'rounds.json', 'evidence.js', 'fhe-manifest.json', 'protocol.html', 'evidence.html', 'docs.html', 'about.html']) {
     const payload = Buffer.from(await (await fetch(base + '/' + file, { signal: timeout(30000), cache: 'no-store' })).arrayBuffer());
     const hash = createHash('sha256').update(payload).digest('hex');
     add('core', 'hash ' + file, manifest.files[file] === hash, manifest.files[file] === hash ? hash.slice(0, 12) : 'served ' + hash.slice(0, 12) + ' ≠ manifest ' + String(manifest.files[file]).slice(0, 12));
@@ -84,14 +91,25 @@ try {
 } catch (e) { add('core', 'FHE manifest metadata', false, e.message); }
 
 // ---- Optional dependencies: reported separately, never mixed with core result -------------------------------
-async function rpcChain(url) {
-  const res = await fetch(url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'eth_chainId', params: [] }), signal: timeout(12000) });
+async function rpcChain(url, method = 'eth_chainId', params = []) {
+  const res = await fetch(url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method, params }), signal: timeout(12000) });
   const j = await res.json();
   return j.result;
 }
+// A settled fixture exercises the read path without keys or mutable calls.
+try {
+  const to = '0xf6de803c23e7ffc563dca42bf389cf573a6758cd';
+  const call = data => rpcChain(RPC_BSC, 'eth_call', [{to, data}, 'latest']);
+  const [id, asset, round] = await Promise.all([
+    rpcChain(RPC_BSC), call('0x38d52e0f'),
+    call('0xa23ad88d32722aa5d78bf41438d102075dd00cac554786de0ad27c11f782f40409748e3b')
+  ]);
+  const word = i => BigInt('0x' + round.slice(2+i*64,66+i*64));
+  const ok = id === '0x61' && asset.slice(-40).toLowerCase() === 'bd875fbc6048461f703691793049da082cef9e78'
+    && word(1) === 5n && word(3) === 3n && word(4) === 3n;
+  add('core','chain 97 guarded round',ok,ok ? 'Official asset, settled, 3 of 3' : 'Unexpected chain, asset or state');
+} catch { add('core','chain 97 guarded round',false,'RPC or decoding failure'); }
 if (!skipOptional) {
-  try { const id = await rpcChain(RPC_BSC); add('optional', 'BSC testnet RPC (round reads)', id === '0x61', new URL(RPC_BSC).host + ' · chainId ' + id); }
-  catch (e) { add('optional', 'BSC testnet RPC (round reads)', false, e.message); }
   try { const id = await rpcChain(RPC_SEPOLIA); add('optional', 'Sepolia RPC (FHE key verification)', id === '0xaa36a7', new URL(RPC_SEPOLIA).host + ' · chainId ' + id); }
   catch (e) { add('optional', 'Sepolia RPC (FHE key verification)', false, e.message); }
   try {
@@ -100,9 +118,10 @@ if (!skipOptional) {
   } catch (e) { add('optional', 'Zama relayer reachability', false, e.message); }
   try {
     const res = await fetch(TIDEPOOL, { signal: timeout(12000), headers: { accept: 'application/json' } });
+    let enabled = false;
     let detail = 'HTTP ' + res.status;
-    if (res.ok) { const j = await res.json(); detail += ' · enabled ' + j.enabled; }
-    add('optional', 'Tidepool discovery API (historical workspace)', res.status < 500, detail);
+    if (res.ok) { const j = await res.json(); enabled = j.enabled === true && j.outlayerContract === 'outlayer.testnet' && j.modes?.includes('basic'); detail += ' · enabled ' + j.enabled; }
+    add('optional', 'Tidepool discovery API (historical workspace)', Boolean(enabled), detail);
   } catch (e) { add('optional', 'Tidepool discovery API (historical workspace)', false, e.message); }
 }
 

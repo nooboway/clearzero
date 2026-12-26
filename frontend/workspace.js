@@ -49,8 +49,25 @@ function wallet(text, state = 'idle') {
   sideState.textContent = text;
 }
 const shortAddress = (a) => a.slice(0, 6) + '…' + a.slice(-4);
-$('#connect').onclick = () => connect().catch((e) => message(e.code === 4001 ? 'Request declined in wallet. Reconnect when ready.' : (e.shortMessage || e.message), 'err'));
-$('#connectWallet').onclick = () => connect().catch((e) => message(e.code === 4001 ? 'Request declined in wallet. Reconnect when ready.' : (e.shortMessage || e.message), 'err'));
+let revision = 0;
+$('#currency').textContent = unit;
+if (tide) {
+  $('.live-mode-bar strong').append(' / Experimental Tidepool ctUSDC');
+  $('#trial').hidden = true;
+}
+$('#connect').onclick = async () => {
+  if (account) return disconnectWallet('Disconnected locally. Wallet permissions remain in your extension.');
+  $('#connect').disabled = true;
+  message('');
+  try { await connect(); }
+  catch (e) {
+    const reason = !window.ethereum ? 'Open this workspace in a browser with an EVM wallet.' :
+      e.code === 4001 ? 'Request declined in wallet. Reconnect when ready.' : 'Check your account and switch to BSC Testnet 97, then reconnect.';
+    disconnectWallet(reason);
+    wallet(window.ethereum ? reason : 'Wallet unavailable. Install or enable an EVM wallet.', 'err');
+    message(reason, 'err');
+  } finally { $('#connect').disabled = false; }
+};
 async function connect() {
   if (!window.ethereum) {
     wallet('Wallet unavailable · open this page in a browser with an EVM wallet', 'err');
@@ -62,22 +79,29 @@ async function connect() {
   const { v, c, bscTestnet } = chain;
   wallet('Checking wallet and network…', 'warn');
   try {
+    if (BigInt(await window.ethereum.request({method:'eth_chainId'})) !== 97n)
+      wallet('Wrong network. Requesting a switch to BSC Testnet 97.', 'warn');
     await onboard(window.ethereum);
   } catch (e) {
     wallet('Not connected · switch to BSC Testnet 97 to continue', 'warn');
     throw e;
   }
-  [account] = await window.ethereum.request({ method: 'eth_requestAccounts' });
+  const [address] = await window.ethereum.request({ method: 'eth_requestAccounts' });
+  const connection = revision;
   const chainId = await window.ethereum.request({ method: 'eth_chainId' });
   if (BigInt(chainId) !== 97n) {
     wallet('Wrong network · switch to BSC Testnet 97 and reconnect', 'warn');
     throw Error('Wrong network. Switch to BSC Testnet 97 and retry.');
   }
+  if (connection !== revision || !v.isAddress(address)) throw Error('No account');
+  account = address;
+  const session = revision;
   w = v.createWalletClient({ account, chain: bscTestnet, transport: v.custom(window.ethereum) });
-  $('#connect').textContent = shortAddress(account);
-  $('#connectWallet').textContent = shortAddress(account);
-  let gas = 0n;
+  $('#connect').textContent = 'Disconnect ' + shortAddress(account);
+  let gas;
   try { gas = await c.getBalance({ address: account }); } catch { /* RPC read is advisory */ }
+  if (session !== revision) return;
+  if (gas === undefined) return wallet('Connected. Gas balance unavailable.', 'warn');
   if (gas < 500000000000000n) wallet('Connected · low test gas (' + v.formatUnits(gas, 18) + ' tBNB) · top up before writing', 'warn');
   else wallet('Connected · ' + shortAddress(account) + ' · BSC Testnet 97', 'ok');
 }
@@ -85,9 +109,14 @@ function disconnectWallet(reason) {
   account = undefined;
   w = undefined;
   $('#connect').textContent = 'Connect wallet';
-  $('#connectWallet').textContent = 'Connect wallet';
+  revision++;
+  invalidate();
+  $('#amount').value = '';
+  message('');
+
   wallet(reason, 'warn');
 }
+window.ethereum?.on?.('disconnect', () => disconnectWallet('Wallet disconnected.'));
 window.ethereum?.on?.('chainChanged', (id) => disconnectWallet(BigInt(id) === 97n ? 'Network changed back to 97. Reconnect before signing.' : 'Wrong network — switch to BSC Testnet 97, then reconnect.'));
 window.ethereum?.on?.('accountsChanged', () => disconnectWallet('Wallet account changed. Reconnect before signing.'));
 
@@ -218,7 +247,7 @@ const pretty = { allowWrap: 'Approve test USDC', operator: 'Authorize vault', ro
 for (const [role, ops] of Object.entries(roles)) {
   const group = document.createElement('optgroup');
   group.label = role;
-  for (const name of ops.filter((n) => n in actions)) group.append(new Option(pretty[name] || name, name));
+  for (const name of ops.filter((n) => n in actions)) group.append(new Option(document.querySelector('[data-op="' + name + '"] b')?.textContent || pretty[name] || name, name));
   $('#action').append(group);
 }
 $('#action').value = 'balance';
@@ -232,7 +261,13 @@ const amountOps = ['propose', 'reserve', 'withdraw', 'deposit', 'wrap', 'allowWr
 $('#action').onchange = () => {
   const n = $('#action').value;
   const noRound = extraOnly.includes(n);
+  $('#currency').textContent = ['allowWrap','wrap'].includes(n) ? 'public test USDC' : unit;
   $('#help').textContent = actions[n] + (noRound ? '' : ' Round identifiers are 32-byte hex values.');
+  $('#extraLabel').hidden = noRound;
+  $('#amountLabel').hidden = !amountOps.includes(n);
+  $('#amount').value = '';
+  $('#submit').textContent = ['inspect','balance','reconcile'].includes(n) ? 'Request signed permit' :
+    n === 'routes' ? 'Read catalog' : n === 'approve' ? 'Sign permit and review' : 'Simulate and request signature';
   $('#extra').hidden = noRound;
   $('#amount').hidden = !amountOps.includes(n);
   $('#extra').value = noRound ? '' : $('#roundId').value.trim() + ' ';
@@ -256,10 +291,18 @@ for (const btn of document.querySelectorAll('.ws-action[data-op]')) {
 // ---------------------------------------------------------------- transaction status
 $('#action-form').onsubmit = async (e) => {
   e.preventDefault();
-  const controls = [...document.querySelectorAll('#action-form input, #action-form select, #submit, #connect, #connectWallet')];
+  if ($('#submit').disabled) return;
+  if (!account || !w) {
+    message('Connect a wallet on chain 97 first. No action submitted.', 'warn');
+    $('#connect').focus();
+    return;
+  }
+  const session = revision;
+  function current() { if (revision !== session) throw Error('Session changed'); }
+  const controls = [...document.querySelectorAll('#action-form input, #action-form select, #submit, #connect, .ws-action, #restore, #roundId, #refreshFunding')];
   controls.forEach((el) => (el.disabled = true));
   try {
-    await connect();
+    current();
     if ((await w.getChainId()) !== 97) throw Error('Switch to BSC testnet');
     const { v, c, abi } = await loadChain();
     const { parseAbi, parseUnits, formatUnits, isAddress, zeroHash } = v;
@@ -303,14 +346,17 @@ $('#action-form').onsubmit = async (e) => {
         startTimestamp: Number((await c.getBlock()).timestamp) - 180,
         durationSeconds: 86400,
         signerAddress: account,
-        signer: { signTypedData: (data) => w.signTypedData({ ...data, account }) },
+        signer: { signTypedData: (data) => { current(); return w.signTypedData({ ...data, account }); } },
         transportKeyPair,
       });
+      current();
       message('Decrypting authorized values…', 'pending');
       const values = await bounded(client.decryptValues({ contractAddress: z, encryptedValues: handles, transportKeyPair, signedPermit }), 90000, 'Authorized decryption');
+      current();
       const amount = values.map((v) => formatUnits(BigInt(v.value ?? v), 6)).join(' / ');
-      if (!edge) return message(amount + ' ' + unit, 'ok');
+      if (!edge) return message((op === 'reconcile' ? 'Incoming / outgoing / payable / receivable: ' : 'Available: ') + amount + ' ' + unit, 'ok');
       const invoice = await read('invoiceCommitment', [id, BigInt(rest[0])]);
+      current();
       if (op === 'inspect') return message('Debtor ' + edge[0] + ' → creditor ' + edge[1] + '\nInvoice ' + invoice + '\n' + amount + ' ' + unit, 'ok');
       const review = reviewInvoice(edge, invoice, rest[1], account, amount, unit);
       if (!confirm('Approve obligation ' + rest[0] + ' in ' + id + '?\n' + review + '\nCancel rejects locally without signing.')) return message('Rejected locally. No transaction sent.', 'idle');
@@ -329,11 +375,13 @@ $('#action-form').onsubmit = async (e) => {
         const call = op === 'wrap' ? { address: t, abi: wrapperAbi, functionName: 'wrap', args: [account, value] } : { address: underlying, abi: tokenAbi, functionName: 'approve', args: [t, value] };
         const { request } = await c.simulateContract({ ...call, account });
         if (await w.getChainId() !== 97) throw Error('Reconnect on BSC testnet.');
-        message('Awaiting wallet signature…', 'signing');
-        const hash = await w.writeContract(request);
-        message('Transaction submitted · pending confirmation\n' + hash, 'pending');
-        const r = await c.waitForTransactionReceipt({ hash });
-        return message((r.status === 'success' ? 'Confirmed in block ' + r.blockNumber : 'Transaction failed on chain') + ' · ' + hash + ' · Public test USDC remaining ' + formatUnits(await balance(account), 6), r.status === 'success' ? 'ok' : 'err');
+        current();
+        const signer = account;
+        if (await submitTransaction(c, request, false)) {
+          const remaining = await balance(signer).catch(() => undefined);
+          if (revision === session) out.append(remaining === undefined ? ' Public balance unavailable.' : ' Public test USDC remaining ' + formatUnits(remaining, 6));
+        }
+        return;
       }
       if (op === 'propose' && (!isAddress(rest[0]) || !/^0x[0-9a-f]{64}$/i.test(rest[1]) || value > 0xffffffffn)) throw Error('Check creditor, salted commitment and uint32 amount.');
       const input = await encrypted({ contractAddress: z, userAddress: account, value: { type: op === 'propose' ? 'euint32' : 'euint64', value } });
@@ -359,33 +407,103 @@ $('#action-form').onsubmit = async (e) => {
     const { request } = await c.simulateContract({ ...call, account });
     if (!$('#extra').hidden && op !== 'open') deadlineGate(op, await read('rounds', [id]), (await c.getBlock()).timestamp);
     if (await w.getChainId() !== 97) throw Error('Reconnect on BSC testnet.');
-    message('Awaiting wallet signature…', 'signing');
-    const hash = await w.writeContract(request);
-    message('Transaction submitted · pending confirmation\n' + hash, 'pending');
-    const receipt = await c.waitForTransactionReceipt({ hash, timeout: 90000 });
-    if (!$('#extra').hidden) await refreshFunding();
-    message((receipt.status === 'success' ? 'Confirmed in block ' + receipt.blockNumber : 'Transaction failed on chain') + ' · ' + hash + ' · Decrypt your balance to confirm any movement.', receipt.status === 'success' ? 'ok' : 'err');
+    current();
+    await submitTransaction(c, request, !$('#extra').hidden);
   } catch (e) {
-    message(e.code === 4001 ? 'Request declined in wallet. No transaction was sent. Reconnect when ready.' : (e.shortMessage || e.message).slice(0, 180) + ' · Check chain 97 RPC and wallet, then retry.', 'err');
+    if (revision !== session) return;
+    const declined = e.code === 4001 || e.cause?.code === 4001;
+    const safe = /^(Use a 32-byte|Round mismatch|Select a short|Enter a positive|Amount cannot|Check Tidepool|Check creditor|Invoice commitment|Round is not pending|Cancellation becomes|Round missing|Agreed commitment|Only the intended|Unrecognized guarded)/;
+    if (/insufficient funds/i.test(e.shortMessage || '')) return message('Insufficient funds. Check test gas and available assets before retrying.', 'err');
+    if (/reverted/i.test(e.shortMessage || '')) return message('Simulation reverted. Check your role, round stage and inputs.', 'err');
+    message(declined ? 'Request declined in wallet.' : safe.test(e.message) ? e.message : 'Could not complete the action. Check wallet activity, permissions, inputs and chain 97 before retrying.', 'err');
   } finally {
     controls.forEach((el) => (el.disabled = false));
   }
 };
 
+async function submitTransaction(c, request, refresh) {
+  message('Awaiting wallet signature…', 'signing');
+  let hash;
+  try { hash = await w.writeContract(request); }
+  catch (error) {
+    if (error.code === 4001 || error.cause?.code === 4001 || error.name === 'UserRejectedRequestError') throw error;
+    return message('Submission unknown. Check your wallet activity and the explorer before retrying.', 'warn');
+  }
+  message('Transaction submitted. Pending confirmation\n' + hash, 'pending');
+  let replacement;
+  try {
+    const receipt = await c.waitForTransactionReceipt({hash, timeout:90000, onReplaced(event) { replacement = event; }});
+    const finalHash = receipt.transactionHash;
+    const hashes = hash === finalHash ? hash : hash + '\nReplacement ' + finalHash;
+    if (replacement && replacement.reason !== 'repriced')
+      return message('Original transaction ' + replacement.reason + '. Verify the replacement before retrying.\n' + hashes, 'warn');
+    const ok = receipt.status === 'success';
+    message((ok ? 'Confirmed in block ' + receipt.blockNumber + '. Verify your balances separately.' : 'Transaction failed on chain.') + '\n' + hashes, ok ? 'ok' : 'err');
+    if (refresh) await refreshFunding();
+    return ok;
+  } catch {
+    message('Confirmation unknown. Verify in the explorer before retrying.\n' + hash, 'warn');
+  }
+}
+
 $('#prepare').onclick = async () => {
   $('#prepare').disabled = true;
   $('#trace').textContent = 'Preparing local test wallets…';
   try { const { c, abi } = await loadChain(); await (await import('./trial.js')).prepare({ sdk, c, z, t, abi }); }
-  catch (e) { $('#trace').textContent = (e.shortMessage || e.message).slice(0, 250); $('#prepare').disabled = false; }
+  catch (e) { $('#trace').textContent = 'Trial preparation failed. Check connectivity and retry.'; $('#prepare').disabled = false; }
 };
 
 // ---------------------------------------------------------------- selected round
 let sequence = 0;
+function resetRound() {
+  $('#roundData').replaceChildren();
+  $('#roundData').hidden = true;
+  $('#capacity').hidden = false;
+  $('#roundStage').textContent = 'Round not read';
+  for (const el of document.querySelectorAll('.statement dd')) el.textContent = '—';
+  $('#next').textContent = '';
+}
+async function relationships(read, id, r, seq) {
+  const view = $('#roundData');
+  $('#capacity').hidden = true;
+  view.hidden = false;
+  view.textContent = 'Reading public relationships…';
+  const roster = await Promise.allSettled(Array.from({length:5}, (_, i) => read('members', [id, BigInt(i)])));
+  if (seq !== sequence) return;
+  view.replaceChildren();
+  function row(title, description) {
+    const item = document.createElement('details');
+    const label = document.createElement('summary');
+    label.textContent = title;
+    item.append(label, description);
+    view.append(item);
+  }
+  row('Verified addresses and progress', 'Round ' + id + '. Owner ' + r[0] + '. Members returned by RPC: ' +
+    (roster.filter(x => x.status === 'fulfilled').map(x => x.value).join(', ') || 'none') +
+    '. List may be incomplete. Processed ' + r[5] + ' invoices. Positions computed: ' + r[6] + '. Funding amounts are private.');
+  view.append('Debtor → creditor. Amounts encrypted.');
+  for (let start = 0; start < Number(r[3]); start += 4) {
+    const batch = await Promise.allSettled(Array.from({length: Math.min(4,Number(r[3])-start)}, async (_, i) => {
+      const [from,to,,approved] = await read('obligations',[id,BigInt(start+i)]);
+      return {from,to,approved};
+    }));
+    if (seq !== sequence) return;
+    batch.forEach((result,i) => {
+      const index = start+i;
+      if (result.status !== 'fulfilled') return row('Invoice ' + index + ' unavailable', 'Read the round again to retry.');
+      const {from,to,approved} = result.value;
+      row(shortAddress(from) + ' → ' + shortAddress(to) + (approved ? ' / Approved' : ' / Awaiting approval'),
+        'Index ' + index + '. Debtor ' + from + '. Creditor ' + to + '.');
+    });
+  }
+}
+
 async function refreshFunding() {
   const status = $('#fundingStatus');
   const chip = $('#roundStage');
   const id = $('#roundId').value.trim();
   const seq = ++sequence;
+  resetRound();
   try {
     if (!/^0x[a-fA-F0-9]{64}$/.test(id)) throw Error('Enter a 32-byte round ID.');
     status.textContent = 'Loading the read-only chain client…';
@@ -403,20 +521,21 @@ async function refreshFunding() {
       'Connect a chain 97 wallet and create a round with your counterparties.',
       'Debtors propose encrypted invoices. Creditors review and approve each invoice before freezing.',
       'Aggregate the frozen invoices, then calculate each member’s net position.',
-      'Check feasibility and submit the verified result. Wait for the receipt before retrying.',
+      'Funding check pending. Submit the verified result. Wait for the receipt before retrying.',
       'Debtors deposit and reserve the missing liquidity, then check feasibility again.',
-      'Settled. Participants can decrypt their own balances. To start a new round, connect a wallet and choose Open a round.',
+      'Settled. Participants can decrypt their own balances. To start again, choose Open a round with a fresh ID.',
       'Cancelled. Select a different round or create a new one.',
     ][r[1]];
     const stage = ['Missing', 'Open', 'Frozen', 'Checking', 'Underfunded', 'Settled', 'Cancelled'][r[1]] || 'Unknown';
     const chipStage = r[1] === 4 ? 'short' : r[1] === 5 ? 'settled' : r[1] === 6 ? 'cancelled' : (r[1] === 1 || r[1] === 2 || r[1] === 3) ? 'ok' : 'pending';
-    chip.textContent = expired ? 'Expired · open' : stage;
+    chip.textContent = expired ? 'Expired' : stage;
     chip.dataset.stage = expired ? 'cancelled' : chipStage;
     $('#roundStageValue').textContent = stage;
     $('#roundApprovals').textContent = r[1] ? r[4] + ' / ' + r[3] + ' obligations' : '—';
     $('#roundDeadline').textContent = r[1] ? new Date(Number(r[2]) * 1000).toISOString().slice(0, 16).replace('T', ' ') + ' UTC' : '—';
     $('#roundVersion').textContent = r[1] ? 'v' + r[7] : '—';
     status.textContent = 'Block ' + block.number + ' / ' + unit + ' / ' + stage + (r[1] ? ' / ' + r[4] + '/' + r[3] + ' approvals / version ' + r[7] + ' / deadline ' + new Date(Number(r[2]) * 1000).toUTCString() : '') + (expired ? ' / Expired. Cancel to release reservations.' : '');
+    if (r[1]) await relationships(read,id,r,seq);
   } catch {
     if (seq !== sequence) return;
     chip.textContent = 'Round not found';
@@ -426,16 +545,26 @@ async function refreshFunding() {
     $('#roundDeadline').textContent = '—';
     $('#roundVersion').textContent = '—';
     $('#next').textContent = '';
-    status.textContent = 'Cannot verify round. Check the ID and chain 97 RPC, then retry.';
+    status.textContent = /^0x[a-fA-F0-9]{64}$/.test(id)
+      ? 'Cannot verify round. RPC or contract verification failed. This does not establish that the round is missing. Retry the read.'
+      : 'Cannot verify round. Enter 0x followed by 64 hexadecimal digits or restore the recorded ID.';
   }
 }
+const recorded = $('#roundId').value;
+$('#restore').onclick = () => {
+  $('#roundId').value = recorded;
+  $('#roundId').oninput();
+  $('#refreshFunding').focus();
+};
 $('#roundId').oninput = () => {
+  $('#restore').hidden = $('#roundId').value === recorded;
   sequence++;
+  resetRound();
   $('#next').textContent = '';
   $('#fundingStatus').textContent = 'Selection changed. Read this round.';
   $('#action').onchange();
 };
-$('#refreshFunding').onclick = refreshFunding;
+$('#lookup').onsubmit = e => { e.preventDefault(); if (!$('#refreshFunding').disabled) refreshFunding(); };
 // The initial view is wallet-free and client-free. Reading a round is one explicit, read-only action;
 // no viem chunk, RPC request or FHE material is fetched until the visitor asks for it.
 $('#fundingStatus').textContent = 'Not read yet. Choose Read round to query the public BSC Testnet RPC — no wallet needed.';
@@ -448,7 +577,10 @@ const sections = navLinks.map((a) => document.querySelector(a.getAttribute('href
 function markCurrent() {
   let current = sections[0];
   for (const s of sections) if (s.getBoundingClientRect().top <= 140) current = s;
-  for (const a of navLinks) a.classList.toggle('is-current', a.getAttribute('href') === '#' + current.id);
+  for (const a of navLinks) {
+    if (a.classList.toggle('is-current', a.hash === '#' + current.id)) a.setAttribute('aria-current','location');
+    else a.removeAttribute('aria-current');
+  }
 }
 window.addEventListener('scroll', markCurrent, { passive: true });
 markCurrent();
