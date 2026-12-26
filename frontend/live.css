@@ -15,7 +15,7 @@ body{--heading:var(--sans);--night:#0b1f18;--pale:#cfe6dc;--line:#c5cec6}
 .live-heading,.atlas-heading,.ws-nav,#lookup div,.actions-row{display:flex;align-items:center;gap:12px;justify-content:space-between}
 #wallet{max-width:32%;text-align:right}
 #main #walletState{font-size:.9rem}
-.ws-nav{margin:18px 0 24px;border-block:1px solid var(--line);flex-wrap:wrap;gap:0 16px}
+.ws-nav{position:static;margin:18px 0 24px;border-block:1px solid var(--line);flex-wrap:wrap;gap:0 16px}
 .ws-nav a{text-decoration:none;color:#395448;font-weight:600;padding-block:4px}
 .ws-nav :is(a:hover,.is-current){text-decoration:underline;text-underline-offset:6px}
 #overview,.work{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,32%);gap:26px;align-items:start}
@@ -70,5 +70,5 @@ body{--heading:var(--sans);--night:#0b1f18;--pale:#cfe6dc;--line:#c5cec6}
 .ws-action b::after{content:none}
 #next{border:0}
 #main #restore{background:transparent;border:0;text-decoration:underline;color:white;padding:0}
-#main .ws-nav a{padding-inline:0}
+#main .ws-nav a{padding-inline:3px;border:0;background:transparent}
 @media(max-width:370px){.ws-nav{grid-template-columns:repeat(2,1fr)}}

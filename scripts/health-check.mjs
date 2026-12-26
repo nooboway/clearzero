@@ -62,6 +62,7 @@ try {
 
 // ---- Core: release manifest and real payload hashes --------------------------------------------------------
 let manifest = null;
+let parameters;
 try {
   const { res, body } = await fetchWith('/release.json');
   if (res.status !== 200) throw Error('status ' + res.status);
@@ -86,6 +87,7 @@ try {
 try {
   const { res, body } = await fetchWith('/fhe-manifest.json');
   const m = JSON.parse(body);
+  parameters = m;
   const valid = m.schemaVersion === 1 && m.sdkVersion === '0.14.9' && m.hostChainId === 97 && m.verificationChainId === 11155111 && /^[0-9a-f]{64}$/.test(m.publicKey?.sha256) && /^[0-9a-f]{64}$/.test(m.crs?.sha256);
   add('core', 'FHE manifest metadata', res.status === 200 && valid, 'sdk ' + m.sdkVersion + ' · host ' + m.hostChainId + ' · key ' + String(m.publicKey?.id).slice(0, 10) + '…');
 } catch (e) { add('core', 'FHE manifest metadata', false, e.message); }
@@ -113,9 +115,12 @@ if (!skipOptional) {
   try { const id = await rpcChain(RPC_SEPOLIA); add('optional', 'Sepolia RPC (FHE key verification)', id === '0xaa36a7', new URL(RPC_SEPOLIA).host + ' · chainId ' + id); }
   catch (e) { add('optional', 'Sepolia RPC (FHE key verification)', false, e.message); }
   try {
-    const res = await fetch(ZAMA, { method: 'GET', signal: timeout(12000), redirect: 'manual' });
-    add('optional', 'Zama relayer reachability', res.status < 500, 'HTTP ' + res.status);
-  } catch (e) { add('optional', 'Zama relayer reachability', false, e.message); }
+    const res = await fetch(ZAMA + '/v2/keyurl', { method: 'GET', signal: timeout(12000), redirect: 'manual' });
+    const meta = res.ok ? await res.json() : null;
+    const key = meta?.response?.fheKeyInfo?.some(k => k.fhePublicKey?.urls?.includes(parameters?.publicKey?.url));
+    const crs = meta?.response?.crs?.['2048']?.urls?.includes(parameters?.crs?.url);
+    add('optional', 'Zama key discovery', Boolean(meta?.status === 'succeeded' && key && crs), 'HTTP ' + res.status + ' / key ' + Boolean(key) + ' / CRS ' + Boolean(crs));
+  } catch (e) { add('optional', 'Zama key discovery', false, e.message); }
   try {
     const res = await fetch(TIDEPOOL, { signal: timeout(12000), headers: { accept: 'application/json' } });
     let enabled = false;
