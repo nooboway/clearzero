@@ -761,7 +761,7 @@ function renderView(focusHeading = false) {
     const search = view.querySelector('#obSearch');
     if (search) search.placeholder = 'Reference, company or description';
   }
-  for (const table of view.querySelectorAll('.table-scroll')) {
+  if (window.innerWidth <= 760) for (const table of view.querySelectorAll('.table-scroll')) {
     if (table.scrollWidth <= table.clientWidth + 1) continue;
     table.tabIndex = 0;
     const hint = document.createElement('p');

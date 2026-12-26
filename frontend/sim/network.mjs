@@ -85,21 +85,27 @@ export function layoutNetwork(orgIds, edges, opts = {}) {
   let temp = Math.min(width, height) * (stress ? 0.06 : 0.075);
   const sizeOf = (id) => (sizes && sizes.get(id)) || (stress ? 8 : 14);
 
+  // Reuse the same point and force objects throughout the solver. Retain iteration order.
+  const points = orgIds.map(id => pos.get(id));
+  const radii = orgIds.map(sizeOf);
+  const deltas = orgIds.map(() => ({ x: 0, y: 0 }));
+  const disp = new Map(orgIds.map((id,i) => [id,deltas[i]]));
+  const links = springList.map(({a,b,w}) => ({a:pos.get(a), b:pos.get(b), da:disp.get(a), db:disp.get(b), w}));
   for (let it = 0; it < iterations; it++) {
-    const disp = new Map(orgIds.map((id) => [id, { x: 0, y: 0 }]));
+    for (const delta of deltas) delta.x = delta.y = 0;
     // repulsion (all pairs; n <= 100 keeps this cheap)
     for (let i = 0; i < n; i++) {
-      const a = pos.get(orgIds[i]);
-      const da = disp.get(orgIds[i]);
-      const ra = sizeOf(orgIds[i]);
+      const a = points[i];
+      const da = deltas[i];
+      const ra = radii[i];
       for (let j = i + 1; j < n; j++) {
-        const b = pos.get(orgIds[j]);
-        const db = disp.get(orgIds[j]);
+        const b = points[j];
+        const db = deltas[j];
         let dx = a.x - b.x; let dy = a.y - b.y;
         let d2 = dx * dx + dy * dy;
         if (d2 < 0.01) { dx = (rand() - 0.5) * 0.6; dy = (rand() - 0.5) * 0.6; d2 = dx * dx + dy * dy; }
         const d = Math.sqrt(d2);
-        const rb = sizeOf(orgIds[j]);
+        const rb = radii[j];
         const minD = ra + rb + (stress ? 4 : 12);
         let f = ((k * k) / d) * 0.56;
         if (d < minD) f += (k * 2.1 * (minD - d)) / minD;
@@ -108,14 +114,13 @@ export function layoutNetwork(orgIds, edges, opts = {}) {
       }
     }
     // weighted attraction: heavier relationships have shorter rest lengths and stronger springs
-    for (const s of springList) {
-      const a = pos.get(s.a); const b = pos.get(s.b);
+    for (const s of links) {
+      const {a,b,da,db} = s;
       let dx = b.x - a.x; let dy = b.y - a.y;
       const d = Math.max(0.5, Math.hypot(dx, dy));
       const rest = k * (1.02 - 0.46 * s.w);
       const f = ((d - rest) * (0.05 + 0.15 * s.w));
       const fx = (dx / d) * f; const fy = (dy / d) * f;
-      const da = disp.get(s.a); const db = disp.get(s.b);
       da.x += fx; da.y += fy; db.x -= fx; db.y -= fy;
     }
     // gravity: pulls inward strongly enough that the graph fills the middle instead of sticking to the walls
@@ -204,7 +209,7 @@ export function aggregate(obligations) {
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 /** Curved edge between two node centres, trimmed at the node boundary. Returns path + label anchor. */
-function edgePath(from, to, rFrom, rTo, bend, reverse) {
+function edgePath(from, to, rFrom, rTo, bend, reverse, directional) {
   const dx = to.x - from.x; const dy = to.y - from.y;
   const len = Math.max(1, Math.hypot(dx, dy));
   const ux = dx / len; const uy = dy / len;
@@ -214,11 +219,12 @@ function edgePath(from, to, rFrom, rTo, bend, reverse) {
   const sx = from.x + ux * (rFrom + 1); const sy = from.y + uy * (rFrom + 1);
   const ex = to.x - ux * endPad; const ey = to.y - uy * endPad;
   const mx = (sx + ex) / 2 + nx * c; const my = (sy + ey) / 2 + ny * c;
+  const pt = (x,y) => x.toFixed(1)+' '+y.toFixed(1);
+  if (!directional) return { d: `M${pt(sx,sy)} Q${pt(mx,my)} ${pt(ex,ey)}` };
   const tx = 0.5; const ty = 0.5;
   const lx = (1 - tx) * (1 - tx) * sx + 2 * (1 - tx) * tx * mx + tx * tx * ex;
   const ly = (1 - ty) * (1 - ty) * sy + 2 * (1 - ty) * ty * my + ty * ty * ey;
   // Split the quadratic exactly at t=.5 for a directional marker away from the node.
-  const pt = (x,y) => x.toFixed(1)+' '+y.toFixed(1);
   return { d: `M${pt(sx,sy)} Q${pt((sx+mx)/2,(sy+my)/2)} ${pt(lx,ly)} T${pt(ex,ey)}` };
 }
 
@@ -387,7 +393,7 @@ function beforeSvg(ctx) {
     const w = lens !== 'educator' ? (stress ? 1 : 2) : (stress ? .6 : 1.2) + (stress ? 1 : 2.7) * Math.sqrt(e.amount / maxAmount);
     const len = Math.hypot(b.x - a.x, b.y - a.y);
     const bend = (6 + Math.min(34, len * 0.075)) * (0.6 + 0.4 * ((Math.abs(hashStr(e.from + e.to)) % 100) / 100));
-    const { d } = edgePath(a, b, sizes.get(e.from) || 12, sizes.get(e.to) || 12, bend, reciprocal.has(e.to + '>' + e.from));
+    const { d } = edgePath(a, b, sizes.get(e.from) || 12, sizes.get(e.to) || 12, bend, reciprocal.has(e.to + '>' + e.from), strong);
     const allExcluded = e.eligibleCount === 0;
     const mixed = e.eligibleCount && e.excludedCount;
     const cls = ['net-edge', allExcluded ? 'net-edge--excluded' : '', mixed ? 'net-edge--mixed' : '', dim ? 'net-edge--dim' : '', strong ? 'net-edge--strong' : ''].filter(Boolean).join(' ');

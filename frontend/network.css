@@ -98,7 +98,7 @@
 @media(prefers-reduced-motion:reduce){.net-svg--after *{animation:none!important}}
 
 .table-hint{font-size:.875rem;padding:8px 16px;color:var(--muted)}
-.net-node[role=img],.net-svg:has([role=img]) .net-edge-hit,#homeNetwork .net-edge-hit{cursor:default}
+.net-node[role=img],#heroNetwork .net-edge-hit,#transformNetwork .net-edge-hit,#homeNetwork .net-edge-hit{cursor:default}
 .net-svg .net-node[role=button]:focus-visible .net-node__body{stroke:var(--atlas-focus);stroke-width:7}
 @media(max-width:760px){.seg button,.step-btn,.link-btn,select,.btn{min-height:44px}}
 .stage-panel .relation-card{background:var(--surface);color:var(--ink);padding:16px;margin:8px 0;max-width:100%;min-width:0}
