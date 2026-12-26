@@ -40,7 +40,7 @@ const heroCopy = {
 function drawHero() {
   if (!heroHost || !heroFigure) return;
   const { width, height } = dims();
-  heroHost.innerHTML = renderNetwork({ dataset: ds, positions, mode: state.heroMode, focus: 'all', selected: '', lens: 'educator', width, height });
+  heroHost.innerHTML = renderNetwork({ dataset: ds, positions, mode: state.heroMode, focus: 'all', staticFigure:true, selected: '', lens: 'educator', width, height });
   heroFigure.dataset.view = state.heroMode;
   const grossBtn = $('#heroObligations'); const afterBtn = $('#heroAfter');
   if (grossBtn) grossBtn.setAttribute('aria-pressed', String(state.heroMode === 'obligations'));
@@ -95,14 +95,14 @@ const transCopy = {
 function drawTransform() {
   if (!transHost) return;
   const { width, height } = dims();
-  transHost.innerHTML = renderNetwork({ dataset: ds, positions, mode: state.transMode, focus: 'all', selected: '', lens: 'educator', width, height });
+  transHost.innerHTML = renderNetwork({ dataset: ds, positions, mode: state.transMode, focus: 'all', staticFigure:true, selected: '', lens: 'educator', width, height });
   const g = $('#transGross'); const a = $('#transAfter');
   if (g) g.setAttribute('aria-pressed', String(state.transMode === 'obligations'));
   if (a) a.setAttribute('aria-pressed', String(state.transMode === 'after'));
   if (transCaption) transCaption.innerHTML = transCopy[state.transMode];
   if (transState) transState.innerHTML = state.transMode === 'obligations'
     ? '<b>Gross obligations.</b> Every eligible invoice, debtor to creditor, before any offset.'
-    : '<b>Net settlement positions.</b> Each company’s offset position; arrows are funding flows via the clearing treasury.';
+    : '<b>Net settlement positions.</b> Payers are above the treasury. Receivers are credited below.';
 }
 
 // ------------------------------------------------------------------ wiring

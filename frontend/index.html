@@ -6,8 +6,8 @@
 <title>ClearZero — Settle the difference, not the debt.</title>
 <meta name="description" content="Businesses owe each other money across interconnected commercial networks. ClearZero calculates each company's eligible net position, so the whole network settles with far less cash. Explore a simulated 27-company network.">
 <meta name="theme-color" content="#0b1f18">
-<link rel="preload" href="/geist.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/source.woff2" as="font" type="font/woff2" crossorigin>
+
 <link rel="stylesheet" href="/site.css">
 <link rel="stylesheet" href="/app.css">
 <link rel="stylesheet" href="/network.css">
@@ -60,7 +60,7 @@
             <button type="button" id="heroObligations" aria-pressed="true">Gross obligations</button>
             <button type="button" id="heroAfter" aria-pressed="false">Net settlement positions</button>
           </div>
-          <span class="h-fine" id="hero-fig-cap">167 invoices · every arrow is a real row in the dataset</span>
+          <span class="h-fine" id="hero-fig-cap">167 invoices grouped by trading relationship</span>
         </div>
         <figcaption class="h-hero__caption" id="heroCaption" aria-live="polite"></figcaption>
       </figure>
@@ -72,7 +72,7 @@
     <div class="wrap wrap--wide">
       <div class="h-sec__head">
         <h2 id="network-title">Every company is both a debtor and a creditor.</h2>
-        <p>The arrows run in every direction. A logistics company is owed by the manufacturers it serves and pays its own suppliers; pharmacies owe distributors and are owed by hospitals. Select any company to see where it sits. This is the 27-company complex scenario — fictional data, calculated in your browser.</p>
+        <p>The highlighted arrows show who owes whom. A logistics company is owed by the manufacturers it serves and pays its own suppliers; pharmacies owe distributors and are owed by hospitals. Select any company to see where it sits. This is the 27-company complex scenario — fictional data, calculated in your browser.</p>
       </div>
       <div class="h-net-grid">
         <figure class="h-net-stage">

@@ -109,6 +109,9 @@ function compact(minor, ownerId) {
   if (!canSeeAmounts(ownerId)) return 'Confidential';
   return M.formatCompact(minor);
 }
+function invoiceVisible(o) {
+  return canSeeAmounts(o.debtor) || canSeeAmounts(o.creditor);
+}
 function fmtDate(iso) { return M.formatDate(iso); }
 function money2(minor) { return M.formatMoney(minor); }
 
@@ -124,7 +127,7 @@ function netHeadline(row) {
   if (row.netReceivable > 0) return 'Receives ' + M.formatMoney(row.netReceivable);
   return 'Balanced';
 }
-function netKind(row) { return row.netPayable > 0 ? 'pay' : row.netReceivable > 0 ? 'recv' : 'zero'; }
+function netKind(row) { if (!canSeeAmounts(row.id)) return 'zero'; return row.netPayable > 0 ? 'pay' : row.netReceivable > 0 ? 'recv' : 'zero'; }
 
 function eligibilityBadge(ob) {
   if (ob.settled) return '<span class="badge badge--settled">Settled</span>';
@@ -182,6 +185,7 @@ function renderRail(vp) {
         reconciliation: 'todo',
       };
   const label = (f) => f === 'done' ? 'Complete' : f === 'ready' ? 'Ready to fund' : f === 'attention' ? 'Needs funding' : f === 'current' ? 'Start here' : 'Pending';
+  if (state.lens !== 'educator' && !vp.settled) flags.treasury = flags.settlement = 'todo';
   const steps = STEPS.map((s, i) => `<button type="button" class="step-btn" data-view="${s.id}" ${state.view === s.id ? 'aria-current="step"' : ''} data-state="${flags[s.id]}"><span class="step-btn__num" aria-hidden="true">${i + 1}</span><span class="step-btn__label">${esc(s.label)}</span><span class="step-btn__state">${label(flags[s.id])}</span></button>`).join('');
   const tools = TOOLS.map((s) => `<button type="button" class="step-btn step-btn--tool" data-view="${s.id}" ${state.view === s.id ? 'aria-current="page"' : ''}>${esc(s.label)}</button>`).join('');
   $('#stepRail').innerHTML = `<div class="step-rail__group" role="group" aria-label="Clearing steps"><span class="step-rail__caption">Clearing steps</span><div class="step-rail__items">${steps}</div></div><div class="step-rail__group step-rail__group--tools" role="group" aria-label="Ledger and context"><span class="step-rail__caption">Ledger and context</span><div class="step-rail__items">${tools}</div></div>`;
@@ -215,15 +219,16 @@ function viewNetwork() {
     ? `<button type="button" class="btn" data-go="reconciliation">View reconciliation <span class="arr" aria-hidden="true">→</span></button>`
     : !state.calculated
       ? `<button type="button" class="btn" data-go="eligibility">Check eligibility <span class="arr" aria-hidden="true">→</span></button>`
+      : state.lens !== 'educator' ? '<button class="btn" data-go="positions">Review positions</button>'
       : !tr.ready
         ? `<button type="button" class="btn" data-go="treasury">Resolve funding shortfall <span class="arr" aria-hidden="true">→</span></button>`
         : `<button type="button" class="btn" data-go="settlement">Settle the clearing round <span class="arr" aria-hidden="true">→</span></button>`;
   const stress = ds.organizations.length > 40;
-  const relation = state.relationship ? relationHtml(vp) : '';
+  const relation = state.relationship && state.netMode === 'obligations' ? relationHtml(vp) : '';
   const lensNote = state.lens === 'public' ? 'Public-observer lens: amounts are hidden and line thickness is uniform. Counts, direction and status remain visible — as metadata does on a public chain.' : state.lens === 'company' ? `Company lens: you see ${esc(co.name)}'s amounts. Other companies' amounts, edge weights and payer/receiver status are hidden.` : 'Educator lens: this demonstration shows the whole dataset. In live clearing, amounts are encrypted and visible only to authorised participants.';
   const stateLine = state.netMode === 'after'
-    ? 'Calculated net positions. The faint arrows are the gross obligations, still outstanding until the round settles; the bright arrows are funding flows through the clearing treasury.'
-    : 'Gross obligations in this clearing window. Thick arrows carry larger totals; dashed arrows are outside this window and stay outstanding.';
+    ? vp.settled ? 'Settled through the clearing treasury.' : 'Calculated positions only. Gross obligations remain outstanding until settlement.'
+    : 'Highlighted arrows run from debtor to creditor. Dashed lines include obligations outside the window.';
 
   return `
   <div class="stage-head">
@@ -251,15 +256,16 @@ function viewNetwork() {
           </select></label>` : ''}
       </div>
       <div class="net-canvas">${svg}</div>
+      ${relation}
       ${stress ? `<p class="net-note">100 companies and ${ds.obligations.length.toLocaleString('en-US')} obligations. For legibility only the selected company is labelled; arrows are aggregated by counterparty pair. Focus the selected company, or use Counterparties and Obligations for exact figures.</p>` : ''}
       <div class="net-foot">
         <p class="stage-panel__state">${esc(stateLine)}</p>
-        <ul class="net-legend" aria-label="How to read the network">
+        ${state.netMode === 'obligations' ? `<ul class="net-legend"  aria-label="How to read the network">
           <li><span class="lg lg--edge" aria-hidden="true"></span>Debtor → creditor</li>
-          <li><span class="lg lg--thick" aria-hidden="true"></span>Thicker = larger total</li>
+          ${state.lens==='educator'?'<li>Thicker lines carry larger totals</li>':''}
           <li><span class="lg lg--dash" aria-hidden="true"></span>Dashed = outside this window</li>
           <li><span class="lg lg--sel" aria-hidden="true"></span>Gold ring = selected company</li>
-        </ul>
+        </ul>` : ''}
         <p class="lens-note">${lensNote}</p>
       </div>
     </section>
@@ -286,7 +292,6 @@ function viewNetwork() {
       <p class="position-hint">${state.lens === 'public' ? 'Public-observer lens: counts, direction and status are visible; amounts and net positions are withheld.' : state.lens === 'company' ? `Company lens: only ${esc(co.name)}'s amounts are shown. Other companies' amounts and positions are withheld.` : 'You are viewing this company\'s side of the network. Switch “Viewing as” above to see another participant\'s position.'}</p>
     </aside>
   </div>
-  ${relation}
   <div class="summary-band" aria-label="Network clearing summary">
     <div><span>Gross eligible obligations</span><strong>${money(p.gross)}</strong><small>${p.counts.included} obligations included</small></div>
     <div><span>Net liquidity required</span><strong>${money(p.netLiquidity)}</strong><small>Sum of every net payer's position</small></div>
@@ -326,7 +331,7 @@ function counterpartiesOf(vp) {
     const inWindow = vp.settled ? vp.record.obligationIds.includes(o.id) : vp.calc.included.some((x) => x.id === o.id);
     if (inWindow) c.eligible++; else if (!o.settled) c.excludedOpen++;
   }
-  return [...map.values()].map((c) => ({ ...c, net: c.owed - c.owe, relation: c.isSupplier && c.isCustomer ? 'Supplier and customer' : c.isSupplier ? 'Supplier — you owe' : 'Customer — owes you', volume: c.owe + c.owed })).sort((a, b) => b.volume - a.volume);
+  return [...map.values()].map((c) => ({ ...c, net: c.owed - c.owe, relation: c.isSupplier && c.isCustomer ? 'Supplier and customer' : c.isSupplier ? 'Supplier — you owe' : 'Customer — owes you', volume: c.owe + c.owed })).sort((a, b) => state.lens === 'public' ? a.name.localeCompare(b.name) : b.volume - a.volume);
 }
 
 function relationHtml(vp) {
@@ -339,7 +344,7 @@ function relationHtml(vp) {
     <div class="relation-head"><h3>${esc(orgs.get(from)?.name)} → ${esc(orgs.get(to)?.name)}</h3><button type="button" class="link-btn" data-action="close-relation">Close</button></div>
     <p class="relation-sub">${list.length} obligation${list.length === 1 ? '' : 's'} · total ${money(total, owner)}. ${list.some((o) => !vp.calc.included.some((x) => x.id === o.id) && !o.settled) ? 'Some of these are outside this window (shown dashed in the network).' : ''}</p>
     <div class="table-scroll"><table class="data-table"><thead><tr><th scope="col">Reference</th><th scope="col">Description</th><th scope="col">Due</th><th scope="col">Amount</th><th scope="col">Status</th></tr></thead><tbody>
-      ${list.map((o) => { const a = vp.calc.obligations.find((x) => x.id === o.id) || o; return `<tr><td class="mono-cell">${esc(o.id)}</td><td>${esc(o.description)}</td><td>${fmtDate(o.dueDate)}</td><td class="num">${money(o.amount, owner)}</td><td>${eligibilityBadge(a)}</td></tr>`; }).join('')}
+      ${list.map((o) => { const a = vp.calc.obligations.find((x) => x.id === o.id) || o; return `<tr><td class="mono-cell">${invoiceVisible(o) ? esc(o.id) : 'Withheld'}</td><td>${invoiceVisible(o) ? esc(o.description) : 'Withheld'}</td><td>${invoiceVisible(o) ? fmtDate(o.dueDate) : 'Withheld'}</td><td class="num">${money(o.amount, owner)}</td><td>${eligibilityBadge(a)}</td></tr>`; }).join('')}
     </tbody></table></div>
     ${from !== state.company ? `<button type="button" class="link-btn" data-action="select-company" data-company="${from}">View network as ${esc(orgs.get(from)?.short || '')}</button>` : ''}
   </div>`;
@@ -358,7 +363,7 @@ function viewEligibility() {
   }
   const excludedList = vp.settled ? [] : calc.excluded;
   const includedGross = vp.settled ? vp.record.gross : calc.gross;
-  const reasonRows = [...reasons.values()].sort((a, b) => b.amount - a.amount);
+  const reasonRows = [...reasons.values()].sort((a, b) => state.lens === 'educator' ? b.amount - a.amount : a.reason.localeCompare(b.reason));
   return `
   <div class="view-head"><div><h2 tabindex="-1">Which obligations can enter this clearing window?</h2>
     <p class="view-sub">${esc(ds.window.label)} · cut-off ${fmtDate(ds.window.cutoffDate)}. An obligation is included when it is approved, undisputed, due on or before the cut-off and not ring-fenced. Everything else stays outstanding.</p></div></div>
@@ -370,7 +375,7 @@ function viewEligibility() {
   ${reasonRows.length ? `<div class="reason-grid">${reasonRows.map((r) => `<div class="reason"><span>${esc(M.REASONS[r.reason])}</span><strong>${r.count}</strong><small>${money(r.amount)}</small></div>`).join('')}</div>` : ''}
   ${excludedList.length ? `<div class="card card--flush view-card"><div class="card__pad"><h3>Excluded obligations</h3><p class="view-sub">These invoices stay outstanding. Disputed or unapproved items can be resolved with the counterparty; future-dated items become eligible in a later window; ring-fenced items stay out until that designation is removed.</p></div>
     <div class="table-scroll"><table class="data-table"><thead><tr><th scope="col">Reference</th><th scope="col">Debtor → creditor</th><th scope="col">Description</th><th scope="col">Due</th><th scope="col">Amount</th><th scope="col">Why excluded</th></tr></thead><tbody>
-    ${excludedList.slice(0, 60).map((o) => `<tr><td class="mono-cell">${esc(o.id)}</td><td>${esc(shortOf(o.debtor))} → ${esc(shortOf(o.creditor))}</td><td>${esc(o.description)}</td><td>${fmtDate(o.dueDate)}</td><td class="num">${money(o.amount)}</td><td>${esc(M.REASONS[o.reason] || o.reason)}</td></tr>`).join('')}
+    ${excludedList.slice(0, 60).map((o) => `<tr><td class="mono-cell">${invoiceVisible(o) ? esc(o.id) : 'Withheld'}</td><td>${esc(shortOf(o.debtor))} → ${esc(shortOf(o.creditor))}</td><td>${invoiceVisible(o) ? esc(o.description) : 'Withheld'}</td><td>${invoiceVisible(o) ? fmtDate(o.dueDate) : 'Withheld'}</td><td class="num">${money(o.amount)}</td><td>${esc(M.REASONS[o.reason] || o.reason)}</td></tr>`).join('')}
     </tbody></table></div>${excludedList.length > 60 ? `<p class="card__pad view-foot">Showing the first 60 of ${excludedList.length} excluded obligations. The full ledger is under Obligations.</p>` : ''}</div>` : ''}
   <div class="cta-row">
     ${vp.settled ? `<button type="button" class="btn" data-go="reconciliation">View reconciliation <span class="arr" aria-hidden="true">→</span></button>` : !state.calculated ? `<button type="button" class="btn" data-action="calculate">Calculate net positions <span class="arr" aria-hidden="true">→</span></button>` : `<button type="button" class="btn" data-go="positions">View the clearing statement <span class="arr" aria-hidden="true">→</span></button>`}
@@ -404,7 +409,7 @@ function viewPositionsView() {
     <div><span>Gross eligible obligations</span><strong>${money(p.gross)}</strong><small>What the network would settle if every invoice were paid in full</small></div>
     <div><span>Net liquidity required</span><strong>${money(p.netLiquidity)}</strong><small>Sum of the net payers' positions</small></div>
     <div><span>Liquidity reduction</span><strong>${aggregatePct(p.reductionBps)}</strong><small>${state.lens === 'educator' ? money(p.reduction) + ' less cash required for this window' : 'Aggregate figures are hidden in this lens'}</small></div>
-    <div><span>Your company, ${esc(co.short || co.name)}</span><strong>${netText(row)}</strong><small>${row.netPayable > 0 ? `Offsets ${money(ownReduction, co.id)} of ${money(row.payable, co.id)} gross payables` : row.netReceivable > 0 ? 'No funding needed — you are a net receiver' : 'Payables and receivables match exactly'}</small></div>
+    <div><span>Your company, ${esc(co.short || co.name)}</span><strong>${netText(row)}</strong><small>${!canSeeAmounts(row.id) ? 'Position withheld' : row.netPayable > 0 ? `Offsets ${money(ownReduction, co.id)} of ${money(row.payable, co.id)} gross payables` : row.netReceivable > 0 ? 'No funding needed — you are a net receiver' : 'Payables and receivables match exactly'}</small></div>
   </div>
   <div class="card view-card">
     <h3>Gross obligations against required liquidity</h3>
@@ -560,7 +565,7 @@ function viewReconciliation() {
   <div class="card card--flush view-card">
     <div class="card__pad"><h3>Obligation outcomes</h3><p class="view-sub">Each obligation after settlement. ${recon.totals.settledHereCount} settled here, ${recon.totals.settledEarlierCount || 0} settled earlier, ${recon.totals.outstandingCount} outstanding.</p></div>
     <div class="table-scroll"><table class="data-table"><thead><tr><th scope="col">Reference</th><th scope="col">Debtor → creditor</th><th scope="col">Description</th><th scope="col">Amount</th><th scope="col">Outcome</th></tr></thead><tbody>
-      ${slice.map((o) => { const mine = o.debtor === state.company || o.creditor === state.company; return `<tr class="${mine ? 'is-selected-row' : ''}"><td class="mono-cell">${esc(o.id)}</td><td>${esc(shortOf(o.debtor))} → ${esc(shortOf(o.creditor))}</td><td>${esc(o.description)}</td><td class="num">${money(o.amount, mine ? state.company : null)}</td><td><span class="badge ${o.settled && o.settledWindow === ds.window.id ? 'badge--settled' : o.settled ? 'badge--muted' : 'badge--excluded'}">${esc(o.state)}</span></td></tr>`; }).join('')}
+      ${slice.map((o) => { const mine = o.debtor === state.company || o.creditor === state.company; return `<tr class="${mine ? 'is-selected-row' : ''}"><td class="mono-cell">${invoiceVisible(o) ? esc(o.id) : 'Withheld'}</td><td>${esc(shortOf(o.debtor))} → ${esc(shortOf(o.creditor))}</td><td>${invoiceVisible(o) ? esc(o.description) : 'Withheld'}</td><td class="num">${money(o.amount, mine ? state.company : null)}</td><td><span class="badge ${o.settled && o.settledWindow === ds.window.id ? 'badge--settled' : o.settled ? 'badge--muted' : 'badge--excluded'}">${esc(o.state)}</span></td></tr>`; }).join('')}
     </tbody></table></div>
     <div class="pager card__pad"><button type="button" class="link-btn" data-action="recon-page" data-page="${page - 1}" ${page <= 1 ? 'disabled' : ''}>← Previous</button><span>Page ${page} of ${pages} · ${rows.length} obligations</span><button type="button" class="link-btn" data-action="recon-page" data-page="${page + 1}" ${page >= pages ? 'disabled' : ''}>Next →</button></div>
   </div>
@@ -588,13 +593,14 @@ function filteredObligations(vp) {
     default: break;
   }
   const q = state.obSearch.trim().toLowerCase();
-  if (q) list = list.filter((o) => [o.id, o.description, o.reference, shortOf(o.debtor), shortOf(o.creditor), o.amount / 100].some((v) => String(v).toLowerCase().includes(q)));
+  if (q) list = list.filter((o) => [shortOf(o.debtor), shortOf(o.creditor), ...(invoiceVisible(o) ? [o.id,o.description,o.reference,o.amount / 100] : [])].some((v) => String(v).toLowerCase().includes(q)));
   const sorters = {
     'amount-desc': (a, b) => b.amount - a.amount || a.id.localeCompare(b.id),
     'amount-asc': (a, b) => a.amount - b.amount || a.id.localeCompare(b.id),
     'due-asc': (a, b) => a.dueDate.localeCompare(b.dueDate) || a.id.localeCompare(b.id),
     'id-asc': (a, b) => a.id.localeCompare(b.id),
   };
+  if (state.lens !== 'educator') return list;
   return list.sort(sorters[state.obSort] || sorters['amount-desc']);
 }
 
@@ -616,7 +622,7 @@ function viewObligations(vp) {
   const cut = state.pristine?.window?.cutoffDate || ds.window.cutoffDate;
   return `
   <div class="view-head"><div><h2 tabindex="-1">Obligations ledger</h2>
-    <p class="view-sub">Every fictional invoice in ${esc(ds.name)}. ${vp.settled ? 'Settlement has discharged the included obligations; outstanding items remain open.' : 'Editing an obligation changes the network totals immediately and resets the clearing calculation.'} Select a row to inspect or edit it.</p></div>
+    <p class="view-sub">Every fictional invoice in ${esc(ds.name)}. ${vp.settled ? 'Settlement has discharged the included obligations; outstanding items remain open.' : state.lens === 'educator' ? 'Select a row to inspect or edit it. Changes reset the calculation.' : 'Switch to Educator to edit obligations.'}</p></div>
     <button type="button" class="btn btn--sm" data-action="add-ob">Add obligation</button></div>
   ${custom ? `<div class="card view-card generator-card"><h3>Shape a custom network</h3><p class="view-sub">Generate a deterministic synthetic network, or edit the obligations below. A seed always produces the same companies and invoices.</p><form class="gen-form" data-form="generate"><label for="genOrgs">Companies<input id="genOrgs" type="number" min="4" max="12" value="${ds.organizations.length}" required></label><label for="genObl">Obligations<input id="genObl" type="number" min="8" max="80" value="${ds.obligations.length}" required></label><label for="genSeed">Seed<input id="genSeed" type="number" min="1" max="99999" value="7" required></label><button type="submit" class="btn btn--ghost btn--sm">Generate network</button></form></div>` : ''}
   <div class="ledger-tools">
@@ -640,7 +646,7 @@ function viewObligations(vp) {
         const mine = o.debtor === co.id || o.creditor === co.id;
         const owner = mine ? co.id : null;
         const badge = o.settled ? eligibilityBadge({ settled: true }) : eligibilityBadge({ settled: false, eligible: inc.has(o.id), reason: o._calc.reason || 'excluded' });
-        return `<tr class="${mine ? 'is-selected-row' : ''}" data-ob-row="${o.id}"><td class="mono-cell">${esc(o.id)}</td><td>${esc(shortOf(o.debtor))} → ${esc(shortOf(o.creditor))}</td><td>${esc(o.description)}</td><td>${fmtDate(o.issueDate)}</td><td>${fmtDate(o.dueDate)}</td><td class="num">${money(o.amount, owner)}</td><td>${badge}</td><td><button type="button" class="link-btn" data-action="edit-ob" data-id="${o.id}" aria-label="${o.settled ? 'Inspect' : 'Inspect or edit'} obligation ${esc(o.id)}">${o.settled ? 'Inspect' : 'Edit'}</button></td></tr>`;
+        return `<tr class="${mine ? 'is-selected-row' : ''}" data-ob-row="${invoiceVisible(o) ? o.id : ''}"><td class="mono-cell">${invoiceVisible(o) ? esc(o.id) : 'Withheld'}</td><td>${esc(shortOf(o.debtor))} → ${esc(shortOf(o.creditor))}</td><td>${invoiceVisible(o) ? esc(o.description) : 'Withheld'}</td><td>${invoiceVisible(o) ? fmtDate(o.issueDate) : 'Withheld'}</td><td>${invoiceVisible(o) ? fmtDate(o.dueDate) : 'Withheld'}</td><td class="num">${money(o.amount, owner)}</td><td>${badge}</td><td><button type="button" class="link-btn" data-action="edit-ob" data-id="${o.id}" aria-label="${o.settled ? 'Inspect' : 'Inspect or edit'} obligation ${invoiceVisible(o) ? esc(o.id) : 'Withheld'}">${o.settled ? 'Inspect' : 'Edit'}</button></td></tr>`;
       }).join('')}
     </tbody></table></div>
     <div class="pager card__pad"><button type="button" class="link-btn" data-action="ob-page" data-page="${page - 1}" ${page <= 1 ? 'disabled' : ''}>← Previous</button><span>Page ${page} of ${pages} · ${list.length} obligation${list.length === 1 ? '' : 's'}${list.length !== all.length ? ' matching' : ''}</span><button type="button" class="link-btn" data-action="ob-page" data-page="${page + 1}" ${page >= pages ? 'disabled' : ''}>Next →</button></div>
@@ -659,7 +665,7 @@ function viewCounterparties(vp) {
   ${rows.length === 0 ? `<div class="empty-state"><h3>No counterparties</h3><p>${esc(co.name)} has no obligations in this network yet. Add one from the Obligations ledger.</p></div>` : `
   <div class="card card--flush view-card">
     <div class="table-scroll"><table class="data-table"><thead><tr><th scope="col">Counterparty</th><th scope="col">Commercial relationship</th><th scope="col">Obligations</th><th scope="col">You owe</th><th scope="col">Owed to you</th><th scope="col">Net bilateral</th><th scope="col">In this window</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead><tbody>
-      ${rows.map((c) => `<tr><td><strong>${esc(c.name)}</strong></td><td>${esc(c.relation)}</td><td class="num">${c.count}</td><td class="num">${money(c.owe, co.id)}</td><td class="num">${money(c.owed, co.id)}</td><td class="num">${c.net > 0 ? 'They owe you ' + money(c.net, co.id) : c.net < 0 ? 'You owe ' + money(-c.net, co.id) : 'Square'}</td><td>${c.eligible} eligible${c.excludedOpen ? ` · ${c.excludedOpen} open exclusion` : ''}</td><td class="row-actions"><button type="button" class="link-btn" data-action="relation" data-from="${co.id}" data-to="${c.id}">Relationship</button><button type="button" class="link-btn" data-action="focus-org" data-org="${c.id}">Show in network</button></td></tr>`).join('')}
+      ${rows.map((c) => `<tr><td><strong>${esc(c.name)}</strong></td><td>${esc(c.relation)}</td><td class="num">${c.count}</td><td class="num">${money(c.owe, co.id)}</td><td class="num">${money(c.owed, co.id)}</td><td class="num">${!canSeeAmounts(co.id) ? 'Withheld' : c.net > 0 ? 'They owe you ' + money(c.net, co.id) : c.net < 0 ? 'You owe ' + money(-c.net, co.id) : 'Square'}</td><td>${c.eligible} eligible${c.excludedOpen ? ` · ${c.excludedOpen} open exclusion` : ''}</td><td class="row-actions"><button type="button" class="link-btn" data-action="relation" data-from="${co.id}" data-to="${c.id}">Relationship</button><button type="button" class="link-btn" data-action="focus-org" data-org="${c.id}">Show in network</button></td></tr>`).join('')}
     </tbody></table></div>
   </div>`}
   <div class="cta-row"><button type="button" class="btn btn--ghost btn--sm" data-action="select-company-reset">Back to ${esc(co.short || co.name)}'s overview</button><button type="button" class="link-btn" data-go="network">Open the network view</button></div>
@@ -729,7 +735,12 @@ function viewEvidence() {
 function renderView(focusHeading = false) {
   const vp = viewPositions();
   let html = '';
-  switch (state.view) {
+  if (state.lens !== 'educator' && ['treasury','settlement','reconciliation'].includes(state.view)) {
+    const own = vp.positions.rows.find(r => r.id === state.company);
+    html = `<div class="view-head"><h2>${esc(STEPS.find(s=>s.id===state.view).label)}</h2></div>
+      <p>${vp.settled ? 'Round settled.' : state.calculated ? 'Calculated positions remain outstanding until settlement.' : 'Positions have not been calculated.'}</p>
+      <p>${esc(netText(own))}</p><p>Switch the visibility lens to Educator for network-wide funding, settlement and reconciliation.</p>`;
+  } else switch (state.view) {
     case 'network': html = viewNetwork(); break;
     case 'eligibility': html = viewEligibility(); break;
     case 'positions': html = viewPositionsView(); break;
@@ -745,6 +756,19 @@ function renderView(focusHeading = false) {
   const view = $('#view');
   view.dataset.view = state.view;
   view.innerHTML = html;
+  if (state.lens !== 'educator') {
+    view.querySelectorAll('label[for="obSort"],[data-action="edit-ob"],[data-action="add-ob"]').forEach(el => el.remove());
+    const search = view.querySelector('#obSearch');
+    if (search) search.placeholder = 'Reference, company or description';
+  }
+  for (const table of view.querySelectorAll('.table-scroll')) {
+    if (table.scrollWidth <= table.clientWidth + 1) continue;
+    table.tabIndex = 0;
+    const hint = document.createElement('p');
+    hint.className = 'table-hint';
+    hint.textContent = 'Scroll sideways for more columns →';
+    table.before(hint);
+  }
   if (focusHeading) {
     const h = view.querySelector('h2');
     if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
@@ -967,7 +991,15 @@ function submitObligation(e) {
 function bindGlobal() {
   $('#scenarioSelect').addEventListener('change', (e) => loadScenario(e.target.value));
   $('#companySelect').addEventListener('change', (e) => setCompany(e.target.value));
-  $('#lensSelect').addEventListener('change', (e) => { state.lens = e.target.value; state.status = ''; render(); });
+  $('#lensSelect').addEventListener('change', (e) => { state.lens = e.target.value;
+    state.obSearch = '';
+    state.obPage = 1;
+    state.obSort = state.lens === 'educator' ? 'amount-desc' : 'id-asc';
+    $('#obForm').reset();
+    $('#obErrors').textContent = '';
+    $('#obLede').textContent = '';
+    $('#obAmount').value = '';
+    state.status = ''; render(); });
   $('#resetBtn').addEventListener('click', resetScenario);
   $('#stepRail').addEventListener('click', (e) => { const b = e.target.closest('[data-view]'); if (b) go(b.dataset.view); });
 
@@ -981,7 +1013,7 @@ function bindGlobal() {
     if (!el) return;
     if (el.dataset.go) { go(el.dataset.go); return; }
     const action = el.dataset.action;
-    if (action === 'net-mode') { state.netMode = el.dataset.value; render(); return; }
+    if (action === 'net-mode') { state.netMode = el.dataset.value; state.relationship = null; render(); return; }
     if (action === 'net-mode-jump') { state.netMode = 'after'; go('network'); return; }
     if (action === 'focus') { state.focus = el.dataset.value; state.relationship = null; render(); return; }
     if (action === 'close-relation') { state.relationship = null; render(); return; }

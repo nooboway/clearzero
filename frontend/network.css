@@ -28,7 +28,7 @@
 .net-pill text{fill:#15251f;font-family:var(--sans);font-size:11px;font-weight:600;font-variant-numeric:tabular-nums}
 .net-pill--dim{opacity:.35}
 .net-ghost{stroke:#0d4a38;stroke-opacity:.07;fill:none}
-.net-flow{stroke:#0d4a38;stroke-opacity:.8;fill:none;stroke-linecap:round;marker-end:none}
+.net-flow{stroke:#0d4a38;stroke-opacity:.8;fill:none;stroke-linecap:round}
 .net-flow--receive{stroke:#7d5d17}
 .net-flow--dim{stroke-opacity:.14}
 .net-flow--selected{stroke-opacity:.95}
@@ -68,12 +68,6 @@
 .on-night .net-hub__title{fill:#0b1f18}
 .on-night .net-hub__sub{fill:#3d4a3a}
 
-/* The clearing transformation draws net funding flows in; nothing moves otherwise. */
-.net-svg--after .net-flow{stroke-dasharray:1;stroke-dashoffset:0;animation:net-draw .7s cubic-bezier(.2,.7,.2,1) both}
-.net-svg--after .net-flow:nth-child(n+7){animation-delay:.12s}
-.net-svg--after .net-flow:nth-child(n+13){animation-delay:.2s}
-.net-svg--after .net-hub{animation:net-rise .35s ease-out both}
-@keyframes net-draw{from{stroke-dashoffset:1;stroke-opacity:0}to{stroke-dashoffset:0}}
 @keyframes net-rise{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){
   .net-svg--after .net-flow,.net-svg--after .net-hub{animation:none}
@@ -83,4 +77,39 @@
 /* Below 760px the network is composed for the phone (tall viewBox) and fits the stage; app.css's legacy 720px min-width must not crop it. */
 @media (max-width:760px){
   .net-svg{min-width:0;width:100%;max-height:none}
+}
+@font-face{font-family:Source;src:url(/source.woff2) format("woff2");font-weight:200 900;font-display:swap}
+:root{--sans:Source,sans-serif;--display:Source,sans-serif;--serif:Source,sans-serif}
+.net-svg{--atlas-paper:#f6f3ea;--atlas-ink:#0b1f18;--atlas-route:#a9d2c2;--atlas-focus:#e9d7a8}
+.net-node__letter{display:none}
+.net-svg .net-edge{stroke-opacity:.36}
+.net-svg .net-edge--dim{stroke-opacity:.15}
+.net-svg .net-edge--strong{stroke-opacity:.9}
+.net-svg .net-node:focus-visible .net-node__body,.net-svg .net-node:hover .net-node__body{stroke:var(--atlas-focus);stroke-width:5}
+.net-svg .net-node__label{stroke-width:9px;font-weight:600}
+.net-svg .net-node--dim{opacity:.48}
+.on-night .net-svg .net-node__body{fill:var(--atlas-route);stroke:var(--atlas-ink);stroke-width:5}
+.on-night .net-svg .net-node--selected .net-node__body{fill:var(--atlas-focus)}
+.on-night .net-svg .net-node--receiver .net-node__body{fill:var(--atlas-ink);stroke:var(--atlas-route);stroke-width:3}
+
+.lane-title{fill:var(--atlas-ink);font-weight:600}
+.on-night .lane-title{fill:var(--atlas-paper)}
+.net-svg--after .net-flow,.net-svg--after .net-hub{animation:net-rise .28s ease-out both}
+@media(prefers-reduced-motion:reduce){.net-svg--after *{animation:none!important}}
+
+.table-hint{font-size:.875rem;padding:8px 16px;color:var(--muted)}
+.net-node[role=img],.net-svg:has([role=img]) .net-edge-hit,#homeNetwork .net-edge-hit{cursor:default}
+.net-svg .net-node[role=button]:focus-visible .net-node__body{stroke:var(--atlas-focus);stroke-width:7}
+@media(max-width:760px){.seg button,.step-btn,.link-btn,select,.btn{min-height:44px}}
+.stage-panel .relation-card{background:var(--surface);color:var(--ink);padding:16px;margin:8px 0;max-width:100%;min-width:0}
+.stage-panel .relation-head{flex-wrap:wrap}
+.stage-panel .relation-head h3{overflow-wrap:anywhere;font-size:1.25rem}
+.net-svg .net-node[role=button]:hover .net-node__body{stroke:var(--atlas-focus);stroke-width:6}
+.net-svg .net-node[role=img]{pointer-events:all}
+.net-svg .net-node[role=img]:hover .net-node__body{stroke-width:3}
+@media(max-width:760px){.stage-panel .seg button,.h-hero__bar button,.h-trans button,.h-net-pick select{min-height:44px}}
+@media(max-width:760px){
+  body #stepRail .step-btn,body .seg button,body .stage-panel .net-filter select,body .site-header a,body .app-context select,body .link-btn,body .btn,body .h-net-pick select{min-height:44px}
+  body .site-header a,body .link-btn{display:inline-flex;align-items:center;min-width:44px}
+  body .site-header a.brand{display:flex}
 }
