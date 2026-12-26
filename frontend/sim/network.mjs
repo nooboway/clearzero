@@ -366,7 +366,7 @@ function beforeSvg(ctx) {
   const reciprocal = new Set(edges.map((e) => e.from + '>' + e.to));
   let maxAmount = 1;
   for (const e of edges) if (e.amount > maxAmount) maxAmount = e.amount;
-  const fontSize = width < 700 ? 31 : compact ? 24 : 22;
+  const fontSize = width < 700 ? 31 : compact ? 28 : 25;
   const edgeParts = []; const hitParts = [];
   const degree = new Map(orgs.map(o => [o.id,0]));
   for (const e of edges) for (const id of [e.from,e.to]) degree.set(id, degree.get(id)+1);
@@ -454,7 +454,7 @@ function afterSvg(ctx) {
   const other = positions.rows.filter(r => !visible(r) || (!r.netPayable && !r.netReceivable));
   const cy = height * (other.length ? .39 : .5);
   const box = phone ? 122 : 96;
-  const text = phone ? 30 : 25;
+  const text = phone ? 31 : 28;
   const nodes = [], flows = [], labels = [];
   // Each ordered port has a distinct path. Never sort or partition hidden rows by position.
   function lane(rows, incoming) {
@@ -500,7 +500,7 @@ function afterSvg(ctx) {
   const sub = open ? dollars(positions.gross)+' gross → '+dollars(positions.netLiquidity)+' net'
     : lens==='public' ? 'Positions withheld' : 'Your position only';
   const boxWidth = width * (phone ? .88 : .66);
-  const subSize = Math.min(text, boxWidth / (sub.length * .51));
+  const subSize = Math.min(text, boxWidth / (sub.length * .49));
   return `<svg class="net-svg net-svg--after" viewBox="0 0 ${width} ${height}" role="group" aria-label="Net positions through the clearing treasury. Calculation alone does not settle invoices.">
     ${defs(uid)}${labels.join('')}${flows.join('')}${nodes.join('')}
     <g class="net-hub" transform="translate(${width/2} ${cy})">

@@ -113,3 +113,9 @@
   body .site-header a,body .link-btn{display:inline-flex;align-items:center;min-width:44px}
   body .site-header a.brand{display:flex}
 }
+/* Keyboard and touch alternatives share the same controls as the ledger. */
+#homeNetwork .net-node[role=button]:is(:focus-visible,:hover) .net-node__body{stroke:var(--focus);stroke-width:7}
+.on-night .net-node[role=button]:focus-visible .net-node__body{stroke:var(--atlas-paper);stroke-width:8}
+@media(max-width:760px){
+  body .site-header a.btn,body .site-footer a,body .mode-bar a,body .h-conf__warn a,body .stage-panel .seg button{min-height:44px!important;display:inline-flex;align-items:center}
+}
