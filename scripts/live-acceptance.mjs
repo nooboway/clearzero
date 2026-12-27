@@ -78,6 +78,13 @@ try {
   await p.goto(base+'/app');
   await p.press('.relationship-picker summary','Enter');
   await p.waitForSelector('#edgeTo option',{state:'attached'});
+  for (const selector of ['#edgeFrom', '#edgeTo']) {
+    const colors = await p.locator(selector).evaluate(el => {
+      const style = getComputedStyle(el);
+      return [style.color, style.backgroundColor];
+    });
+    assert.deepEqual(colors, ['rgb(11, 31, 24)', 'rgb(255, 253, 247)'], 'Readable picker colors');
+  }
   await p.press('[data-action=inspect-pair]','Enter');
   assert.ok(await p.isVisible('.relation-head h3:focus'));
   await p.press('[data-action=close-relation]','Enter');
