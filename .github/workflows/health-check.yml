@@ -1,0 +1,28 @@
+name: ClearZero health check
+
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Probe ClearZero health
+        env:
+          CLEARZERO_URL: ${{ vars.CLEARZERO_URL }}
+          CLEARZERO_EXPECTED_COMMIT: ${{ vars.CLEARZERO_EXPECTED_COMMIT }}
+          CLEARZERO_MANIFEST_SHA256: ${{ vars.CLEARZERO_MANIFEST_SHA256 }}
+          HEALTH_WEBHOOK_URL: ${{ secrets.HEALTH_WEBHOOK_URL }}
+        run: |
+          test -n "$CLEARZERO_URL" && test -n "$CLEARZERO_EXPECTED_COMMIT" && test -n "$CLEARZERO_MANIFEST_SHA256" || exit 1
+          node scripts/health-check.mjs "$CLEARZERO_URL"
