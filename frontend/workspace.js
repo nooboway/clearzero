@@ -49,6 +49,16 @@ function wallet(text, state = 'idle') {
   sideState.textContent = text;
 }
 const shortAddress = (a) => a.slice(0, 6) + '…' + a.slice(-4);
+// viem wraps EIP-1193 failures in multiple execution errors.
+function walletDeclined(error) {
+  const seen = new Set();
+  while (error && !seen.has(error)) {
+    if (error.code === 4001 || error.name === 'UserRejectedRequestError') return true;
+    seen.add(error);
+    error = error.cause;
+  }
+  return false;
+}
 let revision = 0;
 $('#currency').textContent = unit;
 if (tide) {
@@ -62,7 +72,7 @@ $('#connect').onclick = async () => {
   try { await connect(); }
   catch (e) {
     const reason = !window.ethereum ? 'Open this workspace in a browser with an EVM wallet.' :
-      e.code === 4001 ? 'Request declined in wallet. Reconnect when ready.' : 'Check your account and switch to BSC Testnet 97, then reconnect.';
+      walletDeclined(e) ? 'Request declined in wallet. Reconnect when ready.' : 'Check your account and switch to BSC Testnet 97, then reconnect.';
     disconnectWallet(reason);
     wallet(window.ethereum ? reason : 'Wallet unavailable. Install or enable an EVM wallet.', 'err');
     message(reason, 'err');
@@ -411,7 +421,7 @@ $('#action-form').onsubmit = async (e) => {
     await submitTransaction(c, request, !$('#extra').hidden);
   } catch (e) {
     if (revision !== session) return;
-    const declined = e.code === 4001 || e.cause?.code === 4001;
+    const declined = walletDeclined(e);
     const safe = /^(Use a 32-byte|Round mismatch|Select a short|Enter a positive|Amount cannot|Check Tidepool|Check creditor|Invoice commitment|Round is not pending|Cancellation becomes|Round missing|Agreed commitment|Only the intended|Unrecognized guarded)/;
     if (/insufficient funds/i.test(e.shortMessage || '')) return message('Insufficient funds. Check test gas and available assets before retrying.', 'err');
     if (/reverted/i.test(e.shortMessage || '')) return message('Simulation reverted. Check your role, round stage and inputs.', 'err');
@@ -426,7 +436,7 @@ async function submitTransaction(c, request, refresh) {
   let hash;
   try { hash = await w.writeContract(request); }
   catch (error) {
-    if (error.code === 4001 || error.cause?.code === 4001 || error.name === 'UserRejectedRequestError') throw error;
+    if (walletDeclined(error)) throw error;
     return message('Submission unknown. Check your wallet activity and the explorer before retrying.', 'warn');
   }
   message('Transaction submitted. Pending confirmation\n' + hash, 'pending');
