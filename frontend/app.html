@@ -46,6 +46,7 @@
       <h1>Clearing workspace</h1>
       <p class="app-lede" id="appLede">You are viewing <strong id="ledeCompany">Corvus Distribution</strong> in a fictional network of <strong id="ledeOrgs">10</strong> businesses. ClearZero works out how eligible obligations can offset one another, so each company funds only its net position.</p>
     </div>
+    <button type="button" class="btn btn--sm" id="startGuide" aria-haspopup="dialog">Start guided demo</button>
     <details class="how-band">
       <summary>What am I looking at?</summary>
       <div class="how-grid">
@@ -91,6 +92,23 @@
     <section id="view" class="app-view" aria-label="Workspace view"></section>
   </div>
 </main>
+<dialog id="guide" aria-labelledby="tourTitle">
+  <div class="tour-top"><span>Guided demo · Simulation</span><button type="button" id="tourClose">Exit demo</button></div>
+  <progress id="tourProgress" max="5" value="1" aria-label="Demo progress"></progress>
+  <div class="tour-content" aria-live="polite" aria-atomic="true">
+    <span id="tourNumber"></span>
+    <h2 id="tourTitle">Guided demo</h2>
+    <p id="tourCopy"></p>
+    <div id="tourExample"></div>
+  </div>
+  <button type="button" id="tourPrivacy" hidden>See public view</button>
+  <div class="tour-actions">
+    <button type="button" id="tourBack">Back</button>
+    <button type="button" id="tourPlay">Play</button>
+    <button type="button" class="btn btn--sm" id="tourNext">Next</button>
+  </div>
+  <p class="tour-note">Fictional example · No wallet or real payments · Your workspace stays unchanged.</p>
+</dialog>
 
 <dialog id="obDialog" class="ob-dialog" aria-labelledby="obDialogTitle">
   <form id="obForm" novalidate>

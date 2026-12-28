@@ -1,5 +1,6 @@
 // ClearZero commercial clearing demonstration — controller.
 // Simulation only: this module never imports a wallet, viem, the contract ABI or FHE code.
+import { installGuide } from './guide.mjs';
 import * as M from './model.mjs';
 import { renderNetwork } from './network.mjs';
 import scenarioA from './data/scenario-a.json';
@@ -1131,6 +1132,7 @@ async function boot() {
   const requested = q.get('scenario');
   const scenarioId = requested && LOADERS[requested] ? requested : 'network-a';
   await loadScenario(scenarioId);
+  installGuide(scenarioA);
   const co = q.get('company');
   if (co && state.dataset.organizations.some((o) => o.id === co)) {
     state.company = co;

@@ -168,3 +168,30 @@
 .stage-panel .relationship-picker :focus-visible{outline:3px solid #ffda83;outline-offset:2px}
 .table-scroll:focus-visible{outline:3px solid #24705b;outline-offset:2px}
 .net-node:focus-visible{outline:3px solid #e8b755}
+
+/* Guided simulation */
+#guide{width:min(560px,calc(100vw - 24px));max-height:92dvh;margin:auto;padding:clamp(16px,4vw,32px);border:1px solid var(--rule);border-radius:14px;color:var(--ink);background:var(--paper);overscroll-behavior:contain}
+#guide::backdrop{background:rgba(6,30,24,.65)}
+body:has(#guide[open]){overflow:hidden}
+.tour-top,.tour-actions,.tour-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.tour-top,#tourNumber,.tour-note{font-size:.82rem;color:var(--muted)}
+#guide button:not(.btn){color:var(--forest);font:600 .89rem var(--sans);min-height:42px;border:0;background:transparent;padding:0 5px;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+#guide button:disabled{opacity:.46;cursor:default;text-decoration:none}
+#tourProgress{display:block;width:100%;height:5px;accent-color:var(--forest);margin:4px 0 20px;border:0}
+#tourProgress::-webkit-progress-bar{background:var(--rule)}
+#tourProgress::-webkit-progress-value{background:var(--forest)}
+#tourTitle{font-size:clamp(1.55rem,4vw,2.1rem);line-height:1.1;margin:6px 0 12px}
+#tourCopy{line-height:1.48;margin:0 0 18px}
+#tourExample{background:var(--forest);color:white;border-radius:10px;padding:clamp(14px,4vw,24px);font-size:.94rem;font-variant-numeric:tabular-nums}
+.tour-row{padding:9px 0;flex-wrap:wrap;gap:4px 12px}
+.tour-row+.tour-row{border-top:1px solid #ffffff40}
+#tourExample b,#tourExample strong{color:#abf3ce;font-size:1.1rem}
+#tourExample strong,.tour-arrow{display:block;text-align:center}
+#tourExample p,#tourExample summary{font-size:.85rem;margin:10px 0 0;color:white}
+#tourExample summary{cursor:pointer;padding:8px 0}
+.tour-track{height:10px;background:#ffffff25;margin-bottom:10px;border-radius:3px}
+.tour-track i{display:block;background:#abf3ce;height:100%;border-radius:3px}
+.tour-actions{margin-top:16px;flex-wrap:wrap}
+#tourNext{margin-left:auto;white-space:normal}
+.tour-note{margin:14px 0 0;line-height:1.4}
+@media(max-width:480px){#tourNext{width:100%;order:-1}.tour-actions{gap:4px}#tourProgress{margin-bottom:12px}.tour-note{margin-top:6px}}
