@@ -4,6 +4,8 @@ ClearZero is confidential multilateral clearing infrastructure. Businesses that 
 
 **Prototype disclosure.** ClearZero is an unaudited testnet research prototype on BNB Smart Chain testnet 97. Use synthetic test assets and disposable wallets only. It is not approved for real funds, is not deployed on mainnet, and does not claim to be an anonymity system. The commercial networks in the demonstration are fictional simulations and are far larger than the live contract's limits (2â€“5 members, 20 obligations per round). In live clearing, invoice amounts, net positions and vault balances are encrypted; participants, obligation direction, approvals, timing, funding and the feasibility result are public.
 
+[Public research preview](https://clearzero-network-rc.vercel.app/) · [Release verification and recovery](docs/release-eb8486c.md) · [Original hackathon console](https://clearzero-bsc-4e80713f.vercel.app/)
+
 ## Try the guided demo
 
 Choose **Watch a 45-second demo** on the homepage or open `/app?guide=1`. The walkthrough follows one distributor through five steps. It uses a separate copy of the fictional network and never asks for a wallet. Open `/app` to explore on your own. The live testnet workspace is at `/live`.
