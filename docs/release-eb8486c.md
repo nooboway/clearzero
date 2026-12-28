@@ -1,10 +1,14 @@
-# ClearZero research preview · 2026-12-28
+# ClearZero v1.0.0 research release · 2026-12-28
 
 [Public product](https://clearzero-network-rc.vercel.app/) · [Manifest](https://clearzero-network-rc.vercel.app/release.json) · [Source](https://github.com/nooboway/clearzero/commit/eb8486ca76700d081ee9cabd6730ccc3d349f9f3)
 
-Unaudited BSC testnet 97 research prototype. Unsuitable for real assets. Owner accepted the experience and visual design. Production promotion and stable tagging remain conditional on personal, non-commercial hosting eligibility. Keep the [original submission console](https://clearzero-bsc-4e80713f.vercel.app/) and its aliases untouched.
+Unaudited BSC testnet 97 research prototype. Unsuitable for real assets. Owner accepted the experience and visual design. Owner confirmed personal non-commercial use. [v1.0.0](https://github.com/nooboway/clearzero/releases/tag/v1.0.0) is deployed to the isolated product project. Frontend development is frozen except for security, operations and demonstrated material defects. Keep the [original submission console](https://clearzero-bsc-4e80713f.vercel.app/) and its aliases untouched.
 
-## Verification
+## Production verification
+
+Vercel created production deployment dpl_9baY9vRwnUKxpWPGwQ6qQXhtY9ss. Both product aliases resolve to this deployment. Its 72 inputs matched the staged inventory. All 70 public payloads and the manifest matched after promotion. Guide, live workspace, rejecting wallet and [production health checks](https://github.com/nooboway/clearzero/actions/runs/52349391031) passed. The hackathon target remained unchanged.
+
+## Candidate verification
 
 The accepted mobile fix at 9fb361842e0ae3eecbb5fa45128fd4e94679faf4 is retained. f25530bfde57b504399237f0422c607dbcbc0d66 added the isolated fictional guide and homepage entry. eb8486ca76700d081ee9cabd6730ccc3d349f9f3 removed unused presentation code and archived three root files. The 42 controlled Chrome comparisons at 390 and 1440 pixels were identical between these last two builds. The earlier mobile candidate intentionally lacks the new guide.
 
@@ -18,7 +22,7 @@ The archival introduced no missing local document targets. Older links to fronte
 
 ## Recovery
 
-On digest mismatch, broken critical reads or a confirmed material regression, stop promotion. Recheck ownership and READY state in clearzero-network-rc before acting. Record current alias assignments. The project production target and the manually assigned public alias differ.
+On digest mismatch, broken critical reads or a confirmed material regression, stop promotion. Recheck ownership and READY state in clearzero-network-rc before acting. Record current alias assignments. Before promotion the production target and manually assigned public alias differed. Restore both mappings when returning to that state.
 
 1. For an authorized preview reversal use vercel alias set clearzero-network-a6ft2iid0-nooboway.vercel.app clearzero-network-rc.vercel.app in the isolated project. Confirm dpl_82LomE8uNnK3wGKdaKWKzbyr2Vkj. All 72 archived inputs matched the authenticated inventory.
 2. For an authorized production reversal after promotion, select the previous production deployment dpl_6D416pbnLiWpvkLsAqQTURdmRuAq in Vercel and use Instant Rollback if available. Verify clearzero-network-rc-nooboway.vercel.app separately. All 69 recovery files including vercel.json matched the authenticated inventory. If unavailable, stage the recovery archive on a separate preview and verify it before reassignment. Restore the public alias separately as in step 1 when returning to the prior accepted candidate.
