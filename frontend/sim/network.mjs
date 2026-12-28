@@ -297,7 +297,7 @@ function defs(uid) {
 }
 
 // ---------------------------------------------------------------- label placement
-function placeLabels(nodes, pos, sizes, { width, height, stress, compact, widthOf, obstacle = null }) {
+function placeLabels(nodes, pos, sizes, { width, height, widthOf, obstacle = null }) {
   // nodes: [{id, text}] in priority order. Greedy candidate scoring against node circles and placed boxes.
   const placed = [];
   const out = new Map();
@@ -353,7 +353,7 @@ function networkDescription(dataset, positions, selected, lens, mode, edges, vis
   return `Net settlement view: net payers fund a central clearing treasury, which credits net receivers. No direct bilateral payments are modelled. The gross obligations remain outstanding until settlement; the faint arrows show them still in place.${org ? ' Selected company ' + org.name + '.' : ''}`;
 }
 
-function buildNode(ctx, org, { isSelected, r, dim, role, title, label, tone, labelFont }) {
+function buildNode(ctx, org, { isSelected, r, dim, title, label, tone }) {
   const { pos } = ctx;
   const p = pos.get(org.id);
   if (!p) return { html: '', label: null };
@@ -427,7 +427,7 @@ function beforeSvg(ctx) {
     }
   }
   labelNodes.sort((a, b) => (b.isSelected ? 1 : 0) - (a.isSelected ? 1 : 0));
-  const placed = placeLabels(labelNodes, pos, sizes, { width, height, stress, compact, widthOf: (t) => (t.length * fontSize * .62) + 6 });
+  const placed = placeLabels(labelNodes, pos, sizes, { width, height, widthOf: (t) => (t.length * fontSize * .62) + 6 });
   const labels = labelNodes.map((nd) => {
     const b = placed.get(nd.id);
     if (!b) return '';

@@ -1,7 +1,7 @@
 // ClearZero homepage — the clearing atlas, derived from the shared simulation dataset and model.
 // No wallet, no chain client, no FHE code is loaded on this page.
 import scenarioB from './sim/data/scenario-b.json';
-import { computePositions, formatMoney, formatCompact, formatBps } from './sim/model.mjs';
+import { computePositions, formatMoney, formatBps } from './sim/model.mjs';
 import { renderNetwork } from './sim/network.mjs';
 
 // Legacy anchors from earlier submissions: /#case -> evidence, /#live -> live testnet clearing.

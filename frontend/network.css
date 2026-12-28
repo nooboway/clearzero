@@ -12,13 +12,10 @@
 .net-node{cursor:pointer;outline:none}
 .net-node__body{fill:#15251f;stroke:#f6f3ea;stroke-width:2.4;transition:stroke-width .15s}
 .net-node__ring{fill:none;stroke:#7d5d17;stroke-width:2}
-.net-node__letter{fill:#f6f3ea;font-family:var(--sans);font-weight:650;letter-spacing:.02em;pointer-events:none;user-select:none}
 .net-node--receiver .net-node__body{fill:#fffdf7;stroke:#0d4a38;stroke-width:2.2}
-.net-node--receiver .net-node__letter{fill:#0d4a38}
 .net-node--payer .net-node__body{fill:#0d4a38}
 .net-node--balanced .net-node__body{fill:#a3afa7;stroke:#f6f3ea}
 .net-node--selected .net-node__body{fill:#083528;stroke:#7d5d17;stroke-width:3}
-.net-node--selected .net-node__letter{fill:#fff}
 .net-node--dim{opacity:.2}
 .net-node:hover .net-node__body{stroke-width:3.2}
 .net-node:focus-visible .net-node__ring{stroke:#1b4fd6;stroke-width:3}
@@ -27,7 +24,6 @@
 .net-pill rect{fill:#fffdf7;stroke:#a3afa7;stroke-width:.8}
 .net-pill text{fill:#15251f;font-family:var(--sans);font-size:11px;font-weight:600;font-variant-numeric:tabular-nums}
 .net-pill--dim{opacity:.35}
-.net-ghost{stroke:#0d4a38;stroke-opacity:.07;fill:none}
 .net-flow{stroke:#0d4a38;stroke-opacity:.8;fill:none;stroke-linecap:round}
 .net-flow--receive{stroke:#7d5d17}
 .net-flow--dim{stroke-opacity:.14}
@@ -36,7 +32,6 @@
 .net-hub__title{fill:#fff;font-family:var(--display);font-size:15px;font-weight:600}
 .net-hub__sub{fill:#cfe6dc;font-family:var(--sans);font-size:11px;font-weight:500}
 .net-empty{font-family:var(--sans);font-size:14px;fill:var(--muted)}
-.net-svg--stress .net-node__letter{display:none}
 
 /* Dark clearing atlas */
 .on-night .net-edge{stroke:#a9d2c2;stroke-opacity:.17}
@@ -46,13 +41,9 @@
 .on-night .net-edge--dim{stroke-opacity:.045}
 .on-night .net-arrow-head{fill:#a9d2c2}.on-night .net-arrow-head--strong{fill:#eef4f0}.on-night .net-arrow-head--dim{fill:#2c5a49}.on-night .net-arrow-head--ghost{fill:#2c5a49}.on-night .net-arrow-head--flow{fill:#e9d7a8}
 .on-night .net-node__body{fill:#eef4f0;stroke:#0b1f18;stroke-width:2.8}
-.on-night .net-node__letter{fill:#0b1f18}
 .on-night .net-node--receiver .net-node__body{fill:#0b1f18;stroke:#eef4f0;stroke-width:2.2}
-.on-night .net-node--receiver .net-node__letter{fill:#eef4f0}
 .on-night .net-node--payer .net-node__body{fill:#cfe6dc;stroke:#0b1f18}
-.on-night .net-node--payer .net-node__letter{fill:#0b1f18}
 .on-night .net-node--selected .net-node__body{fill:#e9d7a8;stroke:#e9d7a8}
-.on-night .net-node--selected .net-node__letter{fill:#0b1f18}
 .on-night .net-node__ring{stroke:#e9d7a8}
 .on-night .net-node__label{fill:#d4e4dc;stroke:#0b1f18;font-weight:450}
 .on-night .net-node__label.is-selected{fill:#ffffff}
@@ -60,7 +51,6 @@
 .on-night .net-node:focus-visible .net-node__ring{stroke:#8fb8ff;stroke-width:3}
 .on-night .net-pill rect{fill:#0b1f18;stroke:#5d7a6d}
 .on-night .net-pill text{fill:#fff}
-.on-night .net-ghost{stroke:#cfe6dc;stroke-opacity:.075}
 .on-night .net-flow{stroke:#e9d7a8;stroke-opacity:.92}
 .on-night .net-flow--receive{stroke:#9fe0c4}
 .on-night .net-flow--dim{stroke-opacity:.14}
@@ -81,7 +71,6 @@
 @font-face{font-family:Source;src:url(/source.woff2) format("woff2");font-weight:200 900;font-display:swap}
 :root{--sans:Source,sans-serif;--display:Source,sans-serif;--serif:Source,sans-serif}
 .net-svg{--atlas-paper:#f6f3ea;--atlas-ink:#0b1f18;--atlas-route:#a9d2c2;--atlas-focus:#e9d7a8}
-.net-node__letter{display:none}
 .net-svg .net-edge{stroke-opacity:.36}
 .net-svg .net-edge--dim{stroke-opacity:.15}
 .net-svg .net-edge--strong{stroke-opacity:.9}

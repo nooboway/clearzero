@@ -4,6 +4,10 @@ ClearZero is confidential multilateral clearing infrastructure. Businesses that 
 
 **Prototype disclosure.** ClearZero is an unaudited testnet research prototype on BNB Smart Chain testnet 97. Use synthetic test assets and disposable wallets only. It is not approved for real funds, is not deployed on mainnet, and does not claim to be an anonymity system. The commercial networks in the demonstration are fictional simulations and are far larger than the live contract's limits (2–5 members, 20 obligations per round). In live clearing, invoice amounts, net positions and vault balances are encrypted; participants, obligation direction, approvals, timing, funding and the feasibility result are public.
 
+## Try the guided demo
+
+Choose **Watch a 45-second demo** on the homepage or open `/app?guide=1`. The walkthrough follows one distributor through five steps. It uses a separate copy of the fictional network and never asks for a wallet. Open `/app` to explore on your own. The live testnet workspace is at `/live`.
+
 ## The product in one workflow
 
 A business in a clearing network does not settle every invoice in isolation. It checks which obligations are eligible for the clearing window, offsets what it owes against what it is owed, funds its net payable into the clearing treasury, settles, and reconciles what was discharged and what remains outstanding.
@@ -81,3 +85,7 @@ node scripts/health-check.mjs <url>                # zero-cost read-only availab
 - `treasury/` — Privacy Pools, NEAR quote and chain-56 research tooling (unchanged).
 
 Use only synthetic amounts and disposable BSC testnet accounts. No security audit.
+
+## Historical references
+
+[Original Hardhat template](docs/history/hardhat-template.md) · [December 20 engineering review](docs/history/engineering-2026-12-20.md) · [Testnet asset snapshot](docs/history/testnet-assets.txt)

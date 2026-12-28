@@ -16,11 +16,6 @@ const LOADERS = {
   custom: async () => (await import('./data/custom.json')).default,
   stress: async () => (await import('./data/stress.json')).default,
 };
-const SCENARIO_LABELS = {
-  'network-a': 'Regional healthcare network', 'network-b': 'Complex regional network', 'network-c': 'Treasury shortfall',
-  'network-d': 'Partial eligibility', custom: 'Custom network', stress: 'Stress network',
-};
-
 const STEPS = [
   { id: 'network', label: 'Network' },
   { id: 'eligibility', label: 'Eligibility' },
@@ -106,10 +101,6 @@ function money(minor, ownerId) {
   if (!canSeeAmounts(ownerId)) return 'Confidential';
   return M.formatMoney(minor);
 }
-function compact(minor, ownerId) {
-  if (!canSeeAmounts(ownerId)) return 'Confidential';
-  return M.formatCompact(minor);
-}
 function invoiceVisible(o) {
   return canSeeAmounts(o.debtor) || canSeeAmounts(o.creditor);
 }
@@ -166,14 +157,6 @@ function renderChrome() {
 
 function renderRail(vp) {
   const ready = vp.settled ? true : M.treasuryReadiness(state.dataset, vp.calc).ready;
-  const done = {
-    network: true,
-    eligibility: state.calculated || vp.settled,
-    positions: state.calculated || vp.settled,
-    treasury: vp.settled || (state.calculated && ready),
-    settlement: vp.settled,
-    reconciliation: vp.settled,
-  };
   // State labels describe the condition of each step (derived from the dataset), not pages the visitor has opened.
   const flags = vp.settled
     ? { network: 'done', eligibility: 'done', positions: 'done', treasury: 'done', settlement: 'done', reconciliation: 'done' }
@@ -349,7 +332,6 @@ function viewNetwork() {
   `;
 }
 
-function namePct(bps) { return M.formatBps(bps); }
 // Aggregate liquidity figures (network gross, net requirement, reduction %) are not visible to a single
 // participant or to a public observer in this demonstration — only the educator lens shows the whole dataset.
 function aggregatePct(bps) { return state.lens === 'educator' ? M.formatBps(bps) : 'Confidential'; }
@@ -359,7 +341,6 @@ function excludedForCompany(vp, id) {
   return (vp.calc.excluded || []).filter((o) => (o.debtor === id || o.creditor === id)).length;
 }
 function counterpartiesOf(vp) {
-  const p = vp.positions;
   const map = new Map();
   const co = state.company;
   // counterparties derived from included, excluded-open and settled-in-window obligations
@@ -401,7 +382,6 @@ function relationHtml(vp) {
 function viewEligibility() {
   const ds = state.dataset;
   const vp = viewPositions();
-  const p = vp.positions;
   const calc = vp.calc;
   const reasons = new Map();
   for (const o of (vp.settled ? [] : calc.excluded)) {
@@ -495,7 +475,6 @@ function viewTreasury() {
     <div class="cta-row"><button type="button" class="btn" data-go="reconciliation">Continue to reconciliation <span class="arr" aria-hidden="true">→</span></button></div>`;
   }
   const tr = M.treasuryReadiness(ds, vp.calc);
-  const co = company();
   return `
   <div class="view-head"><div><h2 tabindex="-1">Can every net payer fund its position?</h2>
     <p class="view-sub">Each net payer needs its net payable available at settlement. Simulated treasury balances stand in for each company's cash. In the live protocol, payers deposit and reserve funds in the clearing vault; here the same requirement is checked against a simulated balance.</p></div></div>
@@ -581,7 +560,6 @@ function viewReconciliation() {
   const pages = Math.max(1, Math.ceil(rows.length / pageSize));
   const page = Math.min(state.obPage, pages);
   const slice = rows.slice((page - 1) * pageSize, page * pageSize);
-  const sumBy = (arr) => arr.reduce((a, o) => a + o.amount, 0);
   return `
   <div class="view-head"><div><h2 tabindex="-1">Reconciliation</h2>
     <p class="view-sub">${esc(recon.window.label)} · settled under ${esc(rec.id)}. Every obligation is accounted for: discharged in this window, discharged earlier, or still outstanding.</p></div></div>

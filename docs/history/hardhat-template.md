@@ -82,4 +82,4 @@ To deploy to another supported network, add a network entry to `hardhat.config.t
 
 ## License
 
-[BSD-3-Clause-Clear](LICENSE)
+[BSD-3-Clause-Clear](../../LICENSE)

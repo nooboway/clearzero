@@ -20,7 +20,7 @@ export function installGuide(example) {
     ['Corvus pays the difference', 'Customers owe Corvus money, too. Subtract incoming payments from outgoing ones. Corvus only needs to pay the remainder.', 'Compare the totals'],
     ['Less cash, same invoices', 'Repeat that calculation for every business. The network needs ' + savings + ' less cash (' + percent + ' less). Every invoice still counts in full.', 'See who pays'],
     ['Who pays into the pool?', 'Each business either pays its difference into a shared pool or receives what it is due. Both sides must match before settlement.', 'Simulate settlement'],
-    ['Did it balance?', 'Corvus paid ' + money(co.netPayable) + ' instead of sending ' + money(co.payable) + ' and collecting ' + money(co.receivable) + '. Across the network, that freed up ' + savings + ' in cash.', 'Explore workspace'],
+    ['Every dollar accounted for', 'Corvus paid ' + money(co.netPayable) + ' instead of sending ' + money(co.payable) + ' and collecting ' + money(co.receivable) + '. Across the network, that freed up ' + savings + ' in cash.', 'Explore workspace'],
   ];
   const row = (label, value) => '<div class="tour-row"><span>' + label + '</span><b>' + value + '</b></div>';
   const bar = (label, value, max) => row(label, money(value)) +
@@ -78,7 +78,6 @@ export function installGuide(example) {
     find('tourProgress').value = step + 1;
     try {
       find('tourExample').innerHTML = illustration();
-      if (step === 4) find('tourTitle').textContent = 'Every dollar accounted for';
     } catch {
       find('tourTitle').textContent = 'Could not verify settlement';
       find('tourCopy').textContent = 'The example stopped. Your workspace is unchanged.';

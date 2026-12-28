@@ -72,7 +72,6 @@
 .stage-panel__state{margin:0;font-size:.82rem;line-height:1.5;color:#c6d8ce;max-width:88ch}
 .stage-panel .net-legend{color:#9dbbb0;font-size:.74rem;gap:4px 16px}
 .stage-panel .lg{border-top-color:#9dbbb0}
-.stage-panel .lg--thick{border-top-width:4px;border-top-color:#eef4f0}
 .stage-panel .lg--dash{border-top-color:#e9d7a8}
 .stage-panel .lg--sel{background:#e9d7a8}
 .stage-panel .lens-note{color:#9dbbb0;font-size:.78rem;line-height:1.5;margin:0;max-width:92ch}

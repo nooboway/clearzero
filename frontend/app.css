@@ -1,11 +1,3 @@
-/* ClearZero clearing workspace (simulation) — product styles. Uses the site tokens from site.css. */
-
-/* homepage hero network figure */
-.hero-network{background:#fbf9f2;border-bottom:1px solid var(--rule);overflow:hidden}
-.hero-network .net-svg{display:block;width:100%;height:auto;max-height:none}
-.hero-figure .figure-foot{border-top:1px solid var(--rule)}
-.hero-figure .figure-note a{font-weight:600}
-
 /* trial / live mode bar */
 .live-mode-bar{background:var(--ink);color:#fff;padding:10px 0;font-size:.84rem}
 .live-mode-bar .wrap{display:flex;gap:6px 16px;align-items:center;flex-wrap:wrap}
@@ -27,13 +19,6 @@
 .how-band summary{cursor:pointer;font-weight:650;color:var(--ink);min-height:36px;display:inline-flex;align-items:center}
 .how-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 32px;padding-top:8px;max-width:1100px}
 .how-grid p{font-size:.9rem;line-height:1.55;margin:0;max-width:60ch}
-
-/* toolbar */
-.app-toolbar{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,.9fr) auto;gap:12px 18px;align-items:end;padding:14px 0 12px;margin-top:10px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
-.app-toolbar label{display:grid;gap:4px;font:600 .78rem/1.3 var(--sans);color:var(--ink-soft);min-width:0}
-.app-toolbar select{width:100%;min-width:0;min-height:42px;border:1px solid var(--rule-strong);border-radius:var(--r);background:var(--surface);padding:6px 10px;font:500 .88rem/1.3 var(--sans);color:var(--ink)}
-.toolbar-meta{display:flex;flex-direction:column;align-items:flex-end;gap:6px;font-size:.78rem;color:var(--muted);text-align:right}
-.toolbar-meta .btn{min-height:38px}
 
 /* step rail */
 .step-rail{display:grid;gap:8px;padding:12px 0 4px}
@@ -85,9 +70,6 @@
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 
 /* network view */
-.net-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(300px,.72fr);gap:18px;align-items:start}
-.net-card{background:var(--surface);border:1px solid var(--rule);border-radius:var(--r);padding:12px 14px 12px;min-width:0}
-.net-controls{display:flex;justify-content:space-between;align-items:center;gap:8px 12px;flex-wrap:wrap;margin-bottom:8px}
 .net-filter{display:flex;align-items:center;gap:8px;font:600 .76rem/1.2 var(--sans);color:var(--muted)}
 .net-filter select{min-height:38px;border:1px solid var(--rule-strong);border-radius:var(--r);background:var(--surface);padding:5px 8px;font:500 .8rem/1.2 var(--sans);color:var(--ink);max-width:200px}
 .net-canvas{background:#fbf9f2;border:1px solid var(--rule);border-radius:var(--r);overflow:hidden}
@@ -97,7 +79,6 @@
 .net-legend{list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;margin:0;padding:0;font-size:.76rem;color:var(--muted)}
 .net-legend li{display:inline-flex;align-items:center;gap:6px}
 .lg{width:22px;height:0;border-top:2px solid var(--ink-soft);display:inline-block;flex:none}
-.lg--thick{border-top-width:4px}
 .lg--dash{border-top-style:dashed;border-color:var(--gold)}
 .lg--sel{width:12px;height:12px;border-radius:50%;background:var(--forest);border:0}
 .lens-note{font-size:.76rem;line-height:1.45;color:var(--faint);margin:0}
@@ -117,16 +98,13 @@
 .net-node circle{fill:var(--surface);stroke:var(--ink);stroke-width:1.4;transition:stroke .15s,stroke-width .15s}
 .net-node:hover circle{stroke:var(--forest);stroke-width:2.4}
 .net-node:focus-visible circle{stroke:var(--focus);stroke-width:3}
-.net-node__letter{font-family:var(--sans);font-size:9px;font-weight:650;fill:var(--ink);pointer-events:none}
 .net-node__label{font-family:var(--sans);font-size:11px;font-weight:600;fill:var(--ink-soft);pointer-events:none;paint-order:stroke;stroke:#fbf9f2;stroke-width:3px;stroke-linejoin:round}
 .net-node__label.is-selected{fill:var(--ink);font-weight:700}
 .net-node__label.is-dim{opacity:.35}
 .net-node--selected circle{fill:var(--forest);stroke:var(--forest)}
-.net-node--selected .net-node__letter{fill:#fff}
 .net-node--dim{opacity:.32}
 .net-node--selected{opacity:1}
 .net-node--after.net-node--payer circle{fill:var(--forest);stroke:var(--forest)}
-.net-node--after.net-node--payer .net-node__letter{fill:#fff}
 .net-node--after.net-node--receiver circle{fill:var(--mint-soft);stroke:var(--forest);stroke-width:2}
 .net-node--balanced circle{stroke:var(--rule-strong)}
 .net-pill rect{fill:var(--ink)}
@@ -307,9 +285,6 @@ dialog.ob-dialog::backdrop{background:rgba(16,36,29,.55)}
 
 /* responsive */
 @media (max-width:1100px){
-  .app-toolbar{grid-template-columns:1fr 1fr;align-items:end}
-  .toolbar-meta{grid-column:1 / -1;flex-direction:row;justify-content:space-between;align-items:center;text-align:left}
-  .net-grid{grid-template-columns:minmax(0,1fr)}
   .position-panel .btn{width:auto;justify-self:start}
 }
 @media (max-width:980px){
@@ -324,15 +299,12 @@ dialog.ob-dialog::backdrop{background:rgba(16,36,29,.55)}
 }
 @media (max-width:760px){
   .app-intro{padding-top:18px}
-  .app-toolbar{grid-template-columns:minmax(0,1fr)}
   .step-rail__items{gap:5px}
   .step-btn{padding:5px 10px 5px 6px;font-size:.78rem}
   .step-btn__label{white-space:normal}
   .step-btn--tool{min-height:40px}
   .net-canvas{overflow-x:auto;-webkit-overflow-scrolling:touch}
   .net-svg{min-width:720px;max-height:none}
-  .hero-network{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--rule);border-bottom:0}
-  .hero-network .net-svg{min-width:560px;max-height:none}
   .view-head{gap:8px}
   .view-card{padding:14px}
   .card--flush.view-card .card__pad{padding:12px 14px}
@@ -345,7 +317,6 @@ dialog.ob-dialog::backdrop{background:rgba(16,36,29,.55)}
   .check-list li .link-btn{grid-column:2;justify-self:start;min-height:34px}
   .ob-form-grid{grid-template-columns:minmax(0,1fr)}
   .position-panel{padding:14px}
-  .net-controls .seg button{padding:8px 10px}
 }
 @media (max-width:520px){
   .btn{white-space:normal;text-align:center;line-height:1.25;padding:10px 14px}
@@ -358,7 +329,6 @@ dialog.ob-dialog::backdrop{background:rgba(16,36,29,.55)}
   .ledger-search{width:100%}
   .ledger-search label{flex:1 1 140px}
   .ledger-search input{min-width:0;width:100%}
-  .toolbar-meta{flex-wrap:wrap;gap:8px}
 }
 @media (prefers-reduced-motion:reduce){
   .step-btn,.net-edge,.net-node circle{transition:none}
